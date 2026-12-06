@@ -2,6 +2,9 @@
 title = "Kubectl"
 weight = 70
 aliases = ["/cheat-sheet/kubectl/kubectl/"]
+
+[extra]
+icon = "kubernetes"
 +++
 
 kubectl est l'outil en ligne de commande pour communiquer avec le plan de contrôle d'un cluster Kubernetes via l'API Kubernetes. C'est l'interface principale pour déployer des applications, inspecter et gérer les ressources de cluster, et consulter les logs.

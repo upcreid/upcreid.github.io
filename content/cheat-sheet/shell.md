@@ -2,6 +2,9 @@
 title = "Shell"
 weight = 130
 aliases = ["/cheat-sheet/shell/shell/"]
+
+[extra]
+icon = "shell"
 +++
 * grep + find, sed awk
 

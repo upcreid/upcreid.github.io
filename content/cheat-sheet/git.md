@@ -2,6 +2,9 @@
 title = "Git"
 weight = 90
 aliases = ["/cheat-sheet/git/git/"]
+
+[extra]
+icon = "git"
 +++
 
 Git is a powerful and flexible distributed version control system, essential for any modern developer.

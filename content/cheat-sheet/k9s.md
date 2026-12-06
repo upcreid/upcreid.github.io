@@ -2,6 +2,9 @@
 title = "K9s"
 weight = 80
 aliases = ["/cheat-sheet/k9s/k9s/"]
+
+[extra]
+icon = "kubernetes"
 +++
 
 K9s is a terminal-based UI to interact with Kubernetes clusters, making it easier to navigate, observe, and manage deployed applications. It continuously watches Kubernetes for changes and offers commands to interact with resources.

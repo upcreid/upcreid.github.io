@@ -1190,7 +1190,10 @@ html:not([data-theme="dark"]) .icon-moon {
 
 .section-index__row {
   display: grid;
-  gap: var(--sp-1);
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--sp-3);
+  row-gap: var(--sp-1);
+  align-items: start;
   padding: var(--sp-4) 0;
   color: inherit;
   text-decoration: none;
@@ -1203,6 +1206,24 @@ html:not([data-theme="dark"]) .icon-moon {
   background: linear-gradient(90deg, var(--fringe-a), var(--fringe-b), var(--fringe-c)) left center / 2px 100% no-repeat;
 }
 
+.section-index__icon {
+  grid-row: 1 / span 2;
+  width: 24px;
+  height: 24px;
+  margin-top: 0.12rem;
+  background-color: currentColor;
+  color: var(--text-faint);
+  opacity: 0.8;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+  transition: opacity var(--ease), color var(--ease);
+}
+
+.section-index__row:hover .section-index__icon {
+  opacity: 1;
+  color: var(--violet);
+}
+
 .section-index__title {
   font-size: 1.02rem;
   overflow-wrap: break-word;
@@ -1210,6 +1231,7 @@ html:not([data-theme="dark"]) .icon-moon {
 }
 
 .section-index__desc {
+  grid-column: 2;
   font-size: 0.9rem;
   color: var(--text-muted);
 }

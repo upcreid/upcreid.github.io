@@ -2,6 +2,9 @@
 title = "Vim"
 weight = 220
 aliases = ["/cheat-sheet/vim/vim/"]
+
+[extra]
+icon = "vim"
 +++
 
 ---

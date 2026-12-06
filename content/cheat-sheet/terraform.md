@@ -2,6 +2,9 @@
 title = "Terraform"
 weight = 210
 aliases = ["/cheat-sheet/terraform/terraform/"]
+
+[extra]
+icon = "terraform"
 +++
 
 > **Filename suggestion:** `TERRAFORM_CHEATSHEET.md`  

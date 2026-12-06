@@ -2,6 +2,9 @@
 title = "FastAPI"
 weight = 20
 aliases = ["/cheat-sheet/fastapi/fastapi/"]
+
+[extra]
+icon = "fastapi"
 +++
 
 ## Overview

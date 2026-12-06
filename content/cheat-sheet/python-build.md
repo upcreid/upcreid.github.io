@@ -2,6 +2,9 @@
 title = "Python Build"
 weight = 10
 aliases = ["/cheat-sheet/python-build/python-build/"]
+
+[extra]
+icon = "python"
 +++
 
 ## Overview

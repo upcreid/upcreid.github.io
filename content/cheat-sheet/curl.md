@@ -2,6 +2,9 @@
 title = "curl"
 weight = 140
 aliases = ["/cheat-sheet/curl/curl/"]
+
+[extra]
+icon = "curl"
 +++
 
 ## Overview

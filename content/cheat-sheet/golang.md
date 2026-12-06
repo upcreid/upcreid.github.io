@@ -2,6 +2,9 @@
 title = "Go (Golang)"
 weight = 30
 aliases = ["/cheat-sheet/golang/golang/"]
+
+[extra]
+icon = "go"
 +++
 
 ## Overview

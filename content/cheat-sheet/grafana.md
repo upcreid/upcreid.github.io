@@ -2,6 +2,9 @@
 title = "Grafana"
 weight = 100
 aliases = ["/cheat-sheet/grafana/grafana/"]
+
+[extra]
+icon = "grafana"
 +++
 
 ## Overview

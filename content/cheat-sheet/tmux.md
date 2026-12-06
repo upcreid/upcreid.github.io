@@ -2,6 +2,9 @@
 title = "Tmux"
 weight = 190
 aliases = ["/cheat-sheet/tmux/tmux/"]
+
+[extra]
+icon = "tmux"
 +++
 ## tmux shortcuts & cheatsheet
 

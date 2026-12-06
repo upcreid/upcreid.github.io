@@ -2,6 +2,9 @@
 title = "Ansible"
 weight = 160
 aliases = ["/cheat-sheet/ansible/ansible/"]
+
+[extra]
+icon = "ansible"
 +++
 
 Ansible is an open-source IT automation tool that allows you to manage configuration, deploy applications, and orchestrate tasks across multiple servers.

@@ -2,6 +2,9 @@
 title = "C# & .NET"
 weight = 50
 aliases = ["/cheat-sheet/csharp-dotnet/csharp-dotnet/"]
+
+[extra]
+icon = "dotnet"
 +++
 
 ## .NET Ecosystem Overview

@@ -59,6 +59,9 @@
       {% for p in docs.pages %}
         <li class="section-index__item">
           <a class="section-index__row" href="{{ p.permalink }}">
+            {% if p.extra.icon %}
+              <span class="section-index__icon" style="--icon: url('{{ get_url(path='icons/' ~ p.extra.icon ~ '.svg') }}')" aria-hidden="true"></span>
+            {% endif %}
             <span class="section-index__title">{{ p.title }}</span>
             {% if p.description %}<span class="section-index__desc">{{ p.description }}</span>{% endif %}
           </a>

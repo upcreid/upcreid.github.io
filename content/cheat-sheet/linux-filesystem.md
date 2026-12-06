@@ -2,6 +2,9 @@
 title = "Linux File System"
 weight = 120
 aliases = ["/cheat-sheet/linux-filesystem/linux-filesystem/"]
+
+[extra]
+icon = "linux"
 +++
 
 ## Overview

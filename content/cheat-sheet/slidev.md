@@ -2,6 +2,9 @@
 title = "Slidev"
 weight = 170
 aliases = ["/cheat-sheet/slidev/slidev/"]
+
+[extra]
+icon = "slidev"
 +++
 
 ## Installation

@@ -2,6 +2,9 @@
 title = "Prometheus"
 weight = 110
 aliases = ["/cheat-sheet/prometheus/prometheus/"]
+
+[extra]
+icon = "prometheus"
 +++
 
 ## Overview

@@ -2,6 +2,9 @@
 title = "Vagrant"
 weight = 200
 aliases = ["/cheat-sheet/vagrant/vagrant/"]
+
+[extra]
+icon = "vagrant"
 +++
 
 Vagrant is a development virtual machine management tool that allows you to create and configure reproducible environments.

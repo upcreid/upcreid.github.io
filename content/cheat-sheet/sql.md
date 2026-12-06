@@ -2,6 +2,9 @@
 title = "SQL"
 weight = 180
 aliases = ["/cheat-sheet/sql/sql/"]
+
+[extra]
+icon = "database"
 +++
 ```sql
 select * from table where u > 1;

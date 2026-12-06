@@ -2,6 +2,9 @@
 title = "Macos File System"
 weight = 230
 aliases = ["/cheat-sheet/macos-filesystem/macos-filesystem/"]
+
+[extra]
+icon = "apple"
 +++
 
 ## Overview

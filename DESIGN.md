@@ -171,6 +171,11 @@ Deux rayons seulement : `2px` et `3px`. Les blocs (code, encadrés, panneau de r
 - **Onglets:** mono humaniste `0.82rem`, capitales, encre atténuée ; l'onglet actif passe en encre forte avec la bande violette de 2 px dessous.
 - **Outils:** boutons carrés de 2.4 rem (recherche, thème, langue), cible tactile de 2.75 rem sur mobile.
 
+### Icônes de fiche
+- **Jeu:** marques des outils au trait plein, 24 px, rendues en `mask-image` avec `background-color: currentColor` — donc monochromes, en encre discrète, et qui passent au violet au survol de la ligne. Les fichiers vivent dans `static/icons/` (aucune requête tierce au chargement).
+- **Source:** Simple Icons (CC0) pour les marques ; trois pictogrammes dessinés à la main au même gabarit 24 pour ce qui n'a pas de marque (base de données, netcat, slidev).
+- **Portée:** uniquement les lignes de l'index des aide-mémoire ; ajouter une icône se fait par `[extra] icon = "docker"` dans le front matter de la fiche.
+
 ### Lignes d'index (sections de plus de huit entrées)
 - **Style:** liste filaire, titre demi-gras, description atténuée, `0.85rem` de padding vertical (≥ 44 px de hauteur de cible).
 - **Hover:** décalage de `0.5rem` et bande iridescente de 2 px sur le bord gauche.

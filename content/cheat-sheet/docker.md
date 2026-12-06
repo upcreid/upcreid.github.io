@@ -2,6 +2,9 @@
 title = "Docker"
 weight = 60
 aliases = ["/cheat-sheet/docker/docker/"]
+
+[extra]
+icon = "docker"
 +++
 
 Docker is a containerization platform that allows you to package, distribute, and run applications in isolated environments called containers.

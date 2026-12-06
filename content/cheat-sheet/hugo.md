@@ -2,6 +2,9 @@
 title = "Hugo"
 weight = 40
 aliases = ["/cheat-sheet/hugo/hugo/"]
+
+[extra]
+icon = "hugo"
 +++
 
 ## Overview

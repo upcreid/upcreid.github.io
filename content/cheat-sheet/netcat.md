@@ -2,6 +2,9 @@
 title = "netcat"
 weight = 150
 aliases = ["/cheat-sheet/netcat/netcat/"]
+
+[extra]
+icon = "netcat"
 +++
 
 > **Filename suggestion:** `NETCAT_CHEATSHEET.md`  
