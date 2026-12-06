@@ -8,8 +8,14 @@ draft = false
 aliases = ["/blog/2021/04/08/themove-/"]
 
 [extra]
+image = "images/blog/tgv-cize-bolozon.webp"
+image_alt = "A TGV high-speed train crossing the Cize-Bolozon viaduct above a wooded valley in the Ain, France."
 lead = "TheMove 🛴."
 authors = ["UpCreid"]
+[[extra.gallery]]
+src = "images/blog/tgv-cize-bolozon.webp"
+alt = "A TGV high-speed train crossing the Cize-Bolozon viaduct above a wooded valley in the Ain, France."
+caption = "The train out of Paris: a TGV Duplex on the Cize-Bolozon viaduct. Photo: Kabelleger / David Gubler, CC BY-SA 4.0, via Wikimedia Commons."
 +++
 
 I've quit Paris recently, to a more little City.

@@ -1,4 +1,5 @@
 +++
+aliases = ["/fr/who/veolia-2017/"]
 title = "Veolia — Treasury suite"
 description = "Moving a treasury platform out of the datacenter, connecting it to banks, and keeping the flows running."
 date = 2015-04-11

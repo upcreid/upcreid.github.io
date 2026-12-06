@@ -3,6 +3,7 @@ title = "Who?"
 description = "Background, professional experience and technical stack."
 weight = 25
 sort_by = "weight"
+aliases = ["/fr/who/"]
 +++
 
 ## Who am I?

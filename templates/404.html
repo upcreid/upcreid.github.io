@@ -7,6 +7,10 @@
     <p class="error-page__code">404</p>
     <h1>{{ trans(key="not_found_title", lang=lang) }}</h1>
     <p>{{ trans(key="not_found_text", lang=lang) }}</p>
-    <p><a class="button" href="{{ home_url }}">{{ trans(key="back_home", lang=lang) }}</a></p>
+    <p class="error-page__actions">
+      <a class="button" href="{{ home_url }}">{{ trans(key="back_home", lang=lang) }}</a>
+      <a class="error-page__link" href="{{ get_url(path='@/cheat-sheet/_index.md') }}">{{ trans(key="nav_cheatsheet", lang=lang) }}</a>
+      <a class="error-page__link" href="{{ get_url(path='@/blog/_index.md') }}">{{ trans(key="nav_blog", lang=lang) }}</a>
+    </p>
   </div>
 {% endblock %}

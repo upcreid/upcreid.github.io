@@ -1,4 +1,5 @@
 +++
+aliases = ["/fr/who/towercast/"]
 title = "Towercast"
 description = "First internship: a small Windows app to receive and decode GPS data."
 date = 2001-03-11

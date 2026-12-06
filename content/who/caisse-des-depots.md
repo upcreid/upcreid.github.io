@@ -1,4 +1,5 @@
 +++
+aliases = ["/fr/who/caisse-des-depots/"]
 title = "Caisse des dépôts"
 description = "A data migration project: move decades of legacy data into a clean Oracle database without losing a row."
 date = 2013-09-11

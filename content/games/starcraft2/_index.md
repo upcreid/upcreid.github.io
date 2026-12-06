@@ -3,6 +3,7 @@ title = "StarCraft 2"
 description = "Guides, settings and resources to improve at StarCraft 2."
 weight = 10
 sort_by = "weight"
+aliases = ["/fr/games/starcraft2/"]
 +++
 
 ## Overview

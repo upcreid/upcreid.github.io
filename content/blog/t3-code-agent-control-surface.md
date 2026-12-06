@@ -5,11 +5,17 @@ slug = "t3-code-agent-control-surface"
 date = 2026-11-11T09:00:00+01:00
 updated = 2026-11-11T09:00:00+01:00
 draft = false
-aliases = ["/blog/2026/11/11/t3-code-agent-control-surface/"]
+aliases = ["/blog/2026/11/11/t3-code-agent-control-surface/", "/fr/blog/t3-code-agent-control-surface/", "/fr/blog/2026/11/11/t3-code-agent-control-surface/"]
 
 [extra]
+image = "images/blog/t3-code-app.webp"
+image_alt = "T3 Code desktop app: a thread list on the left, an agent conversation in the centre and the current diff on the right."
 lead = "You already have the agents. What you are missing is one place to drive them all, from your desk or your phone."
 authors = ["UpCreid"]
+[[extra.gallery]]
+src = "images/blog/t3-code-app.webp"
+alt = "T3 Code desktop app: a thread list on the left, an agent conversation in the centre and the current diff on the right."
+caption = "T3 Code's desktop app. Source: t3.codes."
 +++
 
 Claude Code in one terminal, Codex in another, Cursor somewhere else: the agents are good, the way we juggle them is not. **T3 Code** (MIT, ~56k GitHub stars) attacks exactly that gap, and it is careful about what it claims to be.

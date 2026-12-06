@@ -1,4 +1,5 @@
 +++
+aliases = ["/fr/who/criteo/"]
 title = "Criteo — Escalation Engineer"
 description = "The last line before things go really wrong: stop the flood, protect the business, keep people talking."
 date = 2018-02-11

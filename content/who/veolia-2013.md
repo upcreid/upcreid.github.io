@@ -1,4 +1,5 @@
 +++
+aliases = ["/fr/who/veolia-2013/"]
 title = "Veolia — Next treasury project"
 description = "Owning the production environments and carrying a major version upgrade from integration to go-live."
 date = 2011-08-11

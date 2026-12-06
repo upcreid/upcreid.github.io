@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T08:41:29.223107Z",
+  "title": "Design System: /void !",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#2f3640",
+        "tonalRamp": [
+          "#e6e8ea",
+          "#b9bec5",
+          "#8b929b",
+          "#5b6472",
+          "#2f3640"
+        ]
+      },
+      "ink-strong": {
+        "role": "neutral",
+        "displayName": "Strong Ink",
+        "canonical": "#1d232b",
+        "tonalRamp": [
+          "#e2e4e6",
+          "#b0b5ba",
+          "#7d848c",
+          "#4c535c",
+          "#1d232b"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#5b6472",
+        "tonalRamp": [
+          "#eaebed",
+          "#c6cad0",
+          "#9aa1aa",
+          "#757e8a",
+          "#5b6472"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "canonical": "#6a7482",
+        "tonalRamp": [
+          "#ecedef",
+          "#cacfd4",
+          "#a1a8b1",
+          "#828b96",
+          "#6a7482"
+        ]
+      },
+      "cloud": {
+        "role": "neutral",
+        "displayName": "Cloud White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#f7f8f9",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "cloud-subtle": {
+        "role": "neutral",
+        "displayName": "Cloud Subtle",
+        "canonical": "#f7f8f9",
+        "tonalRamp": [
+          "#f2f4f6",
+          "#f7f8f9",
+          "#fbfbfc",
+          "#fdfdfe",
+          "#ffffff"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dfe3e8",
+        "tonalRamp": [
+          "#f0f2f4",
+          "#e7eaee",
+          "#dfe3e8",
+          "#cfd4da",
+          "#b9c0c8"
+        ]
+      },
+      "fringe-mint": {
+        "role": "secondary",
+        "displayName": "Fringe Mint",
+        "canonical": "#8fd9c4",
+        "tonalRamp": [
+          "#e6f7f2",
+          "#c8eee4",
+          "#a8e2d3",
+          "#8fd9c4",
+          "#66c5ab"
+        ]
+      },
+      "fringe-iris": {
+        "role": "secondary",
+        "displayName": "Fringe Iris",
+        "canonical": "#b9b6ec",
+        "tonalRamp": [
+          "#efeff9",
+          "#dcdaf3",
+          "#cac8f0",
+          "#b9b6ec",
+          "#9a95e2"
+        ]
+      },
+      "fringe-rose": {
+        "role": "secondary",
+        "displayName": "Fringe Rose",
+        "canonical": "#e6b3c6",
+        "tonalRamp": [
+          "#fbf0f4",
+          "#f3dbe4",
+          "#ecc7d5",
+          "#e6b3c6",
+          "#d391ab"
+        ]
+      },
+      "violet": {
+        "role": "primary",
+        "displayName": "State Violet",
+        "canonical": "#6b5bd2",
+        "tonalRamp": [
+          "#eceaf9",
+          "#d3cef1",
+          "#aea6e6",
+          "#8b7fdd",
+          "#6b5bd2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titre de la une, poids 300."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titre de page, bande de 2 px dessous."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texte courant, 66 ch maximum."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Chapô, 52 ch maximum, poids 300."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Dates, compteurs, chemins, raccourcis (mono)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "overlay",
+        "value": "0 8px 24px rgba(20,30,45,0.12)",
+        "purpose": "Panneau de recherche et menu de langue uniquement."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 3px color-mix(in srgb, var(--violet) 22%, transparent)",
+        "purpose": "Anneau des champs au focus."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-field",
+        "value": "240ms cubic-bezier(0.2, 0.7, 0.3, 1)",
+        "purpose": "Survols, apparition de l'intro, transitions d'état."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "48em"
+      },
+      {
+        "name": "md",
+        "value": "62em"
+      },
+      {
+        "name": "lg",
+        "value": "78em"
+      }
+    ],
+    "layout": {
+      "container": "1600px",
+      "gutter": "clamp(1.1rem, 3.5vw, 3.25rem)",
+      "measure": "68ch",
+      "sidebar": "11rem",
+      "toc": "12rem",
+      "card_columns": {
+        "1col": "<48em",
+        "2col": ">=48em",
+        "3col": ">=74em"
+      }
+    },
+    "spacing_scale": {
+      "base": "4px",
+      "steps": {
+        "sp-1": "4px",
+        "sp-2": "8px",
+        "sp-3": "12px",
+        "sp-4": "16px",
+        "sp-5": "24px",
+        "sp-6": "32px",
+        "sp-7": "40px",
+        "sp-8": "48px",
+        "sp-9": "64px",
+        "sp-10": "80px"
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Iridescent Band",
+      "kind": "custom",
+      "description": "La signature : 2 px de couleur, jamais plus.",
+      "html": "<div class=\"obs__band\"></div>",
+      "css": ".obs__band{height:2px;background:linear-gradient(90deg,var(--fringe-a),var(--fringe-b) 50%,var(--fringe-c))}"
+    },
+    {
+      "name": "Section Row",
+      "kind": "custom",
+      "description": "Ligne d'index de section, cible ≥ 44 px.",
+      "html": "<a class=\"section-index__row\" href=\"#\"><span class=\"section-index__title\">Docker</span><span class=\"section-index__desc\">images · volumes · compose</span></a>",
+      "css": ".section-index__row{display:grid;gap:.1rem;padding:.85rem 0;text-decoration:none;color:inherit;transition:padding-left 240ms}.section-index__row:hover{padding-left:.5rem;background:linear-gradient(90deg,var(--fringe-a),var(--fringe-b),var(--fringe-c)) left center/2px 100% no-repeat}"
+    },
+    {
+      "name": "Count Cell",
+      "kind": "custom",
+      "description": "Compteur de la une, quatre par bande.",
+      "html": "<a class=\"count\" href=\"#\"><span class=\"count__n\">23</span><span class=\"count__label\">fiches</span><span class=\"count__note\">Référence rapide.</span></a>",
+      "css": ".count{padding:1.1rem 1.2rem 1.1rem 0;border-right:1px solid var(--border-subtle);text-decoration:none;color:inherit}.count__n{display:block;font-size:2.1rem;font-weight:300;line-height:1}.count__label{display:block;margin-top:.35rem;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint)}.count__note{display:block;margin-top:.3rem;font-size:.86rem;color:var(--text-muted)}"
+    },
+    {
+      "name": "Code Block",
+      "kind": "custom",
+      "description": "Bloc de code achromatique, encre sur nuage doux.",
+      "html": "<pre><code>docker compose up -d</code></pre>",
+      "css": ".prose pre{padding:1.05rem 1.15rem;background:var(--bg-subtle)!important;border:1px solid var(--border);border-radius:3px;font-size:.84rem}.prose pre code,.prose pre span{color:inherit!important;background:transparent!important}"
+    },
+    {
+      "name": "Copy Code",
+      "kind": "button",
+      "description": "Copie un bloc de code, visible au survol.",
+      "html": "<button class=\"copy-code\" type=\"button\">Copier</button>",
+      "css": ".copy-code{position:absolute;top:.4rem;right:.4rem;padding:.22rem .45rem;border:1px solid var(--border);border-radius:2px;background:var(--bg);color:var(--text-faint);font-family:var(--font-mono);font-size:.70rem;text-transform:uppercase;opacity:0;transition:opacity 240ms}.prose pre:hover .copy-code{opacity:1}"
+    },
+    {
+      "name": "Tab Navigation",
+      "kind": "nav",
+      "description": "Onglets d'en-tête, bande violette sur l'actif.",
+      "html": "<nav class=\"tabs\"><a class=\"tabs__link tabs__link--active\" href=\"/\" aria-current=\"page\">Aide-mémoire</a></nav>",
+      "css": ".tabs__link{position:relative;padding:.5rem .7rem;color:var(--text-muted);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}.tabs__link--active{color:var(--text-strong)}.tabs__link--active::after{content:\"\";position:absolute;left:.7rem;right:.7rem;bottom:.15rem;height:2px;background:var(--violet)}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "description": "Action unique, encre pleine.",
+      "html": "<a class=\"button\" href=\"#\">Retour à l'accueil</a>",
+      "css": ".button{display:inline-block;padding:.6rem 1.15rem;border-radius:3px;background:var(--text-strong);color:var(--bg);font-size:.85rem;font-weight:600;text-decoration:none}.button:hover{background:var(--violet);color:#fff}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Bord de nuage",
+    "overview": "Le site est un champ blanc d'observation : papier nuage, encre ardoise, marges larges, et une seule couleur qui n'existe que dans une bande de 2 px. Cette bande signale l'état et la position ; ailleurs, le texte est achromatique, code compris.\n\nLa typographie est une seule voix humaniste, du très léger au demi-gras ; le mono ne sert qu'aux données. La profondeur est tonale et filaire, jamais ombrée.",
+    "keyCharacteristics": [
+      "Champ blanc, encre ardoise, pas de noir absolu",
+      "La couleur n'existe qu'en bandes de 2 px",
+      "Une seule famille humaniste, titres fins",
+      "Page large (1600 px), mesure 68 ch",
+      "Plat par défaut, filets d'un pixel"
+    ],
+    "rules": [
+      {
+        "name": "The 2px Rule",
+        "body": "La couleur n'a le droit d'exister que sur 2 px d'épaisseur.",
+        "section": "colors"
+      },
+      {
+        "name": "The Achromatic Field Rule",
+        "body": "Le champ de texte et le code sont achromatiques.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Voice Rule",
+        "body": "Pas de seconde famille pour les titres.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "Le mono ne porte que des données mesurables.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Field Rule",
+        "body": "Une surface au repos est plate.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do réserver la couleur aux bandes de 2 px et au violet d'état.",
+      "Do plafonner le texte à 66 ch avec 6 vw de marge.",
+      "Do séparer par un filet d'un pixel."
+    ],
+    "donts": [
+      "Don't colorer la syntaxe du code.",
+      "Don't dépasser 3 px de rayon ni ombrer une surface au repos.",
+      "Don't placer un surtitre en capitales au-dessus d'un grand titre.",
+      "Don't mettre du texte courant en capitales."
+    ]
+  }
+}

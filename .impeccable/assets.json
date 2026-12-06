@@ -1,0 +1,101 @@
+{
+  "note": "Rasters that ship with the site. Every file carries its origin and licence; nothing here is generated.",
+  "assets": {
+    "t3-code-app.webp": {
+      "origin": "https://t3.codes/",
+      "what": "T3 Code desktop app screenshot",
+      "credit": "T3 Tools, Inc.",
+      "license": "product screenshot, editorial use, source cited"
+    },
+    "thinkrail-workbench.webp": {
+      "origin": "https://github.com/JetBrains/thinkrail (.github/readme-assets/workbench-light.png)",
+      "what": "ThinkRail workbench",
+      "credit": "JetBrains",
+      "license": "Apache-2.0 repository asset"
+    },
+    "thinkrail-specs.webp": {
+      "origin": "https://github.com/JetBrains/thinkrail (.github/readme-assets/specs-light.png)",
+      "what": "ThinkRail Specs tab",
+      "credit": "JetBrains",
+      "license": "Apache-2.0 repository asset"
+    },
+    "deepseek-agentic.webp": {
+      "origin": "https://www.deepseek.com/images/blog/deepseek-v4-1-flash/agentic-benchmark.png",
+      "what": "Agentic benchmark chart",
+      "credit": "DeepSeek",
+      "license": "announcement figure, editorial use, source cited"
+    },
+    "deepseek-kv.webp": {
+      "origin": "https://www.deepseek.com/images/blog/deepseek-v4-1-flash/kv-cache.png",
+      "what": "KV cache per token chart",
+      "credit": "DeepSeek",
+      "license": "announcement figure, editorial use, source cited"
+    },
+    "orchestrator-review.webp": {
+      "origin": "https://www.pexels.com/photo/7988747/",
+      "what": "Two developers examining code on a large screen",
+      "credit": "Mikhail Nilov / Pexels",
+      "license": "Pexels licence, free to use"
+    },
+    "alacritty-window.webp": {
+      "origin": "https://alacritty.org/alacritty_example.png",
+      "what": "Alacritty window",
+      "credit": "Alacritty project",
+      "license": "project asset, editorial use, source cited"
+    },
+    "herdr-overview.webp": {
+      "origin": "https://herdr.dev/assets/og-herdr.png",
+      "what": "Herdr spaces and agents",
+      "credit": "Herdr",
+      "license": "product image, editorial use, source cited"
+    },
+    "herdr-phone.webp": {
+      "origin": "https://herdr.dev/mobile/inbox.webp",
+      "what": "Herdr phone inbox",
+      "credit": "Herdr",
+      "license": "product image, editorial use, source cited"
+    },
+    "github-mark.webp": {
+      "origin": "https://commons.wikimedia.org/wiki/File:Octicons-mark-github.svg",
+      "what": "GitHub mark",
+      "credit": "GitHub",
+      "license": "trademark, editorial use, Wikimedia Commons"
+    },
+    "gitlab-mark.webp": {
+      "origin": "https://commons.wikimedia.org/wiki/File:GitLab_logo.svg",
+      "what": "GitLab tanuki mark",
+      "credit": "GitLab",
+      "license": "trademark, editorial use, Wikimedia Commons"
+    },
+    "git-mark.webp": {
+      "origin": "https://commons.wikimedia.org/wiki/File:Git-logo.svg",
+      "what": "Git logo",
+      "credit": "Jason Long",
+      "license": "CC BY 3.0, Wikimedia Commons"
+    },
+    "rust-mark.webp": {
+      "origin": "https://commons.wikimedia.org/wiki/File:Rust_programming_language_black_logo.svg",
+      "what": "Rust logo",
+      "credit": "Rust project",
+      "license": "CC-BY, Wikimedia Commons"
+    },
+    "exa-screenshot.webp": {
+      "origin": "https://raw.githubusercontent.com/ogham/exa/master/screenshots.png",
+      "what": "exa terminal screenshot (left pane of the official two-pane shot, trimmed)",
+      "credit": "exa/eza project",
+      "license": "MIT repository asset"
+    },
+    "dust-demo.webp": {
+      "origin": "https://raw.githubusercontent.com/bootandy/dust/master/media/demo.gif",
+      "what": "dust disk-usage chart, coalesced frame 260 of the official demo",
+      "credit": "bootandy",
+      "license": "Apache-2.0 repository asset"
+    },
+    "tgv-cize-bolozon.webp": {
+      "origin": "https://commons.wikimedia.org/wiki/File:SNCF_TGV_Duplex_Cize-Bolozon.jpg",
+      "what": "TGV Duplex on the Cize-Bolozon viaduct, Ain, France",
+      "credit": "Kabelleger / David Gubler",
+      "license": "CC BY-SA 4.0, Wikimedia Commons (resized to 1600 px)"
+    }
+  }
+}

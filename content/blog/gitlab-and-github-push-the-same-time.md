@@ -8,8 +8,18 @@ draft = false
 aliases = ["/blog/2021/04/11/-gitlab-and-github-pages-handling-the-same-code-/"]
 
 [extra]
+image = "images/blog/gitlab-mark.webp"
+image_alt = "The GitLab logo: the tanuki mark."
 lead = "🚧 Gitlab and Github pages handling the same code 🤓"
 authors = ["UpCreid"]
+[[extra.gallery]]
+src = "images/blog/gitlab-mark.webp"
+alt = "The GitLab logo: the tanuki mark."
+caption = "GitLab, the master repository. Logo: GitLab (Wikimedia Commons)."
+[[extra.gallery]]
+src = "images/blog/github-mark.webp"
+alt = "The GitHub logo: the Octocat mark."
+caption = "GitHub, the mirrored repository. Logo: GitHub (Wikimedia Commons)."
 +++
 
 Hello,

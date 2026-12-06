@@ -84,3 +84,6 @@ dmypy.json
 
 # codegraph
 .codegraph
+
+# Zola build output
+/public/

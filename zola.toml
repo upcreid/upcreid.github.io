@@ -27,11 +27,6 @@ github_alerts = true
 external_links_target_blank = true
 external_links_no_referrer = true
 
-[markdown.highlighting]
-light_theme = "catppuccin-latte"
-dark_theme = "catppuccin-macchiato"
-add_color_scheme = false
-
 [search]
 include_title = true
 include_description = true
@@ -49,17 +44,8 @@ repo_url = "https://github.com/upcreid/upcreid.github.io"
 logo = "logo.png"
 favicon = "logo.png"
 edit_base = ""
-search_sources = ["/search_index.en.json", "/search_index.fr.json"]
+search_sources = ["/search_index.en.json"]
 
-[[extra.langs]]
-code = "en"
-name = "English"
-home = "/"
-
-[[extra.langs]]
-code = "fr"
-name = "Français"
-home = "/fr/"
 
 [[extra.nav]]
 key = "nav_overview"
@@ -116,42 +102,23 @@ not_found = "404"
 not_found_text = "The requested page does not exist or has been moved."
 pagination_newer = "Newer"
 pagination_older = "Older"
-docs_language_note = "These technical guides are written in English."
-
-[languages.fr]
-title = "/void !"
-description = "Documentation personnelle - Guides, aide-memoire et ressources techniques"
-generate_feeds = true
-build_search_index = true
-
-[languages.fr.translations]
-date_format = "d MMMM y"
-nav_overview = "Accueil"
-nav_blog = "Blog"
-nav_cheatsheet = "Aide-mémoire"
-nav_games = "Jeux"
-nav_who = "Who?"
-menu = "Menu"
-search = "Rechercher"
-search_placeholder = "Rechercher…"
-search_no_results = "Aucun résultat"
-search_results = "résultat(s)"
-toc = "Sur cette page"
-edit = "Modifier cette page"
-view_source = "Voir la source"
-prev = "Précédent"
-next = "Suivant"
-back_to_blog = "Retour au blog"
-back_home = "Retour à l'accueil"
-read_more = "Lire la suite"
-reading_time = "min de lecture"
-language = "Langue"
-theme_toggle = "Changer de thème"
-published_on = "Publié le"
-updated_on = "Mis à jour le"
-not_found_title = "Page introuvable"
-not_found = "404"
-not_found_text = "La page demandée n'existe pas ou a été déplacée."
-pagination_newer = "Plus récents"
-pagination_older = "Plus anciens"
-docs_language_note = "Ces guides techniques sont rédigés en anglais."
+une_dateline = "Personal documentation"
+une_entries = "entries"
+une_edition = "Edition of"
+une_departments = "Departments"
+une_fiches = "cheat sheets"
+une_articles = "articles"
+une_roles = "roles"
+une_guides = "guide"
+une_latest = "Latest"
+une_index = "Cheat sheet index"
+une_all = "Full index"
+copy = "Copy"
+copied = "Copied"
+copy_failed = "Failed"
+une_all_roles = "Full background"
+une_g_containers = "Containers & orchestration"
+une_g_iac = "Infrastructure as code"
+une_g_obs = "Observability"
+une_g_langs = "Languages & data"
+une_g_systems = "Systems & tools"

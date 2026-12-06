@@ -5,11 +5,21 @@ slug = "herdr-terminal-multiplexer"
 date = 2026-09-19T14:30:00+02:00
 updated = 2026-09-19T14:30:00+02:00
 draft = false
-aliases = ["/blog/2026/09/19/herdr-terminal-multiplexer/"]
+aliases = ["/blog/2026/09/19/herdr-terminal-multiplexer/", "/fr/blog/herdr-terminal-multiplexer/", "/fr/blog/2026/09/19/herdr-terminal-multiplexer/"]
 
 [extra]
+image = "images/blog/herdr-overview.webp"
+image_alt = "The Herdr app: a sidebar of spaces and agents next to several terminal panes."
 lead = "Orchestrating several AI agents in your terminal has never been this simple."
 authors = ["UpCreid"]
+[[extra.gallery]]
+src = "images/blog/herdr-overview.webp"
+alt = "The Herdr app: a sidebar of spaces and agents next to several terminal panes."
+caption = "Herdr: spaces and agents in one window. Source: herdr.dev."
+[[extra.gallery]]
+src = "images/blog/herdr-phone.webp"
+alt = "Herdr's phone inbox listing which agent is working, idle or blocked."
+caption = "Herdr's phone inbox: who needs you. Source: herdr.dev."
 +++
 
 With the rise of AI coding agents (Claude Code, GitHub Copilot CLI, Cursor Agent...), the way we work in the terminal is changing fast. Running several agents in parallel inside a classic multiplexer (like `tmux` or `zellij`) quickly becomes messy when you need to track who's doing what. That's where **Herdr** comes in.

@@ -1,4 +1,5 @@
 +++
+aliases = ["/fr/who/criteo-sre/"]
 title = "Criteo — SRE"
 description = "Keeping a large-scale platform reliable, writing code, and making deployments boring."
 date = 2022-01-01

@@ -1,31 +1,133 @@
 {% extends "base.html" %}
 
+{% block body_class %}home{% endblock %}
+
 {% block title %}{{ config.title }}{% endblock %}
 
 {% block description %}
   <meta name="description" content="{{ config.description }}">
 {% endblock %}
 
-{% block hero %}
-<section class="hero">
-  <div class="hero__inner">
-    <h1 class="hero__title">{{ config.title }}</h1>
+{% block body %}
+{% set cs = get_section(path="cheat-sheet/_index.md", lang=lang) %}
+{% set blog = get_section(path="blog/_index.md", lang=lang) %}
+{% set who = get_section(path="who/_index.md", lang=lang) %}
+{% set games = get_section(path="games/_index.md", lang=lang) %}
+
+{% set n_fiches = cs.pages | length %}
+{% set n_posts = blog.pages | length %}
+{% set n_roles = who.pages | length %}
+{% set n_guides = games.subsections | length %}
+{% set n_total = n_fiches + n_posts + n_roles + n_guides %}
+
+<main id="main" class="obs">
+
+  <div class="obs__intro">
+    {% if n_posts > 0 %}
+      {% set post = blog.pages[0] %}
+      <h1 class="obs__title"><a href="{{ post.permalink }}">{{ post.title }}</a></h1>
+      <p class="obs__lede">{{ post.description }}</p>
+      <p class="obs__meta">
+        <span>{{ trans(key="une_latest", lang=lang) }}</span>
+        <time datetime="{{ post.date }}">{{ post.date | date(format=trans(key="date_format", lang=lang), locale=lang) }}</time>
+        <span aria-hidden="true">·</span>
+        <span>{{ post.reading_time }} {{ trans(key="reading_time", lang=lang) }}</span>
+      </p>
+    {% else %}
+      <h1 class="obs__title">{{ config.title }}</h1>
+      <p class="obs__lede">{{ config.description }}</p>
+    {% endif %}
   </div>
-</section>
-{% endblock %}
 
-{% block content %}
-  {{ section.content | safe }}
+  <div class="obs__band" role="presentation"></div>
 
-  {% set blog = get_section(path="blog/_index.md", lang=lang) %}
-  {% if blog.pages | length > 0 %}
-    <h2 class="section-heading">{{ trans(key='nav_blog', lang=lang) }}</h2>
-    <div class="cards">
-      {% for post in blog.pages %}
-        {% if loop.index <= 3 %}
-          {% include "partials/card_post.html" %}
+  <nav class="obs__counts" aria-label="{{ trans(key="une_departments", lang=lang) }}">
+    <a class="count" href="{{ cs.permalink }}">
+      <span class="count__n">{{ n_fiches }}</span>
+      <span class="count__label">{{ trans(key="une_fiches", lang=lang) }}</span>
+      <span class="count__note">{{ cs.description }}</span>
+    </a>
+    <a class="count" href="{{ blog.permalink }}">
+      <span class="count__n">{{ n_posts }}</span>
+      <span class="count__label">{{ trans(key="une_articles", lang=lang) }}</span>
+      <span class="count__note">{{ blog.description }}</span>
+    </a>
+    <a class="count" href="{{ who.permalink }}">
+      <span class="count__n">{{ n_roles }}</span>
+      <span class="count__label">{{ trans(key="une_roles", lang=lang) }}</span>
+      <span class="count__note">{{ who.description }}</span>
+    </a>
+    <a class="count" href="{{ games.permalink }}">
+      <span class="count__n">{{ n_guides }}</span>
+      <span class="count__label">{{ trans(key="une_guides", lang=lang) }}</span>
+      <span class="count__note">{{ games.description }}</span>
+    </a>
+  </nav>
+
+  <div class="obs__grid">
+
+    <section>
+      <h2 class="obs__colhead">{{ trans(key="nav_blog", lang=lang) }}</h2>
+      {% if n_posts > 0 %}
+        {% if n_posts > 1 %}
+          <div class="obs__recent">
+            {% for p in blog.pages %}
+              {% if loop.index > 1 and loop.index <= 5 %}
+                <article class="post">
+                  <time datetime="{{ p.date }}">{{ p.date | date(format=trans(key="date_format", lang=lang), locale=lang) }}</time>
+                  <a href="{{ p.permalink }}">{{ p.title }}</a>
+                </article>
+              {% endif %}
+            {% endfor %}
+          </div>
         {% endif %}
-      {% endfor %}
-    </div>
-  {% endif %}
+        <a class="obs__more" href="{{ blog.permalink }}">{{ trans(key="une_all", lang=lang) }} →</a>
+      {% endif %}
+    </section>
+
+    <aside>
+      <h2 class="obs__colhead">{{ trans(key="une_index", lang=lang) }}</h2>
+
+      <div class="obs__group">
+        <h3>{{ trans(key="une_g_containers", lang=lang) }}</h3>
+        <p>Docker, kubectl, k9s</p>
+      </div>
+      <div class="obs__group">
+        <h3>{{ trans(key="une_g_iac", lang=lang) }}</h3>
+        <p>Ansible, Terraform, Vagrant</p>
+      </div>
+      <div class="obs__group">
+        <h3>{{ trans(key="une_g_obs", lang=lang) }}</h3>
+        <p>Prometheus, Grafana</p>
+      </div>
+      <div class="obs__group">
+        <h3>{{ trans(key="une_g_langs", lang=lang) }}</h3>
+        <p>Go, Python, C#/.NET, SQL, FastAPI</p>
+      </div>
+      <div class="obs__group">
+        <h3>{{ trans(key="une_g_systems", lang=lang) }}</h3>
+        <p>Linux, macOS, shell, tmux, vim, netcat, Git, curl, Hugo, Slidev</p>
+      </div>
+
+      <a class="obs__more" href="{{ cs.permalink }}">{{ trans(key="une_all", lang=lang) }} →</a>
+
+      {% if n_roles > 0 %}
+        {% set role = who.pages[0] %}
+        <div class="obs__who">
+          <h2 class="obs__colhead" style="border:0;margin-bottom:0.4rem">{{ who.title }}</h2>
+          <p><strong>{{ role.title }}</strong></p>
+          {% if role.extra.lead %}<p>{{ role.extra.lead }}</p>{% endif %}
+          <a class="obs__more" href="{{ who.permalink }}">{{ trans(key="une_all_roles", lang=lang) }} →</a>
+        </div>
+      {% endif %}
+    </aside>
+
+  </div>
+
+  <div class="obs__foot">
+    <span>{{ trans(key="une_dateline", lang=lang) }} · {{ n_total }} {{ trans(key="une_entries", lang=lang) }} — {{ n_fiches }} {{ trans(key="une_fiches", lang=lang) }} · {{ n_posts }} {{ trans(key="une_articles", lang=lang) }} · {{ n_roles }} {{ trans(key="une_roles", lang=lang) }} · {{ n_guides }} {{ trans(key="une_guides", lang=lang) }}</span>
+    <span>{{ trans(key="search", lang=lang) }} <kbd class="kbd">⌘K</kbd></span>
+  </div>
+
+</main>
 {% endblock %}

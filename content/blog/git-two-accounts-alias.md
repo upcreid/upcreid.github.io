@@ -4,6 +4,17 @@ description = "Handling two Git accounts"
 slug = "git-two-accounts-alias"
 date = 2019-05-09
 aliases = ["/blog/2019/05/09/git-two-accounts-alias/"]
+[extra]
+image = "images/blog/git-mark.webp"
+image_alt = "The Git logo: a branching graph on an orange field."
+[[extra.gallery]]
+src = "images/blog/git-mark.webp"
+alt = "The Git logo: a branching graph on an orange field."
+caption = "One Git, two identities. Logo: Git (Wikimedia Commons)."
+[[extra.gallery]]
+src = "images/blog/github-mark.webp"
+alt = "The GitHub logo: the Octocat mark."
+caption = "Two accounts on GitHub, one machine. Logo: GitHub (Wikimedia Commons)."
 +++
 
 Hello,

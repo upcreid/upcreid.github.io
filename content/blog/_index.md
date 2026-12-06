@@ -6,6 +6,5 @@ template = "blog.html"
 page_template = "page.html"
 paginate_by = 10
 weight = 30
+aliases = ["/fr/blog/"]
 +++
-
-Notes, feedback and opinions. Recent articles are in French, older ones in English.

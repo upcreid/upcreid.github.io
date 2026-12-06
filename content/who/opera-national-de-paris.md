@@ -1,4 +1,5 @@
 +++
+aliases = ["/fr/who/opera-national-de-paris/"]
 title = "Opéra National de Paris"
 description = "Operations technician: databases, backups, the PLEIADES package, and a lot of user support."
 date = 2005-01-11

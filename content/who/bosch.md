@@ -1,4 +1,5 @@
 +++
+aliases = ["/fr/who/bosch/"]
 title = "Bosch"
 description = "Embedded software technician: engine functions in C/C++ for the Motronic ECU."
 date = 2001-09-11

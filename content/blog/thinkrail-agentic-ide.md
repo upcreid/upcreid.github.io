@@ -5,11 +5,21 @@ slug = "thinkrail-agentic-ide"
 date = 2026-11-10T10:00:00+01:00
 updated = 2026-11-10T10:00:00+01:00
 draft = false
-aliases = ["/blog/2026/11/10/thinkrail-agentic-ide/"]
+aliases = ["/blog/2026/11/10/thinkrail-agentic-ide/", "/fr/blog/thinkrail-agentic-ide/", "/fr/blog/2026/11/10/thinkrail-agentic-ide/"]
 
 [extra]
+image = "images/blog/thinkrail-workbench.webp"
+image_alt = "ThinkRail workbench: the projects rail with git-worktree workspaces, an agent conversation with its tool steps, the resulting diff, and the spec tree."
 lead = "Not another chat panel bolted onto an editor: a thin GUI around pi, where every task gets its own worktree and every project keeps its specs."
 authors = ["UpCreid"]
+[[extra.gallery]]
+src = "images/blog/thinkrail-workbench.webp"
+alt = "ThinkRail workbench: the projects rail with git-worktree workspaces, an agent conversation with its tool steps, the resulting diff, and the spec tree."
+caption = "ThinkRail workbench. Source: JetBrains/thinkrail (Apache-2.0)."
+[[extra.gallery]]
+src = "images/blog/thinkrail-specs.webp"
+alt = "ThinkRail Specs tab: the spec graph of the active worktree, with the goal, architecture and module nodes."
+caption = "The Specs tab renders the live spec graph. Source: JetBrains/thinkrail."
 +++
 
 There is a moment, after a few weeks of vibe coding in a terminal, when you notice you are no longer programming. You are watching a transcript scroll, scrolling back to figure out which file the agent touched, and typing `git diff` in a panic. The agent is fine. Your workflow is not.

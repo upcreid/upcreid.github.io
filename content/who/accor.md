@@ -1,4 +1,5 @@
 +++
+aliases = ["/fr/who/accor/"]
 title = "Accor"
 description = "Production analyst in a busy operations cell: watch, fix and ship, and keep the data flowing."
 date = 2007-09-11

@@ -31,21 +31,6 @@
 {% endblock %}
 
 {% block content %}
-  {% set_global content_language = lang %}
-  {% set top_path = page.ancestors | last | default(value="") %}
-  {% if top_path != "" %}
-    {% set_global top_section = get_section(path=top_path) %}
-    {% if top_section.extra.pages_language %}
-      {% set_global content_language = top_section.extra.pages_language %}
-    {% endif %}
-  {% endif %}
-  {% for anc in page.ancestors %}
-    {% set_global anc_section = get_section(path=anc) %}
-    {% if anc_section.extra.pages_language %}
-      {% set_global content_language = anc_section.extra.pages_language %}
-    {% endif %}
-  {% endfor %}
-
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="{{ get_url(path='@/_index.md') }}">{{ trans(key="nav_overview", lang=lang) }}</a>
     {% for anc in page.ancestors %}
@@ -79,7 +64,23 @@
     <p class="page-lead">{{ page.extra.lead }}</p>
   {% endif %}
 
-  <div class="prose" lang="{{ content_language }}">
+  {% if page.extra.gallery %}
+    <div class="page-gallery">
+      {% for shot in page.extra.gallery %}
+        <figure class="page-figure">
+          <img src="{{ get_url(path=shot.src) }}" alt="{{ shot.alt | default(value='') }}" loading="lazy" decoding="async">
+          {% if shot.caption %}<figcaption>{{ shot.caption }}</figcaption>{% endif %}
+        </figure>
+      {% endfor %}
+    </div>
+  {% elif page.extra.image %}
+    <figure class="page-figure">
+      <img src="{{ get_url(path=page.extra.image) }}" alt="{{ page.extra.image_alt | default(value='') }}"
+           width="1200" height="675" decoding="async">
+    </figure>
+  {% endif %}
+
+  <div class="prose" lang="{{ lang }}">
     {{ page.content | safe }}
   </div>
 

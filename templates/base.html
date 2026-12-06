@@ -1,45 +1,36 @@
 <!doctype html>
-<html lang="{{ lang }}" data-theme="dark">
+<html lang="{{ lang }}" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% set node = page | default(value=section) | default(value=false) %}
   {% set_global home_url = "/" %}
-  {% for l in config.extra.langs %}
-    {% if l.code == lang %}{% set_global home_url = l.home %}{% endif %}
-  {% endfor %}
   <title>{% block title %}{{ config.title }}{% endblock %}</title>
   {% block description %}{% endblock %}
   {% if node %}
     <link rel="canonical" href="{{ node.permalink }}">
   {% endif %}
-  {% for l in config.extra.langs %}
-    {% set_global alt_url = l.home %}
-    {% if node %}
-      {% for t in node.translations | default(value=[]) %}
-        {% if t.lang == l.code %}{% set_global alt_url = t.permalink %}{% endif %}
-      {% endfor %}
-    {% endif %}
-    <link rel="alternate" hreflang="{{ l.code }}" href="{{ alt_url }}">
-  {% endfor %}
   <link rel="icon" href="{{ get_url(path='images/logo.png') }}">
-  <meta name="theme-color" content="#24273a" data-theme-color>
+  <meta name="theme-color" content="#ffffff" data-theme-color>
   <link rel="stylesheet" href="{{ get_url(path='css/style.css') }}">
   <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') }}">
   <script>
     (function () {
       var stored = null;
       try { stored = localStorage.getItem('theme'); } catch (e) {}
-      document.documentElement.dataset.theme = stored || 'dark';
+      document.documentElement.dataset.theme = stored || 'light';
       var themeColor = document.querySelector('[data-theme-color]');
       if (themeColor) {
-        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#24273a' : '#eff1f5';
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
       }
     })();
   </script>
   {% block head %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}"
+        data-copy="{{ trans(key='copy', lang=lang) }}"
+        data-copied="{{ trans(key='copied', lang=lang) }}"
+        data-copy-failed="{{ trans(key='copy_failed', lang=lang) }}">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="header">
@@ -51,9 +42,6 @@
 
       <nav class="tabs" aria-label="{{ trans(key='menu', lang=lang) }}">
         {% set_global root_prefix = "" %}
-        {% for l in config.extra.langs %}
-          {% if l.code == lang %}{% set_global root_prefix = l.home | replace(from="/", to="") %}{% endif %}
-        {% endfor %}
         {% for item in config.extra.nav %}
           {% set_global item_url = "#" %}
           {% set_global is_active = false %}
@@ -80,23 +68,6 @@
           <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
         </button>
 
-        <div class="lang-switch" data-lang-switch>
-          <button class="lang-switch__button" type="button" aria-label="{{ trans(key='language', lang=lang) }}" aria-expanded="false">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
-          </button>
-          <div class="lang-switch__menu">
-            {% for l in config.extra.langs %}
-              {% set_global lang_url = l.home %}
-              {% if node %}
-                {% for t in node.translations | default(value=[]) %}
-                  {% if t.lang == l.code %}{% set_global lang_url = t.permalink %}{% endif %}
-                {% endfor %}
-              {% endif %}
-              <a class="lang-switch__item{% if l.code == lang %} lang-switch__item--active{% endif %}" href="{{ lang_url }}"
-                 hreflang="{{ l.code }}" {% if l.code == lang %}aria-current="true"{% endif %}>{{ l.name }}</a>
-            {% endfor %}
-          </div>
-        </div>
       </div>
     </div>
 
@@ -104,8 +75,12 @@
          data-search-empty="{{ trans(key='search_no_results', lang=lang) }}" hidden>
       <div class="search-panel__inner">
         <input class="search-panel__input" type="search" data-search-input
-               placeholder="{{ trans(key='search_placeholder', lang=lang) }}" autocomplete="off" aria-label="{{ trans(key='search', lang=lang) }}">
-        <ul class="search-panel__results" data-search-results></ul>
+               placeholder="{{ trans(key='search_placeholder', lang=lang) }}" autocomplete="off"
+               aria-label="{{ trans(key='search', lang=lang) }}"
+               aria-controls="search-results" aria-describedby="search-status">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="{{ trans(key='search_results', lang=lang) }}" aria-live="polite"></p>
+        <ul class="search-panel__results" id="search-results" data-search-results></ul>
       </div>
     </div>
   </header>
