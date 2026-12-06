@@ -1041,9 +1041,11 @@ html:not([data-theme="dark"]) .icon-moon {
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: var(--sp-5) var(--sp-5) var(--sp-5) 0;
+  cursor: pointer;
   border-bottom: 1px solid var(--border-subtle);
   text-decoration: none;
   color: inherit;
@@ -1116,8 +1118,39 @@ html:not([data-theme="dark"]) .icon-moon {
   text-decoration: none;
 }
 
-.card:hover .card__title {
+/* toute la carte est cliquable : la zone de clic est l'overlay du lien titre */
+.card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.card:focus-within {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+.card:hover .card__title,
+.card:hover .card__more {
   color: var(--text-strong);
+}
+
+.card__icon {
+  display: inline-block;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-right: 0.35rem;
+  vertical-align: -0.3rem;
+  background-color: currentColor;
+  color: var(--text-faint);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+  transition: color var(--ease);
+}
+
+.card:hover .card__icon {
+  color: var(--violet);
 }
 
 .card__meta {
@@ -1141,6 +1174,7 @@ html:not([data-theme="dark"]) .icon-moon {
 }
 
 .card__more {
+  display: inline-block;
   margin-top: auto;
   padding-top: 0.7rem;
   font-size: 0.78rem;

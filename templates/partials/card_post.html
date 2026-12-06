@@ -3,7 +3,7 @@
     <img class="card__media" src="{{ get_url(path=post.extra.image) }}" alt="{{ post.extra.image_alt | default(value='') }}"
          width="1200" height="675" loading="lazy" decoding="async">
   {% endif %}
-  <h2 class="card__title"><a href="{{ post.permalink }}">{{ post.title }}</a></h2>
+  <h2 class="card__title"><a class="card__link" href="{{ post.permalink }}">{{ post.title }}</a></h2>
   <p class="card__meta">
     <time datetime="{{ post.date }}">{{ post.date | date(format=trans(key="date_format", lang=lang), locale=lang) }}</time>
     <span class="card__sep">·</span>
@@ -12,5 +12,5 @@
   {% if post.description %}
     <p class="card__excerpt">{{ post.description }}</p>
   {% endif %}
-  <a class="card__more" href="{{ post.permalink }}">{{ trans(key="read_more", lang=lang) }} →</a>
+  <span class="card__more">{{ trans(key="read_more", lang=lang) }} →</span>
 </article>

@@ -1,5 +1,10 @@
 <a class="card card--link" href="{{ item.permalink }}">
-  <h2 class="card__title">{{ item.title }}</h2>
+  <h2 class="card__title">
+    {% if item.extra.icon %}
+      <span class="card__icon" style="--icon: url('{{ get_url(path='icons/' ~ item.extra.icon ~ '.svg') }}')" aria-hidden="true"></span>
+    {% endif %}
+    {{ item.title }}
+  </h2>
   {% if item.description %}
     <p class="card__excerpt">{{ item.description }}</p>
   {% endif %}
