@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>Linux File System · /void !</title>
+  
+  <meta name="description" content="">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/linux-filesystem/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = stored || 'light';
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
+      }
+    })();
+  </script>
+  
+</head>
+<body class=""
+        data-copy="Copy"
+        data-copied="Copied"
+        data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="32" height="32">
+        <span class="brand__name">/void !</span>
+      </a>
+
+      <nav class="tabs" aria-label="Menu">
+        
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/"
+             >Home</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/blog/"
+             >Blog</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link tabs__link--active" href="https://upcreid.github.io/cheat-sheet/"
+             aria-current="page">CheatSheet</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/games/"
+             >Games</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/who/"
+             >Who?</a>
+        
+      </nav>
+
+      <div class="header__tools">
+        <button class="icon-button" type="button" data-search-toggle aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/></svg>
+        </button>
+
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Change theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="search-panel" data-search-panel data-search-sources="/search_index.en.json"
+         data-search-empty="No results" hidden>
+      <div class="search-panel__inner">
+        <input class="search-panel__input" type="search" data-search-input
+               placeholder="Search…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <ul class="search-panel__results" id="search-results" data-search-results></ul>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="main" class="main">
+    
+    <div class="layout layout--with-sidebar layout--with-toc">
+      
+  
+  
+    
+    
+      <aside class="sidebar">
+        <nav class="sidebar__nav">
+          <p class="sidebar__title">CheatSheet</p>
+          <ul class="sidebar__list">
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/python-build/">Python Build</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/fastapi/">FastAPI</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/golang/">Go (Golang)</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/hugo/">Hugo</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">C# &amp; .NET</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/docker/">Docker</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/kubectl/">Kubectl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/k9s/">K9s</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/git/">Git</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/grafana/">Grafana</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/prometheus/">Prometheus</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link sidebar__link--active"
+                   href="https://upcreid.github.io/cheat-sheet/linux-filesystem/">Linux File System</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/shell/">Shell</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/curl/">curl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/netcat/">netcat</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/ansible/">Ansible</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/slidev/">Slidev</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/sql/">SQL</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/tmux/">Tmux</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vagrant/">Vagrant</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/terraform/">Terraform</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vim/">Vim</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/macos-filesystem/">Macos File System</a>
+              </li>
+            
+          </ul>
+        </nav>
+      </aside>
+    
+  
+
+      <article class="content">
+        
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://upcreid.github.io/">Home</a>
+    
+      
+      
+    
+      
+      
+        <span class="breadcrumbs__sep">/</span>
+        <a href="https://upcreid.github.io/cheat-sheet/">CheatSheet</a>
+      
+    
+  </nav>
+
+  <h1>Linux File System</h1>
+
+  <p class="page-meta">
+    
+    <span>2 min read</span>
+    
+    
+  </p>
+
+  
+
+  
+
+  <div class="prose" lang="en">
+    <h2 id="overview">Overview<a class="zola-anchor" href="#overview" aria-label="Anchor link for: overview">🔗</a></h2>
+<p>The Linux filesystem follows the Filesystem Hierarchy Standard (FHS), which defines the directory structure and contents in Unix-like operating systems.</p>
+<p><strong>Key Principles:</strong></p>
+<ul>
+<li>Everything is a file (including devices)</li>
+<li>Single root directory (/)</li>
+<li>Case-sensitive filenames</li>
+<li>Hidden files start with dot (.)</li>
+<li>No file extensions required</li>
+</ul>
+<h2 id="filesystem-hierarchy-standard-fhs">Filesystem Hierarchy Standard (FHS)<a class="zola-anchor" href="#filesystem-hierarchy-standard-fhs" aria-label="Anchor link for: filesystem-hierarchy-standard-fhs">🔗</a></h2>
+<h3 id="root-directory">Root Directory (/)<a class="zola-anchor" href="#root-directory" aria-label="Anchor link for: root-directory">🔗</a></h3>
+<p>The top-level directory from which all other directories branch.</p>
+<pre><code data-lang="bash">/
+├── bin     -&gt; usr/bin    # Essential user binaries
+├── boot                  # Boot loader files
+├── dev                   # Device files
+├── etc                   # System configuration files
+├── home                  # User home directories
+├── lib     -&gt; usr/lib    # Shared libraries
+├── media                 # Mount points for removable media
+├── mnt                   # Temporary mount points
+├── opt                   # Optional/third-party software
+├── proc                  # Process and kernel information
+├── root                  # Root user home directory
+├── run                   # Runtime data
+├── sbin    -&gt; usr/sbin   # System binaries
+├── srv                   # Service data
+├── sys                   # Kernel and system information
+├── tmp                   # Temporary files
+├── usr                   # User programs and data
+└── var                   # Variable data files
+</code></pre>
+<h3 id="bin-essential-user-binaries">/bin - Essential User Binaries<a class="zola-anchor" href="#bin-essential-user-binaries" aria-label="Anchor link for: bin-essential-user-binaries">🔗</a></h3>
+<pre><code data-lang="bash"># Symlinked to /usr/bin on modern systems
+ls /bin
+# Common binaries: bash, cat, cp, ls, mv, rm, echo, grep, etc.
+</code></pre>
+<h3 id="boot-boot-loader-files">/boot - Boot Loader Files<a class="zola-anchor" href="#boot-boot-loader-files" aria-label="Anchor link for: boot-boot-loader-files">🔗</a></h3>
+<pre><code data-lang="bash">/boot/
+├── vmlinuz-*          # Linux kernel
+├── initrd.img-*       # Initial RAM disk
+├── grub/              # GRUB bootloader
+└── config-*           # Kernel configuration
+</code></pre>
+<h3 id="dev-device-files">/dev - Device Files<a class="zola-anchor" href="#dev-device-files" aria-label="Anchor link for: dev-device-files">🔗</a></h3>
+<pre><code data-lang="bash">/dev/
+├── sda, sdb           # SATA/SCSI disks
+├── sda1, sda2         # Disk partitions
+├── nvme0n1            # NVMe drives
+├── tty*               # Terminals
+├── null               # Null device (discards all data)
+├── zero               # Zero device (provides zeros)
+├── random, urandom    # Random number generators
+└── loop*              # Loop devices
+
+# Examples
+ls -l /dev/sda         # View disk device
+ls -l /dev/tty1        # View terminal device
+</code></pre>
+<h3 id="etc-system-configuration">/etc - System Configuration<a class="zola-anchor" href="#etc-system-configuration" aria-label="Anchor link for: etc-system-configuration">🔗</a></h3>
+<pre><code data-lang="bash">/etc/
+├── passwd             # User account information
+├── shadow             # Encrypted passwords
+├── group              # Group information
+├── fstab              # Filesystem mount table
+├── hosts              # Static hostname lookup
+├── hostname           # System hostname
+├── resolv.conf        # DNS resolver configuration
+├── network/           # Network configuration
+├── ssh/               # SSH configuration
+├── systemd/           # Systemd configuration
+├── apt/               # APT configuration (Debian/Ubuntu)
+├── yum/               # YUM configuration (RHEL/CentOS)
+└── cron.d/            # Cron job configurations
+
+# Examples
+cat /etc/passwd        # View user accounts
+cat /etc/hosts         # View hostname mappings
+cat /etc/fstab         # View filesystem mounts
+</code></pre>
+<h3 id="home-user-home-directories">/home - User Home Directories<a class="zola-anchor" href="#home-user-home-directories" aria-label="Anchor link for: home-user-home-directories">🔗</a></h3>
+<pre><code data-lang="bash">/home/
+├── user1/
+│   ├── .bashrc        # Bash configuration
+│   ├── .profile       # Shell profile
+│   ├── .ssh/          # SSH keys
+│   ├── Documents/
+│   ├── Downloads/
+│   └── .local/        # User-specific data
+└── user2/
+
+# User home directory shortcut
+echo $HOME             # /home/username
+cd ~                   # Go to home directory
+cd ~/Documents         # Go to Documents
+</code></pre>
+<h3 id="lib-shared-libraries">/lib - Shared Libraries<a class="zola-anchor" href="#lib-shared-libraries" aria-label="Anchor link for: lib-shared-libraries">🔗</a></h3>
+<pre><code data-lang="bash"># Symlinked to /usr/lib on modern systems
+/lib/
+├── modules/           # Kernel modules
+├── firmware/          # Hardware firmware
+└── *.so               # Shared library files
+
+# Examples
+ls /lib/modules/$(uname -r)/  # Current kernel modules
+</code></pre>
+<h3 id="media-removable-media">/media - Removable Media<a class="zola-anchor" href="#media-removable-media" aria-label="Anchor link for: media-removable-media">🔗</a></h3>
+<pre><code data-lang="bash">/media/
+├── username/
+│   ├── USB_DRIVE/
+│   └── CDROM/
+
+# Auto-mounted removable devices
+</code></pre>
+<h3 id="mnt-temporary-mounts">/mnt - Temporary Mounts<a class="zola-anchor" href="#mnt-temporary-mounts" aria-label="Anchor link for: mnt-temporary-mounts">🔗</a></h3>
+<pre><code data-lang="bash"># Manual mount point for temporary filesystems
+sudo mount /dev/sdb1 /mnt
+sudo umount /mnt
+</code></pre>
+<h3 id="opt-optional-software">/opt - Optional Software<a class="zola-anchor" href="#opt-optional-software" aria-label="Anchor link for: opt-optional-software">🔗</a></h3>
+<pre><code data-lang="bash">/opt/
+├── google/            # Google Chrome
+├── teamviewer/
+└── custom-app/
+
+# Third-party applications that don&#39;t follow FHS
+</code></pre>
+<h3 id="proc-process-information">/proc - Process Information<a class="zola-anchor" href="#proc-process-information" aria-label="Anchor link for: proc-process-information">🔗</a></h3>
+<pre><code data-lang="bash">/proc/
+├── 1234/              # Process ID directory
+├── cpuinfo            # CPU information
+├── meminfo            # Memory information
+├── version            # Kernel version
+└── uptime             # System uptime
+
+# Examples
+cat /proc/cpuinfo      # View CPU info
+cat /proc/meminfo      # View memory info
+cat /proc/version      # View kernel version
+ls /proc/1/            # View init process info
+</code></pre>
+<h3 id="root-root-home-directory">/root - Root Home Directory<a class="zola-anchor" href="#root-root-home-directory" aria-label="Anchor link for: root-root-home-directory">🔗</a></h3>
+<pre><code data-lang="bash"># Home directory for root user
+/root/
+├── .bashrc
+├── .ssh/
+└── scripts/
+
+# Access
+sudo -i                # Switch to root
+</code></pre>
+<h3 id="run-runtime-data">/run - Runtime Data<a class="zola-anchor" href="#run-runtime-data" aria-label="Anchor link for: run-runtime-data">🔗</a></h3>
+<pre><code data-lang="bash">/run/
+├── systemd/           # Systemd runtime data
+├── user/              # User runtime directories
+└── lock/              # Lock files
+
+# Cleared on reboot
+</code></pre>
+<h3 id="srv-service-data">/srv - Service Data<a class="zola-anchor" href="#srv-service-data" aria-label="Anchor link for: srv-service-data">🔗</a></h3>
+<pre><code data-lang="bash">/srv/
+├── www/               # Web server data
+├── ftp/               # FTP server data
+└── git/               # Git repositories
+
+# Data for services provided by the system
+</code></pre>
+<h3 id="sys-kernel-hardware-info">/sys - Kernel/Hardware Info<a class="zola-anchor" href="#sys-kernel-hardware-info" aria-label="Anchor link for: sys-kernel-hardware-info">🔗</a></h3>
+<pre><code data-lang="bash">/sys/
+├── block/             # Block devices
+├── bus/               # Bus types
+├── class/             # Device classes
+├── devices/           # Physical devices
+└── module/            # Kernel modules
+
+# Examples
+cat /sys/class/power_supply/BAT0/capacity  # Battery level
+cat /sys/class/thermal/thermal_zone0/temp   # CPU temperature
+</code></pre>
+<h3 id="tmp-temporary-files">/tmp - Temporary Files<a class="zola-anchor" href="#tmp-temporary-files" aria-label="Anchor link for: tmp-temporary-files">🔗</a></h3>
+<pre><code data-lang="bash">/tmp/
+# Cleared periodically (usually on reboot)
+# World-writable with sticky bit
+
+# Create temp file
+mktemp /tmp/myfile.XXXXXX
+
+# Permissions
+ls -ld /tmp
+# drwxrwxrwt (sticky bit set)
+</code></pre>
+<h3 id="usr-user-programs">/usr - User Programs<a class="zola-anchor" href="#usr-user-programs" aria-label="Anchor link for: usr-user-programs">🔗</a></h3>
+<pre><code data-lang="bash">/usr/
+├── bin/               # User commands
+├── sbin/              # System administration commands
+├── lib/               # Libraries
+├── share/             # Architecture-independent data
+│   ├── man/           # Manual pages
+│   ├── doc/           # Documentation
+│   └── applications/  # Desktop entries
+├── local/             # Locally installed software
+│   ├── bin/
+│   ├── lib/
+│   └── share/
+├── include/           # C header files
+└── src/               # Source code
+
+# Examples
+ls /usr/bin            # User binaries
+man -k keyword         # Search man pages
+</code></pre>
+<h3 id="var-variable-data">/var - Variable Data<a class="zola-anchor" href="#var-variable-data" aria-label="Anchor link for: var-variable-data">🔗</a></h3>
+<pre><code data-lang="bash">/var/
+├── log/               # Log files
+│   ├── syslog         # System log
+│   ├── auth.log       # Authentication log
+│   ├── kern.log       # Kernel log
+│   └── apache2/       # Apache logs
+├── cache/             # Application cache
+├── tmp/               # Temporary files (preserved across reboots)
+├── spool/             # Spool files
+│   ├── cron/          # Cron jobs
+│   └── mail/          # Mail queue
+├── lib/               # Variable state information
+│   ├── dpkg/          # Package manager database
+│   └── mysql/         # MySQL databases
+├── www/               # Web server files
+└── run/               # Runtime data (symlink to /run)
+
+# Examples
+tail -f /var/log/syslog          # Monitor system log
+ls /var/cache/apt/archives/      # APT package cache
+</code></pre>
+<h2 id="file-permissions">File Permissions<a class="zola-anchor" href="#file-permissions" aria-label="Anchor link for: file-permissions">🔗</a></h2>
+<h3 id="permission-types">Permission Types<a class="zola-anchor" href="#permission-types" aria-label="Anchor link for: permission-types">🔗</a></h3>
+<pre><code data-lang="bash"># Format: type|owner|group|others
+# drwxr-xr-x
+# d = directory
+# rwx = read, write, execute for owner
+# r-x = read, execute for group
+# r-x = read, execute for others
+
+# Permission values
+r (read)    = 4
+w (write)   = 2
+x (execute) = 1
+- (none)    = 0
+</code></pre>
+<h3 id="viewing-permissions">Viewing Permissions<a class="zola-anchor" href="#viewing-permissions" aria-label="Anchor link for: viewing-permissions">🔗</a></h3>
+<pre><code data-lang="bash"># Long listing
+ls -l file.txt
+# -rw-r--r-- 1 user group 1234 Jan 15 10:00 file.txt
+
+# Just permissions
+stat -c &#39;%A&#39; file.txt
+# -rw-r--r--
+
+# Numeric permissions
+stat -c &#39;%a&#39; file.txt
+# 644
+</code></pre>
+<h3 id="chmod-change-mode">chmod - Change Mode<a class="zola-anchor" href="#chmod-change-mode" aria-label="Anchor link for: chmod-change-mode">🔗</a></h3>
+<pre><code data-lang="bash"># Symbolic mode
+chmod u+x file.sh          # Add execute for user
+chmod g-w file.txt         # Remove write for group
+chmod o+r file.txt         # Add read for others
+chmod a+x file.sh          # Add execute for all
+chmod u=rw,g=r,o=r file    # Set exact permissions
+
+# Numeric mode
+chmod 755 file.sh          # rwxr-xr-x
+chmod 644 file.txt         # rw-r--r--
+chmod 600 private.key      # rw-------
+chmod 777 script.sh        # rwxrwxrwx (avoid!)
+
+# Recursive
+chmod -R 755 directory/    # Apply to directory and contents
+
+# Common permissions
+chmod 755 script.sh        # Executable script
+chmod 644 file.txt         # Regular file
+chmod 600 ~/.ssh/id_rsa    # Private key
+chmod 700 ~/.ssh           # SSH directory
+chmod 1777 /tmp            # Sticky bit directory
+</code></pre>
+<h3 id="chown-change-ownership">chown - Change Ownership<a class="zola-anchor" href="#chown-change-ownership" aria-label="Anchor link for: chown-change-ownership">🔗</a></h3>
+<pre><code data-lang="bash"># Change owner
+sudo chown user file.txt
+
+# Change owner and group
+sudo chown user:group file.txt
+
+# Change only group
+sudo chown :group file.txt
+# or
+sudo chgrp group file.txt
+
+# Recursive
+sudo chown -R user:group directory/
+
+# Examples
+sudo chown www-data:www-data /var/www/html/
+sudo chown -R $USER:$USER ~/project/
+</code></pre>
+<h3 id="special-permissions">Special Permissions<a class="zola-anchor" href="#special-permissions" aria-label="Anchor link for: special-permissions">🔗</a></h3>
+<pre><code data-lang="bash"># Setuid (4) - Execute as file owner
+chmod u+s file             # or chmod 4755 file
+# Example: /usr/bin/passwd
+
+# Setgid (2) - Execute as group / inherit directory group
+chmod g+s directory        # or chmod 2755 directory
+# Files created inherit directory group
+
+# Sticky bit (1) - Only owner can delete
+chmod +t directory         # or chmod 1777 directory
+# Example: /tmp
+</code></pre>
+<h3 id="umask-default-permissions">umask - Default Permissions<a class="zola-anchor" href="#umask-default-permissions" aria-label="Anchor link for: umask-default-permissions">🔗</a></h3>
+<pre><code data-lang="bash"># View current umask
+umask
+# 0022
+
+# Set umask
+umask 0027               # Files: 640, Directories: 750
+
+# Calculate default permissions
+# Files: 666 - umask
+# Directories: 777 - umask
+
+# Examples
+umask 0022               # Files: 644, Dirs: 755 (default user)
+umask 0077               # Files: 600, Dirs: 700 (private)
+umask 0002               # Files: 664, Dirs: 775 (group writable)
+
+# Set permanently in ~/.bashrc
+echo &quot;umask 0027&quot; &gt;&gt; ~/.bashrc
+</code></pre>
+<h2 id="access-control-lists-acl">Access Control Lists (ACL)<a class="zola-anchor" href="#access-control-lists-acl" aria-label="Anchor link for: access-control-lists-acl">🔗</a></h2>
+<h3 id="view-acl">View ACL<a class="zola-anchor" href="#view-acl" aria-label="Anchor link for: view-acl">🔗</a></h3>
+<pre><code data-lang="bash"># Check if ACL is supported
+mount | grep acl
+
+# View ACL
+getfacl file.txt
+</code></pre>
+<h3 id="set-acl">Set ACL<a class="zola-anchor" href="#set-acl" aria-label="Anchor link for: set-acl">🔗</a></h3>
+<pre><code data-lang="bash"># Give user read/write
+setfacl -m u:username:rw file.txt
+
+# Give group read
+setfacl -m g:groupname:r file.txt
+
+# Set default ACL for directory
+setfacl -d -m u:username:rwx directory/
+
+# Remove ACL
+setfacl -x u:username file.txt
+
+# Remove all ACL
+setfacl -b file.txt
+
+# Recursive
+setfacl -R -m u:username:rwx directory/
+
+# Copy ACL
+getfacl file1 | setfacl --set-file=- file2
+</code></pre>
+<h2 id="filesystem-types">Filesystem Types<a class="zola-anchor" href="#filesystem-types" aria-label="Anchor link for: filesystem-types">🔗</a></h2>
+<h3 id="common-filesystems">Common Filesystems<a class="zola-anchor" href="#common-filesystems" aria-label="Anchor link for: common-filesystems">🔗</a></h3>
+<pre><code data-lang="bash"># ext4 - Fourth Extended Filesystem (default on most Linux)
+# xfs - XFS filesystem (default on RHEL/CentOS 7+)
+# btrfs - B-tree filesystem (CoW, snapshots)
+# f2fs - Flash-Friendly Filesystem (for SSDs)
+# zfs - ZFS filesystem (advanced features)
+# vfat/exfat - FAT filesystems (Windows compatibility)
+# ntfs - NTFS filesystem (Windows)
+
+# Check filesystem type
+df -T
+lsblk -f
+blkid /dev/sda1
+</code></pre>
+<h3 id="mount-unmount">Mount/Unmount<a class="zola-anchor" href="#mount-unmount" aria-label="Anchor link for: mount-unmount">🔗</a></h3>
+<pre><code data-lang="bash"># Mount filesystem
+sudo mount /dev/sdb1 /mnt
+sudo mount -t ext4 /dev/sdb1 /mnt
+
+# Mount with options
+sudo mount -o ro /dev/sdb1 /mnt           # Read-only
+sudo mount -o rw,noexec /dev/sdb1 /mnt    # No execution
+
+# Unmount
+sudo umount /mnt
+sudo umount /dev/sdb1
+
+# Force unmount
+sudo umount -f /mnt
+sudo umount -l /mnt                        # Lazy unmount
+
+# Check what&#39;s using the mount
+lsof +D /mnt
+fuser -m /mnt
+</code></pre>
+<h3 id="etc-fstab-permanent-mounts">/etc/fstab - Permanent Mounts<a class="zola-anchor" href="#etc-fstab-permanent-mounts" aria-label="Anchor link for: etc-fstab-permanent-mounts">🔗</a></h3>
+<pre><code data-lang="bash"># Format: device  mountpoint  type  options  dump  pass
+UUID=xxx  /data  ext4  defaults  0  2
+/dev/sdb1  /backup  ext4  defaults,noatime  0  2
+//server/share  /mnt/smb  cifs  credentials=/root/.smbcred  0  0
+tmpfs  /tmp  tmpfs  defaults,noatime,mode=1777  0  0
+
+# Mount all from fstab
+sudo mount -a
+
+# Reload systemd after fstab changes
+sudo systemctl daemon-reload
+</code></pre>
+<h2 id="disk-management">Disk Management<a class="zola-anchor" href="#disk-management" aria-label="Anchor link for: disk-management">🔗</a></h2>
+<h3 id="disk-information">Disk Information<a class="zola-anchor" href="#disk-information" aria-label="Anchor link for: disk-information">🔗</a></h3>
+<pre><code data-lang="bash"># List block devices
+lsblk
+lsblk -f                   # With filesystem info
+
+# Disk usage
+df -h                      # Human-readable
+df -i                      # Inode usage
+df -T                      # Filesystem type
+
+# Directory size
+du -sh directory/          # Summary
+du -h --max-depth=1 .      # First level subdirs
+du -hac directory/         # All with total
+
+# Largest directories
+du -hx / | sort -rh | head -20
+
+# Find large files
+find / -type f -size +100M 2&gt;/dev/null
+find / -type f -size +1G -exec ls -lh {} \; 2&gt;/dev/null
+</code></pre>
+<h3 id="partition-management">Partition Management<a class="zola-anchor" href="#partition-management" aria-label="Anchor link for: partition-management">🔗</a></h3>
+<pre><code data-lang="bash"># List partitions
+sudo fdisk -l
+sudo parted -l
+lsblk
+
+# Create partition (fdisk)
+sudo fdisk /dev/sdb
+# n (new), p (primary), w (write)
+
+# Create partition (parted)
+sudo parted /dev/sdb
+# mklabel gpt
+# mkpart primary ext4 0% 100%
+
+# Format partition
+sudo mkfs.ext4 /dev/sdb1
+sudo mkfs.xfs /dev/sdb1
+sudo mkfs.vfat -F 32 /dev/sdb1
+</code></pre>
+<h3 id="filesystem-check-and-repair">Filesystem Check and Repair<a class="zola-anchor" href="#filesystem-check-and-repair" aria-label="Anchor link for: filesystem-check-and-repair">🔗</a></h3>
+<pre><code data-lang="bash"># Check filesystem (unmounted!)
+sudo fsck /dev/sda1
+sudo e2fsck -f /dev/sda1   # ext2/3/4
+sudo xfs_repair /dev/sda1   # XFS
+
+# Force check on next reboot
+sudo touch /forcefsck
+
+# Disk check with badblocks
+sudo badblocks -v /dev/sda
+</code></pre>
+<h2 id="symbolic-and-hard-links">Symbolic and Hard Links<a class="zola-anchor" href="#symbolic-and-hard-links" aria-label="Anchor link for: symbolic-and-hard-links">🔗</a></h2>
+<h3 id="symbolic-links-soft-links">Symbolic Links (Soft Links)<a class="zola-anchor" href="#symbolic-links-soft-links" aria-label="Anchor link for: symbolic-links-soft-links">🔗</a></h3>
+<pre><code data-lang="bash"># Create symlink
+ln -s /path/to/original /path/to/link
+
+# Examples
+ln -s /usr/bin/python3 ~/bin/python
+ln -s /var/www/html ~/www
+ln -s ../../../file.txt relative-link.txt
+
+# View symlink
+ls -l link
+# lrwxrwxrwx 1 user group 15 Jan 15 10:00 link -&gt; /path/to/original
+
+# Read symlink target
+readlink link
+readlink -f link           # Follow all symlinks
+
+# Remove symlink
+rm link                    # Don&#39;t use trailing slash!
+unlink link
+</code></pre>
+<h3 id="hard-links">Hard Links<a class="zola-anchor" href="#hard-links" aria-label="Anchor link for: hard-links">🔗</a></h3>
+<pre><code data-lang="bash"># Create hard link
+ln /path/to/original /path/to/link
+
+# View inode
+ls -li file
+# 1234567 -rw-r--r-- 2 user group 100 Jan 15 10:00 file
+
+# Hard link count in ls output
+ls -l file
+# -rw-r--r-- 2 user group ...
+#            ^ link count
+
+# Find all hard links to file
+find / -inum 1234567 2&gt;/dev/null
+</code></pre>
+<h3 id="differences">Differences<a class="zola-anchor" href="#differences" aria-label="Anchor link for: differences">🔗</a></h3>
+<pre><code data-lang="bash"># Symbolic Link:
+# - Can link to directories
+# - Can cross filesystems
+# - Breaks if original is deleted
+# - Shows -&gt; in ls output
+
+# Hard Link:
+# - Cannot link to directories
+# - Must be on same filesystem
+# - Remains valid if original is deleted
+# - All links are equal (no &quot;original&quot;)
+</code></pre>
+<h2 id="file-attributes">File Attributes<a class="zola-anchor" href="#file-attributes" aria-label="Anchor link for: file-attributes">🔗</a></h2>
+<h3 id="extended-attributes">Extended Attributes<a class="zola-anchor" href="#extended-attributes" aria-label="Anchor link for: extended-attributes">🔗</a></h3>
+<pre><code data-lang="bash"># View attributes
+lsattr file.txt
+
+# Set attributes
+sudo chattr +i file.txt    # Immutable (can&#39;t modify/delete)
+sudo chattr +a file.txt    # Append only
+sudo chattr -i file.txt    # Remove immutable
+
+# Common attributes
+# i = immutable
+# a = append only
+# A = no atime update
+# d = no dump
+# s = secure deletion
+</code></pre>
+<h3 id="file-capabilities">File Capabilities<a class="zola-anchor" href="#file-capabilities" aria-label="Anchor link for: file-capabilities">🔗</a></h3>
+<pre><code data-lang="bash"># View capabilities
+getcap /usr/bin/ping
+
+# Set capability
+sudo setcap cap_net_raw+ep /usr/bin/ping
+
+# Remove capability
+sudo setcap -r /usr/bin/ping
+
+# Common capabilities
+# cap_net_raw = raw network access
+# cap_net_admin = network admin
+# cap_sys_admin = system admin
+</code></pre>
+<h2 id="finding-files">Finding Files<a class="zola-anchor" href="#finding-files" aria-label="Anchor link for: finding-files">🔗</a></h2>
+<h3 id="find-command">find Command<a class="zola-anchor" href="#find-command" aria-label="Anchor link for: find-command">🔗</a></h3>
+<pre><code data-lang="bash"># By name
+find /path -name &quot;*.txt&quot;
+find /path -iname &quot;*.TXT&quot;      # Case-insensitive
+
+# By type
+find /path -type f             # Files
+find /path -type d             # Directories
+find /path -type l             # Symlinks
+
+# By size
+find /path -size +100M         # Larger than 100MB
+find /path -size -1M           # Smaller than 1MB
+
+# By modification time
+find /path -mtime -7           # Modified in last 7 days
+find /path -mtime +30          # Modified more than 30 days ago
+find /path -mmin -60           # Modified in last 60 minutes
+
+# By permissions
+find /path -perm 644
+find /path -perm -u+w          # User writable
+
+# By owner
+find /path -user username
+find /path -group groupname
+
+# Execute command
+find /path -name &quot;*.log&quot; -exec rm {} \;
+find /path -name &quot;*.txt&quot; -delete
+
+# Combine conditions
+find /path -name &quot;*.log&quot; -size +10M -mtime +30
+</code></pre>
+<h3 id="locate-command">locate Command<a class="zola-anchor" href="#locate-command" aria-label="Anchor link for: locate-command">🔗</a></h3>
+<pre><code data-lang="bash"># Update database
+sudo updatedb
+
+# Search
+locate filename
+locate -i filename         # Case-insensitive
+locate -n 10 filename      # Limit results
+
+# Count matches
+locate -c filename
+</code></pre>
+<h2 id="best-practices">Best Practices<a class="zola-anchor" href="#best-practices" aria-label="Anchor link for: best-practices">🔗</a></h2>
+<h3 id="permissions">Permissions<a class="zola-anchor" href="#permissions" aria-label="Anchor link for: permissions">🔗</a></h3>
+<ul>
+<li>Use least privilege principle</li>
+<li>Avoid 777 permissions</li>
+<li>Use ACL for fine-grained control</li>
+<li>Protect sensitive files (600 or 400)</li>
+<li>Use sticky bit on shared directories</li>
+</ul>
+<h3 id="organization">Organization<a class="zola-anchor" href="#organization" aria-label="Anchor link for: organization">🔗</a></h3>
+<ul>
+<li>Follow FHS standards</li>
+<li>Keep user data in /home</li>
+<li>Use /opt for third-party software</li>
+<li>Store logs in /var/log</li>
+<li>Use /tmp for temporary files</li>
+</ul>
+<h3 id="security">Security<a class="zola-anchor" href="#security" aria-label="Anchor link for: security">🔗</a></h3>
+<ul>
+<li>Regularly check permissions on sensitive files</li>
+<li>Monitor /etc for unauthorized changes</li>
+<li>Use immutable attribute on critical files</li>
+<li>Audit setuid/setgid binaries</li>
+<li>Keep /tmp with noexec option</li>
+</ul>
+<h3 id="maintenance">Maintenance<a class="zola-anchor" href="#maintenance" aria-label="Anchor link for: maintenance">🔗</a></h3>
+<ul>
+<li>Monitor disk usage regularly</li>
+<li>Clean old logs from /var/log</li>
+<li>Remove unused packages</li>
+<li>Check for orphaned files</li>
+<li>Backup /etc configuration</li>
+</ul>
+<h2 id="resources">Resources<a class="zola-anchor" href="#resources" aria-label="Anchor link for: resources">🔗</a></h2>
+<ul>
+<li>FHS 3.0: https://refspecs.linuxfoundation.org/FHS_3.0/</li>
+<li>Linux Documentation Project: https://tldp.org/</li>
+<li>Arch Wiki: https://wiki.archlinux.org/</li>
+<li>man pages: <code>man hier</code>, <code>man chmod</code>, <code>man mount</code></li>
+</ul>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/shell/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">Shell</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/prometheus/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">Prometheus</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+      </article>
+      
+  
+    <aside class="toc">
+      <nav class="toc__nav">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#overview">Overview</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#filesystem-hierarchy-standard-fhs">Filesystem Hierarchy Standard (FHS)</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#root-directory">Root Directory (/)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#bin-essential-user-binaries">/bin - Essential User Binaries</a></li>
+                  
+                    <li class="toc__subitem"><a href="#boot-boot-loader-files">/boot - Boot Loader Files</a></li>
+                  
+                    <li class="toc__subitem"><a href="#dev-device-files">/dev - Device Files</a></li>
+                  
+                    <li class="toc__subitem"><a href="#etc-system-configuration">/etc - System Configuration</a></li>
+                  
+                    <li class="toc__subitem"><a href="#home-user-home-directories">/home - User Home Directories</a></li>
+                  
+                    <li class="toc__subitem"><a href="#lib-shared-libraries">/lib - Shared Libraries</a></li>
+                  
+                    <li class="toc__subitem"><a href="#media-removable-media">/media - Removable Media</a></li>
+                  
+                    <li class="toc__subitem"><a href="#mnt-temporary-mounts">/mnt - Temporary Mounts</a></li>
+                  
+                    <li class="toc__subitem"><a href="#opt-optional-software">/opt - Optional Software</a></li>
+                  
+                    <li class="toc__subitem"><a href="#proc-process-information">/proc - Process Information</a></li>
+                  
+                    <li class="toc__subitem"><a href="#root-root-home-directory">/root - Root Home Directory</a></li>
+                  
+                    <li class="toc__subitem"><a href="#run-runtime-data">/run - Runtime Data</a></li>
+                  
+                    <li class="toc__subitem"><a href="#srv-service-data">/srv - Service Data</a></li>
+                  
+                    <li class="toc__subitem"><a href="#sys-kernel-hardware-info">/sys - Kernel/Hardware Info</a></li>
+                  
+                    <li class="toc__subitem"><a href="#tmp-temporary-files">/tmp - Temporary Files</a></li>
+                  
+                    <li class="toc__subitem"><a href="#usr-user-programs">/usr - User Programs</a></li>
+                  
+                    <li class="toc__subitem"><a href="#var-variable-data">/var - Variable Data</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#file-permissions">File Permissions</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#permission-types">Permission Types</a></li>
+                  
+                    <li class="toc__subitem"><a href="#viewing-permissions">Viewing Permissions</a></li>
+                  
+                    <li class="toc__subitem"><a href="#chmod-change-mode">chmod - Change Mode</a></li>
+                  
+                    <li class="toc__subitem"><a href="#chown-change-ownership">chown - Change Ownership</a></li>
+                  
+                    <li class="toc__subitem"><a href="#special-permissions">Special Permissions</a></li>
+                  
+                    <li class="toc__subitem"><a href="#umask-default-permissions">umask - Default Permissions</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#access-control-lists-acl">Access Control Lists (ACL)</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#view-acl">View ACL</a></li>
+                  
+                    <li class="toc__subitem"><a href="#set-acl">Set ACL</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#filesystem-types">Filesystem Types</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#common-filesystems">Common Filesystems</a></li>
+                  
+                    <li class="toc__subitem"><a href="#mount-unmount">Mount/Unmount</a></li>
+                  
+                    <li class="toc__subitem"><a href="#etc-fstab-permanent-mounts">/etc/fstab - Permanent Mounts</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#disk-management">Disk Management</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#disk-information">Disk Information</a></li>
+                  
+                    <li class="toc__subitem"><a href="#partition-management">Partition Management</a></li>
+                  
+                    <li class="toc__subitem"><a href="#filesystem-check-and-repair">Filesystem Check and Repair</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#symbolic-and-hard-links">Symbolic and Hard Links</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#symbolic-links-soft-links">Symbolic Links (Soft Links)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#hard-links">Hard Links</a></li>
+                  
+                    <li class="toc__subitem"><a href="#differences">Differences</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#file-attributes">File Attributes</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#extended-attributes">Extended Attributes</a></li>
+                  
+                    <li class="toc__subitem"><a href="#file-capabilities">File Capabilities</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#finding-files">Finding Files</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#find-command">find Command</a></li>
+                  
+                    <li class="toc__subitem"><a href="#locate-command">locate Command</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#best-practices">Best Practices</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#permissions">Permissions</a></li>
+                  
+                    <li class="toc__subitem"><a href="#organization">Organization</a></li>
+                  
+                    <li class="toc__subitem"><a href="#security">Security</a></li>
+                  
+                    <li class="toc__subitem"><a href="#maintenance">Maintenance</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#resources">Resources</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+    </div>
+  </main>
+  
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__meta">/void ! — 2026</p>
+      
+        <a class="footer__link" href="https://github.com/upcreid/upcreid.github.io">GitHub</a>
+      
+      <a class="footer__link" href="https://upcreid.github.io/atom.xml">RSS</a>
+    </div>
+  </footer>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

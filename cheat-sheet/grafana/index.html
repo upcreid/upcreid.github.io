@@ -1,0 +1,1402 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>Grafana · /void !</title>
+  
+  <meta name="description" content="">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/grafana/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = stored || 'light';
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
+      }
+    })();
+  </script>
+  
+</head>
+<body class=""
+        data-copy="Copy"
+        data-copied="Copied"
+        data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="32" height="32">
+        <span class="brand__name">/void !</span>
+      </a>
+
+      <nav class="tabs" aria-label="Menu">
+        
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/"
+             >Home</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/blog/"
+             >Blog</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link tabs__link--active" href="https://upcreid.github.io/cheat-sheet/"
+             aria-current="page">CheatSheet</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/games/"
+             >Games</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/who/"
+             >Who?</a>
+        
+      </nav>
+
+      <div class="header__tools">
+        <button class="icon-button" type="button" data-search-toggle aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/></svg>
+        </button>
+
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Change theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="search-panel" data-search-panel data-search-sources="/search_index.en.json"
+         data-search-empty="No results" hidden>
+      <div class="search-panel__inner">
+        <input class="search-panel__input" type="search" data-search-input
+               placeholder="Search…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <ul class="search-panel__results" id="search-results" data-search-results></ul>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="main" class="main">
+    
+    <div class="layout layout--with-sidebar layout--with-toc">
+      
+  
+  
+    
+    
+      <aside class="sidebar">
+        <nav class="sidebar__nav">
+          <p class="sidebar__title">CheatSheet</p>
+          <ul class="sidebar__list">
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/python-build/">Python Build</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/fastapi/">FastAPI</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/golang/">Go (Golang)</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/hugo/">Hugo</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">C# &amp; .NET</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/docker/">Docker</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/kubectl/">Kubectl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/k9s/">K9s</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/git/">Git</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link sidebar__link--active"
+                   href="https://upcreid.github.io/cheat-sheet/grafana/">Grafana</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/prometheus/">Prometheus</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/linux-filesystem/">Linux File System</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/shell/">Shell</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/curl/">curl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/netcat/">netcat</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/ansible/">Ansible</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/slidev/">Slidev</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/sql/">SQL</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/tmux/">Tmux</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vagrant/">Vagrant</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/terraform/">Terraform</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vim/">Vim</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/macos-filesystem/">Macos File System</a>
+              </li>
+            
+          </ul>
+        </nav>
+      </aside>
+    
+  
+
+      <article class="content">
+        
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://upcreid.github.io/">Home</a>
+    
+      
+      
+    
+      
+      
+        <span class="breadcrumbs__sep">/</span>
+        <a href="https://upcreid.github.io/cheat-sheet/">CheatSheet</a>
+      
+    
+  </nav>
+
+  <h1>Grafana</h1>
+
+  <p class="page-meta">
+    
+    <span>3 min read</span>
+    
+    
+  </p>
+
+  
+
+  
+
+  <div class="prose" lang="en">
+    <h2 id="overview">Overview<a class="zola-anchor" href="#overview" aria-label="Anchor link for: overview">🔗</a></h2>
+<p>Grafana is an open-source observability platform for visualizing metrics, logs, and traces from multiple data sources.</p>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li>Multi-source data visualization</li>
+<li>Interactive dashboards</li>
+<li>Alerting and notifications</li>
+<li>Support for 150+ data sources</li>
+<li>Template variables for dynamic dashboards</li>
+<li>Panel library and sharing</li>
+</ul>
+<h2 id="installation">Installation<a class="zola-anchor" href="#installation" aria-label="Anchor link for: installation">🔗</a></h2>
+<h3 id="docker">Docker<a class="zola-anchor" href="#docker" aria-label="Anchor link for: docker">🔗</a></h3>
+<pre><code data-lang="bash">docker run -d -p 3000:3000 --name=grafana grafana/grafana
+</code></pre>
+<h3 id="docker-with-persistent-storage">Docker with persistent storage<a class="zola-anchor" href="#docker-with-persistent-storage" aria-label="Anchor link for: docker-with-persistent-storage">🔗</a></h3>
+<pre><code data-lang="bash">docker run -d -p 3000:3000 \
+  --name=grafana \
+  -v grafana-storage:/var/lib/grafana \
+  grafana/grafana
+</code></pre>
+<h3 id="docker-compose">Docker Compose<a class="zola-anchor" href="#docker-compose" aria-label="Anchor link for: docker-compose">🔗</a></h3>
+<pre><code data-lang="yaml">version: &#39;3&#39;
+services:
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - &quot;3000:3000&quot;
+    volumes:
+      - grafana-data:/var/lib/grafana
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+
+volumes:
+  grafana-data:
+</code></pre>
+<h3 id="kubernetes-with-helm">Kubernetes (with Helm)<a class="zola-anchor" href="#kubernetes-with-helm" aria-label="Anchor link for: kubernetes-with-helm">🔗</a></h3>
+<pre><code data-lang="bash">helm repo add grafana https://grafana.github.io/helm-charts
+helm install grafana grafana/grafana
+</code></pre>
+<h3 id="linux-debian-ubuntu">Linux (Debian/Ubuntu)<a class="zola-anchor" href="#linux-debian-ubuntu" aria-label="Anchor link for: linux-debian-ubuntu">🔗</a></h3>
+<pre><code data-lang="bash">sudo apt-get install -y software-properties-common
+sudo add-apt-repository &quot;deb https://packages.grafana.com/oss/deb stable main&quot;
+wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
+sudo apt-get update
+sudo apt-get install grafana
+sudo systemctl start grafana-server
+sudo systemctl enable grafana-server
+</code></pre>
+<h3 id="default-credentials">Default Credentials<a class="zola-anchor" href="#default-credentials" aria-label="Anchor link for: default-credentials">🔗</a></h3>
+<ul>
+<li>URL: http://localhost:3000</li>
+<li>Username: <code>admin</code></li>
+<li>Password: <code>admin</code> (change on first login)</li>
+</ul>
+<h2 id="configuration">Configuration<a class="zola-anchor" href="#configuration" aria-label="Anchor link for: configuration">🔗</a></h2>
+<h3 id="main-configuration-file">Main Configuration File<a class="zola-anchor" href="#main-configuration-file" aria-label="Anchor link for: main-configuration-file">🔗</a></h3>
+<p>Location: <code>/etc/grafana/grafana.ini</code> (Linux) or <code>conf/defaults.ini</code></p>
+<pre><code data-lang="ini">[server]
+http_port = 3000
+domain = localhost
+root_url = %(protocol)s://%(domain)s:%(http_port)s/
+
+[database]
+type = sqlite3
+path = grafana.db
+
+[security]
+admin_user = admin
+admin_password = admin
+
+[users]
+allow_sign_up = false
+allow_org_create = false
+
+[auth.anonymous]
+enabled = false
+
+[smtp]
+enabled = true
+host = smtp.gmail.com:587
+user = your-email@gmail.com
+password = your-password
+from_address = grafana@yourdomain.com
+</code></pre>
+<h3 id="environment-variables">Environment Variables<a class="zola-anchor" href="#environment-variables" aria-label="Anchor link for: environment-variables">🔗</a></h3>
+<pre><code data-lang="bash"># Set admin password
+GF_SECURITY_ADMIN_PASSWORD=mypassword
+
+# Disable anonymous access
+GF_AUTH_ANONYMOUS_ENABLED=false
+
+# Set SMTP
+GF_SMTP_ENABLED=true
+GF_SMTP_HOST=smtp.gmail.com:587
+GF_SMTP_USER=email@example.com
+GF_SMTP_PASSWORD=password
+</code></pre>
+<h2 id="data-sources">Data Sources<a class="zola-anchor" href="#data-sources" aria-label="Anchor link for: data-sources">🔗</a></h2>
+<h3 id="add-prometheus-data-source">Add Prometheus Data Source<a class="zola-anchor" href="#add-prometheus-data-source" aria-label="Anchor link for: add-prometheus-data-source">🔗</a></h3>
+<p><strong>Via UI:</strong></p>
+<ol>
+<li>Configuration → Data Sources → Add data source</li>
+<li>Select Prometheus</li>
+<li>URL: <code>http://prometheus:9090</code></li>
+<li>Click “Save &amp; Test”</li>
+</ol>
+<p><strong>Via provisioning</strong> (<code>/etc/grafana/provisioning/datasources/prometheus.yml</code>):</p>
+<pre><code data-lang="yaml">apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: true
+</code></pre>
+<h3 id="add-mysql-data-source">Add MySQL Data Source<a class="zola-anchor" href="#add-mysql-data-source" aria-label="Anchor link for: add-mysql-data-source">🔗</a></h3>
+<pre><code data-lang="yaml">apiVersion: 1
+
+datasources:
+  - name: MySQL
+    type: mysql
+    url: mysql-host:3306
+    database: mydb
+    user: grafana
+    secureJsonData:
+      password: &#39;password&#39;
+</code></pre>
+<h3 id="add-postgresql-data-source">Add PostgreSQL Data Source<a class="zola-anchor" href="#add-postgresql-data-source" aria-label="Anchor link for: add-postgresql-data-source">🔗</a></h3>
+<pre><code data-lang="yaml">apiVersion: 1
+
+datasources:
+  - name: PostgreSQL
+    type: postgres
+    url: postgres-host:5432
+    database: mydb
+    user: grafana
+    secureJsonData:
+      password: &#39;password&#39;
+    jsonData:
+      sslmode: disable
+</code></pre>
+<h3 id="add-loki-data-source">Add Loki Data Source<a class="zola-anchor" href="#add-loki-data-source" aria-label="Anchor link for: add-loki-data-source">🔗</a></h3>
+<pre><code data-lang="yaml">apiVersion: 1
+
+datasources:
+  - name: Loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    jsonData:
+      maxLines: 1000
+</code></pre>
+<h3 id="add-elasticsearch-data-source">Add Elasticsearch Data Source<a class="zola-anchor" href="#add-elasticsearch-data-source" aria-label="Anchor link for: add-elasticsearch-data-source">🔗</a></h3>
+<pre><code data-lang="yaml">apiVersion: 1
+
+datasources:
+  - name: Elasticsearch
+    type: elasticsearch
+    access: proxy
+    url: http://elasticsearch:9200
+    database: &quot;[logs-]YYYY.MM.DD&quot;
+    jsonData:
+      esVersion: &quot;7.10.0&quot;
+      timeField: &quot;@timestamp&quot;
+</code></pre>
+<h2 id="dashboards">Dashboards<a class="zola-anchor" href="#dashboards" aria-label="Anchor link for: dashboards">🔗</a></h2>
+<h3 id="create-dashboard-via-ui">Create Dashboard via UI<a class="zola-anchor" href="#create-dashboard-via-ui" aria-label="Anchor link for: create-dashboard-via-ui">🔗</a></h3>
+<ol>
+<li>Click “+” → Dashboard</li>
+<li>Click “Add new panel”</li>
+<li>Configure query and visualization</li>
+<li>Click “Apply”</li>
+<li>Click “Save dashboard”</li>
+</ol>
+<h3 id="import-dashboard">Import Dashboard<a class="zola-anchor" href="#import-dashboard" aria-label="Anchor link for: import-dashboard">🔗</a></h3>
+<ol>
+<li>Click “+” → Import</li>
+<li>Enter dashboard ID or JSON</li>
+<li>Select data source</li>
+<li>Click “Import”</li>
+</ol>
+<p><strong>Popular Dashboard IDs:</strong></p>
+<ul>
+<li>Node Exporter Full: <code>1860</code></li>
+<li>Kubernetes Cluster Monitoring: <code>7249</code></li>
+<li>Docker Dashboard: <code>893</code></li>
+<li>MySQL Overview: <code>7362</code></li>
+<li>NGINX: <code>12708</code></li>
+</ul>
+<h3 id="export-dashboard">Export Dashboard<a class="zola-anchor" href="#export-dashboard" aria-label="Anchor link for: export-dashboard">🔗</a></h3>
+<ol>
+<li>Dashboard Settings (gear icon) → JSON Model</li>
+<li>Copy JSON or click “Save to file”</li>
+</ol>
+<h3 id="dashboard-provisioning">Dashboard Provisioning<a class="zola-anchor" href="#dashboard-provisioning" aria-label="Anchor link for: dashboard-provisioning">🔗</a></h3>
+<p>Create <code>/etc/grafana/provisioning/dashboards/dashboard.yml</code>:</p>
+<pre><code data-lang="yaml">apiVersion: 1
+
+providers:
+  - name: &#39;Default&#39;
+    orgId: 1
+    folder: &#39;&#39;
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /var/lib/grafana/dashboards
+</code></pre>
+<p>Place dashboard JSON files in <code>/var/lib/grafana/dashboards/</code></p>
+<h3 id="dashboard-json-example">Dashboard JSON Example<a class="zola-anchor" href="#dashboard-json-example" aria-label="Anchor link for: dashboard-json-example">🔗</a></h3>
+<pre><code data-lang="json">{
+  &quot;dashboard&quot;: {
+    &quot;title&quot;: &quot;My Dashboard&quot;,
+    &quot;panels&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;type&quot;: &quot;graph&quot;,
+        &quot;title&quot;: &quot;CPU Usage&quot;,
+        &quot;targets&quot;: [
+          {
+            &quot;expr&quot;: &quot;100 - (avg(rate(node_cpu_seconds_total{mode=\&quot;idle\&quot;}[5m])) * 100)&quot;,
+            &quot;refId&quot;: &quot;A&quot;
+          }
+        ]
+      }
+    ],
+    &quot;time&quot;: {
+      &quot;from&quot;: &quot;now-6h&quot;,
+      &quot;to&quot;: &quot;now&quot;
+    },
+    &quot;refresh&quot;: &quot;5s&quot;
+  }
+}
+</code></pre>
+<h2 id="panels-visualizations">Panels &amp; Visualizations<a class="zola-anchor" href="#panels-visualizations" aria-label="Anchor link for: panels-visualizations">🔗</a></h2>
+<h3 id="panel-types">Panel Types<a class="zola-anchor" href="#panel-types" aria-label="Anchor link for: panel-types">🔗</a></h3>
+<h4 id="time-series-graph">Time Series (Graph)<a class="zola-anchor" href="#time-series-graph" aria-label="Anchor link for: time-series-graph">🔗</a></h4>
+<p>Best for: Metrics over time</p>
+<pre><code data-lang="json">{
+  &quot;type&quot;: &quot;timeseries&quot;,
+  &quot;targets&quot;: [
+    {
+      &quot;expr&quot;: &quot;rate(http_requests_total[5m])&quot;
+    }
+  ]
+}
+</code></pre>
+<h4 id="stat">Stat<a class="zola-anchor" href="#stat" aria-label="Anchor link for: stat">🔗</a></h4>
+<p>Best for: Single numeric value</p>
+<pre><code data-lang="json">{
+  &quot;type&quot;: &quot;stat&quot;,
+  &quot;targets&quot;: [
+    {
+      &quot;expr&quot;: &quot;sum(up)&quot;
+    }
+  ],
+  &quot;options&quot;: {
+    &quot;graphMode&quot;: &quot;area&quot;,
+    &quot;colorMode&quot;: &quot;value&quot;
+  }
+}
+</code></pre>
+<h4 id="gauge">Gauge<a class="zola-anchor" href="#gauge" aria-label="Anchor link for: gauge">🔗</a></h4>
+<p>Best for: Percentage or threshold visualization</p>
+<pre><code data-lang="json">{
+  &quot;type&quot;: &quot;gauge&quot;,
+  &quot;targets&quot;: [
+    {
+      &quot;expr&quot;: &quot;(1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100&quot;
+    }
+  ],
+  &quot;fieldConfig&quot;: {
+    &quot;defaults&quot;: {
+      &quot;max&quot;: 100,
+      &quot;min&quot;: 0,
+      &quot;thresholds&quot;: {
+        &quot;steps&quot;: [
+          {&quot;color&quot;: &quot;green&quot;, &quot;value&quot;: 0},
+          {&quot;color&quot;: &quot;yellow&quot;, &quot;value&quot;: 70},
+          {&quot;color&quot;: &quot;red&quot;, &quot;value&quot;: 90}
+        ]
+      }
+    }
+  }
+}
+</code></pre>
+<h4 id="bar-chart">Bar Chart<a class="zola-anchor" href="#bar-chart" aria-label="Anchor link for: bar-chart">🔗</a></h4>
+<p>Best for: Comparing values across categories</p>
+<pre><code data-lang="json">{
+  &quot;type&quot;: &quot;barchart&quot;,
+  &quot;targets&quot;: [
+    {
+      &quot;expr&quot;: &quot;sum(http_requests_total) by (method)&quot;
+    }
+  ]
+}
+</code></pre>
+<h4 id="table">Table<a class="zola-anchor" href="#table" aria-label="Anchor link for: table">🔗</a></h4>
+<p>Best for: Tabular data display</p>
+<pre><code data-lang="json">{
+  &quot;type&quot;: &quot;table&quot;,
+  &quot;targets&quot;: [
+    {
+      &quot;expr&quot;: &quot;up&quot;,
+      &quot;format&quot;: &quot;table&quot;
+    }
+  ]
+}
+</code></pre>
+<h4 id="heatmap">Heatmap<a class="zola-anchor" href="#heatmap" aria-label="Anchor link for: heatmap">🔗</a></h4>
+<p>Best for: Distribution over time</p>
+<pre><code data-lang="json">{
+  &quot;type&quot;: &quot;heatmap&quot;,
+  &quot;targets&quot;: [
+    {
+      &quot;expr&quot;: &quot;rate(http_request_duration_seconds_bucket[5m])&quot;
+    }
+  ]
+}
+</code></pre>
+<h4 id="pie-chart">Pie Chart<a class="zola-anchor" href="#pie-chart" aria-label="Anchor link for: pie-chart">🔗</a></h4>
+<p>Best for: Part-to-whole relationships</p>
+<pre><code data-lang="json">{
+  &quot;type&quot;: &quot;piechart&quot;,
+  &quot;targets&quot;: [
+    {
+      &quot;expr&quot;: &quot;sum(http_requests_total) by (status_code)&quot;
+    }
+  ]
+}
+</code></pre>
+<h4 id="logs-panel">Logs Panel<a class="zola-anchor" href="#logs-panel" aria-label="Anchor link for: logs-panel">🔗</a></h4>
+<p>Best for: Log entries from Loki</p>
+<pre><code data-lang="json">{
+  &quot;type&quot;: &quot;logs&quot;,
+  &quot;datasource&quot;: &quot;Loki&quot;,
+  &quot;targets&quot;: [
+    {
+      &quot;expr&quot;: &quot;{job=\&quot;varlogs\&quot;}&quot;
+    }
+  ]
+}
+</code></pre>
+<h3 id="panel-options">Panel Options<a class="zola-anchor" href="#panel-options" aria-label="Anchor link for: panel-options">🔗</a></h3>
+<h4 id="thresholds">Thresholds<a class="zola-anchor" href="#thresholds" aria-label="Anchor link for: thresholds">🔗</a></h4>
+<pre><code data-lang="json">{
+  &quot;thresholds&quot;: {
+    &quot;mode&quot;: &quot;absolute&quot;,
+    &quot;steps&quot;: [
+      {&quot;value&quot;: 0, &quot;color&quot;: &quot;green&quot;},
+      {&quot;value&quot;: 80, &quot;color&quot;: &quot;yellow&quot;},
+      {&quot;value&quot;: 100, &quot;color&quot;: &quot;red&quot;}
+    ]
+  }
+}
+</code></pre>
+<h4 id="value-mappings">Value Mappings<a class="zola-anchor" href="#value-mappings" aria-label="Anchor link for: value-mappings">🔗</a></h4>
+<pre><code data-lang="json">{
+  &quot;mappings&quot;: [
+    {
+      &quot;type&quot;: &quot;value&quot;,
+      &quot;options&quot;: {
+        &quot;0&quot;: {&quot;text&quot;: &quot;Down&quot;, &quot;color&quot;: &quot;red&quot;},
+        &quot;1&quot;: {&quot;text&quot;: &quot;Up&quot;, &quot;color&quot;: &quot;green&quot;}
+      }
+    }
+  ]
+}
+</code></pre>
+<h4 id="overrides">Overrides<a class="zola-anchor" href="#overrides" aria-label="Anchor link for: overrides">🔗</a></h4>
+<pre><code data-lang="json">{
+  &quot;overrides&quot;: [
+    {
+      &quot;matcher&quot;: {&quot;id&quot;: &quot;byName&quot;, &quot;options&quot;: &quot;Series 1&quot;},
+      &quot;properties&quot;: [
+        {&quot;id&quot;: &quot;color&quot;, &quot;value&quot;: {&quot;mode&quot;: &quot;fixed&quot;, &quot;fixedColor&quot;: &quot;blue&quot;}}
+      ]
+    }
+  ]
+}
+</code></pre>
+<h2 id="variables">Variables<a class="zola-anchor" href="#variables" aria-label="Anchor link for: variables">🔗</a></h2>
+<h3 id="query-variable">Query Variable<a class="zola-anchor" href="#query-variable" aria-label="Anchor link for: query-variable">🔗</a></h3>
+<pre><code>Name: instance
+Type: Query
+Data source: Prometheus
+Query: label_values(up, instance)
+Refresh: On Dashboard Load
+</code></pre>
+<p><strong>Usage in query:</strong></p>
+<pre><code data-lang="promql">up{instance=&quot;$instance&quot;}
+</code></pre>
+<h3 id="custom-variable">Custom Variable<a class="zola-anchor" href="#custom-variable" aria-label="Anchor link for: custom-variable">🔗</a></h3>
+<pre><code>Name: environment
+Type: Custom
+Values: production,staging,development
+</code></pre>
+<h3 id="interval-variable">Interval Variable<a class="zola-anchor" href="#interval-variable" aria-label="Anchor link for: interval-variable">🔗</a></h3>
+<pre><code>Name: interval
+Type: Interval
+Values: 1m,5m,10m,30m,1h
+Auto: enabled
+</code></pre>
+<p><strong>Usage in query:</strong></p>
+<pre><code data-lang="promql">rate(http_requests_total[$interval])
+</code></pre>
+<h3 id="constant-variable">Constant Variable<a class="zola-anchor" href="#constant-variable" aria-label="Anchor link for: constant-variable">🔗</a></h3>
+<pre><code>Name: threshold
+Type: Constant
+Value: 80
+</code></pre>
+<h3 id="data-source-variable">Data Source Variable<a class="zola-anchor" href="#data-source-variable" aria-label="Anchor link for: data-source-variable">🔗</a></h3>
+<pre><code>Name: datasource
+Type: Data source
+Type: Prometheus
+</code></pre>
+<p><strong>Usage:</strong>
+Select data source: <code>${datasource}</code></p>
+<h3 id="chained-variables">Chained Variables<a class="zola-anchor" href="#chained-variables" aria-label="Anchor link for: chained-variables">🔗</a></h3>
+<pre><code>Variable 1:
+Name: region
+Query: label_values(up, region)
+
+Variable 2:
+Name: instance
+Query: label_values(up{region=&quot;$region&quot;}, instance)
+</code></pre>
+<h3 id="multi-value-variables">Multi-value Variables<a class="zola-anchor" href="#multi-value-variables" aria-label="Anchor link for: multi-value-variables">🔗</a></h3>
+<p>Enable “Multi-value” option to select multiple values.</p>
+<p><strong>Usage in query:</strong></p>
+<pre><code data-lang="promql">up{instance=~&quot;$instance&quot;}
+</code></pre>
+<h2 id="transformations">Transformations<a class="zola-anchor" href="#transformations" aria-label="Anchor link for: transformations">🔗</a></h2>
+<h3 id="common-transformations">Common Transformations<a class="zola-anchor" href="#common-transformations" aria-label="Anchor link for: common-transformations">🔗</a></h3>
+<h4 id="filter-by-name">Filter by name<a class="zola-anchor" href="#filter-by-name" aria-label="Anchor link for: filter-by-name">🔗</a></h4>
+<p>Filter series by name pattern.</p>
+<h4 id="rename-by-regex">Rename by regex<a class="zola-anchor" href="#rename-by-regex" aria-label="Anchor link for: rename-by-regex">🔗</a></h4>
+<pre><code>Regex: (.*)_total
+Replace: $1
+</code></pre>
+<h4 id="organize-fields">Organize fields<a class="zola-anchor" href="#organize-fields" aria-label="Anchor link for: organize-fields">🔗</a></h4>
+<p>Reorder, hide, or rename fields.</p>
+<h4 id="join-by-field">Join by field<a class="zola-anchor" href="#join-by-field" aria-label="Anchor link for: join-by-field">🔗</a></h4>
+<p>Combine data from multiple queries.</p>
+<h4 id="add-field-from-calculation">Add field from calculation<a class="zola-anchor" href="#add-field-from-calculation" aria-label="Anchor link for: add-field-from-calculation">🔗</a></h4>
+<pre><code>Mode: Reduce row
+Calculation: Mean
+Alias: average
+</code></pre>
+<h4 id="filter-data-by-value">Filter data by value<a class="zola-anchor" href="#filter-data-by-value" aria-label="Anchor link for: filter-data-by-value">🔗</a></h4>
+<pre><code>Match: All conditions
+Condition: temperature &gt; 30
+</code></pre>
+<h4 id="group-by">Group by<a class="zola-anchor" href="#group-by" aria-label="Anchor link for: group-by">🔗</a></h4>
+<pre><code>Group by: hostname
+Aggregation: Mean
+</code></pre>
+<h3 id="transformation-example">Transformation Example<a class="zola-anchor" href="#transformation-example" aria-label="Anchor link for: transformation-example">🔗</a></h3>
+<pre><code data-lang="json">{
+  &quot;transformations&quot;: [
+    {
+      &quot;id&quot;: &quot;filterByName&quot;,
+      &quot;options&quot;: {
+        &quot;include&quot;: {
+          &quot;pattern&quot;: &quot;^temp.*&quot;
+        }
+      }
+    },
+    {
+      &quot;id&quot;: &quot;organize&quot;,
+      &quot;options&quot;: {
+        &quot;excludeByName&quot;: {},
+        &quot;indexByName&quot;: {},
+        &quot;renameByName&quot;: {
+          &quot;temp_celsius&quot;: &quot;Temperature (°C)&quot;
+        }
+      }
+    }
+  ]
+}
+</code></pre>
+<h2 id="alerting">Alerting<a class="zola-anchor" href="#alerting" aria-label="Anchor link for: alerting">🔗</a></h2>
+<h3 id="create-alert-rule">Create Alert Rule<a class="zola-anchor" href="#create-alert-rule" aria-label="Anchor link for: create-alert-rule">🔗</a></h3>
+<p><strong>Via UI:</strong></p>
+<ol>
+<li>Panel → Alert tab</li>
+<li>Create alert rule</li>
+<li>Define query and conditions</li>
+<li>Set evaluation interval</li>
+<li>Configure notifications</li>
+</ol>
+<p><strong>Alert Rule Example:</strong></p>
+<pre><code data-lang="yaml">apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: my-alerts
+    folder: alerts
+    interval: 1m
+    rules:
+      - uid: alert1
+        title: High CPU Usage
+        condition: A
+        data:
+          - refId: A
+            datasourceUid: prometheus-uid
+            model:
+              expr: 100 - (avg(rate(node_cpu_seconds_total{mode=&quot;idle&quot;}[5m])) * 100)
+              refId: A
+        noDataState: NoData
+        execErrState: Alerting
+        for: 5m
+        annotations:
+          description: CPU usage is above 80%
+        labels:
+          severity: warning
+</code></pre>
+<h3 id="notification-channels">Notification Channels<a class="zola-anchor" href="#notification-channels" aria-label="Anchor link for: notification-channels">🔗</a></h3>
+<h4 id="email">Email<a class="zola-anchor" href="#email" aria-label="Anchor link for: email">🔗</a></h4>
+<pre><code data-lang="yaml">apiVersion: 1
+
+notifiers:
+  - name: Email
+    type: email
+    uid: email1
+    settings:
+      addresses: admin@example.com;ops@example.com
+</code></pre>
+<h4 id="slack">Slack<a class="zola-anchor" href="#slack" aria-label="Anchor link for: slack">🔗</a></h4>
+<pre><code data-lang="yaml">apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: Slack
+    receivers:
+      - uid: slack1
+        type: slack
+        settings:
+          url: https://hooks.slack.com/services/YOUR/WEBHOOK/URL
+          text: |
+            {{ range .Alerts }}
+            Alert: {{ .Labels.alertname }}
+            Status: {{ .Status }}
+            {{ end }}
+</code></pre>
+<h4 id="pagerduty">PagerDuty<a class="zola-anchor" href="#pagerduty" aria-label="Anchor link for: pagerduty">🔗</a></h4>
+<pre><code data-lang="yaml">apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: PagerDuty
+    receivers:
+      - uid: pd1
+        type: pagerduty
+        settings:
+          integrationKey: YOUR_INTEGRATION_KEY
+</code></pre>
+<h4 id="webhook">Webhook<a class="zola-anchor" href="#webhook" aria-label="Anchor link for: webhook">🔗</a></h4>
+<pre><code data-lang="yaml">apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: Webhook
+    receivers:
+      - uid: webhook1
+        type: webhook
+        settings:
+          url: https://api.example.com/alerts
+          httpMethod: POST
+</code></pre>
+<h3 id="notification-policy">Notification Policy<a class="zola-anchor" href="#notification-policy" aria-label="Anchor link for: notification-policy">🔗</a></h3>
+<pre><code data-lang="yaml">apiVersion: 1
+
+policies:
+  - orgId: 1
+    receiver: default-email
+    group_by: [&#39;alertname&#39;, &#39;cluster&#39;]
+    group_wait: 30s
+    group_interval: 5m
+    repeat_interval: 4h
+    routes:
+      - receiver: slack
+        matchers:
+          - severity = critical
+      - receiver: pagerduty
+        matchers:
+          - severity = critical
+          - team = ops
+</code></pre>
+<h2 id="annotations">Annotations<a class="zola-anchor" href="#annotations" aria-label="Anchor link for: annotations">🔗</a></h2>
+<h3 id="create-annotation">Create Annotation<a class="zola-anchor" href="#create-annotation" aria-label="Anchor link for: create-annotation">🔗</a></h3>
+<pre><code data-lang="json">{
+  &quot;dashboardId&quot;: 1,
+  &quot;panelId&quot;: 1,
+  &quot;time&quot;: 1609459200000,
+  &quot;text&quot;: &quot;Deployment v2.0&quot;,
+  &quot;tags&quot;: [&quot;deployment&quot;, &quot;release&quot;]
+}
+</code></pre>
+<h3 id="query-annotations-from-prometheus">Query Annotations from Prometheus<a class="zola-anchor" href="#query-annotations-from-prometheus" aria-label="Anchor link for: query-annotations-from-prometheus">🔗</a></h3>
+<pre><code>Data source: Prometheus
+Query: ALERTS{alertname=&quot;InstanceDown&quot;}
+Title field: alertname
+Text field: summary
+Tags field: severity
+</code></pre>
+<h2 id="api-examples">API Examples<a class="zola-anchor" href="#api-examples" aria-label="Anchor link for: api-examples">🔗</a></h2>
+<h3 id="authentication">Authentication<a class="zola-anchor" href="#authentication" aria-label="Anchor link for: authentication">🔗</a></h3>
+<pre><code data-lang="bash"># API key (recommended)
+curl -H &quot;Authorization: Bearer YOUR_API_KEY&quot; http://localhost:3000/api/...
+
+# Basic auth
+curl -u admin:password http://localhost:3000/api/...
+</code></pre>
+<h3 id="create-api-key">Create API Key<a class="zola-anchor" href="#create-api-key" aria-label="Anchor link for: create-api-key">🔗</a></h3>
+<pre><code data-lang="bash">curl -X POST http://admin:admin@localhost:3000/api/auth/keys \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{
+    &quot;name&quot;: &quot;mykey&quot;,
+    &quot;role&quot;: &quot;Admin&quot;
+  }&#39;
+</code></pre>
+<h3 id="get-all-dashboards">Get All Dashboards<a class="zola-anchor" href="#get-all-dashboards" aria-label="Anchor link for: get-all-dashboards">🔗</a></h3>
+<pre><code data-lang="bash">curl -H &quot;Authorization: Bearer YOUR_API_KEY&quot; \
+  http://localhost:3000/api/search?type=dash-db
+</code></pre>
+<h3 id="get-dashboard-by-uid">Get Dashboard by UID<a class="zola-anchor" href="#get-dashboard-by-uid" aria-label="Anchor link for: get-dashboard-by-uid">🔗</a></h3>
+<pre><code data-lang="bash">curl -H &quot;Authorization: Bearer YOUR_API_KEY&quot; \
+  http://localhost:3000/api/dashboards/uid/DASHBOARD_UID
+</code></pre>
+<h3 id="create-update-dashboard">Create/Update Dashboard<a class="zola-anchor" href="#create-update-dashboard" aria-label="Anchor link for: create-update-dashboard">🔗</a></h3>
+<pre><code data-lang="bash">curl -X POST http://localhost:3000/api/dashboards/db \
+  -H &quot;Authorization: Bearer YOUR_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{
+    &quot;dashboard&quot;: {
+      &quot;title&quot;: &quot;My Dashboard&quot;,
+      &quot;panels&quot;: []
+    },
+    &quot;overwrite&quot;: true
+  }&#39;
+</code></pre>
+<h3 id="delete-dashboard">Delete Dashboard<a class="zola-anchor" href="#delete-dashboard" aria-label="Anchor link for: delete-dashboard">🔗</a></h3>
+<pre><code data-lang="bash">curl -X DELETE http://localhost:3000/api/dashboards/uid/DASHBOARD_UID \
+  -H &quot;Authorization: Bearer YOUR_API_KEY&quot;
+</code></pre>
+<h3 id="get-data-sources">Get Data Sources<a class="zola-anchor" href="#get-data-sources" aria-label="Anchor link for: get-data-sources">🔗</a></h3>
+<pre><code data-lang="bash">curl -H &quot;Authorization: Bearer YOUR_API_KEY&quot; \
+  http://localhost:3000/api/datasources
+</code></pre>
+<h3 id="create-data-source">Create Data Source<a class="zola-anchor" href="#create-data-source" aria-label="Anchor link for: create-data-source">🔗</a></h3>
+<pre><code data-lang="bash">curl -X POST http://localhost:3000/api/datasources \
+  -H &quot;Authorization: Bearer YOUR_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{
+    &quot;name&quot;: &quot;Prometheus&quot;,
+    &quot;type&quot;: &quot;prometheus&quot;,
+    &quot;url&quot;: &quot;http://prometheus:9090&quot;,
+    &quot;access&quot;: &quot;proxy&quot;,
+    &quot;isDefault&quot;: true
+  }&#39;
+</code></pre>
+<h3 id="query-data-source">Query Data Source<a class="zola-anchor" href="#query-data-source" aria-label="Anchor link for: query-data-source">🔗</a></h3>
+<pre><code data-lang="bash">curl -X POST http://localhost:3000/api/ds/query \
+  -H &quot;Authorization: Bearer YOUR_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{
+    &quot;queries&quot;: [
+      {
+        &quot;datasource&quot;: {&quot;type&quot;: &quot;prometheus&quot;},
+        &quot;expr&quot;: &quot;up&quot;,
+        &quot;refId&quot;: &quot;A&quot;
+      }
+    ],
+    &quot;from&quot;: &quot;now-1h&quot;,
+    &quot;to&quot;: &quot;now&quot;
+  }&#39;
+</code></pre>
+<h3 id="create-organization">Create Organization<a class="zola-anchor" href="#create-organization" aria-label="Anchor link for: create-organization">🔗</a></h3>
+<pre><code data-lang="bash">curl -X POST http://localhost:3000/api/orgs \
+  -H &quot;Authorization: Bearer YOUR_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{&quot;name&quot;: &quot;New Org&quot;}&#39;
+</code></pre>
+<h3 id="create-user">Create User<a class="zola-anchor" href="#create-user" aria-label="Anchor link for: create-user">🔗</a></h3>
+<pre><code data-lang="bash">curl -X POST http://localhost:3000/api/admin/users \
+  -H &quot;Authorization: Bearer YOUR_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{
+    &quot;name&quot;: &quot;John Doe&quot;,
+    &quot;email&quot;: &quot;john@example.com&quot;,
+    &quot;login&quot;: &quot;john&quot;,
+    &quot;password&quot;: &quot;password&quot;
+  }&#39;
+</code></pre>
+<h3 id="get-current-user">Get Current User<a class="zola-anchor" href="#get-current-user" aria-label="Anchor link for: get-current-user">🔗</a></h3>
+<pre><code data-lang="bash">curl -H &quot;Authorization: Bearer YOUR_API_KEY&quot; \
+  http://localhost:3000/api/user
+</code></pre>
+<h3 id="create-snapshot">Create Snapshot<a class="zola-anchor" href="#create-snapshot" aria-label="Anchor link for: create-snapshot">🔗</a></h3>
+<pre><code data-lang="bash">curl -X POST http://localhost:3000/api/snapshots \
+  -H &quot;Authorization: Bearer YOUR_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{
+    &quot;dashboard&quot;: ,
+    &quot;name&quot;: &quot;My Snapshot&quot;,
+    &quot;expires&quot;: 3600
+  }&#39;
+</code></pre>
+<h2 id="provisioning">Provisioning<a class="zola-anchor" href="#provisioning" aria-label="Anchor link for: provisioning">🔗</a></h2>
+<h3 id="directory-structure">Directory Structure<a class="zola-anchor" href="#directory-structure" aria-label="Anchor link for: directory-structure">🔗</a></h3>
+<pre><code>/etc/grafana/provisioning/
+├── dashboards/
+│   ├── dashboard.yml
+│   └── my-dashboard.json
+├── datasources/
+│   └── datasource.yml
+├── notifiers/
+│   └── notifier.yml
+└── alerting/
+    ├── alert-rules.yml
+    └── notification-policies.yml
+</code></pre>
+<h3 id="complete-example">Complete Example<a class="zola-anchor" href="#complete-example" aria-label="Anchor link for: complete-example">🔗</a></h3>
+<p><strong>datasources/prometheus.yml:</strong></p>
+<pre><code data-lang="yaml">apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+</code></pre>
+<p><strong>dashboards/default.yml:</strong></p>
+<pre><code data-lang="yaml">apiVersion: 1
+
+providers:
+  - name: &#39;Default&#39;
+    orgId: 1
+    folder: &#39;&#39;
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards
+</code></pre>
+<h2 id="best-practices">Best Practices<a class="zola-anchor" href="#best-practices" aria-label="Anchor link for: best-practices">🔗</a></h2>
+<h3 id="dashboard-design">Dashboard Design<a class="zola-anchor" href="#dashboard-design" aria-label="Anchor link for: dashboard-design">🔗</a></h3>
+<ul>
+<li>Use consistent time ranges</li>
+<li>Group related panels</li>
+<li>Use appropriate visualizations</li>
+<li>Add descriptions to panels</li>
+<li>Use template variables for flexibility</li>
+<li>Keep dashboards focused (single purpose)</li>
+</ul>
+<h3 id="performance">Performance<a class="zola-anchor" href="#performance" aria-label="Anchor link for: performance">🔗</a></h3>
+<ul>
+<li>Limit time ranges for heavy queries</li>
+<li>Use recording rules in Prometheus</li>
+<li>Avoid too many panels per dashboard (&lt; 20)</li>
+<li>Use appropriate refresh intervals</li>
+<li>Cache query results when possible</li>
+</ul>
+<h3 id="organization">Organization<a class="zola-anchor" href="#organization" aria-label="Anchor link for: organization">🔗</a></h3>
+<ul>
+<li>Use folders to organize dashboards</li>
+<li>Tag dashboards appropriately</li>
+<li>Use naming conventions</li>
+<li>Document complex queries</li>
+<li>Version control dashboard JSON</li>
+</ul>
+<h3 id="security">Security<a class="zola-anchor" href="#security" aria-label="Anchor link for: security">🔗</a></h3>
+<ul>
+<li>Use API keys instead of passwords</li>
+<li>Implement role-based access control</li>
+<li>Enable HTTPS</li>
+<li>Regular backups</li>
+<li>Update Grafana regularly</li>
+</ul>
+<h3 id="alerting-1">Alerting<a class="zola-anchor" href="#alerting-1" aria-label="Anchor link for: alerting-1">🔗</a></h3>
+<ul>
+<li>Set appropriate thresholds</li>
+<li>Avoid alert fatigue (don’t over-alert)</li>
+<li>Group related alerts</li>
+<li>Use meaningful alert names</li>
+<li>Include context in notifications</li>
+<li>Test alerts before production</li>
+</ul>
+<h2 id="keyboard-shortcuts">Keyboard Shortcuts<a class="zola-anchor" href="#keyboard-shortcuts" aria-label="Anchor link for: keyboard-shortcuts">🔗</a></h2>
+<table><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td><code>g + h</code></td><td>Go to home dashboard</td></tr>
+<tr><td><code>g + p</code></td><td>Go to profile</td></tr>
+<tr><td><code>g + e</code></td><td>Open explore</td></tr>
+<tr><td><code>s</code></td><td>Open search</td></tr>
+<tr><td><code>f</code></td><td>Open dashboard finder</td></tr>
+<tr><td><code>d + k</code></td><td>Toggle kiosk mode</td></tr>
+<tr><td><code>d + e</code></td><td>Expand all rows</td></tr>
+<tr><td><code>d + s</code></td><td>Dashboard settings</td></tr>
+<tr><td><code>d + v</code></td><td>Toggle in-active/active panel</td></tr>
+<tr><td><code>Ctrl + S</code></td><td>Save dashboard</td></tr>
+<tr><td><code>Esc</code></td><td>Exit panel edit/settings</td></tr>
+<tr><td><code>?</code></td><td>Show keyboard shortcuts</td></tr>
+</tbody></table>
+<h2 id="resources">Resources<a class="zola-anchor" href="#resources" aria-label="Anchor link for: resources">🔗</a></h2>
+<ul>
+<li>Official documentation: https://grafana.com/docs/</li>
+<li>Community dashboards: https://grafana.com/grafana/dashboards/</li>
+<li>Plugins: https://grafana.com/grafana/plugins/</li>
+<li>Tutorials: https://grafana.com/tutorials/</li>
+<li>Community forum: https://community.grafana.com/</li>
+<li>GitHub: https://github.com/grafana/grafana</li>
+</ul>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/prometheus/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">Prometheus</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/git/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">Git</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+      </article>
+      
+  
+    <aside class="toc">
+      <nav class="toc__nav">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#overview">Overview</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#installation">Installation</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#docker">Docker</a></li>
+                  
+                    <li class="toc__subitem"><a href="#docker-with-persistent-storage">Docker with persistent storage</a></li>
+                  
+                    <li class="toc__subitem"><a href="#docker-compose">Docker Compose</a></li>
+                  
+                    <li class="toc__subitem"><a href="#kubernetes-with-helm">Kubernetes (with Helm)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#linux-debian-ubuntu">Linux (Debian/Ubuntu)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#default-credentials">Default Credentials</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#configuration">Configuration</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#main-configuration-file">Main Configuration File</a></li>
+                  
+                    <li class="toc__subitem"><a href="#environment-variables">Environment Variables</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#data-sources">Data Sources</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#add-prometheus-data-source">Add Prometheus Data Source</a></li>
+                  
+                    <li class="toc__subitem"><a href="#add-mysql-data-source">Add MySQL Data Source</a></li>
+                  
+                    <li class="toc__subitem"><a href="#add-postgresql-data-source">Add PostgreSQL Data Source</a></li>
+                  
+                    <li class="toc__subitem"><a href="#add-loki-data-source">Add Loki Data Source</a></li>
+                  
+                    <li class="toc__subitem"><a href="#add-elasticsearch-data-source">Add Elasticsearch Data Source</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#dashboards">Dashboards</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#create-dashboard-via-ui">Create Dashboard via UI</a></li>
+                  
+                    <li class="toc__subitem"><a href="#import-dashboard">Import Dashboard</a></li>
+                  
+                    <li class="toc__subitem"><a href="#export-dashboard">Export Dashboard</a></li>
+                  
+                    <li class="toc__subitem"><a href="#dashboard-provisioning">Dashboard Provisioning</a></li>
+                  
+                    <li class="toc__subitem"><a href="#dashboard-json-example">Dashboard JSON Example</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#panels-visualizations">Panels &amp; Visualizations</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#panel-types">Panel Types</a></li>
+                  
+                    <li class="toc__subitem"><a href="#panel-options">Panel Options</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#variables">Variables</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#query-variable">Query Variable</a></li>
+                  
+                    <li class="toc__subitem"><a href="#custom-variable">Custom Variable</a></li>
+                  
+                    <li class="toc__subitem"><a href="#interval-variable">Interval Variable</a></li>
+                  
+                    <li class="toc__subitem"><a href="#constant-variable">Constant Variable</a></li>
+                  
+                    <li class="toc__subitem"><a href="#data-source-variable">Data Source Variable</a></li>
+                  
+                    <li class="toc__subitem"><a href="#chained-variables">Chained Variables</a></li>
+                  
+                    <li class="toc__subitem"><a href="#multi-value-variables">Multi-value Variables</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#transformations">Transformations</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#common-transformations">Common Transformations</a></li>
+                  
+                    <li class="toc__subitem"><a href="#transformation-example">Transformation Example</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#alerting">Alerting</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#create-alert-rule">Create Alert Rule</a></li>
+                  
+                    <li class="toc__subitem"><a href="#notification-channels">Notification Channels</a></li>
+                  
+                    <li class="toc__subitem"><a href="#notification-policy">Notification Policy</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#annotations">Annotations</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#create-annotation">Create Annotation</a></li>
+                  
+                    <li class="toc__subitem"><a href="#query-annotations-from-prometheus">Query Annotations from Prometheus</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#api-examples">API Examples</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#authentication">Authentication</a></li>
+                  
+                    <li class="toc__subitem"><a href="#create-api-key">Create API Key</a></li>
+                  
+                    <li class="toc__subitem"><a href="#get-all-dashboards">Get All Dashboards</a></li>
+                  
+                    <li class="toc__subitem"><a href="#get-dashboard-by-uid">Get Dashboard by UID</a></li>
+                  
+                    <li class="toc__subitem"><a href="#create-update-dashboard">Create/Update Dashboard</a></li>
+                  
+                    <li class="toc__subitem"><a href="#delete-dashboard">Delete Dashboard</a></li>
+                  
+                    <li class="toc__subitem"><a href="#get-data-sources">Get Data Sources</a></li>
+                  
+                    <li class="toc__subitem"><a href="#create-data-source">Create Data Source</a></li>
+                  
+                    <li class="toc__subitem"><a href="#query-data-source">Query Data Source</a></li>
+                  
+                    <li class="toc__subitem"><a href="#create-organization">Create Organization</a></li>
+                  
+                    <li class="toc__subitem"><a href="#create-user">Create User</a></li>
+                  
+                    <li class="toc__subitem"><a href="#get-current-user">Get Current User</a></li>
+                  
+                    <li class="toc__subitem"><a href="#create-snapshot">Create Snapshot</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#provisioning">Provisioning</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#directory-structure">Directory Structure</a></li>
+                  
+                    <li class="toc__subitem"><a href="#complete-example">Complete Example</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#best-practices">Best Practices</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#dashboard-design">Dashboard Design</a></li>
+                  
+                    <li class="toc__subitem"><a href="#performance">Performance</a></li>
+                  
+                    <li class="toc__subitem"><a href="#organization">Organization</a></li>
+                  
+                    <li class="toc__subitem"><a href="#security">Security</a></li>
+                  
+                    <li class="toc__subitem"><a href="#alerting-1">Alerting</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#keyboard-shortcuts">Keyboard Shortcuts</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#resources">Resources</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+    </div>
+  </main>
+  
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__meta">/void ! — 2026</p>
+      
+        <a class="footer__link" href="https://github.com/upcreid/upcreid.github.io">GitHub</a>
+      
+      <a class="footer__link" href="https://upcreid.github.io/atom.xml">RSS</a>
+    </div>
+  </footer>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

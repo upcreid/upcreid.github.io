@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>Prometheus · /void !</title>
+  
+  <meta name="description" content="">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/prometheus/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = stored || 'light';
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
+      }
+    })();
+  </script>
+  
+</head>
+<body class=""
+        data-copy="Copy"
+        data-copied="Copied"
+        data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="32" height="32">
+        <span class="brand__name">/void !</span>
+      </a>
+
+      <nav class="tabs" aria-label="Menu">
+        
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/"
+             >Home</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/blog/"
+             >Blog</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link tabs__link--active" href="https://upcreid.github.io/cheat-sheet/"
+             aria-current="page">CheatSheet</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/games/"
+             >Games</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/who/"
+             >Who?</a>
+        
+      </nav>
+
+      <div class="header__tools">
+        <button class="icon-button" type="button" data-search-toggle aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/></svg>
+        </button>
+
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Change theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="search-panel" data-search-panel data-search-sources="/search_index.en.json"
+         data-search-empty="No results" hidden>
+      <div class="search-panel__inner">
+        <input class="search-panel__input" type="search" data-search-input
+               placeholder="Search…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <ul class="search-panel__results" id="search-results" data-search-results></ul>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="main" class="main">
+    
+    <div class="layout layout--with-sidebar layout--with-toc">
+      
+  
+  
+    
+    
+      <aside class="sidebar">
+        <nav class="sidebar__nav">
+          <p class="sidebar__title">CheatSheet</p>
+          <ul class="sidebar__list">
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/python-build/">Python Build</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/fastapi/">FastAPI</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/golang/">Go (Golang)</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/hugo/">Hugo</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">C# &amp; .NET</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/docker/">Docker</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/kubectl/">Kubectl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/k9s/">K9s</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/git/">Git</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/grafana/">Grafana</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link sidebar__link--active"
+                   href="https://upcreid.github.io/cheat-sheet/prometheus/">Prometheus</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/linux-filesystem/">Linux File System</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/shell/">Shell</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/curl/">curl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/netcat/">netcat</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/ansible/">Ansible</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/slidev/">Slidev</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/sql/">SQL</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/tmux/">Tmux</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vagrant/">Vagrant</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/terraform/">Terraform</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vim/">Vim</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/macos-filesystem/">Macos File System</a>
+              </li>
+            
+          </ul>
+        </nav>
+      </aside>
+    
+  
+
+      <article class="content">
+        
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://upcreid.github.io/">Home</a>
+    
+      
+      
+    
+      
+      
+        <span class="breadcrumbs__sep">/</span>
+        <a href="https://upcreid.github.io/cheat-sheet/">CheatSheet</a>
+      
+    
+  </nav>
+
+  <h1>Prometheus</h1>
+
+  <p class="page-meta">
+    
+    <span>2 min read</span>
+    
+    
+  </p>
+
+  
+
+  
+
+  <div class="prose" lang="en">
+    <h2 id="overview">Overview<a class="zola-anchor" href="#overview" aria-label="Anchor link for: overview">🔗</a></h2>
+<p>Prometheus is an open-source monitoring and alerting toolkit designed for reliability and quick problem diagnosis.</p>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li>Multi-dimensional data model with time series</li>
+<li>Flexible PromQL query language</li>
+<li>Pull-based metrics collection</li>
+<li>Service discovery support</li>
+<li>No dependency on distributed storage</li>
+<li>Multiple modes of graphing and dashboarding</li>
+</ul>
+<h2 id="installation">Installation<a class="zola-anchor" href="#installation" aria-label="Anchor link for: installation">🔗</a></h2>
+<h3 id="docker">Docker<a class="zola-anchor" href="#docker" aria-label="Anchor link for: docker">🔗</a></h3>
+<pre><code data-lang="bash">docker run -p 9090:9090 prom/prometheus
+</code></pre>
+<h3 id="docker-with-custom-config">Docker with custom config<a class="zola-anchor" href="#docker-with-custom-config" aria-label="Anchor link for: docker-with-custom-config">🔗</a></h3>
+<pre><code data-lang="bash">docker run -p 9090:9090 \
+  -v /path/to/prometheus.yml:/etc/prometheus/prometheus.yml \
+  prom/prometheus
+</code></pre>
+<h3 id="binary">Binary<a class="zola-anchor" href="#binary" aria-label="Anchor link for: binary">🔗</a></h3>
+<pre><code data-lang="bash"># Download from https://prometheus.io/download/
+tar xvfz prometheus-*.tar.gz
+cd prometheus-*
+./prometheus --config.file=prometheus.yml
+</code></pre>
+<h3 id="kubernetes-with-helm">Kubernetes (with Helm)<a class="zola-anchor" href="#kubernetes-with-helm" aria-label="Anchor link for: kubernetes-with-helm">🔗</a></h3>
+<pre><code data-lang="bash">helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm install prometheus prometheus-community/prometheus
+</code></pre>
+<h2 id="configuration">Configuration<a class="zola-anchor" href="#configuration" aria-label="Anchor link for: configuration">🔗</a></h2>
+<h3 id="basic-prometheus-yml">Basic prometheus.yml<a class="zola-anchor" href="#basic-prometheus-yml" aria-label="Anchor link for: basic-prometheus-yml">🔗</a></h3>
+<pre><code data-lang="yaml">global:
+  scrape_interval: 15s           # How often to scrape targets
+  evaluation_interval: 15s       # How often to evaluate rules
+  external_labels:
+    cluster: &#39;production&#39;        # Labels to attach to any time series
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: [&#39;localhost:9093&#39;]
+
+# Rule files
+rule_files:
+  - &quot;alert_rules.yml&quot;
+  - &quot;recording_rules.yml&quot;
+
+# Scrape configurations
+scrape_configs:
+  - job_name: &#39;prometheus&#39;
+    static_configs:
+      - targets: [&#39;localhost:9090&#39;]
+</code></pre>
+<h3 id="scrape-configuration-examples">Scrape Configuration Examples<a class="zola-anchor" href="#scrape-configuration-examples" aria-label="Anchor link for: scrape-configuration-examples">🔗</a></h3>
+<h4 id="static-targets">Static targets<a class="zola-anchor" href="#static-targets" aria-label="Anchor link for: static-targets">🔗</a></h4>
+<pre><code data-lang="yaml">scrape_configs:
+  - job_name: &#39;node&#39;
+    static_configs:
+      - targets:
+          - &#39;localhost:9100&#39;
+          - &#39;server1:9100&#39;
+          - &#39;server2:9100&#39;
+        labels:
+          environment: &#39;production&#39;
+</code></pre>
+<h4 id="custom-metrics-path">Custom metrics path<a class="zola-anchor" href="#custom-metrics-path" aria-label="Anchor link for: custom-metrics-path">🔗</a></h4>
+<pre><code data-lang="yaml">scrape_configs:
+  - job_name: &#39;app&#39;
+    metrics_path: &#39;/custom/metrics&#39;
+    static_configs:
+      - targets: [&#39;app-server:8080&#39;]
+</code></pre>
+<h4 id="with-authentication">With authentication<a class="zola-anchor" href="#with-authentication" aria-label="Anchor link for: with-authentication">🔗</a></h4>
+<pre><code data-lang="yaml">scrape_configs:
+  - job_name: &#39;secure-app&#39;
+    basic_auth:
+      username: &#39;admin&#39;
+      password: &#39;secret&#39;
+    static_configs:
+      - targets: [&#39;secure-app:8080&#39;]
+</code></pre>
+<h4 id="kubernetes-service-discovery">Kubernetes service discovery<a class="zola-anchor" href="#kubernetes-service-discovery" aria-label="Anchor link for: kubernetes-service-discovery">🔗</a></h4>
+<pre><code data-lang="yaml">scrape_configs:
+  - job_name: &#39;kubernetes-pods&#39;
+    kubernetes_sd_configs:
+      - role: pod
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_label_app]
+        action: keep
+        regex: myapp
+</code></pre>
+<h4 id="file-based-service-discovery">File-based service discovery<a class="zola-anchor" href="#file-based-service-discovery" aria-label="Anchor link for: file-based-service-discovery">🔗</a></h4>
+<pre><code data-lang="yaml">scrape_configs:
+  - job_name: &#39;dynamic-services&#39;
+    file_sd_configs:
+      - files:
+          - &#39;/etc/prometheus/targets/*.json&#39;
+        refresh_interval: 30s
+</code></pre>
+<h2 id="metric-types">Metric Types<a class="zola-anchor" href="#metric-types" aria-label="Anchor link for: metric-types">🔗</a></h2>
+<h3 id="counter">Counter<a class="zola-anchor" href="#counter" aria-label="Anchor link for: counter">🔗</a></h3>
+<p>A cumulative metric that only increases.</p>
+<pre><code data-lang="python"># Example: Total HTTP requests
+http_requests_total{method=&quot;GET&quot;, endpoint=&quot;/api/users&quot;} 1234
+</code></pre>
+<h3 id="gauge">Gauge<a class="zola-anchor" href="#gauge" aria-label="Anchor link for: gauge">🔗</a></h3>
+<p>A metric that can go up and down.</p>
+<pre><code data-lang="python"># Example: Current memory usage
+memory_usage_bytes{instance=&quot;server1&quot;} 524288000
+</code></pre>
+<h3 id="histogram">Histogram<a class="zola-anchor" href="#histogram" aria-label="Anchor link for: histogram">🔗</a></h3>
+<p>Samples observations and counts them in configurable buckets.</p>
+<pre><code data-lang="python"># Example: Request duration
+http_request_duration_seconds_bucket{le=&quot;0.1&quot;} 100
+http_request_duration_seconds_bucket{le=&quot;0.5&quot;} 250
+http_request_duration_seconds_bucket{le=&quot;1.0&quot;} 300
+http_request_duration_seconds_sum 280.5
+http_request_duration_seconds_count 300
+</code></pre>
+<h3 id="summary">Summary<a class="zola-anchor" href="#summary" aria-label="Anchor link for: summary">🔗</a></h3>
+<p>Similar to histogram but calculates quantiles on the client side.</p>
+<pre><code data-lang="python"># Example: Request duration summary
+http_request_duration_seconds{quantile=&quot;0.5&quot;} 0.23
+http_request_duration_seconds{quantile=&quot;0.9&quot;} 0.87
+http_request_duration_seconds{quantile=&quot;0.99&quot;} 1.2
+http_request_duration_seconds_sum 280.5
+http_request_duration_seconds_count 300
+</code></pre>
+<h2 id="promql-query-language">PromQL - Query Language<a class="zola-anchor" href="#promql-query-language" aria-label="Anchor link for: promql-query-language">🔗</a></h2>
+<h3 id="basic-selectors">Basic Selectors<a class="zola-anchor" href="#basic-selectors" aria-label="Anchor link for: basic-selectors">🔗</a></h3>
+<h4 id="select-all-time-series-for-a-metric">Select all time series for a metric<a class="zola-anchor" href="#select-all-time-series-for-a-metric" aria-label="Anchor link for: select-all-time-series-for-a-metric">🔗</a></h4>
+<pre><code data-lang="promql">http_requests_total
+</code></pre>
+<h4 id="filter-by-label">Filter by label<a class="zola-anchor" href="#filter-by-label" aria-label="Anchor link for: filter-by-label">🔗</a></h4>
+<pre><code data-lang="promql">http_requests_total{job=&quot;prometheus&quot;}
+</code></pre>
+<h4 id="multiple-label-filters">Multiple label filters<a class="zola-anchor" href="#multiple-label-filters" aria-label="Anchor link for: multiple-label-filters">🔗</a></h4>
+<pre><code data-lang="promql">http_requests_total{job=&quot;api&quot;, method=&quot;GET&quot;, status=&quot;200&quot;}
+</code></pre>
+<h4 id="label-matching-operators">Label matching operators<a class="zola-anchor" href="#label-matching-operators" aria-label="Anchor link for: label-matching-operators">🔗</a></h4>
+<pre><code data-lang="promql"># Equality
+http_requests_total{job=&quot;api&quot;}
+
+# Inequality
+http_requests_total{job!=&quot;api&quot;}
+
+# Regex match
+http_requests_total{job=~&quot;api.*&quot;}
+
+# Regex non-match
+http_requests_total{job!~&quot;test.*&quot;}
+</code></pre>
+<h3 id="range-vectors">Range Vectors<a class="zola-anchor" href="#range-vectors" aria-label="Anchor link for: range-vectors">🔗</a></h3>
+<pre><code data-lang="promql"># Last 5 minutes
+http_requests_total[5m]
+
+# Last 1 hour
+http_requests_total[1h]
+
+# Time units: s (seconds), m (minutes), h (hours), d (days), w (weeks), y (years)
+</code></pre>
+<h3 id="offset-modifier">Offset Modifier<a class="zola-anchor" href="#offset-modifier" aria-label="Anchor link for: offset-modifier">🔗</a></h3>
+<pre><code data-lang="promql"># Current value
+http_requests_total
+
+# Value from 5 minutes ago
+http_requests_total offset 5m
+
+# Range from 1 hour ago
+http_requests_total[5m] offset 1h
+</code></pre>
+<h3 id="operators">Operators<a class="zola-anchor" href="#operators" aria-label="Anchor link for: operators">🔗</a></h3>
+<h4 id="arithmetic-operators">Arithmetic operators<a class="zola-anchor" href="#arithmetic-operators" aria-label="Anchor link for: arithmetic-operators">🔗</a></h4>
+<pre><code data-lang="promql"># Addition
+node_memory_total_bytes + node_memory_cached_bytes
+
+# Subtraction
+node_memory_total_bytes - node_memory_used_bytes
+
+# Multiplication
+rate(http_requests_total[5m]) * 60
+
+# Division
+node_memory_used_bytes / node_memory_total_bytes * 100
+
+# Modulo
+node_cpu_seconds_total % 100
+
+# Power
+node_memory_bytes ^ 2
+</code></pre>
+<h4 id="comparison-operators">Comparison operators<a class="zola-anchor" href="#comparison-operators" aria-label="Anchor link for: comparison-operators">🔗</a></h4>
+<pre><code data-lang="promql"># Equal
+http_requests_total == 100
+
+# Not equal
+http_requests_total != 100
+
+# Greater than
+http_requests_total &gt; 100
+
+# Less than
+http_requests_total &lt; 100
+
+# Greater or equal
+http_requests_total &gt;= 100
+
+# Less or equal
+http_requests_total &lt;= 100
+</code></pre>
+<h4 id="logical-operators">Logical operators<a class="zola-anchor" href="#logical-operators" aria-label="Anchor link for: logical-operators">🔗</a></h4>
+<pre><code data-lang="promql"># AND
+(http_requests_total &gt; 100) and (http_errors_total &gt; 10)
+
+# OR
+(http_requests_total &gt; 100) or (http_errors_total &gt; 10)
+
+# UNLESS (exclude)
+http_requests_total unless http_errors_total
+</code></pre>
+<h3 id="aggregation-operators">Aggregation Operators<a class="zola-anchor" href="#aggregation-operators" aria-label="Anchor link for: aggregation-operators">🔗</a></h3>
+<h4 id="sum">sum<a class="zola-anchor" href="#sum" aria-label="Anchor link for: sum">🔗</a></h4>
+<pre><code data-lang="promql"># Total requests across all instances
+sum(http_requests_total)
+
+# Sum by job
+sum(http_requests_total) by (job)
+
+# Sum without specific labels
+sum(http_requests_total) without (instance)
+</code></pre>
+<h4 id="avg">avg<a class="zola-anchor" href="#avg" aria-label="Anchor link for: avg">🔗</a></h4>
+<pre><code data-lang="promql"># Average CPU usage
+avg(cpu_usage_percent)
+
+# Average by environment
+avg(cpu_usage_percent) by (environment)
+</code></pre>
+<h4 id="min-max">min / max<a class="zola-anchor" href="#min-max" aria-label="Anchor link for: min-max">🔗</a></h4>
+<pre><code data-lang="promql"># Minimum memory across instances
+min(node_memory_available_bytes)
+
+# Maximum response time
+max(http_request_duration_seconds)
+</code></pre>
+<h4 id="count">count<a class="zola-anchor" href="#count" aria-label="Anchor link for: count">🔗</a></h4>
+<pre><code data-lang="promql"># Number of instances
+count(up)
+
+# Number of instances by job
+count(up) by (job)
+</code></pre>
+<h4 id="stddev-stdvar">stddev / stdvar<a class="zola-anchor" href="#stddev-stdvar" aria-label="Anchor link for: stddev-stdvar">🔗</a></h4>
+<pre><code data-lang="promql"># Standard deviation of response time
+stddev(http_request_duration_seconds)
+
+# Standard variance
+stdvar(http_request_duration_seconds)
+</code></pre>
+<h4 id="topk-bottomk">topk / bottomk<a class="zola-anchor" href="#topk-bottomk" aria-label="Anchor link for: topk-bottomk">🔗</a></h4>
+<pre><code data-lang="promql"># Top 5 instances by CPU usage
+topk(5, cpu_usage_percent)
+
+# Bottom 3 instances by memory
+bottomk(3, node_memory_available_bytes)
+</code></pre>
+<h4 id="quantile">quantile<a class="zola-anchor" href="#quantile" aria-label="Anchor link for: quantile">🔗</a></h4>
+<pre><code data-lang="promql"># 95th percentile response time
+quantile(0.95, http_request_duration_seconds)
+
+# 50th percentile (median) by service
+quantile(0.5, http_request_duration_seconds) by (service)
+</code></pre>
+<h3 id="functions">Functions<a class="zola-anchor" href="#functions" aria-label="Anchor link for: functions">🔗</a></h3>
+<h4 id="rate">rate()<a class="zola-anchor" href="#rate" aria-label="Anchor link for: rate">🔗</a></h4>
+<p>Calculate per-second rate (for counters).</p>
+<pre><code data-lang="promql"># Requests per second over last 5 minutes
+rate(http_requests_total[5m])
+
+# Network bytes received per second
+rate(node_network_receive_bytes_total[1m])
+</code></pre>
+<h4 id="irate">irate()<a class="zola-anchor" href="#irate" aria-label="Anchor link for: irate">🔗</a></h4>
+<p>Calculate instant rate (using last two points).</p>
+<pre><code data-lang="promql"># Instant requests per second
+irate(http_requests_total[5m])
+</code></pre>
+<h4 id="increase">increase()<a class="zola-anchor" href="#increase" aria-label="Anchor link for: increase">🔗</a></h4>
+<p>Calculate increase over time range.</p>
+<pre><code data-lang="promql"># Total increase in requests over 1 hour
+increase(http_requests_total[1h])
+</code></pre>
+<h4 id="delta">delta()<a class="zola-anchor" href="#delta" aria-label="Anchor link for: delta">🔗</a></h4>
+<p>Calculate difference between first and last value.</p>
+<pre><code data-lang="promql"># Change in CPU temperature
+delta(cpu_temperature_celsius[10m])
+</code></pre>
+<h4 id="deriv">deriv()<a class="zola-anchor" href="#deriv" aria-label="Anchor link for: deriv">🔗</a></h4>
+<p>Calculate per-second derivative.</p>
+<pre><code data-lang="promql"># Rate of change in memory usage
+deriv(node_memory_used_bytes[5m])
+</code></pre>
+<h4 id="predict-linear">predict_linear()<a class="zola-anchor" href="#predict-linear" aria-label="Anchor link for: predict-linear">🔗</a></h4>
+<p>Predict future value using linear regression.</p>
+<pre><code data-lang="promql"># Predict disk usage in 4 hours
+predict_linear(node_filesystem_free_bytes[1h], 4*3600)
+</code></pre>
+<h4 id="histogram-quantile">histogram_quantile()<a class="zola-anchor" href="#histogram-quantile" aria-label="Anchor link for: histogram-quantile">🔗</a></h4>
+<p>Calculate quantile from histogram.</p>
+<pre><code data-lang="promql"># 95th percentile request duration
+histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))
+
+# 50th percentile by service
+histogram_quantile(0.5, sum(rate(http_request_duration_seconds_bucket[5m])) by (le, service))
+</code></pre>
+<h4 id="abs">abs()<a class="zola-anchor" href="#abs" aria-label="Anchor link for: abs">🔗</a></h4>
+<p>Absolute value.</p>
+<pre><code data-lang="promql">abs(delta(metric[5m]))
+</code></pre>
+<h4 id="ceil-floor-round">ceil() / floor() / round()<a class="zola-anchor" href="#ceil-floor-round" aria-label="Anchor link for: ceil-floor-round">🔗</a></h4>
+<p>Rounding functions.</p>
+<pre><code data-lang="promql"># Round up
+ceil(node_memory_used_bytes / 1024 / 1024)
+
+# Round down
+floor(cpu_usage_percent)
+
+# Round to nearest
+round(response_time_seconds, 0.1)
+</code></pre>
+<h4 id="clamp-max-clamp-min">clamp_max() / clamp_min()<a class="zola-anchor" href="#clamp-max-clamp-min" aria-label="Anchor link for: clamp-max-clamp-min">🔗</a></h4>
+<p>Limit values to a range.</p>
+<pre><code data-lang="promql"># Cap at maximum of 100
+clamp_max(cpu_usage_percent, 100)
+
+# Ensure minimum of 0
+clamp_min(available_connections, 0)
+</code></pre>
+<h4 id="sort-sort-desc">sort() / sort_desc()<a class="zola-anchor" href="#sort-sort-desc" aria-label="Anchor link for: sort-sort-desc">🔗</a></h4>
+<p>Sort results.</p>
+<pre><code data-lang="promql"># Sort ascending
+sort(http_requests_total)
+
+# Sort descending
+sort_desc(http_requests_total)
+</code></pre>
+<h4 id="time">time()<a class="zola-anchor" href="#time" aria-label="Anchor link for: time">🔗</a></h4>
+<p>Current Unix timestamp.</p>
+<pre><code data-lang="promql"># Seconds since metric was last updated
+time() - timestamp(metric)
+</code></pre>
+<h4 id="label-replace">label_replace()<a class="zola-anchor" href="#label-replace" aria-label="Anchor link for: label-replace">🔗</a></h4>
+<p>Add or modify labels.</p>
+<pre><code data-lang="promql"># Add new label based on existing label
+label_replace(up, &quot;env&quot;, &quot;$1&quot;, &quot;instance&quot;, &quot;(.*):(.*)&quot;)
+</code></pre>
+<h4 id="label-join">label_join()<a class="zola-anchor" href="#label-join" aria-label="Anchor link for: label-join">🔗</a></h4>
+<p>Join multiple labels into one.</p>
+<pre><code data-lang="promql"># Combine labels
+label_join(up, &quot;full_instance&quot;, &quot;-&quot;, &quot;instance&quot;, &quot;job&quot;)
+</code></pre>
+<h2 id="common-query-examples">Common Query Examples<a class="zola-anchor" href="#common-query-examples" aria-label="Anchor link for: common-query-examples">🔗</a></h2>
+<h3 id="http-api-metrics">HTTP/API Metrics<a class="zola-anchor" href="#http-api-metrics" aria-label="Anchor link for: http-api-metrics">🔗</a></h3>
+<pre><code data-lang="promql"># Request rate by status code
+sum(rate(http_requests_total[5m])) by (status_code)
+
+# Error rate (4xx and 5xx)
+sum(rate(http_requests_total{status_code=~&quot;4..|5..&quot;}[5m]))
+
+# Error percentage
+sum(rate(http_requests_total{status_code=~&quot;4..|5..&quot;}[5m]))
+/
+sum(rate(http_requests_total[5m])) * 100
+
+# 95th percentile latency
+histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))
+
+# Requests per minute
+sum(rate(http_requests_total[1m])) * 60
+</code></pre>
+<h3 id="system-metrics">System Metrics<a class="zola-anchor" href="#system-metrics" aria-label="Anchor link for: system-metrics">🔗</a></h3>
+<pre><code data-lang="promql"># CPU usage percentage
+100 - (avg(rate(node_cpu_seconds_total{mode=&quot;idle&quot;}[5m])) * 100)
+
+# Memory usage percentage
+(1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100
+
+# Disk usage percentage
+(1 - (node_filesystem_avail_bytes / node_filesystem_size_bytes)) * 100
+
+# Network traffic (bytes/sec)
+rate(node_network_receive_bytes_total[5m])
+rate(node_network_transmit_bytes_total[5m])
+
+# Load average
+node_load1
+node_load5
+node_load15
+</code></pre>
+<h3 id="database-metrics">Database Metrics<a class="zola-anchor" href="#database-metrics" aria-label="Anchor link for: database-metrics">🔗</a></h3>
+<pre><code data-lang="promql"># MySQL queries per second
+rate(mysql_global_status_queries[5m])
+
+# PostgreSQL active connections
+pg_stat_activity_count
+
+# Redis memory usage
+redis_memory_used_bytes / redis_memory_max_bytes * 100
+
+# Slow queries
+rate(mysql_global_status_slow_queries[5m])
+</code></pre>
+<h3 id="container-metrics">Container Metrics<a class="zola-anchor" href="#container-metrics" aria-label="Anchor link for: container-metrics">🔗</a></h3>
+<pre><code data-lang="promql"># Container CPU usage
+rate(container_cpu_usage_seconds_total[5m])
+
+# Container memory usage
+container_memory_usage_bytes
+
+# Container network traffic
+rate(container_network_receive_bytes_total[5m])
+rate(container_network_transmit_bytes_total[5m])
+</code></pre>
+<h3 id="availability-uptime">Availability &amp; Uptime<a class="zola-anchor" href="#availability-uptime" aria-label="Anchor link for: availability-uptime">🔗</a></h3>
+<pre><code data-lang="promql"># Instance up/down
+up
+
+# Instances down
+count(up == 0)
+
+# Uptime percentage (last 24h)
+avg_over_time(up[24h]) * 100
+</code></pre>
+<h2 id="alerting-rules">Alerting Rules<a class="zola-anchor" href="#alerting-rules" aria-label="Anchor link for: alerting-rules">🔗</a></h2>
+<h3 id="alert-rule-file-alert-rules-yml">Alert Rule File (alert_rules.yml)<a class="zola-anchor" href="#alert-rule-file-alert-rules-yml" aria-label="Anchor link for: alert-rule-file-alert-rules-yml">🔗</a></h3>
+<pre><code data-lang="yaml">groups:
+  - name: example
+    interval: 30s
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_requests_total{status_code=~&quot;5..&quot;}[5m]))
+          /
+          sum(rate(http_requests_total[5m])) &gt; 0.05
+        for: 10m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: &quot;High error rate detected&quot;
+          description: &quot;Error rate is {{ $value | humanizePercentage }} on {{ $labels.instance }}&quot;
+
+      - alert: InstanceDown
+        expr: up == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: &quot;Instance {{ $labels.instance }} down&quot;
+          description: &quot;{{ $labels.instance }} of job {{ $labels.job }} has been down for more than 5 minutes.&quot;
+
+      - alert: HighMemoryUsage
+        expr: |
+          (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 &gt; 90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: &quot;High memory usage on {{ $labels.instance }}&quot;
+          description: &quot;Memory usage is {{ $value | humanize }}% on {{ $labels.instance }}&quot;
+
+      - alert: DiskSpaceLow
+        expr: |
+          (1 - (node_filesystem_avail_bytes / node_filesystem_size_bytes)) * 100 &gt; 85
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: &quot;Disk space low on {{ $labels.instance }}&quot;
+          description: &quot;Disk {{ $labels.mountpoint }} is {{ $value | humanize }}% full&quot;
+
+      - alert: HighCPUUsage
+        expr: |
+          100 - (avg(rate(node_cpu_seconds_total{mode=&quot;idle&quot;}[5m])) * 100) &gt; 80
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: &quot;High CPU usage on {{ $labels.instance }}&quot;
+          description: &quot;CPU usage is {{ $value | humanize }}%&quot;
+</code></pre>
+<h2 id="recording-rules">Recording Rules<a class="zola-anchor" href="#recording-rules" aria-label="Anchor link for: recording-rules">🔗</a></h2>
+<h3 id="recording-rule-file-recording-rules-yml">Recording Rule File (recording_rules.yml)<a class="zola-anchor" href="#recording-rule-file-recording-rules-yml" aria-label="Anchor link for: recording-rule-file-recording-rules-yml">🔗</a></h3>
+<pre><code data-lang="yaml">groups:
+  - name: performance
+    interval: 30s
+    rules:
+      # Pre-calculate request rate
+      - record: job:http_requests:rate5m
+        expr: sum(rate(http_requests_total[5m])) by (job)
+
+      # Pre-calculate error rate
+      - record: job:http_errors:rate5m
+        expr: sum(rate(http_requests_total{status_code=~&quot;5..&quot;}[5m])) by (job)
+
+      # Pre-calculate error percentage
+      - record: job:http_error_percentage:rate5m
+        expr: |
+          job:http_errors:rate5m
+          /
+          job:http_requests:rate5m * 100
+
+      # Pre-calculate CPU usage
+      - record: instance:node_cpu:usage
+        expr: 100 - (avg(rate(node_cpu_seconds_total{mode=&quot;idle&quot;}[5m])) by (instance) * 100)
+
+      # Pre-calculate memory usage percentage
+      - record: instance:node_memory:usage_percent
+        expr: |
+          (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100
+</code></pre>
+<h2 id="common-exporters">Common Exporters<a class="zola-anchor" href="#common-exporters" aria-label="Anchor link for: common-exporters">🔗</a></h2>
+<h3 id="node-exporter">Node Exporter<a class="zola-anchor" href="#node-exporter" aria-label="Anchor link for: node-exporter">🔗</a></h3>
+<p>Exports hardware and OS metrics.</p>
+<pre><code data-lang="bash"># Docker
+docker run -d -p 9100:9100 \
+  --name node-exporter \
+  -v &quot;/proc:/host/proc:ro&quot; \
+  -v &quot;/sys:/host/sys:ro&quot; \
+  -v &quot;/:/rootfs:ro&quot; \
+  prom/node-exporter \
+  --path.procfs=/host/proc \
+  --path.sysfs=/host/sys
+</code></pre>
+<p><strong>Common metrics:</strong></p>
+<ul>
+<li><code>node_cpu_seconds_total</code></li>
+<li><code>node_memory_MemTotal_bytes</code></li>
+<li><code>node_memory_MemAvailable_bytes</code></li>
+<li><code>node_filesystem_size_bytes</code></li>
+<li><code>node_network_receive_bytes_total</code></li>
+</ul>
+<h3 id="blackbox-exporter">Blackbox Exporter<a class="zola-anchor" href="#blackbox-exporter" aria-label="Anchor link for: blackbox-exporter">🔗</a></h3>
+<p>Probes endpoints (HTTP, TCP, DNS, ICMP).</p>
+<pre><code data-lang="yaml"># prometheus.yml
+scrape_configs:
+  - job_name: &#39;blackbox&#39;
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+          - https://example.com
+          - https://api.example.com
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115
+</code></pre>
+<h3 id="mysql-exporter">MySQL Exporter<a class="zola-anchor" href="#mysql-exporter" aria-label="Anchor link for: mysql-exporter">🔗</a></h3>
+<pre><code data-lang="bash">docker run -d -p 9104:9104 \
+  -e DATA_SOURCE_NAME=&quot;user:password@(mysql:3306)/&quot; \
+  prom/mysqld-exporter
+</code></pre>
+<h3 id="postgresql-exporter">PostgreSQL Exporter<a class="zola-anchor" href="#postgresql-exporter" aria-label="Anchor link for: postgresql-exporter">🔗</a></h3>
+<pre><code data-lang="bash">docker run -d -p 9187:9187 \
+  -e DATA_SOURCE_NAME=&quot;postgresql://user:password@postgres:5432/database?sslmode=disable&quot; \
+  prometheuscommunity/postgres-exporter
+</code></pre>
+<h3 id="redis-exporter">Redis Exporter<a class="zola-anchor" href="#redis-exporter" aria-label="Anchor link for: redis-exporter">🔗</a></h3>
+<pre><code data-lang="bash">docker run -d -p 9121:9121 \
+  oliver006/redis_exporter \
+  --redis.addr=redis://redis:6379
+</code></pre>
+<h2 id="http-api">HTTP API<a class="zola-anchor" href="#http-api" aria-label="Anchor link for: http-api">🔗</a></h2>
+<h3 id="query-api">Query API<a class="zola-anchor" href="#query-api" aria-label="Anchor link for: query-api">🔗</a></h3>
+<pre><code data-lang="bash"># Instant query
+curl &#39;http://localhost:9090/api/v1/query?query=up&#39;
+
+# Range query
+curl &#39;http://localhost:9090/api/v1/query_range?query=up&amp;start=2024-01-01T00:00:00Z&amp;end=2024-01-01T01:00:00Z&amp;step=15s&#39;
+
+# Query with time parameter
+curl &#39;http://localhost:9090/api/v1/query?query=up&amp;time=2024-01-01T12:00:00Z&#39;
+</code></pre>
+<h3 id="metadata-api">Metadata API<a class="zola-anchor" href="#metadata-api" aria-label="Anchor link for: metadata-api">🔗</a></h3>
+<pre><code data-lang="bash"># List all metric names
+curl &#39;http://localhost:9090/api/v1/label/__name__/values&#39;
+
+# Get label values
+curl &#39;http://localhost:9090/api/v1/label/job/values&#39;
+
+# Get series
+curl &#39;http://localhost:9090/api/v1/series?match[]=up&#39;
+
+# Get targets
+curl &#39;http://localhost:9090/api/v1/targets&#39;
+
+# Get alertmanagers
+curl &#39;http://localhost:9090/api/v1/alertmanagers&#39;
+
+# Get rules
+curl &#39;http://localhost:9090/api/v1/rules&#39;
+</code></pre>
+<h3 id="admin-api">Admin API<a class="zola-anchor" href="#admin-api" aria-label="Anchor link for: admin-api">🔗</a></h3>
+<pre><code data-lang="bash"># Reload configuration
+curl -X POST http://localhost:9090/-/reload
+
+# Quit Prometheus
+curl -X POST http://localhost:9090/-/quit
+
+# Health check
+curl http://localhost:9090/-/healthy
+
+# Ready check
+curl http://localhost:9090/-/ready
+</code></pre>
+<h2 id="command-line-flags">Command Line Flags<a class="zola-anchor" href="#command-line-flags" aria-label="Anchor link for: command-line-flags">🔗</a></h2>
+<pre><code data-lang="bash"># Custom config file
+prometheus --config.file=/path/to/prometheus.yml
+
+# Custom storage path
+prometheus --storage.tsdb.path=/data
+
+# Custom port
+prometheus --web.listen-address=:9091
+
+# Enable admin API
+prometheus --web.enable-admin-api
+
+# Enable lifecycle API (reload)
+prometheus --web.enable-lifecycle
+
+# Log level
+prometheus --log.level=debug
+
+# Retention time
+prometheus --storage.tsdb.retention.time=30d
+
+# Retention size
+prometheus --storage.tsdb.retention.size=50GB
+</code></pre>
+<h2 id="best-practices">Best Practices<a class="zola-anchor" href="#best-practices" aria-label="Anchor link for: best-practices">🔗</a></h2>
+<h3 id="naming-conventions">Naming Conventions<a class="zola-anchor" href="#naming-conventions" aria-label="Anchor link for: naming-conventions">🔗</a></h3>
+<pre><code data-lang="promql"># Counter: Use _total suffix
+http_requests_total
+errors_total
+
+# Gauge: Use descriptive name
+current_connections
+memory_usage_bytes
+
+# Histogram: Use _bucket, _sum, _count
+http_request_duration_seconds_bucket
+http_request_duration_seconds_sum
+http_request_duration_seconds_count
+
+# Use base units
+- seconds (not milliseconds)
+- bytes (not kilobytes)
+- ratio 0-1 (not percentage)
+</code></pre>
+<h3 id="label-best-practices">Label Best Practices<a class="zola-anchor" href="#label-best-practices" aria-label="Anchor link for: label-best-practices">🔗</a></h3>
+<pre><code data-lang="yaml"># Good labels
+http_requests_total{method=&quot;GET&quot;, status=&quot;200&quot;, endpoint=&quot;/api/users&quot;}
+
+# Avoid high cardinality labels
+# Bad: user_id, request_id, timestamp
+# Good: method, status, endpoint, service
+
+# Use consistent label names
+instance, job, environment, region
+</code></pre>
+<h3 id="query-optimization">Query Optimization<a class="zola-anchor" href="#query-optimization" aria-label="Anchor link for: query-optimization">🔗</a></h3>
+<pre><code data-lang="promql"># Use recording rules for expensive queries
+# Pre-calculate aggregations
+# Avoid regex when possible
+
+# Good
+http_requests_total{job=&quot;api&quot;}
+
+# Less efficient
+http_requests_total{job=~&quot;api&quot;}
+
+# Use appropriate time ranges
+rate(metric[5m])  # Good for most cases
+rate(metric[1h])  # For long-term trends
+</code></pre>
+<h2 id="resources">Resources<a class="zola-anchor" href="#resources" aria-label="Anchor link for: resources">🔗</a></h2>
+<ul>
+<li>Official documentation: https://prometheus.io/docs/</li>
+<li>PromQL guide: https://prometheus.io/docs/prometheus/latest/querying/basics/</li>
+<li>Exporters list: https://prometheus.io/docs/instrumenting/exporters/</li>
+<li>Best practices: https://prometheus.io/docs/practices/naming/</li>
+<li>Community: https://prometheus.io/community/</li>
+</ul>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/linux-filesystem/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">Linux File System</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/grafana/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">Grafana</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+      </article>
+      
+  
+    <aside class="toc">
+      <nav class="toc__nav">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#overview">Overview</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#installation">Installation</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#docker">Docker</a></li>
+                  
+                    <li class="toc__subitem"><a href="#docker-with-custom-config">Docker with custom config</a></li>
+                  
+                    <li class="toc__subitem"><a href="#binary">Binary</a></li>
+                  
+                    <li class="toc__subitem"><a href="#kubernetes-with-helm">Kubernetes (with Helm)</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#configuration">Configuration</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-prometheus-yml">Basic prometheus.yml</a></li>
+                  
+                    <li class="toc__subitem"><a href="#scrape-configuration-examples">Scrape Configuration Examples</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#metric-types">Metric Types</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#counter">Counter</a></li>
+                  
+                    <li class="toc__subitem"><a href="#gauge">Gauge</a></li>
+                  
+                    <li class="toc__subitem"><a href="#histogram">Histogram</a></li>
+                  
+                    <li class="toc__subitem"><a href="#summary">Summary</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#promql-query-language">PromQL - Query Language</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-selectors">Basic Selectors</a></li>
+                  
+                    <li class="toc__subitem"><a href="#range-vectors">Range Vectors</a></li>
+                  
+                    <li class="toc__subitem"><a href="#offset-modifier">Offset Modifier</a></li>
+                  
+                    <li class="toc__subitem"><a href="#operators">Operators</a></li>
+                  
+                    <li class="toc__subitem"><a href="#aggregation-operators">Aggregation Operators</a></li>
+                  
+                    <li class="toc__subitem"><a href="#functions">Functions</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#common-query-examples">Common Query Examples</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#http-api-metrics">HTTP/API Metrics</a></li>
+                  
+                    <li class="toc__subitem"><a href="#system-metrics">System Metrics</a></li>
+                  
+                    <li class="toc__subitem"><a href="#database-metrics">Database Metrics</a></li>
+                  
+                    <li class="toc__subitem"><a href="#container-metrics">Container Metrics</a></li>
+                  
+                    <li class="toc__subitem"><a href="#availability-uptime">Availability &amp; Uptime</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#alerting-rules">Alerting Rules</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#alert-rule-file-alert-rules-yml">Alert Rule File (alert_rules.yml)</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#recording-rules">Recording Rules</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#recording-rule-file-recording-rules-yml">Recording Rule File (recording_rules.yml)</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#common-exporters">Common Exporters</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#node-exporter">Node Exporter</a></li>
+                  
+                    <li class="toc__subitem"><a href="#blackbox-exporter">Blackbox Exporter</a></li>
+                  
+                    <li class="toc__subitem"><a href="#mysql-exporter">MySQL Exporter</a></li>
+                  
+                    <li class="toc__subitem"><a href="#postgresql-exporter">PostgreSQL Exporter</a></li>
+                  
+                    <li class="toc__subitem"><a href="#redis-exporter">Redis Exporter</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#http-api">HTTP API</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#query-api">Query API</a></li>
+                  
+                    <li class="toc__subitem"><a href="#metadata-api">Metadata API</a></li>
+                  
+                    <li class="toc__subitem"><a href="#admin-api">Admin API</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#command-line-flags">Command Line Flags</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#best-practices">Best Practices</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#naming-conventions">Naming Conventions</a></li>
+                  
+                    <li class="toc__subitem"><a href="#label-best-practices">Label Best Practices</a></li>
+                  
+                    <li class="toc__subitem"><a href="#query-optimization">Query Optimization</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#resources">Resources</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+    </div>
+  </main>
+  
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__meta">/void ! — 2026</p>
+      
+        <a class="footer__link" href="https://github.com/upcreid/upcreid.github.io">GitHub</a>
+      
+      <a class="footer__link" href="https://upcreid.github.io/atom.xml">RSS</a>
+    </div>
+  </footer>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

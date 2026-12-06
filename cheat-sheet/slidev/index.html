@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>Slidev · /void !</title>
+  
+  <meta name="description" content="">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/slidev/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = stored || 'light';
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
+      }
+    })();
+  </script>
+  
+</head>
+<body class=""
+        data-copy="Copy"
+        data-copied="Copied"
+        data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="32" height="32">
+        <span class="brand__name">/void !</span>
+      </a>
+
+      <nav class="tabs" aria-label="Menu">
+        
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/"
+             >Home</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/blog/"
+             >Blog</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link tabs__link--active" href="https://upcreid.github.io/cheat-sheet/"
+             aria-current="page">CheatSheet</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/games/"
+             >Games</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/who/"
+             >Who?</a>
+        
+      </nav>
+
+      <div class="header__tools">
+        <button class="icon-button" type="button" data-search-toggle aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/></svg>
+        </button>
+
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Change theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="search-panel" data-search-panel data-search-sources="/search_index.en.json"
+         data-search-empty="No results" hidden>
+      <div class="search-panel__inner">
+        <input class="search-panel__input" type="search" data-search-input
+               placeholder="Search…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <ul class="search-panel__results" id="search-results" data-search-results></ul>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="main" class="main">
+    
+    <div class="layout layout--with-sidebar layout--with-toc">
+      
+  
+  
+    
+    
+      <aside class="sidebar">
+        <nav class="sidebar__nav">
+          <p class="sidebar__title">CheatSheet</p>
+          <ul class="sidebar__list">
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/python-build/">Python Build</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/fastapi/">FastAPI</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/golang/">Go (Golang)</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/hugo/">Hugo</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">C# &amp; .NET</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/docker/">Docker</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/kubectl/">Kubectl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/k9s/">K9s</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/git/">Git</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/grafana/">Grafana</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/prometheus/">Prometheus</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/linux-filesystem/">Linux File System</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/shell/">Shell</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/curl/">curl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/netcat/">netcat</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/ansible/">Ansible</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link sidebar__link--active"
+                   href="https://upcreid.github.io/cheat-sheet/slidev/">Slidev</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/sql/">SQL</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/tmux/">Tmux</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vagrant/">Vagrant</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/terraform/">Terraform</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vim/">Vim</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/macos-filesystem/">Macos File System</a>
+              </li>
+            
+          </ul>
+        </nav>
+      </aside>
+    
+  
+
+      <article class="content">
+        
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://upcreid.github.io/">Home</a>
+    
+      
+      
+    
+      
+      
+        <span class="breadcrumbs__sep">/</span>
+        <a href="https://upcreid.github.io/cheat-sheet/">CheatSheet</a>
+      
+    
+  </nav>
+
+  <h1>Slidev</h1>
+
+  <p class="page-meta">
+    
+    <span>2 min read</span>
+    
+    
+  </p>
+
+  
+
+  
+
+  <div class="prose" lang="en">
+    <h2 id="installation">Installation<a class="zola-anchor" href="#installation" aria-label="Anchor link for: installation">🔗</a></h2>
+<h3 id="create-a-new-project">Create a new project<a class="zola-anchor" href="#create-a-new-project" aria-label="Anchor link for: create-a-new-project">🔗</a></h3>
+<pre><code data-lang="bash"># Recommended with pnpm
+pnpm create slidev
+
+# Alternatives
+npm init slidev@latest
+yarn create slidev
+bun create slidev
+</code></pre>
+<h3 id="prerequisites">Prerequisites<a class="zola-anchor" href="#prerequisites" aria-label="Anchor link for: prerequisites">🔗</a></h3>
+<ul>
+<li>Node.js &gt;= 18.0</li>
+</ul>
+<h2 id="basic-commands">Basic commands<a class="zola-anchor" href="#basic-commands" aria-label="Anchor link for: basic-commands">🔗</a></h2>
+<pre><code data-lang="bash">slidev                  # Start development server
+slidev export          # Export to PDF/PPTX/PNG
+slidev build           # Build static web application
+slidev format          # Format slides
+slidev --help          # Show help
+</code></pre>
+<h2 id="basic-structure">Basic structure<a class="zola-anchor" href="#basic-structure" aria-label="Anchor link for: basic-structure">🔗</a></h2>
+<h3 id="slides-md-file">slides.md file<a class="zola-anchor" href="#slides-md-file" aria-label="Anchor link for: slides-md-file">🔗</a></h3>
+<pre><code data-lang="markdown">---
+theme: seriph
+title: My presentation
+background: /background.jpg
+---
+
+# Presentation title
+Subtitle or description
+
+---
+
+# Second slide
+
+Slide content
+</code></pre>
+<h2 id="slide-separation">Slide separation<a class="zola-anchor" href="#slide-separation" aria-label="Anchor link for: slide-separation">🔗</a></h2>
+<pre><code data-lang="markdown">---
+# New slide with triple dash separator
+
+---
+
+# Another slide
+</code></pre>
+<h2 id="frontmatter">Frontmatter<a class="zola-anchor" href="#frontmatter" aria-label="Anchor link for: frontmatter">🔗</a></h2>
+<h3 id="global-configuration-first-slide">Global configuration (first slide)<a class="zola-anchor" href="#global-configuration-first-slide" aria-label="Anchor link for: global-configuration-first-slide">🔗</a></h3>
+<pre><code data-lang="yaml">---
+theme: default              # Theme
+background: /cover.jpg      # Background image
+class: text-center          # CSS classes
+highlighter: shiki          # Syntax highlighter
+lineNumbers: false          # Line numbering
+info: |                     # Metadata
+  ## My presentation
+  Additional information
+drawings:
+  persist: false            # Drawing persistence
+transition: slide-left      # Slide transitions
+title: Title                # Presentation title
+mdc: true                   # Enable MDC syntax
+---
+</code></pre>
+<h3 id="per-slide-configuration">Per-slide configuration<a class="zola-anchor" href="#per-slide-configuration" aria-label="Anchor link for: per-slide-configuration">🔗</a></h3>
+<pre><code data-lang="yaml">---
+layout: center              # Slide layout
+background: /image.jpg      # Specific background
+class: text-white           # CSS classes
+transition: fade            # Specific transition
+clicks: 3                   # Number of clicks
+---
+</code></pre>
+<h2 id="built-in-layouts">Built-in layouts<a class="zola-anchor" href="#built-in-layouts" aria-label="Anchor link for: built-in-layouts">🔗</a></h2>
+<h3 id="layout-center">Layout center<a class="zola-anchor" href="#layout-center" aria-label="Anchor link for: layout-center">🔗</a></h3>
+<pre><code data-lang="markdown">---
+layout: center
+---
+
+# Centered content
+Text in the center of the screen
+</code></pre>
+<h3 id="layout-cover-cover-page">Layout cover (cover page)<a class="zola-anchor" href="#layout-cover-cover-page" aria-label="Anchor link for: layout-cover-cover-page">🔗</a></h3>
+<pre><code data-lang="markdown">---
+layout: cover
+background: /cover.jpg
+---
+
+# Main title
+Presentation description
+</code></pre>
+<h3 id="layout-two-cols-two-columns">Layout two-cols (two columns)<a class="zola-anchor" href="#layout-two-cols-two-columns" aria-label="Anchor link for: layout-two-cols-two-columns">🔗</a></h3>
+<pre><code data-lang="markdown">---
+layout: two-cols
+---
+
+# Left column
+Left content
+
+::right::
+
+# Right column
+Right content
+</code></pre>
+<h3 id="layout-image-left-image-right">Layout image-left / image-right<a class="zola-anchor" href="#layout-image-left-image-right" aria-label="Anchor link for: layout-image-left-image-right">🔗</a></h3>
+<pre><code data-lang="markdown">---
+layout: image-left
+image: /path/to/image.jpg
+---
+
+# Content on the right
+Image displays on the left
+</code></pre>
+<pre><code data-lang="markdown">---
+layout: image-right
+image: /path/to/image.jpg
+---
+
+# Content on the left
+Image displays on the right
+</code></pre>
+<h3 id="layout-quote">Layout quote<a class="zola-anchor" href="#layout-quote" aria-label="Anchor link for: layout-quote">🔗</a></h3>
+<pre><code data-lang="markdown">---
+layout: quote
+---
+
+# &quot;Important quote&quot;
+— Author
+</code></pre>
+<h3 id="layout-section">Layout section<a class="zola-anchor" href="#layout-section" aria-label="Anchor link for: layout-section">🔗</a></h3>
+<pre><code data-lang="markdown">---
+layout: section
+---
+
+# New section
+Marks the beginning of a new section
+</code></pre>
+<h3 id="layout-fact">Layout fact<a class="zola-anchor" href="#layout-fact" aria-label="Anchor link for: layout-fact">🔗</a></h3>
+<pre><code data-lang="markdown">---
+layout: fact
+---
+
+# 1,000,000+
+Active users
+</code></pre>
+<h3 id="layout-iframe-left-iframe-right">Layout iframe-left / iframe-right<a class="zola-anchor" href="#layout-iframe-left-iframe-right" aria-label="Anchor link for: layout-iframe-left-iframe-right">🔗</a></h3>
+<pre><code data-lang="markdown">---
+layout: iframe-right
+url: https://example.com
+---
+
+# Embed a website
+Iframe displays on the right
+</code></pre>
+<h3 id="layout-statement">Layout statement<a class="zola-anchor" href="#layout-statement" aria-label="Anchor link for: layout-statement">🔗</a></h3>
+<pre><code data-lang="markdown">---
+layout: statement
+---
+
+# Important statement
+Key message of the presentation
+</code></pre>
+<h3 id="layout-default">Layout default<a class="zola-anchor" href="#layout-default" aria-label="Anchor link for: layout-default">🔗</a></h3>
+<pre><code data-lang="markdown">---
+layout: default
+---
+
+# Default layout
+Standard content
+</code></pre>
+<h3 id="layout-full">Layout full<a class="zola-anchor" href="#layout-full" aria-label="Anchor link for: layout-full">🔗</a></h3>
+<pre><code data-lang="markdown">---
+layout: full
+---
+
+# Full screen
+Uses all available space
+</code></pre>
+<h3 id="layout-none">Layout none<a class="zola-anchor" href="#layout-none" aria-label="Anchor link for: layout-none">🔗</a></h3>
+<pre><code data-lang="markdown">---
+layout: none
+---
+
+No style applied
+</code></pre>
+<h3 id="layout-intro">Layout intro<a class="zola-anchor" href="#layout-intro" aria-label="Anchor link for: layout-intro">🔗</a></h3>
+<pre><code data-lang="markdown">---
+layout: intro
+---
+
+# Introduction title
+## Author
+Description
+</code></pre>
+<h3 id="layout-end">Layout end<a class="zola-anchor" href="#layout-end" aria-label="Anchor link for: layout-end">🔗</a></h3>
+<pre><code data-lang="markdown">---
+layout: end
+---
+
+# Thank you!
+Questions?
+</code></pre>
+<h2 id="code-blocks">Code blocks<a class="zola-anchor" href="#code-blocks" aria-label="Anchor link for: code-blocks">🔗</a></h2>
+<h3 id="basic-code-with-syntax-highlighting">Basic code with syntax highlighting<a class="zola-anchor" href="#basic-code-with-syntax-highlighting" aria-label="Anchor link for: basic-code-with-syntax-highlighting">🔗</a></h3>
+<pre><code data-lang="markdown">​```python
+def hello():
+    print(&quot;Hello Slidev!&quot;)
+​```
+</code></pre>
+<h3 id="code-with-line-highlighting">Code with line highlighting<a class="zola-anchor" href="#code-with-line-highlighting" aria-label="Anchor link for: code-with-line-highlighting">🔗</a></h3>
+<pre><code data-lang="markdown">​```python {2-3}
+def hello():
+    print(&quot;Hello Slidev!&quot;)  # Highlighted line
+    print(&quot;Line 3&quot;)         # Highlighted line
+    print(&quot;Line 4&quot;)
+​```
+</code></pre>
+<h3 id="code-with-multiple-highlighting-steps">Code with multiple highlighting steps<a class="zola-anchor" href="#code-with-multiple-highlighting-steps" aria-label="Anchor link for: code-with-multiple-highlighting-steps">🔗</a></h3>
+<pre><code data-lang="markdown">​```python {2|3|all}
+def hello():
+    print(&quot;Step 1&quot;)  # Displayed on 1st click
+    print(&quot;Step 2&quot;)  # Displayed on 2nd click
+                    # &#39;all&#39; displays everything on 3rd click
+​```
+</code></pre>
+<h3 id="monaco-editor-interactive-code">Monaco editor (interactive code)<a class="zola-anchor" href="#monaco-editor-interactive-code" aria-label="Anchor link for: monaco-editor-interactive-code">🔗</a></h3>
+<pre><code data-lang="markdown">​```ts {monaco}
+console.log(&#39;Editable code!&#39;)
+​```
+</code></pre>
+<h3 id="monaco-editor-with-execution">Monaco editor with execution<a class="zola-anchor" href="#monaco-editor-with-execution" aria-label="Anchor link for: monaco-editor-with-execution">🔗</a></h3>
+<pre><code data-lang="markdown">​```ts {monaco-run}
+console.log(&#39;Executable code&#39;)
+​```
+</code></pre>
+<h2 id="animations">Animations<a class="zola-anchor" href="#animations" aria-label="Anchor link for: animations">🔗</a></h2>
+<h3 id="v-click-show-on-click">v-click (show on click)<a class="zola-anchor" href="#v-click-show-on-click" aria-label="Anchor link for: v-click-show-on-click">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;v-click&gt;
+
+Appears on first click
+
+&lt;/v-click&gt;
+
+&lt;v-click&gt;
+
+Appears on second click
+
+&lt;/v-click&gt;
+</code></pre>
+<h3 id="v-after-show-after-previous">v-after (show after previous)<a class="zola-anchor" href="#v-after-show-after-previous" aria-label="Anchor link for: v-after-show-after-previous">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;v-click&gt;Element 1&lt;/v-click&gt;
+&lt;v-after&gt;Element 2 (appears right after)&lt;/v-after&gt;
+</code></pre>
+<h3 id="v-click-with-hiding">v-click with hiding<a class="zola-anchor" href="#v-click-with-hiding" aria-label="Anchor link for: v-click-with-hiding">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;v-click :hide=&quot;true&quot;&gt;
+
+This element disappears on click
+
+&lt;/v-click&gt;
+</code></pre>
+<h3 id="v-clicks-animate-a-list">v-clicks (animate a list)<a class="zola-anchor" href="#v-clicks-animate-a-list" aria-label="Anchor link for: v-clicks-animate-a-list">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;v-clicks&gt;
+
+- Item 1 (click 1)
+- Item 2 (click 2)
+- Item 3 (click 3)
+
+&lt;/v-clicks&gt;
+</code></pre>
+<h3 id="v-clicks-with-depth">v-clicks with depth<a class="zola-anchor" href="#v-clicks-with-depth" aria-label="Anchor link for: v-clicks-with-depth">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;v-clicks depth=&quot;2&quot;&gt;
+
+- Level 1 (click 1)
+  - Level 2 (click 2)
+  - Level 2 (click 3)
+
+&lt;/v-clicks&gt;
+</code></pre>
+<h3 id="v-click-on-inline-element">v-click on inline element<a class="zola-anchor" href="#v-click-on-inline-element" aria-label="Anchor link for: v-click-on-inline-element">🔗</a></h3>
+<pre><code data-lang="markdown">Normal text &lt;span v-click&gt;appearing text&lt;/span&gt; normal text
+</code></pre>
+<h3 id="v-click-with-precise-timing">v-click with precise timing<a class="zola-anchor" href="#v-click-with-precise-timing" aria-label="Anchor link for: v-click-with-precise-timing">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;div v-click=&quot;1&quot;&gt;Appears on click 1&lt;/div&gt;
+&lt;div v-click=&quot;3&quot;&gt;Appears on click 3&lt;/div&gt;
+&lt;div v-click=&quot;2&quot;&gt;Appears on click 2&lt;/div&gt;
+</code></pre>
+<h3 id="v-click-with-range">v-click with range<a class="zola-anchor" href="#v-click-with-range" aria-label="Anchor link for: v-click-with-range">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;div v-click=&quot;[2, 4]&quot;&gt;
+  Visible between clicks 2 and 4
+&lt;/div&gt;
+</code></pre>
+<h2 id="motion-animations-v-motion">Motion animations (v-motion)<a class="zola-anchor" href="#motion-animations-v-motion" aria-label="Anchor link for: motion-animations-v-motion">🔗</a></h2>
+<h3 id="basic-animation">Basic animation<a class="zola-anchor" href="#basic-animation" aria-label="Anchor link for: basic-animation">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;div
+  v-motion
+  :initial=&quot;{ x: -80 }&quot;
+  :enter=&quot;{ x: 0 }&quot;&gt;
+  Slide from the left
+&lt;/div&gt;
+</code></pre>
+<h3 id="complete-animation-with-clicks">Complete animation with clicks<a class="zola-anchor" href="#complete-animation-with-clicks" aria-label="Anchor link for: complete-animation-with-clicks">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;div
+  v-motion
+  :initial=&quot;{ x: -80, opacity: 0 }&quot;
+  :enter=&quot;{ x: 0, opacity: 1, transition: { delay: 100 } }&quot;
+  :click-1=&quot;{ x: 80 }&quot;
+  :click-2=&quot;{ y: -50, opacity: 0 }&quot;
+  :leave=&quot;{ x: 1000 }&quot;&gt;
+  Complex animation
+&lt;/div&gt;
+</code></pre>
+<h3 id="available-animation-properties">Available animation properties<a class="zola-anchor" href="#available-animation-properties" aria-label="Anchor link for: available-animation-properties">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;div
+  v-motion
+  :initial=&quot;{
+    x: 0,           # X position
+    y: 0,           # Y position
+    scale: 1,       # Scale
+    rotate: 0,      # Rotation (degrees)
+    opacity: 1      # Opacity
+  }&quot;
+  :enter=&quot;{
+    x: 100,
+    transition: {
+      duration: 500,  # Duration in ms
+      delay: 100,     # Delay in ms
+      ease: &#39;easeOut&#39; # Easing type
+    }
+  }&quot;&gt;
+  Animated element
+&lt;/div&gt;
+</code></pre>
+<h2 id="slide-transitions">Slide transitions<a class="zola-anchor" href="#slide-transitions" aria-label="Anchor link for: slide-transitions">🔗</a></h2>
+<h3 id="global-transitions">Global transitions<a class="zola-anchor" href="#global-transitions" aria-label="Anchor link for: global-transitions">🔗</a></h3>
+<pre><code data-lang="yaml">---
+transition: slide-left    # fade, slide-left, slide-right, slide-up, slide-down
+---
+</code></pre>
+<h3 id="per-slide-transitions">Per-slide transitions<a class="zola-anchor" href="#per-slide-transitions" aria-label="Anchor link for: per-slide-transitions">🔗</a></h3>
+<pre><code data-lang="yaml">---
+transition: fade
+---
+</code></pre>
+<h3 id="custom-transitions-forward-backward">Custom transitions (forward/backward)<a class="zola-anchor" href="#custom-transitions-forward-backward" aria-label="Anchor link for: custom-transitions-forward-backward">🔗</a></h3>
+<pre><code data-lang="yaml">---
+transition: slide-left|slide-right  # slide-left forward, slide-right backward
+---
+</code></pre>
+<h2 id="built-in-components">Built-in components<a class="zola-anchor" href="#built-in-components" aria-label="Anchor link for: built-in-components">🔗</a></h2>
+<h3 id="arrow">Arrow<a class="zola-anchor" href="#arrow" aria-label="Anchor link for: arrow">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;Arrow x1=&quot;10&quot; y1=&quot;20&quot; x2=&quot;100&quot; y2=&quot;200&quot; /&gt;
+</code></pre>
+<h3 id="autofittext-adaptive-text">AutoFitText (adaptive text)<a class="zola-anchor" href="#autofittext-adaptive-text" aria-label="Anchor link for: autofittext-adaptive-text">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;AutoFitText :max=&quot;200&quot; :min=&quot;100&quot; modelValue=&quot;Large text&quot; /&gt;
+</code></pre>
+<h3 id="lightordark-light-dark-theme-conditional">LightOrDark (light/dark theme conditional)<a class="zola-anchor" href="#lightordark-light-dark-theme-conditional" aria-label="Anchor link for: lightordark-light-dark-theme-conditional">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;LightOrDark&gt;
+  &lt;template #dark&gt;Dark mode content&lt;/template&gt;
+  &lt;template #light&gt;Light mode content&lt;/template&gt;
+&lt;/LightOrDark&gt;
+</code></pre>
+<h3 id="link">Link<a class="zola-anchor" href="#link" aria-label="Anchor link for: link">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;Link to=&quot;5&quot;&gt;Go to slide 5&lt;/Link&gt;
+&lt;Link to=&quot;5&quot; title=&quot;Link title&quot; /&gt;
+</code></pre>
+<h3 id="renderwhen-conditional-rendering">RenderWhen (conditional rendering)<a class="zola-anchor" href="#renderwhen-conditional-rendering" aria-label="Anchor link for: renderwhen-conditional-rendering">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;RenderWhen context=&quot;main&quot;&gt;
+  Displayed only in main presentation
+&lt;/RenderWhen&gt;
+
+&lt;RenderWhen context=&quot;presenter&quot;&gt;
+  Displayed only in presenter mode
+&lt;/RenderWhen&gt;
+</code></pre>
+<h3 id="slidecurrentno-slide-number">SlideCurrentNo (slide number)<a class="zola-anchor" href="#slidecurrentno-slide-number" aria-label="Anchor link for: slidecurrentno-slide-number">🔗</a></h3>
+<pre><code data-lang="markdown">Slide &lt;SlideCurrentNo /&gt; / &lt;SlidesTotal /&gt;
+</code></pre>
+<h3 id="toc-toclist-table-of-contents">Toc / TocList (table of contents)<a class="zola-anchor" href="#toc-toclist-table-of-contents" aria-label="Anchor link for: toc-toclist-table-of-contents">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;Toc /&gt;
+
+# Or with options
+&lt;TocList maxDepth=&quot;2&quot; minDepth=&quot;1&quot; /&gt;
+</code></pre>
+<h3 id="transform">Transform<a class="zola-anchor" href="#transform" aria-label="Anchor link for: transform">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;Transform :scale=&quot;0.5&quot;&gt;
+  &lt;YourElements /&gt;
+&lt;/Transform&gt;
+
+&lt;Transform :rotate=&quot;45&quot; origin=&quot;top left&quot;&gt;
+  Rotated element
+&lt;/Transform&gt;
+</code></pre>
+<h3 id="tweet-embed-tweet">Tweet (embed tweet)<a class="zola-anchor" href="#tweet-embed-tweet" aria-label="Anchor link for: tweet-embed-tweet">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;Tweet id=&quot;1234567890&quot; /&gt;
+</code></pre>
+<h3 id="vueslidecore-custom-vue-slide">VueSlideCore (custom Vue slide)<a class="zola-anchor" href="#vueslidecore-custom-vue-slide" aria-label="Anchor link for: vueslidecore-custom-vue-slide">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;VueSlideCore :page=&quot;5&quot; /&gt;
+</code></pre>
+<h3 id="youtube-youtube-video">Youtube (YouTube video)<a class="zola-anchor" href="#youtube-youtube-video" aria-label="Anchor link for: youtube-youtube-video">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;Youtube id=&quot;dQw4w9WgXcQ&quot; width=&quot;100%&quot; height=&quot;400px&quot; /&gt;
+</code></pre>
+<h2 id="presenter-notes">Presenter notes<a class="zola-anchor" href="#presenter-notes" aria-label="Anchor link for: presenter-notes">🔗</a></h2>
+<pre><code data-lang="markdown">---
+layout: center
+---
+
+# My slide
+
+Visible content
+
+&lt;!--
+This is a presenter note
+Visible only in presenter mode
+--&gt;
+</code></pre>
+<h2 id="mathematical-formulas-latex">Mathematical formulas (LaTeX)<a class="zola-anchor" href="#mathematical-formulas-latex" aria-label="Anchor link for: mathematical-formulas-latex">🔗</a></h2>
+<h3 id="inline">Inline<a class="zola-anchor" href="#inline" aria-label="Anchor link for: inline">🔗</a></h3>
+<pre><code data-lang="markdown">Inline formula: $E = mc^2$
+</code></pre>
+<h3 id="block">Block<a class="zola-anchor" href="#block" aria-label="Anchor link for: block">🔗</a></h3>
+<pre><code data-lang="markdown">$$
+\frac{d}{dx}\left( \int_{0}^{x} f(u)\,du\right)=f(x)
+$$
+</code></pre>
+<h2 id="diagrams">Diagrams<a class="zola-anchor" href="#diagrams" aria-label="Anchor link for: diagrams">🔗</a></h2>
+<h3 id="mermaid">Mermaid<a class="zola-anchor" href="#mermaid" aria-label="Anchor link for: mermaid">🔗</a></h3>
+<pre><code data-lang="markdown">​```mermaid
+graph TD
+  A[Start] --&gt; B[Process]
+  B --&gt; C[End]
+​```
+</code></pre>
+<h3 id="plantuml">PlantUML<a class="zola-anchor" href="#plantuml" aria-label="Anchor link for: plantuml">🔗</a></h3>
+<pre><code data-lang="markdown">​```plantuml
+@startuml
+Alice -&gt; Bob: Hello
+Bob -&gt; Alice: Hi!
+@enduml
+​```
+</code></pre>
+<h2 id="style-and-css">Style and CSS<a class="zola-anchor" href="#style-and-css" aria-label="Anchor link for: style-and-css">🔗</a></h2>
+<h3 id="global-css-classes">Global CSS classes<a class="zola-anchor" href="#global-css-classes" aria-label="Anchor link for: global-css-classes">🔗</a></h3>
+<pre><code data-lang="yaml">---
+class: text-center text-2xl
+---
+</code></pre>
+<h3 id="slide-scoped-css">Slide-scoped CSS<a class="zola-anchor" href="#slide-scoped-css" aria-label="Anchor link for: slide-scoped-css">🔗</a></h3>
+<pre><code data-lang="markdown">---
+layout: center
+---
+
+# My slide
+
+&lt;style&gt;
+h1 {
+  color: red;
+}
+&lt;/style&gt;
+</code></pre>
+<h3 id="unocss-classes">UnoCSS classes<a class="zola-anchor" href="#unocss-classes" aria-label="Anchor link for: unocss-classes">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;div class=&quot;text-3xl text-blue-500 font-bold&quot;&gt;
+  Text styled with UnoCSS
+&lt;/div&gt;
+</code></pre>
+<h2 id="mdc-syntax-markdown-components">MDC syntax (Markdown Components)<a class="zola-anchor" href="#mdc-syntax-markdown-components" aria-label="Anchor link for: mdc-syntax-markdown-components">🔗</a></h2>
+<h3 id="add-classes-and-attributes">Add classes and attributes<a class="zola-anchor" href="#add-classes-and-attributes" aria-label="Anchor link for: add-classes-and-attributes">🔗</a></h3>
+<pre><code data-lang="markdown"># Title 
+
+[Link]
+
+![Image](/img.jpg)
+</code></pre>
+<h3 id="components-with-props">Components with props<a class="zola-anchor" href="#components-with-props" aria-label="Anchor link for: components-with-props">🔗</a></h3>
+<pre><code data-lang="markdown">::component-name{prop1=&quot;value&quot; prop2=&quot;value&quot;}
+Content
+::
+</code></pre>
+<h2 id="icons">Icons<a class="zola-anchor" href="#icons" aria-label="Anchor link for: icons">🔗</a></h2>
+<h3 id="with-unocss">With UnoCSS<a class="zola-anchor" href="#with-unocss" aria-label="Anchor link for: with-unocss">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;div class=&quot;i-carbon-logo-github&quot; /&gt;
+&lt;div class=&quot;i-mdi-account text-3xl text-red-500&quot; /&gt;
+</code></pre>
+<h2 id="backgrounds">Backgrounds<a class="zola-anchor" href="#backgrounds" aria-label="Anchor link for: backgrounds">🔗</a></h2>
+<h3 id="background-image">Background image<a class="zola-anchor" href="#background-image" aria-label="Anchor link for: background-image">🔗</a></h3>
+<pre><code data-lang="yaml">---
+background: /path/to/image.jpg
+---
+</code></pre>
+<h3 id="background-color">Background color<a class="zola-anchor" href="#background-color" aria-label="Anchor link for: background-color">🔗</a></h3>
+<pre><code data-lang="yaml">---
+background: &#39;#1e1e1e&#39;
+---
+</code></pre>
+<h3 id="gradient">Gradient<a class="zola-anchor" href="#gradient" aria-label="Anchor link for: gradient">🔗</a></h3>
+<pre><code data-lang="yaml">---
+background: linear-gradient(to right, #ff0000, #0000ff)
+---
+</code></pre>
+<h3 id="video-background">Video background<a class="zola-anchor" href="#video-background" aria-label="Anchor link for: video-background">🔗</a></h3>
+<pre><code data-lang="yaml">---
+background: /video.mp4
+---
+</code></pre>
+<h2 id="import-external-slides">Import external slides<a class="zola-anchor" href="#import-external-slides" aria-label="Anchor link for: import-external-slides">🔗</a></h2>
+<h3 id="import-a-file">Import a file<a class="zola-anchor" href="#import-a-file" aria-label="Anchor link for: import-a-file">🔗</a></h3>
+<pre><code data-lang="markdown">---
+src: ./external-slides.md
+---
+</code></pre>
+<h3 id="import-a-range-of-slides">Import a range of slides<a class="zola-anchor" href="#import-a-range-of-slides" aria-label="Anchor link for: import-a-range-of-slides">🔗</a></h3>
+<pre><code data-lang="markdown">---
+src: ./external-slides.md
+pages: 1-5
+---
+</code></pre>
+<h2 id="presenter-mode">Presenter mode<a class="zola-anchor" href="#presenter-mode" aria-label="Anchor link for: presenter-mode">🔗</a></h2>
+<ul>
+<li>Press <code>?</code> to see all keyboard shortcuts</li>
+<li>Presenter notes visible only in presentation mode</li>
+<li>Next slide preview</li>
+<li>Timer and clock</li>
+</ul>
+<h2 id="essential-keyboard-shortcuts">Essential keyboard shortcuts<a class="zola-anchor" href="#essential-keyboard-shortcuts" aria-label="Anchor link for: essential-keyboard-shortcuts">🔗</a></h2>
+<table><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>
+<tr><td><code>Space</code> / <code>→</code></td><td>Next slide</td></tr>
+<tr><td><code>←</code></td><td>Previous slide</td></tr>
+<tr><td><code>↑</code></td><td>Previous slide (no animations)</td></tr>
+<tr><td><code>↓</code></td><td>Next slide (no animations)</td></tr>
+<tr><td><code>Home</code></td><td>First slide</td></tr>
+<tr><td><code>End</code></td><td>Last slide</td></tr>
+<tr><td><code>f</code></td><td>Fullscreen</td></tr>
+<tr><td><code>o</code></td><td>Overview</td></tr>
+<tr><td><code>d</code></td><td>Dark mode</td></tr>
+<tr><td><code>g</code></td><td>Show/hide camera</td></tr>
+<tr><td><code>r</code></td><td>Recording</td></tr>
+<tr><td><code>e</code></td><td>Drawing mode</td></tr>
+<tr><td><code>c</code></td><td>Presenter notes</td></tr>
+<tr><td><code>?</code></td><td>Show all shortcuts</td></tr>
+</tbody></table>
+<h2 id="export">Export<a class="zola-anchor" href="#export" aria-label="Anchor link for: export">🔗</a></h2>
+<h3 id="pdf">PDF<a class="zola-anchor" href="#pdf" aria-label="Anchor link for: pdf">🔗</a></h3>
+<pre><code data-lang="bash">slidev export
+
+# With options
+slidev export --format pdf --output slides.pdf
+</code></pre>
+<h3 id="png">PNG<a class="zola-anchor" href="#png" aria-label="Anchor link for: png">🔗</a></h3>
+<pre><code data-lang="bash">slidev export --format png
+</code></pre>
+<h3 id="pptx">PPTX<a class="zola-anchor" href="#pptx" aria-label="Anchor link for: pptx">🔗</a></h3>
+<pre><code data-lang="bash">slidev export --format pptx
+</code></pre>
+<h3 id="export-options">Export options<a class="zola-anchor" href="#export-options" aria-label="Anchor link for: export-options">🔗</a></h3>
+<pre><code data-lang="bash">slidev export --dark           # Dark mode
+slidev export --with-clicks    # Include animations
+slidev export --timeout 30000  # Render timeout
+</code></pre>
+<h2 id="build-for-production">Build for production<a class="zola-anchor" href="#build-for-production" aria-label="Anchor link for: build-for-production">🔗</a></h2>
+<pre><code data-lang="bash">slidev build
+
+# With base path
+slidev build --base /slides/
+</code></pre>
+<h3 id="hosting">Hosting<a class="zola-anchor" href="#hosting" aria-label="Anchor link for: hosting">🔗</a></h3>
+<p>Built slides can be hosted on any static server:</p>
+<ul>
+<li>GitHub Pages</li>
+<li>Netlify</li>
+<li>Vercel</li>
+<li>Custom server</li>
+</ul>
+<h2 id="advanced-configuration">Advanced configuration<a class="zola-anchor" href="#advanced-configuration" aria-label="Anchor link for: advanced-configuration">🔗</a></h2>
+<h3 id="vite-config-ts-file">vite.config.ts file<a class="zola-anchor" href="#vite-config-ts-file" aria-label="Anchor link for: vite-config-ts-file">🔗</a></h3>
+<pre><code data-lang="typescript">import { defineConfig } from &#39;vite&#39;
+
+export default defineConfig({
+  slidev: {
+    // Slidev options
+  }
+})
+</code></pre>
+<h3 id="custom-themes">Custom themes<a class="zola-anchor" href="#custom-themes" aria-label="Anchor link for: custom-themes">🔗</a></h3>
+<pre><code data-lang="yaml">---
+theme: ./custom-theme
+---
+</code></pre>
+<h3 id="addons">Addons<a class="zola-anchor" href="#addons" aria-label="Anchor link for: addons">🔗</a></h3>
+<p>Install addons via npm and configure them in frontmatter:</p>
+<pre><code data-lang="yaml">---
+addons:
+  - slidev-addon-example
+---
+</code></pre>
+<h2 id="tips">Tips<a class="zola-anchor" href="#tips" aria-label="Anchor link for: tips">🔗</a></h2>
+<h3 id="disable-animations">Disable animations<a class="zola-anchor" href="#disable-animations" aria-label="Anchor link for: disable-animations">🔗</a></h3>
+<pre><code data-lang="yaml">---
+clicks: 0  # No clicks on this slide
+---
+</code></pre>
+<h3 id="aspect-ratio">Aspect ratio<a class="zola-anchor" href="#aspect-ratio" aria-label="Anchor link for: aspect-ratio">🔗</a></h3>
+<pre><code data-lang="yaml">---
+aspectRatio: &#39;16/9&#39;  # or &#39;4/3&#39;
+---
+</code></pre>
+<h3 id="global-line-numbering">Global line numbering<a class="zola-anchor" href="#global-line-numbering" aria-label="Anchor link for: global-line-numbering">🔗</a></h3>
+<pre><code data-lang="yaml">---
+lineNumbers: true
+---
+</code></pre>
+<h3 id="custom-favicon">Custom favicon<a class="zola-anchor" href="#custom-favicon" aria-label="Anchor link for: custom-favicon">🔗</a></h3>
+<p>Place <code>public/favicon.ico</code> in the project</p>
+<h3 id="custom-fonts">Custom fonts<a class="zola-anchor" href="#custom-fonts" aria-label="Anchor link for: custom-fonts">🔗</a></h3>
+<pre><code data-lang="yaml">---
+fonts:
+  sans: &#39;Robot&#39;
+  serif: &#39;Robot Slab&#39;
+  mono: &#39;Fira Code&#39;
+---
+</code></pre>
+<h2 id="resources">Resources<a class="zola-anchor" href="#resources" aria-label="Anchor link for: resources">🔗</a></h2>
+<ul>
+<li>Official documentation: https://sli.dev</li>
+<li>GitHub: https://github.com/slidevjs/slidev</li>
+<li>Themes: https://sli.dev/themes/gallery.html</li>
+<li>Addons: https://sli.dev/addons/use.html</li>
+</ul>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/sql/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">SQL</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/ansible/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">Ansible</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+      </article>
+      
+  
+    <aside class="toc">
+      <nav class="toc__nav">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#installation">Installation</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#create-a-new-project">Create a new project</a></li>
+                  
+                    <li class="toc__subitem"><a href="#prerequisites">Prerequisites</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#basic-commands">Basic commands</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#basic-structure">Basic structure</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#slides-md-file">slides.md file</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#slide-separation">Slide separation</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#frontmatter">Frontmatter</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#global-configuration-first-slide">Global configuration (first slide)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#per-slide-configuration">Per-slide configuration</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#built-in-layouts">Built-in layouts</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#layout-center">Layout center</a></li>
+                  
+                    <li class="toc__subitem"><a href="#layout-cover-cover-page">Layout cover (cover page)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#layout-two-cols-two-columns">Layout two-cols (two columns)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#layout-image-left-image-right">Layout image-left / image-right</a></li>
+                  
+                    <li class="toc__subitem"><a href="#layout-quote">Layout quote</a></li>
+                  
+                    <li class="toc__subitem"><a href="#layout-section">Layout section</a></li>
+                  
+                    <li class="toc__subitem"><a href="#layout-fact">Layout fact</a></li>
+                  
+                    <li class="toc__subitem"><a href="#layout-iframe-left-iframe-right">Layout iframe-left / iframe-right</a></li>
+                  
+                    <li class="toc__subitem"><a href="#layout-statement">Layout statement</a></li>
+                  
+                    <li class="toc__subitem"><a href="#layout-default">Layout default</a></li>
+                  
+                    <li class="toc__subitem"><a href="#layout-full">Layout full</a></li>
+                  
+                    <li class="toc__subitem"><a href="#layout-none">Layout none</a></li>
+                  
+                    <li class="toc__subitem"><a href="#layout-intro">Layout intro</a></li>
+                  
+                    <li class="toc__subitem"><a href="#layout-end">Layout end</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#code-blocks">Code blocks</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-code-with-syntax-highlighting">Basic code with syntax highlighting</a></li>
+                  
+                    <li class="toc__subitem"><a href="#code-with-line-highlighting">Code with line highlighting</a></li>
+                  
+                    <li class="toc__subitem"><a href="#code-with-multiple-highlighting-steps">Code with multiple highlighting steps</a></li>
+                  
+                    <li class="toc__subitem"><a href="#monaco-editor-interactive-code">Monaco editor (interactive code)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#monaco-editor-with-execution">Monaco editor with execution</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#animations">Animations</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#v-click-show-on-click">v-click (show on click)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#v-after-show-after-previous">v-after (show after previous)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#v-click-with-hiding">v-click with hiding</a></li>
+                  
+                    <li class="toc__subitem"><a href="#v-clicks-animate-a-list">v-clicks (animate a list)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#v-clicks-with-depth">v-clicks with depth</a></li>
+                  
+                    <li class="toc__subitem"><a href="#v-click-on-inline-element">v-click on inline element</a></li>
+                  
+                    <li class="toc__subitem"><a href="#v-click-with-precise-timing">v-click with precise timing</a></li>
+                  
+                    <li class="toc__subitem"><a href="#v-click-with-range">v-click with range</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#motion-animations-v-motion">Motion animations (v-motion)</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-animation">Basic animation</a></li>
+                  
+                    <li class="toc__subitem"><a href="#complete-animation-with-clicks">Complete animation with clicks</a></li>
+                  
+                    <li class="toc__subitem"><a href="#available-animation-properties">Available animation properties</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#slide-transitions">Slide transitions</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#global-transitions">Global transitions</a></li>
+                  
+                    <li class="toc__subitem"><a href="#per-slide-transitions">Per-slide transitions</a></li>
+                  
+                    <li class="toc__subitem"><a href="#custom-transitions-forward-backward">Custom transitions (forward/backward)</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#built-in-components">Built-in components</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#arrow">Arrow</a></li>
+                  
+                    <li class="toc__subitem"><a href="#autofittext-adaptive-text">AutoFitText (adaptive text)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#lightordark-light-dark-theme-conditional">LightOrDark (light/dark theme conditional)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#link">Link</a></li>
+                  
+                    <li class="toc__subitem"><a href="#renderwhen-conditional-rendering">RenderWhen (conditional rendering)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#slidecurrentno-slide-number">SlideCurrentNo (slide number)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#toc-toclist-table-of-contents">Toc / TocList (table of contents)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#transform">Transform</a></li>
+                  
+                    <li class="toc__subitem"><a href="#tweet-embed-tweet">Tweet (embed tweet)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#vueslidecore-custom-vue-slide">VueSlideCore (custom Vue slide)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#youtube-youtube-video">Youtube (YouTube video)</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#presenter-notes">Presenter notes</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#mathematical-formulas-latex">Mathematical formulas (LaTeX)</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#inline">Inline</a></li>
+                  
+                    <li class="toc__subitem"><a href="#block">Block</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#diagrams">Diagrams</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#mermaid">Mermaid</a></li>
+                  
+                    <li class="toc__subitem"><a href="#plantuml">PlantUML</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#style-and-css">Style and CSS</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#global-css-classes">Global CSS classes</a></li>
+                  
+                    <li class="toc__subitem"><a href="#slide-scoped-css">Slide-scoped CSS</a></li>
+                  
+                    <li class="toc__subitem"><a href="#unocss-classes">UnoCSS classes</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#mdc-syntax-markdown-components">MDC syntax (Markdown Components)</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#add-classes-and-attributes">Add classes and attributes</a></li>
+                  
+                    <li class="toc__subitem"><a href="#components-with-props">Components with props</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#icons">Icons</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#with-unocss">With UnoCSS</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#backgrounds">Backgrounds</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#background-image">Background image</a></li>
+                  
+                    <li class="toc__subitem"><a href="#background-color">Background color</a></li>
+                  
+                    <li class="toc__subitem"><a href="#gradient">Gradient</a></li>
+                  
+                    <li class="toc__subitem"><a href="#video-background">Video background</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#import-external-slides">Import external slides</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#import-a-file">Import a file</a></li>
+                  
+                    <li class="toc__subitem"><a href="#import-a-range-of-slides">Import a range of slides</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#presenter-mode">Presenter mode</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#essential-keyboard-shortcuts">Essential keyboard shortcuts</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#export">Export</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#pdf">PDF</a></li>
+                  
+                    <li class="toc__subitem"><a href="#png">PNG</a></li>
+                  
+                    <li class="toc__subitem"><a href="#pptx">PPTX</a></li>
+                  
+                    <li class="toc__subitem"><a href="#export-options">Export options</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#build-for-production">Build for production</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#hosting">Hosting</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#advanced-configuration">Advanced configuration</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#vite-config-ts-file">vite.config.ts file</a></li>
+                  
+                    <li class="toc__subitem"><a href="#custom-themes">Custom themes</a></li>
+                  
+                    <li class="toc__subitem"><a href="#addons">Addons</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#tips">Tips</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#disable-animations">Disable animations</a></li>
+                  
+                    <li class="toc__subitem"><a href="#aspect-ratio">Aspect ratio</a></li>
+                  
+                    <li class="toc__subitem"><a href="#global-line-numbering">Global line numbering</a></li>
+                  
+                    <li class="toc__subitem"><a href="#custom-favicon">Custom favicon</a></li>
+                  
+                    <li class="toc__subitem"><a href="#custom-fonts">Custom fonts</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#resources">Resources</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+    </div>
+  </main>
+  
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__meta">/void ! — 2026</p>
+      
+        <a class="footer__link" href="https://github.com/upcreid/upcreid.github.io">GitHub</a>
+      
+      <a class="footer__link" href="https://upcreid.github.io/atom.xml">RSS</a>
+    </div>
+  </footer>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

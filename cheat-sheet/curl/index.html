@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>curl · /void !</title>
+  
+  <meta name="description" content="">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/curl/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = stored || 'light';
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
+      }
+    })();
+  </script>
+  
+</head>
+<body class=""
+        data-copy="Copy"
+        data-copied="Copied"
+        data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="32" height="32">
+        <span class="brand__name">/void !</span>
+      </a>
+
+      <nav class="tabs" aria-label="Menu">
+        
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/"
+             >Home</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/blog/"
+             >Blog</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link tabs__link--active" href="https://upcreid.github.io/cheat-sheet/"
+             aria-current="page">CheatSheet</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/games/"
+             >Games</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/who/"
+             >Who?</a>
+        
+      </nav>
+
+      <div class="header__tools">
+        <button class="icon-button" type="button" data-search-toggle aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/></svg>
+        </button>
+
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Change theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="search-panel" data-search-panel data-search-sources="/search_index.en.json"
+         data-search-empty="No results" hidden>
+      <div class="search-panel__inner">
+        <input class="search-panel__input" type="search" data-search-input
+               placeholder="Search…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <ul class="search-panel__results" id="search-results" data-search-results></ul>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="main" class="main">
+    
+    <div class="layout layout--with-sidebar layout--with-toc">
+      
+  
+  
+    
+    
+      <aside class="sidebar">
+        <nav class="sidebar__nav">
+          <p class="sidebar__title">CheatSheet</p>
+          <ul class="sidebar__list">
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/python-build/">Python Build</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/fastapi/">FastAPI</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/golang/">Go (Golang)</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/hugo/">Hugo</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">C# &amp; .NET</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/docker/">Docker</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/kubectl/">Kubectl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/k9s/">K9s</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/git/">Git</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/grafana/">Grafana</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/prometheus/">Prometheus</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/linux-filesystem/">Linux File System</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/shell/">Shell</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link sidebar__link--active"
+                   href="https://upcreid.github.io/cheat-sheet/curl/">curl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/netcat/">netcat</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/ansible/">Ansible</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/slidev/">Slidev</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/sql/">SQL</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/tmux/">Tmux</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vagrant/">Vagrant</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/terraform/">Terraform</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vim/">Vim</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/macos-filesystem/">Macos File System</a>
+              </li>
+            
+          </ul>
+        </nav>
+      </aside>
+    
+  
+
+      <article class="content">
+        
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://upcreid.github.io/">Home</a>
+    
+      
+      
+    
+      
+      
+        <span class="breadcrumbs__sep">/</span>
+        <a href="https://upcreid.github.io/cheat-sheet/">CheatSheet</a>
+      
+    
+  </nav>
+
+  <h1>curl</h1>
+
+  <p class="page-meta">
+    
+    <span>1 min read</span>
+    
+    
+  </p>
+
+  
+
+  
+
+  <div class="prose" lang="en">
+    <h2 id="overview">Overview<a class="zola-anchor" href="#overview" aria-label="Anchor link for: overview">🔗</a></h2>
+<p>curl (Client URL) is a command-line tool for transferring data using various protocols (HTTP, HTTPS, FTP, etc.). It’s one of the most versatile tools for testing APIs and downloading files.</p>
+<h2 id="basic-usage">Basic Usage<a class="zola-anchor" href="#basic-usage" aria-label="Anchor link for: basic-usage">🔗</a></h2>
+<h3 id="simple-get-request">Simple GET Request<a class="zola-anchor" href="#simple-get-request" aria-label="Anchor link for: simple-get-request">🔗</a></h3>
+<pre><code data-lang="bash"># Basic GET request
+curl https://api.example.com
+
+# GET with output to file
+curl https://example.com -o page.html
+curl https://example.com --output page.html
+
+# Download with original filename
+curl -O https://example.com/file.zip
+
+# Follow redirects
+curl -L https://example.com
+</code></pre>
+<h3 id="verbose-and-silent-modes">Verbose and Silent Modes<a class="zola-anchor" href="#verbose-and-silent-modes" aria-label="Anchor link for: verbose-and-silent-modes">🔗</a></h3>
+<pre><code data-lang="bash"># Verbose mode (show detailed info)
+curl -v https://api.example.com
+
+# Silent mode (no progress bar)
+curl -s https://api.example.com
+
+# Show only HTTP headers
+curl -I https://api.example.com
+curl --head https://api.example.com
+</code></pre>
+<h2 id="http-methods">HTTP Methods<a class="zola-anchor" href="#http-methods" aria-label="Anchor link for: http-methods">🔗</a></h2>
+<h3 id="get-request">GET Request<a class="zola-anchor" href="#get-request" aria-label="Anchor link for: get-request">🔗</a></h3>
+<pre><code data-lang="bash"># Simple GET
+curl https://api.example.com/users
+
+# GET with query parameters
+curl &quot;https://api.example.com/users?page=1&amp;limit=10&quot;
+
+# GET with headers
+curl -H &quot;Authorization: Bearer TOKEN&quot; https://api.example.com/users
+</code></pre>
+<h3 id="post-request">POST Request<a class="zola-anchor" href="#post-request" aria-label="Anchor link for: post-request">🔗</a></h3>
+<pre><code data-lang="bash"># POST with JSON data
+curl -X POST https://api.example.com/users \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{&quot;name&quot;:&quot;John&quot;,&quot;email&quot;:&quot;john@example.com&quot;}&#39;
+
+# POST with data from file
+curl -X POST https://api.example.com/users \
+  -H &quot;Content-Type: application/json&quot; \
+  -d @data.json
+
+# POST form data
+curl -X POST https://api.example.com/login \
+  -d &quot;username=john&quot; \
+  -d &quot;password=secret&quot;
+
+# POST multipart form (file upload)
+curl -X POST https://api.example.com/upload \
+  -F &quot;file=@document.pdf&quot; \
+  -F &quot;description=My document&quot;
+</code></pre>
+<h3 id="put-request">PUT Request<a class="zola-anchor" href="#put-request" aria-label="Anchor link for: put-request">🔗</a></h3>
+<pre><code data-lang="bash"># PUT to update a resource
+curl -X PUT https://api.example.com/users/123 \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{&quot;name&quot;:&quot;John Doe&quot;,&quot;email&quot;:&quot;john@example.com&quot;}&#39;
+</code></pre>
+<h3 id="patch-request">PATCH Request<a class="zola-anchor" href="#patch-request" aria-label="Anchor link for: patch-request">🔗</a></h3>
+<pre><code data-lang="bash"># PATCH to partially update
+curl -X PATCH https://api.example.com/users/123 \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{&quot;email&quot;:&quot;newemail@example.com&quot;}&#39;
+</code></pre>
+<h3 id="delete-request">DELETE Request<a class="zola-anchor" href="#delete-request" aria-label="Anchor link for: delete-request">🔗</a></h3>
+<pre><code data-lang="bash"># DELETE a resource
+curl -X DELETE https://api.example.com/users/123
+
+# DELETE with authentication
+curl -X DELETE https://api.example.com/users/123 \
+  -H &quot;Authorization: Bearer TOKEN&quot;
+</code></pre>
+<h2 id="headers">Headers<a class="zola-anchor" href="#headers" aria-label="Anchor link for: headers">🔗</a></h2>
+<h3 id="setting-headers">Setting Headers<a class="zola-anchor" href="#setting-headers" aria-label="Anchor link for: setting-headers">🔗</a></h3>
+<pre><code data-lang="bash"># Single header
+curl -H &quot;Authorization: Bearer TOKEN&quot; https://api.example.com
+
+# Multiple headers
+curl -H &quot;Authorization: Bearer TOKEN&quot; \
+     -H &quot;Content-Type: application/json&quot; \
+     -H &quot;Accept: application/json&quot; \
+     https://api.example.com
+
+# User-Agent
+curl -A &quot;MyApp/1.0&quot; https://api.example.com
+curl --user-agent &quot;MyApp/1.0&quot; https://api.example.com
+</code></pre>
+<h3 id="viewing-response-headers">Viewing Response Headers<a class="zola-anchor" href="#viewing-response-headers" aria-label="Anchor link for: viewing-response-headers">🔗</a></h3>
+<pre><code data-lang="bash"># Headers only
+curl -I https://api.example.com
+
+# Headers + body
+curl -i https://api.example.com
+
+# Verbose (request + response headers)
+curl -v https://api.example.com
+</code></pre>
+<h2 id="authentication">Authentication<a class="zola-anchor" href="#authentication" aria-label="Anchor link for: authentication">🔗</a></h2>
+<h3 id="basic-authentication">Basic Authentication<a class="zola-anchor" href="#basic-authentication" aria-label="Anchor link for: basic-authentication">🔗</a></h3>
+<pre><code data-lang="bash"># Basic auth
+curl -u username:password https://api.example.com
+
+# Basic auth (interactive password prompt)
+curl -u username https://api.example.com
+</code></pre>
+<h3 id="bearer-token">Bearer Token<a class="zola-anchor" href="#bearer-token" aria-label="Anchor link for: bearer-token">🔗</a></h3>
+<pre><code data-lang="bash"># Bearer token
+curl -H &quot;Authorization: Bearer YOUR_TOKEN&quot; https://api.example.com
+</code></pre>
+<h3 id="api-key">API Key<a class="zola-anchor" href="#api-key" aria-label="Anchor link for: api-key">🔗</a></h3>
+<pre><code data-lang="bash"># API key in header
+curl -H &quot;X-API-Key: YOUR_API_KEY&quot; https://api.example.com
+
+# API key in query parameter
+curl &quot;https://api.example.com/data?api_key=YOUR_API_KEY&quot;
+</code></pre>
+<h2 id="data-formats">Data Formats<a class="zola-anchor" href="#data-formats" aria-label="Anchor link for: data-formats">🔗</a></h2>
+<h3 id="json">JSON<a class="zola-anchor" href="#json" aria-label="Anchor link for: json">🔗</a></h3>
+<pre><code data-lang="bash"># Send JSON data
+curl -X POST https://api.example.com/users \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{&quot;name&quot;:&quot;John&quot;,&quot;age&quot;:30}&#39;
+
+# JSON from file
+curl -X POST https://api.example.com/users \
+  -H &quot;Content-Type: application/json&quot; \
+  -d @user.json
+
+# Pretty print JSON response (with jq)
+curl https://api.example.com/users | jq
+</code></pre>
+<h3 id="form-data">Form Data<a class="zola-anchor" href="#form-data" aria-label="Anchor link for: form-data">🔗</a></h3>
+<pre><code data-lang="bash"># URL-encoded form data
+curl -X POST https://api.example.com/login \
+  -d &quot;username=john&quot; \
+  -d &quot;password=secret&quot;
+
+# Equivalent with --data-urlencode
+curl -X POST https://api.example.com/search \
+  --data-urlencode &quot;query=hello world&quot; \
+  --data-urlencode &quot;page=1&quot;
+</code></pre>
+<h3 id="file-upload">File Upload<a class="zola-anchor" href="#file-upload" aria-label="Anchor link for: file-upload">🔗</a></h3>
+<pre><code data-lang="bash"># Upload a file
+curl -X POST https://api.example.com/upload \
+  -F &quot;file=@document.pdf&quot;
+
+# Upload with additional fields
+curl -X POST https://api.example.com/upload \
+  -F &quot;file=@image.jpg&quot; \
+  -F &quot;title=My Image&quot; \
+  -F &quot;description=A beautiful sunset&quot;
+
+# Multiple files
+curl -X POST https://api.example.com/upload \
+  -F &quot;file1=@doc1.pdf&quot; \
+  -F &quot;file2=@doc2.pdf&quot;
+</code></pre>
+<h2 id="response-handling">Response Handling<a class="zola-anchor" href="#response-handling" aria-label="Anchor link for: response-handling">🔗</a></h2>
+<h3 id="save-response">Save Response<a class="zola-anchor" href="#save-response" aria-label="Anchor link for: save-response">🔗</a></h3>
+<pre><code data-lang="bash"># Save to file
+curl https://api.example.com/data -o data.json
+
+# Use remote filename
+curl -O https://example.com/file.zip
+
+# Save headers to file
+curl -D headers.txt https://api.example.com
+</code></pre>
+<h3 id="filter-response">Filter Response<a class="zola-anchor" href="#filter-response" aria-label="Anchor link for: filter-response">🔗</a></h3>
+<pre><code data-lang="bash"># Get only HTTP status code
+curl -s -o /dev/null -w &quot;%{http_code}&quot; https://api.example.com
+
+# Get response time
+curl -s -o /dev/null -w &quot;%{time_total}&quot; https://api.example.com
+
+# Multiple format variables
+curl -s -o /dev/null -w &quot;Status: %{http_code}\nTime: %{time_total}s\n&quot; \
+  https://api.example.com
+</code></pre>
+<h2 id="cookies">Cookies<a class="zola-anchor" href="#cookies" aria-label="Anchor link for: cookies">🔗</a></h2>
+<h3 id="send-cookies">Send Cookies<a class="zola-anchor" href="#send-cookies" aria-label="Anchor link for: send-cookies">🔗</a></h3>
+<pre><code data-lang="bash"># Send cookie
+curl -b &quot;session=abc123&quot; https://api.example.com
+
+# Send from cookie file
+curl -b cookies.txt https://api.example.com
+</code></pre>
+<h3 id="save-cookies">Save Cookies<a class="zola-anchor" href="#save-cookies" aria-label="Anchor link for: save-cookies">🔗</a></h3>
+<pre><code data-lang="bash"># Save cookies to file
+curl -c cookies.txt https://api.example.com
+
+# Use and update cookies
+curl -b cookies.txt -c cookies.txt https://api.example.com/login \
+  -d &quot;username=john&amp;password=secret&quot;
+</code></pre>
+<h2 id="advanced-options">Advanced Options<a class="zola-anchor" href="#advanced-options" aria-label="Anchor link for: advanced-options">🔗</a></h2>
+<h3 id="timeout">Timeout<a class="zola-anchor" href="#timeout" aria-label="Anchor link for: timeout">🔗</a></h3>
+<pre><code data-lang="bash"># Connection timeout (seconds)
+curl --connect-timeout 10 https://api.example.com
+
+# Max time for entire operation
+curl --max-time 30 https://api.example.com
+
+# Both
+curl --connect-timeout 10 --max-time 30 https://api.example.com
+</code></pre>
+<h3 id="retry">Retry<a class="zola-anchor" href="#retry" aria-label="Anchor link for: retry">🔗</a></h3>
+<pre><code data-lang="bash"># Retry on failure
+curl --retry 3 https://api.example.com
+
+# Retry with delay
+curl --retry 3 --retry-delay 2 https://api.example.com
+
+# Retry on specific HTTP codes
+curl --retry 3 --retry-connrefused https://api.example.com
+</code></pre>
+<h3 id="proxy">Proxy<a class="zola-anchor" href="#proxy" aria-label="Anchor link for: proxy">🔗</a></h3>
+<pre><code data-lang="bash"># Use HTTP proxy
+curl -x http://proxy.example.com:8080 https://api.example.com
+
+# Proxy with authentication
+curl -x http://user:pass@proxy.example.com:8080 https://api.example.com
+
+# SOCKS5 proxy
+curl --socks5 localhost:1080 https://api.example.com
+</code></pre>
+<h3 id="ssl-tls">SSL/TLS<a class="zola-anchor" href="#ssl-tls" aria-label="Anchor link for: ssl-tls">🔗</a></h3>
+<pre><code data-lang="bash"># Ignore SSL certificate verification (insecure!)
+curl -k https://self-signed.example.com
+curl --insecure https://self-signed.example.com
+
+# Specify CA certificate
+curl --cacert ca-bundle.crt https://api.example.com
+
+# Use client certificate
+curl --cert client.pem --key client-key.pem https://api.example.com
+</code></pre>
+<h2 id="common-use-cases">Common Use Cases<a class="zola-anchor" href="#common-use-cases" aria-label="Anchor link for: common-use-cases">🔗</a></h2>
+<h3 id="test-api-endpoint">Test API Endpoint<a class="zola-anchor" href="#test-api-endpoint" aria-label="Anchor link for: test-api-endpoint">🔗</a></h3>
+<pre><code data-lang="bash"># Check if API is up
+curl -I https://api.example.com/health
+
+# Test with authentication
+curl -H &quot;Authorization: Bearer TOKEN&quot; \
+     -H &quot;Accept: application/json&quot; \
+     https://api.example.com/users | jq
+</code></pre>
+<h3 id="download-file">Download File<a class="zola-anchor" href="#download-file" aria-label="Anchor link for: download-file">🔗</a></h3>
+<pre><code data-lang="bash"># Download with progress bar
+curl -O https://example.com/file.zip
+
+# Resume interrupted download
+curl -C - -O https://example.com/largefile.zip
+
+# Download multiple files
+curl -O https://example.com/file1.zip -O https://example.com/file2.zip
+</code></pre>
+<h3 id="debug-api-call">Debug API Call<a class="zola-anchor" href="#debug-api-call" aria-label="Anchor link for: debug-api-call">🔗</a></h3>
+<pre><code data-lang="bash"># Full verbose output
+curl -v https://api.example.com/users
+
+# Show only request headers
+curl -v https://api.example.com/users 2&gt;&amp;1 | grep &quot;^&gt;&quot;
+
+# Show only response headers
+curl -v https://api.example.com/users 2&gt;&amp;1 | grep &quot;^&lt;&quot;
+</code></pre>
+<h3 id="performance-testing">Performance Testing<a class="zola-anchor" href="#performance-testing" aria-label="Anchor link for: performance-testing">🔗</a></h3>
+<pre><code data-lang="bash"># Measure request time
+curl -w &quot;@curl-format.txt&quot; -o /dev/null -s https://api.example.com
+
+# Create curl-format.txt:
+cat &gt; curl-format.txt &lt;&lt; &#39;EOF&#39;
+    time_namelookup:  %{time_namelookup}s\n
+       time_connect:  %{time_connect}s\n
+    time_appconnect:  %{time_appconnect}s\n
+   time_pretransfer:  %{time_pretransfer}s\n
+      time_redirect:  %{time_redirect}s\n
+ time_starttransfer:  %{time_starttransfer}s\n
+                    ----------\n
+         time_total:  %{time_total}s\n
+EOF
+</code></pre>
+<h3 id="graphql-query">GraphQL Query<a class="zola-anchor" href="#graphql-query" aria-label="Anchor link for: graphql-query">🔗</a></h3>
+<pre><code data-lang="bash"># GraphQL request
+curl -X POST https://api.example.com/graphql \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{
+    &quot;query&quot;: &quot;{ users { id name email } }&quot;
+  }&#39;
+
+# With variables
+curl -X POST https://api.example.com/graphql \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{
+    &quot;query&quot;: &quot;query GetUser($id: ID!) { user(id: $id) { name email } }&quot;,
+    &quot;variables&quot;: {&quot;id&quot;: &quot;123&quot;}
+  }&#39;
+</code></pre>
+<h2 id="useful-format-variables">Useful Format Variables<a class="zola-anchor" href="#useful-format-variables" aria-label="Anchor link for: useful-format-variables">🔗</a></h2>
+<pre><code data-lang="bash"># Common format variables for -w option:
+%{http_code}           # HTTP status code
+%{time_total}          # Total time in seconds
+%{time_namelookup}     # DNS lookup time
+%{time_connect}        # TCP connect time
+%{time_starttransfer}  # Time to first byte
+%{size_download}       # Downloaded bytes
+%{speed_download}      # Download speed (bytes/sec)
+%{url_effective}       # Final URL after redirects
+
+# Example usage:
+curl -w &quot;Status: %{http_code}\nTime: %{time_total}s\n&quot; \
+  -o /dev/null -s https://api.example.com
+</code></pre>
+<h2 id="tips-tricks">Tips &amp; Tricks<a class="zola-anchor" href="#tips-tricks" aria-label="Anchor link for: tips-tricks">🔗</a></h2>
+<h3 id="create-alias">Create Alias<a class="zola-anchor" href="#create-alias" aria-label="Anchor link for: create-alias">🔗</a></h3>
+<pre><code data-lang="bash"># Add to ~/.bashrc or ~/.zshrc
+alias curljson=&#39;curl -H &quot;Content-Type: application/json&quot;&#39;
+alias curlpost=&#39;curl -X POST -H &quot;Content-Type: application/json&quot;&#39;
+
+# Usage
+curljson https://api.example.com/users
+curlpost https://api.example.com/users -d &#39;{&quot;name&quot;:&quot;John&quot;}&#39;
+</code></pre>
+<h3 id="config-file">Config File<a class="zola-anchor" href="#config-file" aria-label="Anchor link for: config-file">🔗</a></h3>
+<pre><code data-lang="bash"># Create ~/.curlrc with default options
+# Example ~/.curlrc:
+user-agent = &quot;MyApp/1.0&quot;
+connect-timeout = 10
+max-time = 30
+</code></pre>
+<h3 id="parallel-requests">Parallel Requests<a class="zola-anchor" href="#parallel-requests" aria-label="Anchor link for: parallel-requests">🔗</a></h3>
+<pre><code data-lang="bash"># Multiple requests in parallel (with GNU parallel)
+cat urls.txt | parallel -j 10 curl -O
+
+# Or with xargs
+cat urls.txt | xargs -P 10 -n 1 curl -O
+</code></pre>
+<h2 id="common-options-summary">Common Options Summary<a class="zola-anchor" href="#common-options-summary" aria-label="Anchor link for: common-options-summary">🔗</a></h2>
+<table><thead><tr><th>Option</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-X, --request</code></td><td>HTTP method (GET, POST, PUT, DELETE, etc.)</td></tr>
+<tr><td><code>-d, --data</code></td><td>Send data in POST request</td></tr>
+<tr><td><code>-H, --header</code></td><td>Add custom header</td></tr>
+<tr><td><code>-o, --output</code></td><td>Write output to file</td></tr>
+<tr><td><code>-O, --remote-name</code></td><td>Save with remote filename</td></tr>
+<tr><td><code>-i, --include</code></td><td>Include response headers in output</td></tr>
+<tr><td><code>-I, --head</code></td><td>Show headers only</td></tr>
+<tr><td><code>-v, --verbose</code></td><td>Verbose mode</td></tr>
+<tr><td><code>-s, --silent</code></td><td>Silent mode</td></tr>
+<tr><td><code>-L, --location</code></td><td>Follow redirects</td></tr>
+<tr><td><code>-u, --user</code></td><td>User authentication</td></tr>
+<tr><td><code>-b, --cookie</code></td><td>Send cookies</td></tr>
+<tr><td><code>-c, --cookie-jar</code></td><td>Save cookies</td></tr>
+<tr><td><code>-A, --user-agent</code></td><td>Set user agent</td></tr>
+<tr><td><code>-F, --form</code></td><td>Multipart form data</td></tr>
+<tr><td><code>-w, --write-out</code></td><td>Format output</td></tr>
+<tr><td><code>-k, --insecure</code></td><td>Skip SSL verification</td></tr>
+</tbody></table>
+<h2 id="resources">Resources<a class="zola-anchor" href="#resources" aria-label="Anchor link for: resources">🔗</a></h2>
+<ul>
+<li><a rel="noopener noreferrer external" target="_blank" href="https://curl.se/docs/">curl Documentation</a></li>
+<li><a rel="noopener noreferrer external" target="_blank" href="https://curl.se/docs/manpage.html">curl Manual</a></li>
+<li><a rel="noopener noreferrer external" target="_blank" href="https://everything.curl.dev/">Everything curl Book</a></li>
+</ul>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/netcat/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">netcat</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/shell/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">Shell</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+      </article>
+      
+  
+    <aside class="toc">
+      <nav class="toc__nav">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#overview">Overview</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#basic-usage">Basic Usage</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#simple-get-request">Simple GET Request</a></li>
+                  
+                    <li class="toc__subitem"><a href="#verbose-and-silent-modes">Verbose and Silent Modes</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#http-methods">HTTP Methods</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#get-request">GET Request</a></li>
+                  
+                    <li class="toc__subitem"><a href="#post-request">POST Request</a></li>
+                  
+                    <li class="toc__subitem"><a href="#put-request">PUT Request</a></li>
+                  
+                    <li class="toc__subitem"><a href="#patch-request">PATCH Request</a></li>
+                  
+                    <li class="toc__subitem"><a href="#delete-request">DELETE Request</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#headers">Headers</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#setting-headers">Setting Headers</a></li>
+                  
+                    <li class="toc__subitem"><a href="#viewing-response-headers">Viewing Response Headers</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#authentication">Authentication</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-authentication">Basic Authentication</a></li>
+                  
+                    <li class="toc__subitem"><a href="#bearer-token">Bearer Token</a></li>
+                  
+                    <li class="toc__subitem"><a href="#api-key">API Key</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#data-formats">Data Formats</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#json">JSON</a></li>
+                  
+                    <li class="toc__subitem"><a href="#form-data">Form Data</a></li>
+                  
+                    <li class="toc__subitem"><a href="#file-upload">File Upload</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#response-handling">Response Handling</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#save-response">Save Response</a></li>
+                  
+                    <li class="toc__subitem"><a href="#filter-response">Filter Response</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#cookies">Cookies</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#send-cookies">Send Cookies</a></li>
+                  
+                    <li class="toc__subitem"><a href="#save-cookies">Save Cookies</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#advanced-options">Advanced Options</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#timeout">Timeout</a></li>
+                  
+                    <li class="toc__subitem"><a href="#retry">Retry</a></li>
+                  
+                    <li class="toc__subitem"><a href="#proxy">Proxy</a></li>
+                  
+                    <li class="toc__subitem"><a href="#ssl-tls">SSL/TLS</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#common-use-cases">Common Use Cases</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#test-api-endpoint">Test API Endpoint</a></li>
+                  
+                    <li class="toc__subitem"><a href="#download-file">Download File</a></li>
+                  
+                    <li class="toc__subitem"><a href="#debug-api-call">Debug API Call</a></li>
+                  
+                    <li class="toc__subitem"><a href="#performance-testing">Performance Testing</a></li>
+                  
+                    <li class="toc__subitem"><a href="#graphql-query">GraphQL Query</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#useful-format-variables">Useful Format Variables</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#tips-tricks">Tips &amp; Tricks</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#create-alias">Create Alias</a></li>
+                  
+                    <li class="toc__subitem"><a href="#config-file">Config File</a></li>
+                  
+                    <li class="toc__subitem"><a href="#parallel-requests">Parallel Requests</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#common-options-summary">Common Options Summary</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#resources">Resources</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+    </div>
+  </main>
+  
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__meta">/void ! — 2026</p>
+      
+        <a class="footer__link" href="https://github.com/upcreid/upcreid.github.io">GitHub</a>
+      
+      <a class="footer__link" href="https://upcreid.github.io/atom.xml">RSS</a>
+    </div>
+  </footer>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

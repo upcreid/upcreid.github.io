@@ -1,0 +1,1469 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>FastAPI · /void !</title>
+  
+  <meta name="description" content="">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/fastapi/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = stored || 'light';
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
+      }
+    })();
+  </script>
+  
+</head>
+<body class=""
+        data-copy="Copy"
+        data-copied="Copied"
+        data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="32" height="32">
+        <span class="brand__name">/void !</span>
+      </a>
+
+      <nav class="tabs" aria-label="Menu">
+        
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/"
+             >Home</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/blog/"
+             >Blog</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link tabs__link--active" href="https://upcreid.github.io/cheat-sheet/"
+             aria-current="page">CheatSheet</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/games/"
+             >Games</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/who/"
+             >Who?</a>
+        
+      </nav>
+
+      <div class="header__tools">
+        <button class="icon-button" type="button" data-search-toggle aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/></svg>
+        </button>
+
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Change theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="search-panel" data-search-panel data-search-sources="/search_index.en.json"
+         data-search-empty="No results" hidden>
+      <div class="search-panel__inner">
+        <input class="search-panel__input" type="search" data-search-input
+               placeholder="Search…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <ul class="search-panel__results" id="search-results" data-search-results></ul>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="main" class="main">
+    
+    <div class="layout layout--with-sidebar layout--with-toc">
+      
+  
+  
+    
+    
+      <aside class="sidebar">
+        <nav class="sidebar__nav">
+          <p class="sidebar__title">CheatSheet</p>
+          <ul class="sidebar__list">
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/python-build/">Python Build</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link sidebar__link--active"
+                   href="https://upcreid.github.io/cheat-sheet/fastapi/">FastAPI</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/golang/">Go (Golang)</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/hugo/">Hugo</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">C# &amp; .NET</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/docker/">Docker</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/kubectl/">Kubectl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/k9s/">K9s</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/git/">Git</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/grafana/">Grafana</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/prometheus/">Prometheus</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/linux-filesystem/">Linux File System</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/shell/">Shell</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/curl/">curl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/netcat/">netcat</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/ansible/">Ansible</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/slidev/">Slidev</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/sql/">SQL</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/tmux/">Tmux</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vagrant/">Vagrant</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/terraform/">Terraform</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vim/">Vim</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/macos-filesystem/">Macos File System</a>
+              </li>
+            
+          </ul>
+        </nav>
+      </aside>
+    
+  
+
+      <article class="content">
+        
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://upcreid.github.io/">Home</a>
+    
+      
+      
+    
+      
+      
+        <span class="breadcrumbs__sep">/</span>
+        <a href="https://upcreid.github.io/cheat-sheet/">CheatSheet</a>
+      
+    
+  </nav>
+
+  <h1>FastAPI</h1>
+
+  <p class="page-meta">
+    
+    <span>1 min read</span>
+    
+    
+  </p>
+
+  
+
+  
+
+  <div class="prose" lang="en">
+    <h2 id="overview">Overview<a class="zola-anchor" href="#overview" aria-label="Anchor link for: overview">🔗</a></h2>
+<p>FastAPI is a modern, high-performance web framework for building APIs with Python based on standard Python type hints.</p>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li>Fast performance (comparable to NodeJS and Go)</li>
+<li>Easy to learn and use</li>
+<li>Automatic interactive API documentation (Swagger UI &amp; ReDoc)</li>
+<li>Built-in data validation with Pydantic</li>
+<li>Async/await support</li>
+<li>Type hints for editor support</li>
+</ul>
+<h2 id="installation">Installation<a class="zola-anchor" href="#installation" aria-label="Anchor link for: installation">🔗</a></h2>
+<h3 id="basic-installation">Basic Installation<a class="zola-anchor" href="#basic-installation" aria-label="Anchor link for: basic-installation">🔗</a></h3>
+<pre><code data-lang="bash">pip install fastapi
+
+# Also install ASGI server (Uvicorn)
+pip install &quot;uvicorn[standard]&quot;
+</code></pre>
+<h3 id="with-optional-dependencies">With Optional Dependencies<a class="zola-anchor" href="#with-optional-dependencies" aria-label="Anchor link for: with-optional-dependencies">🔗</a></h3>
+<pre><code data-lang="bash"># Complete installation with all optional dependencies
+pip install &quot;fastapi[all]&quot;
+</code></pre>
+<h3 id="requirements-file">Requirements File<a class="zola-anchor" href="#requirements-file" aria-label="Anchor link for: requirements-file">🔗</a></h3>
+<pre><code data-lang="txt">fastapi==0.110.0
+uvicorn[standard]==0.27.0
+pydantic==2.6.0
+python-multipart==0.0.9  # For form data
+python-jose[cryptography]==3.3.0  # For JWT
+passlib[bcrypt]==1.7.4  # For password hashing
+</code></pre>
+<h2 id="basic-application">Basic Application<a class="zola-anchor" href="#basic-application" aria-label="Anchor link for: basic-application">🔗</a></h2>
+<h3 id="minimal-example">Minimal Example<a class="zola-anchor" href="#minimal-example" aria-label="Anchor link for: minimal-example">🔗</a></h3>
+<pre><code data-lang="python">from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get(&quot;/&quot;)
+def read_root():
+    return {&quot;message&quot;: &quot;Hello World&quot;}
+</code></pre>
+<h3 id="run-the-application">Run the Application<a class="zola-anchor" href="#run-the-application" aria-label="Anchor link for: run-the-application">🔗</a></h3>
+<pre><code data-lang="bash"># Development server with auto-reload
+uvicorn main:app --reload
+
+# Specify host and port
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+# Production
+uvicorn main:app --workers 4
+</code></pre>
+<h3 id="access-documentation">Access Documentation<a class="zola-anchor" href="#access-documentation" aria-label="Anchor link for: access-documentation">🔗</a></h3>
+<ul>
+<li>Swagger UI: http://localhost:8000/docs</li>
+<li>ReDoc: http://localhost:8000/redoc</li>
+<li>OpenAPI schema: http://localhost:8000/openapi.json</li>
+</ul>
+<h2 id="path-operations">Path Operations<a class="zola-anchor" href="#path-operations" aria-label="Anchor link for: path-operations">🔗</a></h2>
+<h3 id="http-methods">HTTP Methods<a class="zola-anchor" href="#http-methods" aria-label="Anchor link for: http-methods">🔗</a></h3>
+<pre><code data-lang="python">from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get(&quot;/items&quot;)
+def read_items():
+    return {&quot;method&quot;: &quot;GET&quot;}
+
+@app.post(&quot;/items&quot;)
+def create_item():
+    return {&quot;method&quot;: &quot;POST&quot;}
+
+@app.put(&quot;/items/{item_id}&quot;)
+def update_item(item_id: int):
+    return {&quot;method&quot;: &quot;PUT&quot;, &quot;item_id&quot;: item_id}
+
+@app.patch(&quot;/items/{item_id}&quot;)
+def partial_update_item(item_id: int):
+    return {&quot;method&quot;: &quot;PATCH&quot;, &quot;item_id&quot;: item_id}
+
+@app.delete(&quot;/items/{item_id}&quot;)
+def delete_item(item_id: int):
+    return {&quot;method&quot;: &quot;DELETE&quot;, &quot;item_id&quot;: item_id}
+
+@app.options(&quot;/items&quot;)
+def options_items():
+    return {&quot;method&quot;: &quot;OPTIONS&quot;}
+
+@app.head(&quot;/items&quot;)
+def head_items():
+    return {&quot;method&quot;: &quot;HEAD&quot;}
+</code></pre>
+<h3 id="path-parameters">Path Parameters<a class="zola-anchor" href="#path-parameters" aria-label="Anchor link for: path-parameters">🔗</a></h3>
+<pre><code data-lang="python">@app.get(&quot;/items/{item_id}&quot;)
+def read_item(item_id: int):
+    return {&quot;item_id&quot;: item_id}
+
+# With type validation
+@app.get(&quot;/users/{user_id}&quot;)
+def read_user(user_id: int):
+    return {&quot;user_id&quot;: user_id}
+
+# String path parameter
+@app.get(&quot;/items/{item_name}&quot;)
+def read_item_by_name(item_name: str):
+    return {&quot;item_name&quot;: item_name}
+
+# Enum path parameter
+from enum import Enum
+
+class ModelName(str, Enum):
+    alexnet = &quot;alexnet&quot;
+    resnet = &quot;resnet&quot;
+    lenet = &quot;lenet&quot;
+
+@app.get(&quot;/models/{model_name}&quot;)
+def get_model(model_name: ModelName):
+    if model_name == ModelName.alexnet:
+        return {&quot;model_name&quot;: model_name, &quot;message&quot;: &quot;Deep Learning&quot;}
+    return {&quot;model_name&quot;: model_name}
+
+# Path parameter with path
+@app.get(&quot;/files/{file_path:path}&quot;)
+def read_file(file_path: str):
+    return {&quot;file_path&quot;: file_path}
+</code></pre>
+<h3 id="query-parameters">Query Parameters<a class="zola-anchor" href="#query-parameters" aria-label="Anchor link for: query-parameters">🔗</a></h3>
+<pre><code data-lang="python">from typing import Optional
+
+# Optional query parameter
+@app.get(&quot;/items/&quot;)
+def read_items(skip: int = 0, limit: int = 10):
+    return {&quot;skip&quot;: skip, &quot;limit&quot;: limit}
+
+# Optional with None default
+@app.get(&quot;/items/{item_id}&quot;)
+def read_item(item_id: int, q: Optional[str] = None):
+    if q:
+        return {&quot;item_id&quot;: item_id, &quot;q&quot;: q}
+    return {&quot;item_id&quot;: item_id}
+
+# Required query parameter
+@app.get(&quot;/items/{item_id}&quot;)
+def read_item(item_id: int, q: str):
+    return {&quot;item_id&quot;: item_id, &quot;q&quot;: q}
+
+# Boolean query parameter
+@app.get(&quot;/items/&quot;)
+def read_items(skip: int = 0, limit: int = 10, short: bool = False):
+    items = [{&quot;item_id&quot;: i} for i in range(skip, skip + limit)]
+    if short:
+        return {&quot;items&quot;: items}
+    return {&quot;items&quot;: items, &quot;total&quot;: 100}
+
+# Multiple query parameters
+@app.get(&quot;/items/&quot;)
+def read_items(
+    skip: int = 0,
+    limit: int = 10,
+    q: Optional[str] = None,
+    sort: Optional[str] = None
+):
+    return {&quot;skip&quot;: skip, &quot;limit&quot;: limit, &quot;q&quot;: q, &quot;sort&quot;: sort}
+</code></pre>
+<h2 id="request-body">Request Body<a class="zola-anchor" href="#request-body" aria-label="Anchor link for: request-body">🔗</a></h2>
+<h3 id="pydantic-models">Pydantic Models<a class="zola-anchor" href="#pydantic-models" aria-label="Anchor link for: pydantic-models">🔗</a></h3>
+<pre><code data-lang="python">from pydantic import BaseModel, Field
+from typing import Optional
+
+class Item(BaseModel):
+    name: str
+    description: Optional[str] = None
+    price: float
+    tax: Optional[float] = None
+
+@app.post(&quot;/items/&quot;)
+def create_item(item: Item):
+    return {&quot;item&quot;: item}
+
+# With Field validation
+class ItemValidated(BaseModel):
+    name: str = Field(..., min_length=1, max_length=50)
+    description: Optional[str] = Field(None, max_length=300)
+    price: float = Field(..., gt=0, description=&quot;Price must be greater than 0&quot;)
+    tax: Optional[float] = Field(None, ge=0, le=100)
+
+@app.post(&quot;/items-validated/&quot;)
+def create_validated_item(item: ItemValidated):
+    return {&quot;item&quot;: item}
+
+# Nested models
+class Image(BaseModel):
+    url: str
+    name: str
+
+class ItemWithImages(BaseModel):
+    name: str
+    description: Optional[str] = None
+    price: float
+    images: Optional[list[Image]] = None
+
+@app.post(&quot;/items-with-images/&quot;)
+def create_item_with_images(item: ItemWithImages):
+    return {&quot;item&quot;: item}
+</code></pre>
+<h3 id="multiple-body-parameters">Multiple Body Parameters<a class="zola-anchor" href="#multiple-body-parameters" aria-label="Anchor link for: multiple-body-parameters">🔗</a></h3>
+<pre><code data-lang="python">from pydantic import BaseModel
+
+class Item(BaseModel):
+    name: str
+    price: float
+
+class User(BaseModel):
+    username: str
+    email: str
+
+@app.put(&quot;/items/{item_id}&quot;)
+def update_item(item_id: int, item: Item, user: User):
+    return {&quot;item_id&quot;: item_id, &quot;item&quot;: item, &quot;user&quot;: user}
+
+# Body with singular value
+from fastapi import Body
+
+@app.put(&quot;/items/{item_id}&quot;)
+def update_item(
+    item_id: int,
+    item: Item,
+    user: User,
+    importance: int = Body(...)
+):
+    return {&quot;item_id&quot;: item_id, &quot;item&quot;: item, &quot;user&quot;: user, &quot;importance&quot;: importance}
+</code></pre>
+<h2 id="validation">Validation<a class="zola-anchor" href="#validation" aria-label="Anchor link for: validation">🔗</a></h2>
+<h3 id="query-parameter-validation">Query Parameter Validation<a class="zola-anchor" href="#query-parameter-validation" aria-label="Anchor link for: query-parameter-validation">🔗</a></h3>
+<pre><code data-lang="python">from fastapi import Query
+from typing import Optional, List
+
+# String validation
+@app.get(&quot;/items/&quot;)
+def read_items(
+    q: Optional[str] = Query(None, min_length=3, max_length=50)
+):
+    return {&quot;q&quot;: q}
+
+# Regex validation
+@app.get(&quot;/items/&quot;)
+def read_items(
+    q: Optional[str] = Query(None, regex=&quot;^fixedquery$&quot;)
+):
+    return {&quot;q&quot;: q}
+
+# List query parameters
+@app.get(&quot;/items/&quot;)
+def read_items(
+    q: Optional[List[str]] = Query(None)
+):
+    return {&quot;q&quot;: q}
+
+# Required query parameter
+@app.get(&quot;/items/&quot;)
+def read_items(
+    q: str = Query(..., min_length=3)
+):
+    return {&quot;q&quot;: q}
+
+# With metadata
+@app.get(&quot;/items/&quot;)
+def read_items(
+    q: Optional[str] = Query(
+        None,
+        title=&quot;Query string&quot;,
+        description=&quot;Query string for searching items&quot;,
+        min_length=3,
+        max_length=50,
+        deprecated=False
+    )
+):
+    return {&quot;q&quot;: q}
+</code></pre>
+<h3 id="path-parameter-validation">Path Parameter Validation<a class="zola-anchor" href="#path-parameter-validation" aria-label="Anchor link for: path-parameter-validation">🔗</a></h3>
+<pre><code data-lang="python">from fastapi import Path
+
+@app.get(&quot;/items/{item_id}&quot;)
+def read_item(
+    item_id: int = Path(..., title=&quot;The ID of the item&quot;, ge=1, le=1000)
+):
+    return {&quot;item_id&quot;: item_id}
+
+# Numeric validation
+@app.get(&quot;/items/{item_id}&quot;)
+def read_item(
+    item_id: int = Path(..., ge=1),  # Greater than or equal
+    q: Optional[str] = Query(None)
+):
+    return {&quot;item_id&quot;: item_id, &quot;q&quot;: q}
+
+# Float validation
+@app.get(&quot;/items/{item_id}&quot;)
+def read_item(
+    item_id: int = Path(..., ge=0, le=1000),
+    size: float = Query(..., gt=0, lt=10.5)
+):
+    return {&quot;item_id&quot;: item_id, &quot;size&quot;: size}
+</code></pre>
+<h3 id="body-validation">Body Validation<a class="zola-anchor" href="#body-validation" aria-label="Anchor link for: body-validation">🔗</a></h3>
+<pre><code data-lang="python">from pydantic import BaseModel, Field, EmailStr, HttpUrl
+from typing import Optional
+
+class User(BaseModel):
+    username: str = Field(..., min_length=3, max_length=50)
+    email: EmailStr
+    full_name: Optional[str] = Field(None, max_length=100)
+    age: int = Field(..., ge=0, le=120)
+    website: Optional[HttpUrl] = None
+
+@app.post(&quot;/users/&quot;)
+def create_user(user: User):
+    return {&quot;user&quot;: user}
+
+# Custom validators
+from pydantic import validator
+
+class Item(BaseModel):
+    name: str
+    price: float
+    discount_price: Optional[float] = None
+
+    @validator(&#39;discount_price&#39;)
+    def discount_must_be_lower(cls, v, values):
+        if v is not None and &#39;price&#39; in values and v &gt;= values[&#39;price&#39;]:
+            raise ValueError(&#39;discount_price must be lower than price&#39;)
+        return v
+</code></pre>
+<h2 id="response-models">Response Models<a class="zola-anchor" href="#response-models" aria-label="Anchor link for: response-models">🔗</a></h2>
+<h3 id="basic-response-model">Basic Response Model<a class="zola-anchor" href="#basic-response-model" aria-label="Anchor link for: basic-response-model">🔗</a></h3>
+<pre><code data-lang="python">from pydantic import BaseModel
+from typing import Optional
+
+class Item(BaseModel):
+    name: str
+    description: Optional[str] = None
+    price: float
+    tax: Optional[float] = None
+
+class ItemResponse(BaseModel):
+    name: str
+    price: float
+
+@app.post(&quot;/items/&quot;, response_model=ItemResponse)
+def create_item(item: Item):
+    return item
+
+# Response model excludes unset fields
+@app.post(&quot;/items/&quot;, response_model=ItemResponse, response_model_exclude_unset=True)
+def create_item(item: Item):
+    return item
+</code></pre>
+<h3 id="response-status-code">Response Status Code<a class="zola-anchor" href="#response-status-code" aria-label="Anchor link for: response-status-code">🔗</a></h3>
+<pre><code data-lang="python">from fastapi import status
+
+@app.post(&quot;/items/&quot;, status_code=status.HTTP_201_CREATED)
+def create_item(item: Item):
+    return item
+
+@app.delete(&quot;/items/{item_id}&quot;, status_code=status.HTTP_204_NO_CONTENT)
+def delete_item(item_id: int):
+    return None
+</code></pre>
+<h3 id="multiple-response-models">Multiple Response Models<a class="zola-anchor" href="#multiple-response-models" aria-label="Anchor link for: multiple-response-models">🔗</a></h3>
+<pre><code data-lang="python">from fastapi import Response
+from typing import Union
+
+class ItemBase(BaseModel):
+    name: str
+    price: float
+
+class ItemCreate(ItemBase):
+    pass
+
+class ItemResponse(ItemBase):
+    id: int
+
+@app.post(&quot;/items/&quot;, response_model=ItemResponse)
+def create_item(item: ItemCreate):
+    # Simulate database creation
+    return {**item.dict(), &quot;id&quot;: 1}
+
+# Union response
+@app.get(&quot;/items/{item_id}&quot;, response_model=Union[ItemResponse, dict])
+def read_item(item_id: int):
+    if item_id == 1:
+        return ItemResponse(id=1, name=&quot;Item 1&quot;, price=10.5)
+    return {&quot;error&quot;: &quot;Item not found&quot;}
+</code></pre>
+<h2 id="form-data">Form Data<a class="zola-anchor" href="#form-data" aria-label="Anchor link for: form-data">🔗</a></h2>
+<pre><code data-lang="python">from fastapi import Form
+
+@app.post(&quot;/login/&quot;)
+def login(username: str = Form(...), password: str = Form(...)):
+    return {&quot;username&quot;: username}
+
+# Multiple form fields
+@app.post(&quot;/register/&quot;)
+def register(
+    username: str = Form(...),
+    password: str = Form(...),
+    email: str = Form(...),
+    full_name: Optional[str] = Form(None)
+):
+    return {&quot;username&quot;: username, &quot;email&quot;: email}
+</code></pre>
+<h2 id="file-uploads">File Uploads<a class="zola-anchor" href="#file-uploads" aria-label="Anchor link for: file-uploads">🔗</a></h2>
+<pre><code data-lang="python">from fastapi import File, UploadFile
+from typing import List
+
+# Upload file bytes
+@app.post(&quot;/files/&quot;)
+def create_file(file: bytes = File(...)):
+    return {&quot;file_size&quot;: len(file)}
+
+# Upload file with UploadFile
+@app.post(&quot;/uploadfile/&quot;)
+async def create_upload_file(file: UploadFile = File(...)):
+    contents = await file.read()
+    return {
+        &quot;filename&quot;: file.filename,
+        &quot;content_type&quot;: file.content_type,
+        &quot;size&quot;: len(contents)
+    }
+
+# Multiple files
+@app.post(&quot;/uploadfiles/&quot;)
+async def create_upload_files(files: List[UploadFile] = File(...)):
+    return {&quot;filenames&quot;: [file.filename for file in files]}
+
+# File with form data
+@app.post(&quot;/files/&quot;)
+async def create_file(
+    file: UploadFile = File(...),
+    token: str = Form(...)
+):
+    return {&quot;filename&quot;: file.filename, &quot;token&quot;: token}
+</code></pre>
+<h2 id="error-handling">Error Handling<a class="zola-anchor" href="#error-handling" aria-label="Anchor link for: error-handling">🔗</a></h2>
+<pre><code data-lang="python">from fastapi import HTTPException, status
+
+@app.get(&quot;/items/{item_id}&quot;)
+def read_item(item_id: int):
+    if item_id not in items_db:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=&quot;Item not found&quot;
+        )
+    return items_db[item_id]
+
+# Custom exception
+from fastapi.responses import JSONResponse
+
+class UnicornException(Exception):
+    def __init__(self, name: str):
+        self.name = name
+
+@app.exception_handler(UnicornException)
+async def unicorn_exception_handler(request, exc: UnicornException):
+    return JSONResponse(
+        status_code=418,
+        content={&quot;message&quot;: f&quot;Oops! {exc.name} did something wrong.&quot;}
+    )
+
+@app.get(&quot;/unicorns/{name}&quot;)
+async def read_unicorn(name: str):
+    if name == &quot;yolo&quot;:
+        raise UnicornException(name=name)
+    return {&quot;unicorn_name&quot;: name}
+</code></pre>
+<h2 id="dependencies">Dependencies<a class="zola-anchor" href="#dependencies" aria-label="Anchor link for: dependencies">🔗</a></h2>
+<h3 id="basic-dependency">Basic Dependency<a class="zola-anchor" href="#basic-dependency" aria-label="Anchor link for: basic-dependency">🔗</a></h3>
+<pre><code data-lang="python">from fastapi import Depends
+
+def common_parameters(q: Optional[str] = None, skip: int = 0, limit: int = 100):
+    return {&quot;q&quot;: q, &quot;skip&quot;: skip, &quot;limit&quot;: limit}
+
+@app.get(&quot;/items/&quot;)
+def read_items(commons: dict = Depends(common_parameters)):
+    return commons
+
+@app.get(&quot;/users/&quot;)
+def read_users(commons: dict = Depends(common_parameters)):
+    return commons
+</code></pre>
+<h3 id="class-dependencies">Class Dependencies<a class="zola-anchor" href="#class-dependencies" aria-label="Anchor link for: class-dependencies">🔗</a></h3>
+<pre><code data-lang="python">class CommonQueryParams:
+    def __init__(self, q: Optional[str] = None, skip: int = 0, limit: int = 100):
+        self.q = q
+        self.skip = skip
+        self.limit = limit
+
+@app.get(&quot;/items/&quot;)
+def read_items(commons: CommonQueryParams = Depends()):
+    return {&quot;q&quot;: commons.q, &quot;skip&quot;: commons.skip, &quot;limit&quot;: commons.limit}
+</code></pre>
+<h3 id="sub-dependencies">Sub-dependencies<a class="zola-anchor" href="#sub-dependencies" aria-label="Anchor link for: sub-dependencies">🔗</a></h3>
+<pre><code data-lang="python">def query_extractor(q: Optional[str] = None):
+    return q
+
+def query_or_cookie_extractor(
+    q: str = Depends(query_extractor),
+    last_query: Optional[str] = Cookie(None)
+):
+    if not q:
+        return last_query
+    return q
+
+@app.get(&quot;/items/&quot;)
+def read_query(query: str = Depends(query_or_cookie_extractor)):
+    return {&quot;query&quot;: query}
+</code></pre>
+<h3 id="global-dependencies">Global Dependencies<a class="zola-anchor" href="#global-dependencies" aria-label="Anchor link for: global-dependencies">🔗</a></h3>
+<pre><code data-lang="python">app = FastAPI(dependencies=[Depends(verify_token)])
+</code></pre>
+<h2 id="authentication">Authentication<a class="zola-anchor" href="#authentication" aria-label="Anchor link for: authentication">🔗</a></h2>
+<h3 id="basic-http-auth">Basic HTTP Auth<a class="zola-anchor" href="#basic-http-auth" aria-label="Anchor link for: basic-http-auth">🔗</a></h3>
+<pre><code data-lang="python">from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
+import secrets
+
+security = HTTPBasic()
+
+def get_current_username(credentials: HTTPBasicCredentials = Depends(security)):
+    correct_username = secrets.compare_digest(credentials.username, &quot;admin&quot;)
+    correct_password = secrets.compare_digest(credentials.password, &quot;secret&quot;)
+    if not (correct_username and correct_password):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=&quot;Incorrect username or password&quot;,
+            headers={&quot;WWW-Authenticate&quot;: &quot;Basic&quot;},
+        )
+    return credentials.username
+
+@app.get(&quot;/users/me&quot;)
+def read_current_user(username: str = Depends(get_current_username)):
+    return {&quot;username&quot;: username}
+</code></pre>
+<h3 id="oauth2-with-password-flow">OAuth2 with Password Flow<a class="zola-anchor" href="#oauth2-with-password-flow" aria-label="Anchor link for: oauth2-with-password-flow">🔗</a></h3>
+<pre><code data-lang="python">from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from passlib.context import CryptContext
+from jose import JWTError, jwt
+from datetime import datetime, timedelta
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl=&quot;token&quot;)
+
+SECRET_KEY = &quot;your-secret-key&quot;
+ALGORITHM = &quot;HS256&quot;
+ACCESS_TOKEN_EXPIRE_MINUTES = 30
+
+pwd_context = CryptContext(schemes=[&quot;bcrypt&quot;], deprecated=&quot;auto&quot;)
+
+class User(BaseModel):
+    username: str
+    email: Optional[str] = None
+    full_name: Optional[str] = None
+    disabled: Optional[bool] = None
+
+class UserInDB(User):
+    hashed_password: str
+
+def verify_password(plain_password, hashed_password):
+    return pwd_context.verify(plain_password, hashed_password)
+
+def get_password_hash(password):
+    return pwd_context.hash(password)
+
+def create_access_token(data: dict, expires_delta: Optional[timedelta] = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.utcnow() + expires_delta
+    else:
+        expire = datetime.utcnow() + timedelta(minutes=15)
+    to_encode.update({&quot;exp&quot;: expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+
+async def get_current_user(token: str = Depends(oauth2_scheme)):
+    credentials_exception = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail=&quot;Could not validate credentials&quot;,
+        headers={&quot;WWW-Authenticate&quot;: &quot;Bearer&quot;},
+    )
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        username: str = payload.get(&quot;sub&quot;)
+        if username is None:
+            raise credentials_exception
+    except JWTError:
+        raise credentials_exception
+    # Get user from database
+    user = get_user(username)
+    if user is None:
+        raise credentials_exception
+    return user
+
+@app.post(&quot;/token&quot;)
+async def login(form_data: OAuth2PasswordRequestForm = Depends()):
+    user = authenticate_user(form_data.username, form_data.password)
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=&quot;Incorrect username or password&quot;,
+            headers={&quot;WWW-Authenticate&quot;: &quot;Bearer&quot;},
+        )
+    access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    access_token = create_access_token(
+        data={&quot;sub&quot;: user.username}, expires_delta=access_token_expires
+    )
+    return {&quot;access_token&quot;: access_token, &quot;token_type&quot;: &quot;bearer&quot;}
+
+@app.get(&quot;/users/me&quot;)
+async def read_users_me(current_user: User = Depends(get_current_user)):
+    return current_user
+</code></pre>
+<h2 id="middleware">Middleware<a class="zola-anchor" href="#middleware" aria-label="Anchor link for: middleware">🔗</a></h2>
+<h3 id="basic-middleware">Basic Middleware<a class="zola-anchor" href="#basic-middleware" aria-label="Anchor link for: basic-middleware">🔗</a></h3>
+<pre><code data-lang="python">from fastapi import Request
+import time
+
+@app.middleware(&quot;http&quot;)
+async def add_process_time_header(request: Request, call_next):
+    start_time = time.time()
+    response = await call_next(request)
+    process_time = time.time() - start_time
+    response.headers[&quot;X-Process-Time&quot;] = str(process_time)
+    return response
+</code></pre>
+<h3 id="cors-middleware">CORS Middleware<a class="zola-anchor" href="#cors-middleware" aria-label="Anchor link for: cors-middleware">🔗</a></h3>
+<pre><code data-lang="python">from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[&quot;*&quot;],  # Allow all origins
+    allow_credentials=True,
+    allow_methods=[&quot;*&quot;],
+    allow_headers=[&quot;*&quot;],
+)
+
+# Production example
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[&quot;https://example.com&quot;, &quot;https://www.example.com&quot;],
+    allow_credentials=True,
+    allow_methods=[&quot;GET&quot;, &quot;POST&quot;],
+    allow_headers=[&quot;*&quot;],
+)
+</code></pre>
+<h3 id="trusted-host-middleware">Trusted Host Middleware<a class="zola-anchor" href="#trusted-host-middleware" aria-label="Anchor link for: trusted-host-middleware">🔗</a></h3>
+<pre><code data-lang="python">from fastapi.middleware.trustedhost import TrustedHostMiddleware
+
+app.add_middleware(
+    TrustedHostMiddleware, hosts=[&quot;example.com&quot;, &quot;*.example.com&quot;]
+)
+</code></pre>
+<h3 id="gzip-middleware">GZip Middleware<a class="zola-anchor" href="#gzip-middleware" aria-label="Anchor link for: gzip-middleware">🔗</a></h3>
+<pre><code data-lang="python">from fastapi.middleware.gzip import GZipMiddleware
+
+app.add_middleware(GZipMiddleware, minimum_size=1000)
+</code></pre>
+<h2 id="background-tasks">Background Tasks<a class="zola-anchor" href="#background-tasks" aria-label="Anchor link for: background-tasks">🔗</a></h2>
+<pre><code data-lang="python">from fastapi import BackgroundTasks
+
+def write_log(message: str):
+    with open(&quot;log.txt&quot;, &quot;a&quot;) as log:
+        log.write(message + &quot;\n&quot;)
+
+@app.post(&quot;/send-notification/{email}&quot;)
+async def send_notification(
+    email: str,
+    background_tasks: BackgroundTasks
+):
+    background_tasks.add_task(write_log, f&quot;Notification sent to {email}&quot;)
+    return {&quot;message&quot;: &quot;Notification sent in the background&quot;}
+
+# Multiple background tasks
+@app.post(&quot;/send-notifications/&quot;)
+async def send_notifications(
+    background_tasks: BackgroundTasks,
+    emails: List[str]
+):
+    for email in emails:
+        background_tasks.add_task(write_log, f&quot;Notification sent to {email}&quot;)
+    return {&quot;message&quot;: f&quot;Notifications sent to {len(emails)} emails&quot;}
+</code></pre>
+<h2 id="websockets">WebSockets<a class="zola-anchor" href="#websockets" aria-label="Anchor link for: websockets">🔗</a></h2>
+<pre><code data-lang="python">from fastapi import WebSocket
+from fastapi.responses import HTMLResponse
+
+html = &quot;&quot;&quot;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;WebSocket Test&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;WebSocket Test&lt;/h1&gt;
+    &lt;input id=&quot;messageText&quot; type=&quot;text&quot;/&gt;
+    &lt;button onclick=&quot;sendMessage()&quot;&gt;Send&lt;/button&gt;
+    &lt;ul id=&quot;messages&quot;&gt;&lt;/ul&gt;
+    &lt;script&gt;
+        var ws = new WebSocket(&quot;ws://localhost:8000/ws&quot;);
+        ws.onmessage = function(event) {
+            var messages = document.getElementById(&#39;messages&#39;)
+            var message = document.createElement(&#39;li&#39;)
+            var content = document.createTextNode(event.data)
+            message.appendChild(content)
+            messages.appendChild(message)
+        };
+        function sendMessage() {
+            var input = document.getElementById(&quot;messageText&quot;)
+            ws.send(input.value)
+            input.value = &#39;&#39;
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&quot;&quot;&quot;
+
+@app.get(&quot;/&quot;)
+async def get():
+    return HTMLResponse(html)
+
+@app.websocket(&quot;/ws&quot;)
+async def websocket_endpoint(websocket: WebSocket):
+    await websocket.accept()
+    while True:
+        data = await websocket.receive_text()
+        await websocket.send_text(f&quot;Message text was: {data}&quot;)
+</code></pre>
+<h2 id="testing">Testing<a class="zola-anchor" href="#testing" aria-label="Anchor link for: testing">🔗</a></h2>
+<pre><code data-lang="python">from fastapi.testclient import TestClient
+
+client = TestClient(app)
+
+def test_read_main():
+    response = client.get(&quot;/&quot;)
+    assert response.status_code == 200
+    assert response.json() == {&quot;message&quot;: &quot;Hello World&quot;}
+
+def test_create_item():
+    response = client.post(
+        &quot;/items/&quot;,
+        json={&quot;name&quot;: &quot;Test Item&quot;, &quot;price&quot;: 10.5}
+    )
+    assert response.status_code == 200
+    assert response.json()[&quot;name&quot;] == &quot;Test Item&quot;
+
+# Test with authentication
+def test_read_items_with_auth():
+    response = client.get(
+        &quot;/items/&quot;,
+        headers={&quot;Authorization&quot;: &quot;Bearer fake-token&quot;}
+    )
+    assert response.status_code == 200
+</code></pre>
+<h2 id="database-integration">Database Integration<a class="zola-anchor" href="#database-integration" aria-label="Anchor link for: database-integration">🔗</a></h2>
+<h3 id="sqlalchemy-example">SQLAlchemy Example<a class="zola-anchor" href="#sqlalchemy-example" aria-label="Anchor link for: sqlalchemy-example">🔗</a></h3>
+<pre><code data-lang="python">from sqlalchemy import create_engine, Column, Integer, String
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker, Session
+
+SQLALCHEMY_DATABASE_URL = &quot;sqlite:///./test.db&quot;
+
+engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={&quot;check_same_thread&quot;: False})
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+Base = declarative_base()
+
+class User(Base):
+    __tablename__ = &quot;users&quot;
+    id = Column(Integer, primary_key=True, index=True)
+    email = Column(String, unique=True, index=True)
+    name = Column(String)
+
+Base.metadata.create_all(bind=engine)
+
+# Dependency
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+# Routes
+@app.post(&quot;/users/&quot;)
+def create_user(email: str, name: str, db: Session = Depends(get_db)):
+    user = User(email=email, name=name)
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    return user
+
+@app.get(&quot;/users/&quot;)
+def read_users(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
+    users = db.query(User).offset(skip).limit(limit).all()
+    return users
+</code></pre>
+<h2 id="configuration">Configuration<a class="zola-anchor" href="#configuration" aria-label="Anchor link for: configuration">🔗</a></h2>
+<h3 id="settings-with-pydantic">Settings with Pydantic<a class="zola-anchor" href="#settings-with-pydantic" aria-label="Anchor link for: settings-with-pydantic">🔗</a></h3>
+<pre><code data-lang="python">from pydantic_settings import BaseSettings
+
+class Settings(BaseSettings):
+    app_name: str = &quot;FastAPI App&quot;
+    admin_email: str
+    items_per_page: int = 50
+    database_url: str
+
+    class Config:
+        env_file = &quot;.env&quot;
+
+settings = Settings()
+
+@app.get(&quot;/info&quot;)
+async def info():
+    return {
+        &quot;app_name&quot;: settings.app_name,
+        &quot;admin_email&quot;: settings.admin_email,
+        &quot;items_per_page&quot;: settings.items_per_page
+    }
+</code></pre>
+<h3 id="environment-variables-env">Environment Variables (.env)<a class="zola-anchor" href="#environment-variables-env" aria-label="Anchor link for: environment-variables-env">🔗</a></h3>
+<pre><code>APP_NAME=My FastAPI App
+ADMIN_EMAIL=admin@example.com
+ITEMS_PER_PAGE=50
+DATABASE_URL=postgresql://user:password@localhost/dbname
+</code></pre>
+<h2 id="best-practices">Best Practices<a class="zola-anchor" href="#best-practices" aria-label="Anchor link for: best-practices">🔗</a></h2>
+<h3 id="project-structure">Project Structure<a class="zola-anchor" href="#project-structure" aria-label="Anchor link for: project-structure">🔗</a></h3>
+<pre><code>myproject/
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── dependencies.py
+│   ├── routers/
+│   │   ├── __init__.py
+│   │   ├── items.py
+│   │   └── users.py
+│   ├── models/
+│   │   ├── __init__.py
+│   │   └── user.py
+│   ├── schemas/
+│   │   ├── __init__.py
+│   │   └── user.py
+│   └── crud/
+│       ├── __init__.py
+│       └── user.py
+├── tests/
+│   ├── __init__.py
+│   └── test_main.py
+├── requirements.txt
+├── .env
+└── README.md
+</code></pre>
+<h3 id="use-routers">Use Routers<a class="zola-anchor" href="#use-routers" aria-label="Anchor link for: use-routers">🔗</a></h3>
+<pre><code data-lang="python"># app/routers/users.py
+from fastapi import APIRouter
+
+router = APIRouter(
+    prefix=&quot;/users&quot;,
+    tags=[&quot;users&quot;],
+    responses={404: {&quot;description&quot;: &quot;Not found&quot;}},
+)
+
+@router.get(&quot;/&quot;)
+def read_users():
+    return [{&quot;username&quot;: &quot;Rick&quot;}, {&quot;username&quot;: &quot;Morty&quot;}]
+
+@router.get(&quot;/{user_id}&quot;)
+def read_user(user_id: int):
+    return {&quot;user_id&quot;: user_id}
+
+# app/main.py
+from app.routers import users
+
+app.include_router(users.router)
+</code></pre>
+<h3 id="async-await-best-practices">Async/Await Best Practices<a class="zola-anchor" href="#async-await-best-practices" aria-label="Anchor link for: async-await-best-practices">🔗</a></h3>
+<pre><code data-lang="python"># Use async when doing I/O operations
+@app.get(&quot;/items/{item_id}&quot;)
+async def read_item(item_id: int):
+    result = await fetch_from_database(item_id)
+    return result
+
+# Use sync for CPU-bound operations
+@app.get(&quot;/calculate/{number}&quot;)
+def calculate(number: int):
+    result = heavy_computation(number)
+    return result
+</code></pre>
+<h2 id="resources">Resources<a class="zola-anchor" href="#resources" aria-label="Anchor link for: resources">🔗</a></h2>
+<ul>
+<li>Official documentation: https://fastapi.tiangolo.com/</li>
+<li>Tutorial: https://fastapi.tiangolo.com/tutorial/</li>
+<li>Reference: https://fastapi.tiangolo.com/reference/</li>
+<li>GitHub: https://github.com/tiangolo/fastapi</li>
+<li>Community: https://github.com/tiangolo/fastapi/discussions</li>
+</ul>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/golang/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">Go (Golang)</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/python-build/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">Python Build</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+      </article>
+      
+  
+    <aside class="toc">
+      <nav class="toc__nav">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#overview">Overview</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#installation">Installation</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-installation">Basic Installation</a></li>
+                  
+                    <li class="toc__subitem"><a href="#with-optional-dependencies">With Optional Dependencies</a></li>
+                  
+                    <li class="toc__subitem"><a href="#requirements-file">Requirements File</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#basic-application">Basic Application</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#minimal-example">Minimal Example</a></li>
+                  
+                    <li class="toc__subitem"><a href="#run-the-application">Run the Application</a></li>
+                  
+                    <li class="toc__subitem"><a href="#access-documentation">Access Documentation</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#path-operations">Path Operations</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#http-methods">HTTP Methods</a></li>
+                  
+                    <li class="toc__subitem"><a href="#path-parameters">Path Parameters</a></li>
+                  
+                    <li class="toc__subitem"><a href="#query-parameters">Query Parameters</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#request-body">Request Body</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#pydantic-models">Pydantic Models</a></li>
+                  
+                    <li class="toc__subitem"><a href="#multiple-body-parameters">Multiple Body Parameters</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#validation">Validation</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#query-parameter-validation">Query Parameter Validation</a></li>
+                  
+                    <li class="toc__subitem"><a href="#path-parameter-validation">Path Parameter Validation</a></li>
+                  
+                    <li class="toc__subitem"><a href="#body-validation">Body Validation</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#response-models">Response Models</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-response-model">Basic Response Model</a></li>
+                  
+                    <li class="toc__subitem"><a href="#response-status-code">Response Status Code</a></li>
+                  
+                    <li class="toc__subitem"><a href="#multiple-response-models">Multiple Response Models</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#form-data">Form Data</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#file-uploads">File Uploads</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#error-handling">Error Handling</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#dependencies">Dependencies</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-dependency">Basic Dependency</a></li>
+                  
+                    <li class="toc__subitem"><a href="#class-dependencies">Class Dependencies</a></li>
+                  
+                    <li class="toc__subitem"><a href="#sub-dependencies">Sub-dependencies</a></li>
+                  
+                    <li class="toc__subitem"><a href="#global-dependencies">Global Dependencies</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#authentication">Authentication</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-http-auth">Basic HTTP Auth</a></li>
+                  
+                    <li class="toc__subitem"><a href="#oauth2-with-password-flow">OAuth2 with Password Flow</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#middleware">Middleware</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-middleware">Basic Middleware</a></li>
+                  
+                    <li class="toc__subitem"><a href="#cors-middleware">CORS Middleware</a></li>
+                  
+                    <li class="toc__subitem"><a href="#trusted-host-middleware">Trusted Host Middleware</a></li>
+                  
+                    <li class="toc__subitem"><a href="#gzip-middleware">GZip Middleware</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#background-tasks">Background Tasks</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#websockets">WebSockets</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#testing">Testing</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#database-integration">Database Integration</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#sqlalchemy-example">SQLAlchemy Example</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#configuration">Configuration</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#settings-with-pydantic">Settings with Pydantic</a></li>
+                  
+                    <li class="toc__subitem"><a href="#environment-variables-env">Environment Variables (.env)</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#best-practices">Best Practices</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#project-structure">Project Structure</a></li>
+                  
+                    <li class="toc__subitem"><a href="#use-routers">Use Routers</a></li>
+                  
+                    <li class="toc__subitem"><a href="#async-await-best-practices">Async/Await Best Practices</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#resources">Resources</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+    </div>
+  </main>
+  
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__meta">/void ! — 2026</p>
+      
+        <a class="footer__link" href="https://github.com/upcreid/upcreid.github.io">GitHub</a>
+      
+      <a class="footer__link" href="https://upcreid.github.io/atom.xml">RSS</a>
+    </div>
+  </footer>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

@@ -1,0 +1,1517 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>Go (Golang) · /void !</title>
+  
+  <meta name="description" content="">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/golang/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = stored || 'light';
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
+      }
+    })();
+  </script>
+  
+</head>
+<body class=""
+        data-copy="Copy"
+        data-copied="Copied"
+        data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="32" height="32">
+        <span class="brand__name">/void !</span>
+      </a>
+
+      <nav class="tabs" aria-label="Menu">
+        
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/"
+             >Home</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/blog/"
+             >Blog</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link tabs__link--active" href="https://upcreid.github.io/cheat-sheet/"
+             aria-current="page">CheatSheet</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/games/"
+             >Games</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/who/"
+             >Who?</a>
+        
+      </nav>
+
+      <div class="header__tools">
+        <button class="icon-button" type="button" data-search-toggle aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/></svg>
+        </button>
+
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Change theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="search-panel" data-search-panel data-search-sources="/search_index.en.json"
+         data-search-empty="No results" hidden>
+      <div class="search-panel__inner">
+        <input class="search-panel__input" type="search" data-search-input
+               placeholder="Search…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <ul class="search-panel__results" id="search-results" data-search-results></ul>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="main" class="main">
+    
+    <div class="layout layout--with-sidebar layout--with-toc">
+      
+  
+  
+    
+    
+      <aside class="sidebar">
+        <nav class="sidebar__nav">
+          <p class="sidebar__title">CheatSheet</p>
+          <ul class="sidebar__list">
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/python-build/">Python Build</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/fastapi/">FastAPI</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link sidebar__link--active"
+                   href="https://upcreid.github.io/cheat-sheet/golang/">Go (Golang)</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/hugo/">Hugo</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">C# &amp; .NET</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/docker/">Docker</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/kubectl/">Kubectl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/k9s/">K9s</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/git/">Git</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/grafana/">Grafana</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/prometheus/">Prometheus</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/linux-filesystem/">Linux File System</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/shell/">Shell</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/curl/">curl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/netcat/">netcat</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/ansible/">Ansible</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/slidev/">Slidev</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/sql/">SQL</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/tmux/">Tmux</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vagrant/">Vagrant</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/terraform/">Terraform</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vim/">Vim</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/macos-filesystem/">Macos File System</a>
+              </li>
+            
+          </ul>
+        </nav>
+      </aside>
+    
+  
+
+      <article class="content">
+        
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://upcreid.github.io/">Home</a>
+    
+      
+      
+    
+      
+      
+        <span class="breadcrumbs__sep">/</span>
+        <a href="https://upcreid.github.io/cheat-sheet/">CheatSheet</a>
+      
+    
+  </nav>
+
+  <h1>Go (Golang)</h1>
+
+  <p class="page-meta">
+    
+    <span>2 min read</span>
+    
+    
+  </p>
+
+  
+
+  
+
+  <div class="prose" lang="en">
+    <h2 id="overview">Overview<a class="zola-anchor" href="#overview" aria-label="Anchor link for: overview">🔗</a></h2>
+<p>Go (Golang) is a statically typed, compiled programming language designed at Google. This cheat sheet focuses on the Go ecosystem: build, test, modules, and tooling.</p>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li>Fast compilation</li>
+<li>Built-in concurrency</li>
+<li>Garbage collection</li>
+<li>Static typing with type inference</li>
+<li>Comprehensive standard library</li>
+<li>Built-in testing and benchmarking</li>
+<li>Cross-platform compilation</li>
+</ul>
+<h2 id="installation">Installation<a class="zola-anchor" href="#installation" aria-label="Anchor link for: installation">🔗</a></h2>
+<h3 id="macos">macOS<a class="zola-anchor" href="#macos" aria-label="Anchor link for: macos">🔗</a></h3>
+<pre><code data-lang="bash"># Using Homebrew
+brew install go
+
+# Verify installation
+go version
+</code></pre>
+<h3 id="linux">Linux<a class="zola-anchor" href="#linux" aria-label="Anchor link for: linux">🔗</a></h3>
+<pre><code data-lang="bash"># Download from go.dev
+wget https://go.dev/dl/go1.24.0.linux-amd64.tar.gz
+
+# Extract
+sudo tar -C /usr/local -xzf go1.24.0.linux-amd64.tar.gz
+
+# Add to PATH in ~/.profile or ~/.bashrc
+export PATH=$PATH:/usr/local/go/bin
+
+# Verify
+go version
+</code></pre>
+<h3 id="windows">Windows<a class="zola-anchor" href="#windows" aria-label="Anchor link for: windows">🔗</a></h3>
+<p>Download installer from https://go.dev/dl/ and run it.</p>
+<h3 id="environment-variables">Environment Variables<a class="zola-anchor" href="#environment-variables" aria-label="Anchor link for: environment-variables">🔗</a></h3>
+<pre><code data-lang="bash"># GOPATH - workspace directory
+export GOPATH=$HOME/go
+
+# GOBIN - where &#39;go install&#39; will place binaries
+export GOBIN=$GOPATH/bin
+
+# Add GOBIN to PATH
+export PATH=$PATH:$GOBIN
+
+# GOOS and GOARCH for cross-compilation
+export GOOS=linux
+export GOARCH=amd64
+</code></pre>
+<h2 id="go-modules">Go Modules<a class="zola-anchor" href="#go-modules" aria-label="Anchor link for: go-modules">🔗</a></h2>
+<h3 id="initialize-module">Initialize Module<a class="zola-anchor" href="#initialize-module" aria-label="Anchor link for: initialize-module">🔗</a></h3>
+<pre><code data-lang="bash"># Create new module
+go mod init example.com/myproject
+
+# Creates go.mod file
+</code></pre>
+<h3 id="go-mod-file">go.mod File<a class="zola-anchor" href="#go-mod-file" aria-label="Anchor link for: go-mod-file">🔗</a></h3>
+<pre><code data-lang="go">module example.com/myproject
+
+go 1.24
+
+require (
+    github.com/gin-gonic/gin v1.9.1
+    github.com/stretchr/testify v1.8.4
+)
+
+require (
+    // Indirect dependencies
+    github.com/bytedance/sonic v1.9.1 // indirect
+)
+
+replace github.com/old/repo =&gt; github.com/new/repo v1.0.0
+
+exclude github.com/broken/package v0.1.0
+</code></pre>
+<h3 id="module-commands">Module Commands<a class="zola-anchor" href="#module-commands" aria-label="Anchor link for: module-commands">🔗</a></h3>
+<pre><code data-lang="bash"># Add dependencies and remove unused
+go mod tidy
+
+# Download modules to local cache
+go mod download
+
+# Copy dependencies to vendor directory
+go mod vendor
+
+# Print module dependency graph
+go mod graph
+
+# Verify dependencies
+go mod verify
+
+# Explain why packages are needed
+go mod why github.com/some/package
+
+# Edit go.mod file
+go mod edit -require=github.com/new/package@v1.2.3
+go mod edit -droprequire=github.com/old/package
+go mod edit -replace=github.com/old/repo=github.com/new/repo@v1.0.0
+</code></pre>
+<h3 id="adding-dependencies">Adding Dependencies<a class="zola-anchor" href="#adding-dependencies" aria-label="Anchor link for: adding-dependencies">🔗</a></h3>
+<pre><code data-lang="bash"># Add/upgrade dependency
+go get github.com/gin-gonic/gin
+
+# Get specific version
+go get github.com/gin-gonic/gin@v1.9.1
+
+# Get latest version
+go get github.com/gin-gonic/gin@latest
+
+# Upgrade all dependencies
+go get -u ./...
+
+# Upgrade minor/patch versions
+go get -u=patch ./...
+</code></pre>
+<h3 id="go-sum-file">go.sum File<a class="zola-anchor" href="#go-sum-file" aria-label="Anchor link for: go-sum-file">🔗</a></h3>
+<pre><code>github.com/gin-gonic/gin v1.9.1 h1:4idEAncQnU5cB7BeOkPtxjfCSye0AAm1R0RVIqJ+Jmg=
+github.com/gin-gonic/gin v1.9.1/go.mod h1:hPrL7YrpYKXt5YId3A/Tnip5kqbEAP+KLuI3SUcPTeU=
+</code></pre>
+<p><strong>Always commit go.sum to version control!</strong></p>
+<h2 id="workspaces-go-1-18">Workspaces (Go 1.18+)<a class="zola-anchor" href="#workspaces-go-1-18" aria-label="Anchor link for: workspaces-go-1-18">🔗</a></h2>
+<h3 id="initialize-workspace">Initialize Workspace<a class="zola-anchor" href="#initialize-workspace" aria-label="Anchor link for: initialize-workspace">🔗</a></h3>
+<pre><code data-lang="bash"># Create workspace with modules
+go work init ./module1 ./module2
+
+# Creates go.work file
+</code></pre>
+<h3 id="go-work-file">go.work File<a class="zola-anchor" href="#go-work-file" aria-label="Anchor link for: go-work-file">🔗</a></h3>
+<pre><code data-lang="go">go 1.24
+
+use (
+    ./module1
+    ./module2
+    ./shared
+)
+
+replace github.com/external/package =&gt; ./local/package
+</code></pre>
+<h3 id="workspace-commands">Workspace Commands<a class="zola-anchor" href="#workspace-commands" aria-label="Anchor link for: workspace-commands">🔗</a></h3>
+<pre><code data-lang="bash"># Add module to workspace
+go work use ./module3
+
+# Remove module from workspace
+go work edit -dropuse=./module3
+
+# Sync workspace dependencies to modules
+go work sync
+
+# Print workspace info
+go env GOWORK
+</code></pre>
+<h2 id="building">Building<a class="zola-anchor" href="#building" aria-label="Anchor link for: building">🔗</a></h2>
+<h3 id="basic-build">Basic Build<a class="zola-anchor" href="#basic-build" aria-label="Anchor link for: basic-build">🔗</a></h3>
+<pre><code data-lang="bash"># Build current package
+go build
+
+# Build with output name
+go build -o myapp
+
+# Build specific package
+go build ./cmd/myapp
+
+# Build all packages
+go build ./...
+</code></pre>
+<h3 id="build-options">Build Options<a class="zola-anchor" href="#build-options" aria-label="Anchor link for: build-options">🔗</a></h3>
+<pre><code data-lang="bash"># Verbose output
+go build -v
+
+# Print commands
+go build -x
+
+# Disable optimizations (for debugging)
+go build -gcflags=&quot;all=-N -l&quot;
+
+# Static linking
+go build -ldflags=&quot;-extldflags=-static&quot;
+
+# Strip debug info (smaller binary)
+go build -ldflags=&quot;-s -w&quot;
+
+# Set version info
+go build -ldflags=&quot;-X main.version=1.0.0&quot;
+
+# Race detector
+go build -race
+
+# Memory sanitizer
+go build -msan
+
+# Build tags
+go build -tags=integration,prod
+</code></pre>
+<h3 id="cross-compilation">Cross-Compilation<a class="zola-anchor" href="#cross-compilation" aria-label="Anchor link for: cross-compilation">🔗</a></h3>
+<pre><code data-lang="bash"># Linux
+GOOS=linux GOARCH=amd64 go build
+
+# Windows
+GOOS=windows GOARCH=amd64 go build
+
+# macOS
+GOOS=darwin GOARCH=amd64 go build
+
+# ARM64
+GOARCH=arm64 go build
+
+# List supported platforms
+go tool dist list
+</code></pre>
+<h3 id="install">Install<a class="zola-anchor" href="#install" aria-label="Anchor link for: install">🔗</a></h3>
+<pre><code data-lang="bash"># Build and install to $GOBIN
+go install
+
+# Install specific version
+go install github.com/user/tool@latest
+go install github.com/user/tool@v1.2.3
+</code></pre>
+<h2 id="running">Running<a class="zola-anchor" href="#running" aria-label="Anchor link for: running">🔗</a></h2>
+<pre><code data-lang="bash"># Run package
+go run main.go
+
+# Run with arguments
+go run main.go arg1 arg2
+
+# Run package in directory
+go run ./cmd/myapp
+
+# Run with build flags
+go run -race main.go
+</code></pre>
+<h2 id="testing">Testing<a class="zola-anchor" href="#testing" aria-label="Anchor link for: testing">🔗</a></h2>
+<h3 id="test-file-structure">Test File Structure<a class="zola-anchor" href="#test-file-structure" aria-label="Anchor link for: test-file-structure">🔗</a></h3>
+<pre><code data-lang="go">// main.go
+package main
+
+func Add(a, b int) int {
+    return a + b
+}
+
+// main_test.go
+package main
+
+import &quot;testing&quot;
+
+func TestAdd(t *testing.T) {
+    result := Add(2, 3)
+    expected := 5
+    if result != expected {
+        t.Errorf(&quot;Add(2, 3) = %d; want %d&quot;, result, expected)
+    }
+}
+</code></pre>
+<h3 id="running-tests">Running Tests<a class="zola-anchor" href="#running-tests" aria-label="Anchor link for: running-tests">🔗</a></h3>
+<pre><code data-lang="bash"># Run all tests in current directory
+go test
+
+# Run all tests in project
+go test ./...
+
+# Verbose output
+go test -v
+
+# Run specific test
+go test -run TestAdd
+
+# Run tests matching pattern
+go test -run TestAdd.*
+
+# Short mode (skip long tests)
+go test -short
+
+# Parallel tests
+go test -parallel 4
+
+# Timeout
+go test -timeout 30s
+
+# Run tests multiple times
+go test -count 5
+
+# Fail fast (stop on first failure)
+go test -failfast
+</code></pre>
+<h3 id="table-driven-tests">Table-Driven Tests<a class="zola-anchor" href="#table-driven-tests" aria-label="Anchor link for: table-driven-tests">🔗</a></h3>
+<pre><code data-lang="go">func TestAdd(t *testing.T) {
+    tests := []struct {
+        name     string
+        a, b     int
+        expected int
+    }{
+        {&quot;positive numbers&quot;, 2, 3, 5},
+        {&quot;negative numbers&quot;, -2, -3, -5},
+        {&quot;mixed&quot;, -2, 3, 1},
+        {&quot;zeros&quot;, 0, 0, 0},
+    }
+
+    for _, tt := range tests {
+        t.Run(tt.name, func(t *testing.T) {
+            result := Add(tt.a, tt.b)
+            if result != tt.expected {
+                t.Errorf(&quot;Add(%d, %d) = %d; want %d&quot;,
+                    tt.a, tt.b, result, tt.expected)
+            }
+        })
+    }
+}
+</code></pre>
+<h3 id="test-coverage">Test Coverage<a class="zola-anchor" href="#test-coverage" aria-label="Anchor link for: test-coverage">🔗</a></h3>
+<pre><code data-lang="bash"># Run tests with coverage
+go test -cover
+
+# Generate coverage profile
+go test -coverprofile=coverage.out
+
+# View coverage in HTML
+go tool cover -html=coverage.out
+
+# Coverage for all packages
+go test -coverprofile=coverage.out ./...
+
+# Coverage with details
+go test -coverprofile=coverage.out -covermode=count
+
+# Set coverage threshold
+go test -cover -coverpkg=./...
+</code></pre>
+<h3 id="benchmarking">Benchmarking<a class="zola-anchor" href="#benchmarking" aria-label="Anchor link for: benchmarking">🔗</a></h3>
+<pre><code data-lang="go">func BenchmarkAdd(b *testing.B) {
+    for i := 0; i &lt; b.N; i++ {
+        Add(2, 3)
+    }
+}
+
+func BenchmarkAddParallel(b *testing.B) {
+    b.RunParallel(func(pb *testing.PB) {
+        for pb.Next() {
+            Add(2, 3)
+        }
+    })
+}
+</code></pre>
+<p><strong>Run benchmarks:</strong></p>
+<pre><code data-lang="bash"># Run all benchmarks
+go test -bench=.
+
+# Run specific benchmark
+go test -bench=BenchmarkAdd
+
+# With memory stats
+go test -bench=. -benchmem
+
+# Run for longer duration
+go test -bench=. -benchtime=10s
+
+# Number of iterations
+go test -bench=. -benchtime=1000000x
+
+# Compare benchmarks
+go test -bench=. &gt; old.txt
+# Make changes
+go test -bench=. &gt; new.txt
+benchstat old.txt new.txt
+</code></pre>
+<h3 id="testing-examples">Testing Examples<a class="zola-anchor" href="#testing-examples" aria-label="Anchor link for: testing-examples">🔗</a></h3>
+<pre><code data-lang="go">func ExampleAdd() {
+    result := Add(2, 3)
+    fmt.Println(result)
+    // Output: 5
+}
+
+func ExampleAdd_negative() {
+    result := Add(-2, -3)
+    fmt.Println(result)
+    // Output: -5
+}
+</code></pre>
+<h3 id="test-helpers">Test Helpers<a class="zola-anchor" href="#test-helpers" aria-label="Anchor link for: test-helpers">🔗</a></h3>
+<pre><code data-lang="go">func TestHelper(t *testing.T) {
+    helper := func(t *testing.T, input int) {
+        t.Helper() // Mark as helper
+        if input &lt; 0 {
+            t.Fatal(&quot;input must be positive&quot;)
+        }
+    }
+
+    helper(t, 5)
+}
+</code></pre>
+<h3 id="subtests">Subtests<a class="zola-anchor" href="#subtests" aria-label="Anchor link for: subtests">🔗</a></h3>
+<pre><code data-lang="go">func TestFoo(t *testing.T) {
+    t.Run(&quot;subtest1&quot;, func(t *testing.T) {
+        // Test logic
+    })
+
+    t.Run(&quot;subtest2&quot;, func(t *testing.T) {
+        // Test logic
+    })
+}
+</code></pre>
+<h2 id="profiling">Profiling<a class="zola-anchor" href="#profiling" aria-label="Anchor link for: profiling">🔗</a></h2>
+<h3 id="cpu-profiling">CPU Profiling<a class="zola-anchor" href="#cpu-profiling" aria-label="Anchor link for: cpu-profiling">🔗</a></h3>
+<pre><code data-lang="bash"># Generate CPU profile
+go test -cpuprofile=cpu.prof -bench=.
+
+# Analyze profile
+go tool pprof cpu.prof
+
+# Web interface
+go tool pprof -http=:8080 cpu.prof
+</code></pre>
+<h3 id="memory-profiling">Memory Profiling<a class="zola-anchor" href="#memory-profiling" aria-label="Anchor link for: memory-profiling">🔗</a></h3>
+<pre><code data-lang="bash"># Generate memory profile
+go test -memprofile=mem.prof -bench=.
+
+# Analyze
+go tool pprof mem.prof
+go tool pprof -http=:8080 mem.prof
+
+# Allocation profile
+go test -memprofile=mem.prof -memprofilerate=1 -bench=.
+</code></pre>
+<h3 id="http-profiling">HTTP Profiling<a class="zola-anchor" href="#http-profiling" aria-label="Anchor link for: http-profiling">🔗</a></h3>
+<pre><code data-lang="go">import _ &quot;net/http/pprof&quot;
+
+func main() {
+    go func() {
+        log.Println(http.ListenAndServe(&quot;localhost:6060&quot;, nil))
+    }()
+    // Your application code
+}
+</code></pre>
+<p><strong>View profiles:</strong></p>
+<pre><code data-lang="bash"># CPU profile
+go tool pprof http://localhost:6060/debug/pprof/profile?seconds=30
+
+# Heap profile
+go tool pprof http://localhost:6060/debug/pprof/heap
+
+# Goroutine profile
+go tool pprof http://localhost:6060/debug/pprof/goroutine
+
+# Block profile
+go tool pprof http://localhost:6060/debug/pprof/block
+
+# Mutex profile
+go tool pprof http://localhost:6060/debug/pprof/mutex
+</code></pre>
+<h3 id="trace">Trace<a class="zola-anchor" href="#trace" aria-label="Anchor link for: trace">🔗</a></h3>
+<pre><code data-lang="bash"># Generate trace
+go test -trace=trace.out -bench=.
+
+# View trace
+go tool trace trace.out
+</code></pre>
+<h2 id="go-tools">Go Tools<a class="zola-anchor" href="#go-tools" aria-label="Anchor link for: go-tools">🔗</a></h2>
+<h3 id="go-fmt">go fmt<a class="zola-anchor" href="#go-fmt" aria-label="Anchor link for: go-fmt">🔗</a></h3>
+<pre><code data-lang="bash"># Format current directory
+go fmt
+
+# Format all packages
+go fmt ./...
+
+# Check without modifying (returns non-zero if changes needed)
+gofmt -l .
+
+# Write changes
+gofmt -w .
+
+# Diff without modifying
+gofmt -d .
+</code></pre>
+<h3 id="go-vet">go vet<a class="zola-anchor" href="#go-vet" aria-label="Anchor link for: go-vet">🔗</a></h3>
+<pre><code data-lang="bash"># Vet current package
+go vet
+
+# Vet all packages
+go vet ./...
+
+# Specific checks
+go vet -printf ./...
+
+# List available checks
+go tool vet help
+</code></pre>
+<h3 id="go-fix">go fix<a class="zola-anchor" href="#go-fix" aria-label="Anchor link for: go-fix">🔗</a></h3>
+<pre><code data-lang="bash"># Update code to use newer APIs
+go fix
+go fix ./...
+</code></pre>
+<h3 id="go-doc">go doc<a class="zola-anchor" href="#go-doc" aria-label="Anchor link for: go-doc">🔗</a></h3>
+<pre><code data-lang="bash"># View package documentation
+go doc fmt
+
+# View function documentation
+go doc fmt.Println
+
+# View all documentation
+go doc -all fmt
+
+# Start documentation server
+godoc -http=:6060
+</code></pre>
+<h3 id="go-list">go list<a class="zola-anchor" href="#go-list" aria-label="Anchor link for: go-list">🔗</a></h3>
+<pre><code data-lang="bash"># List packages
+go list ./...
+
+# List with format
+go list -f &#39;{}&#39; ./...
+
+# List dependencies
+go list -m all
+
+# List module info
+go list -m -json github.com/gin-gonic/gin
+
+# Find outdated dependencies
+go list -u -m all
+</code></pre>
+<h3 id="go-generate">go generate<a class="zola-anchor" href="#go-generate" aria-label="Anchor link for: go-generate">🔗</a></h3>
+<pre><code data-lang="go">//go:generate stringer -type=Status
+type Status int
+
+const (
+    Pending Status = iota
+    Active
+    Completed
+)
+</code></pre>
+<pre><code data-lang="bash"># Run generate
+go generate ./...
+
+# With verbose output
+go generate -v ./...
+</code></pre>
+<h3 id="go-clean">go clean<a class="zola-anchor" href="#go-clean" aria-label="Anchor link for: go-clean">🔗</a></h3>
+<pre><code data-lang="bash"># Clean build cache
+go clean
+
+# Clean test cache
+go clean -testcache
+
+# Clean module cache
+go clean -modcache
+
+# Clean everything
+go clean -cache -modcache -testcache
+
+# Dry run
+go clean -n
+</code></pre>
+<h2 id="linters-and-static-analysis">Linters and Static Analysis<a class="zola-anchor" href="#linters-and-static-analysis" aria-label="Anchor link for: linters-and-static-analysis">🔗</a></h2>
+<h3 id="staticcheck">staticcheck<a class="zola-anchor" href="#staticcheck" aria-label="Anchor link for: staticcheck">🔗</a></h3>
+<pre><code data-lang="bash"># Install
+go install honnef.co/go/tools/cmd/staticcheck@latest
+
+# Run on current package
+staticcheck
+
+# Run on all packages
+staticcheck ./...
+
+# Specific checks
+staticcheck -checks=SA1000 ./...
+
+# Exclude checks
+staticcheck -checks=all,-ST1000 ./...
+</code></pre>
+<h3 id="golangci-lint">golangci-lint<a class="zola-anchor" href="#golangci-lint" aria-label="Anchor link for: golangci-lint">🔗</a></h3>
+<pre><code data-lang="bash"># Install
+go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+
+# Run
+golangci-lint run
+
+# Run with all linters
+golangci-lint run --enable-all
+
+# Configuration file (.golangci.yml)
+</code></pre>
+<p><strong>.golangci.yml example:</strong></p>
+<pre><code data-lang="yaml">linters:
+  enable:
+    - govet
+    - errcheck
+    - staticcheck
+    - unused
+    - gosimple
+    - structcheck
+    - varcheck
+    - ineffassign
+    - deadcode
+    - typecheck
+
+linters-settings:
+  govet:
+    check-shadowing: true
+  gocyclo:
+    min-complexity: 15
+
+run:
+  timeout: 5m
+  tests: false
+
+issues:
+  exclude-use-default: false
+</code></pre>
+<h3 id="go-critic">go-critic<a class="zola-anchor" href="#go-critic" aria-label="Anchor link for: go-critic">🔗</a></h3>
+<pre><code data-lang="bash"># Install
+go install github.com/go-critic/go-critic/cmd/gocritic@latest
+
+# Run
+gocritic check ./...
+
+# List checks
+gocritic check -help
+</code></pre>
+<h2 id="build-tags">Build Tags<a class="zola-anchor" href="#build-tags" aria-label="Anchor link for: build-tags">🔗</a></h2>
+<h3 id="define-build-tags">Define Build Tags<a class="zola-anchor" href="#define-build-tags" aria-label="Anchor link for: define-build-tags">🔗</a></h3>
+<pre><code data-lang="go">//go:build linux &amp;&amp; amd64
+// +build linux,amd64
+
+package main
+
+func platformSpecific() {
+    // Linux AMD64 specific code
+}
+</code></pre>
+<pre><code data-lang="go">//go:build !windows
+// +build !windows
+
+package main
+
+func unixOnly() {
+    // Non-Windows code
+}
+</code></pre>
+<h3 id="build-with-tags">Build with Tags<a class="zola-anchor" href="#build-with-tags" aria-label="Anchor link for: build-with-tags">🔗</a></h3>
+<pre><code data-lang="bash"># Build with tag
+go build -tags=integration
+
+# Multiple tags
+go build -tags=&#39;integration e2e&#39;
+
+# Test with tags
+go test -tags=integration ./...
+</code></pre>
+<h3 id="common-build-tags">Common Build Tags<a class="zola-anchor" href="#common-build-tags" aria-label="Anchor link for: common-build-tags">🔗</a></h3>
+<pre><code data-lang="go">//go:build integration
+//go:build unit
+//go:build e2e
+//go:build prod
+//go:build dev
+//go:build linux
+//go:build darwin
+//go:build windows
+//go:build amd64
+//go:build arm64
+</code></pre>
+<h2 id="project-structure">Project Structure<a class="zola-anchor" href="#project-structure" aria-label="Anchor link for: project-structure">🔗</a></h2>
+<h3 id="standard-layout">Standard Layout<a class="zola-anchor" href="#standard-layout" aria-label="Anchor link for: standard-layout">🔗</a></h3>
+<pre><code>myproject/
+├── cmd/
+│   ├── myapp/
+│   │   └── main.go
+│   └── tool/
+│       └── main.go
+├── internal/
+│   ├── auth/
+│   │   ├── auth.go
+│   │   └── auth_test.go
+│   └── database/
+│       ├── db.go
+│       └── db_test.go
+├── pkg/
+│   └── utils/
+│       ├── utils.go
+│       └── utils_test.go
+├── api/
+│   └── openapi.yaml
+├── web/
+│   └── templates/
+├── configs/
+│   └── config.yaml
+├── scripts/
+│   └── build.sh
+├── test/
+│   └── integration/
+├── docs/
+├── go.mod
+├── go.sum
+├── Makefile
+├── Dockerfile
+└── README.md
+</code></pre>
+<h3 id="makefile-example">Makefile Example<a class="zola-anchor" href="#makefile-example" aria-label="Anchor link for: makefile-example">🔗</a></h3>
+<pre><code data-lang="makefile">.PHONY: build test clean install lint fmt vet
+
+build:
+	go build -o bin/myapp ./cmd/myapp
+
+test:
+	go test -v -race -coverprofile=coverage.out ./...
+
+coverage:
+	go tool cover -html=coverage.out
+
+bench:
+	go test -bench=. -benchmem ./...
+
+clean:
+	go clean
+	rm -rf bin/
+
+install:
+	go install ./cmd/myapp
+
+lint:
+	golangci-lint run
+
+fmt:
+	go fmt ./...
+
+vet:
+	go vet ./...
+
+tidy:
+	go mod tidy
+
+run:
+	go run ./cmd/myapp
+
+docker-build:
+	docker build -t myapp:latest .
+
+all: fmt vet lint test build
+</code></pre>
+<h2 id="docker">Docker<a class="zola-anchor" href="#docker" aria-label="Anchor link for: docker">🔗</a></h2>
+<h3 id="dockerfile-multi-stage">Dockerfile (Multi-stage)<a class="zola-anchor" href="#dockerfile-multi-stage" aria-label="Anchor link for: dockerfile-multi-stage">🔗</a></h3>
+<pre><code data-lang="dockerfile"># Build stage
+FROM golang:1.24-alpine AS builder
+
+WORKDIR /app
+
+# Copy go mod files
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Copy source code
+COPY . .
+
+# Build
+RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o main ./cmd/myapp
+
+# Final stage
+FROM alpine:latest
+
+RUN apk --no-cache add ca-certificates
+
+WORKDIR /root/
+
+COPY --from=builder /app/main .
+
+EXPOSE 8080
+
+CMD [&quot;./main&quot;]
+</code></pre>
+<h3 id="dockerignore">.dockerignore<a class="zola-anchor" href="#dockerignore" aria-label="Anchor link for: dockerignore">🔗</a></h3>
+<pre><code>.git
+.gitignore
+README.md
+Makefile
+*.md
+bin/
+vendor/
+.env
+</code></pre>
+<h2 id="ci-cd-examples">CI/CD Examples<a class="zola-anchor" href="#ci-cd-examples" aria-label="Anchor link for: ci-cd-examples">🔗</a></h2>
+<h3 id="github-actions">GitHub Actions<a class="zola-anchor" href="#github-actions" aria-label="Anchor link for: github-actions">🔗</a></h3>
+<p><strong>.github/workflows/go.yml:</strong></p>
+<pre><code data-lang="yaml">name: Go CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Go
+      uses: actions/setup-go@v5
+      with:
+        go-version: &#39;1.24&#39;
+
+    - name: Build
+      run: go build -v ./...
+
+    - name: Test
+      run: go test -v -race -coverprofile=coverage.out ./...
+
+    - name: Upload coverage
+      uses: codecov/codecov-action@v3
+      with:
+        files: ./coverage.out
+
+    - name: Vet
+      run: go vet ./...
+
+    - name: staticcheck
+      uses: dominikh/staticcheck-action@v1
+      with:
+        version: &quot;latest&quot;
+</code></pre>
+<h3 id="gitlab-ci">GitLab CI<a class="zola-anchor" href="#gitlab-ci" aria-label="Anchor link for: gitlab-ci">🔗</a></h3>
+<p><strong>.gitlab-ci.yml:</strong></p>
+<pre><code data-lang="yaml">image: golang:1.24
+
+stages:
+  - test
+  - build
+
+before_script:
+  - go mod download
+
+test:
+  stage: test
+  script:
+    - go fmt ./...
+    - go vet ./...
+    - go test -race -coverprofile=coverage.out ./...
+    - go tool cover -func=coverage.out
+
+build:
+  stage: build
+  script:
+    - go build -o myapp ./cmd/myapp
+  artifacts:
+    paths:
+      - myapp
+</code></pre>
+<h2 id="go-tool-dependencies-go-1-24">Go Tool Dependencies (Go 1.24+)<a class="zola-anchor" href="#go-tool-dependencies-go-1-24" aria-label="Anchor link for: go-tool-dependencies-go-1-24">🔗</a></h2>
+<h3 id="manage-tool-dependencies">Manage Tool Dependencies<a class="zola-anchor" href="#manage-tool-dependencies" aria-label="Anchor link for: manage-tool-dependencies">🔗</a></h3>
+<p><strong>go.mod:</strong></p>
+<pre><code data-lang="go">module example.com/myproject
+
+go 1.24
+
+require (
+    github.com/gin-gonic/gin v1.9.1
+)
+
+tool (
+    golang.org/x/tools/cmd/goimports
+    honnef.co/go/tools/cmd/staticcheck
+)
+</code></pre>
+<p><strong>Run tools:</strong></p>
+<pre><code data-lang="bash"># Run tool from go.mod
+go tool goimports -w .
+go tool staticcheck ./...
+</code></pre>
+<h2 id="best-practices">Best Practices<a class="zola-anchor" href="#best-practices" aria-label="Anchor link for: best-practices">🔗</a></h2>
+<h3 id="module-management">Module Management<a class="zola-anchor" href="#module-management" aria-label="Anchor link for: module-management">🔗</a></h3>
+<ul>
+<li>Always run <code>go mod tidy</code> before committing</li>
+<li>Commit both <code>go.mod</code> and <code>go.sum</code></li>
+<li>Use <code>go mod vendor</code> for reproducible builds</li>
+<li>Pin tool versions in <code>go.mod</code> (Go 1.24+)</li>
+</ul>
+<h3 id="testing-1">Testing<a class="zola-anchor" href="#testing-1" aria-label="Anchor link for: testing-1">🔗</a></h3>
+<ul>
+<li>Write table-driven tests</li>
+<li>Use subtests for better organization</li>
+<li>Aim for &gt;80% code coverage</li>
+<li>Use <code>-race</code> flag regularly</li>
+<li>Write benchmarks for performance-critical code</li>
+</ul>
+<h3 id="code-quality">Code Quality<a class="zola-anchor" href="#code-quality" aria-label="Anchor link for: code-quality">🔗</a></h3>
+<ul>
+<li>Run <code>go fmt</code> before committing</li>
+<li>Use <code>go vet</code> to catch common mistakes</li>
+<li>Use static analyzers (<code>staticcheck</code>, <code>golangci-lint</code>)</li>
+<li>Keep functions small and focused</li>
+<li>Use meaningful names</li>
+</ul>
+<h3 id="build-deploy">Build &amp; Deploy<a class="zola-anchor" href="#build-deploy" aria-label="Anchor link for: build-deploy">🔗</a></h3>
+<ul>
+<li>Use multi-stage Docker builds</li>
+<li>Build with <code>-ldflags="-s -w"</code> for smaller binaries</li>
+<li>Cross-compile for target platforms</li>
+<li>Use build tags for environment-specific code</li>
+<li>Version your releases</li>
+</ul>
+<h3 id="performance">Performance<a class="zola-anchor" href="#performance" aria-label="Anchor link for: performance">🔗</a></h3>
+<ul>
+<li>Profile before optimizing</li>
+<li>Use <code>pprof</code> for CPU and memory profiling</li>
+<li>Use <code>-benchmem</code> to track allocations</li>
+<li>Avoid premature optimization</li>
+<li>Use sync.Pool for frequent allocations</li>
+</ul>
+<h2 id="resources">Resources<a class="zola-anchor" href="#resources" aria-label="Anchor link for: resources">🔗</a></h2>
+<ul>
+<li>Official documentation: https://go.dev/doc/</li>
+<li>Go modules reference: https://go.dev/ref/mod</li>
+<li>Effective Go: https://go.dev/doc/effective_go</li>
+<li>Go wiki: https://go.dev/wiki/</li>
+<li>Standard library: https://pkg.go.dev/std</li>
+<li>Go playground: https://go.dev/play/</li>
+<li>Go by Example: https://gobyexample.com/</li>
+</ul>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/hugo/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">Hugo</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/fastapi/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">FastAPI</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+      </article>
+      
+  
+    <aside class="toc">
+      <nav class="toc__nav">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#overview">Overview</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#installation">Installation</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#macos">macOS</a></li>
+                  
+                    <li class="toc__subitem"><a href="#linux">Linux</a></li>
+                  
+                    <li class="toc__subitem"><a href="#windows">Windows</a></li>
+                  
+                    <li class="toc__subitem"><a href="#environment-variables">Environment Variables</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#go-modules">Go Modules</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#initialize-module">Initialize Module</a></li>
+                  
+                    <li class="toc__subitem"><a href="#go-mod-file">go.mod File</a></li>
+                  
+                    <li class="toc__subitem"><a href="#module-commands">Module Commands</a></li>
+                  
+                    <li class="toc__subitem"><a href="#adding-dependencies">Adding Dependencies</a></li>
+                  
+                    <li class="toc__subitem"><a href="#go-sum-file">go.sum File</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#workspaces-go-1-18">Workspaces (Go 1.18+)</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#initialize-workspace">Initialize Workspace</a></li>
+                  
+                    <li class="toc__subitem"><a href="#go-work-file">go.work File</a></li>
+                  
+                    <li class="toc__subitem"><a href="#workspace-commands">Workspace Commands</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#building">Building</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-build">Basic Build</a></li>
+                  
+                    <li class="toc__subitem"><a href="#build-options">Build Options</a></li>
+                  
+                    <li class="toc__subitem"><a href="#cross-compilation">Cross-Compilation</a></li>
+                  
+                    <li class="toc__subitem"><a href="#install">Install</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#running">Running</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#testing">Testing</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#test-file-structure">Test File Structure</a></li>
+                  
+                    <li class="toc__subitem"><a href="#running-tests">Running Tests</a></li>
+                  
+                    <li class="toc__subitem"><a href="#table-driven-tests">Table-Driven Tests</a></li>
+                  
+                    <li class="toc__subitem"><a href="#test-coverage">Test Coverage</a></li>
+                  
+                    <li class="toc__subitem"><a href="#benchmarking">Benchmarking</a></li>
+                  
+                    <li class="toc__subitem"><a href="#testing-examples">Testing Examples</a></li>
+                  
+                    <li class="toc__subitem"><a href="#test-helpers">Test Helpers</a></li>
+                  
+                    <li class="toc__subitem"><a href="#subtests">Subtests</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#profiling">Profiling</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#cpu-profiling">CPU Profiling</a></li>
+                  
+                    <li class="toc__subitem"><a href="#memory-profiling">Memory Profiling</a></li>
+                  
+                    <li class="toc__subitem"><a href="#http-profiling">HTTP Profiling</a></li>
+                  
+                    <li class="toc__subitem"><a href="#trace">Trace</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#go-tools">Go Tools</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#go-fmt">go fmt</a></li>
+                  
+                    <li class="toc__subitem"><a href="#go-vet">go vet</a></li>
+                  
+                    <li class="toc__subitem"><a href="#go-fix">go fix</a></li>
+                  
+                    <li class="toc__subitem"><a href="#go-doc">go doc</a></li>
+                  
+                    <li class="toc__subitem"><a href="#go-list">go list</a></li>
+                  
+                    <li class="toc__subitem"><a href="#go-generate">go generate</a></li>
+                  
+                    <li class="toc__subitem"><a href="#go-clean">go clean</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#linters-and-static-analysis">Linters and Static Analysis</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#staticcheck">staticcheck</a></li>
+                  
+                    <li class="toc__subitem"><a href="#golangci-lint">golangci-lint</a></li>
+                  
+                    <li class="toc__subitem"><a href="#go-critic">go-critic</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#build-tags">Build Tags</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#define-build-tags">Define Build Tags</a></li>
+                  
+                    <li class="toc__subitem"><a href="#build-with-tags">Build with Tags</a></li>
+                  
+                    <li class="toc__subitem"><a href="#common-build-tags">Common Build Tags</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#project-structure">Project Structure</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#standard-layout">Standard Layout</a></li>
+                  
+                    <li class="toc__subitem"><a href="#makefile-example">Makefile Example</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#docker">Docker</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#dockerfile-multi-stage">Dockerfile (Multi-stage)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#dockerignore">.dockerignore</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#ci-cd-examples">CI/CD Examples</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#github-actions">GitHub Actions</a></li>
+                  
+                    <li class="toc__subitem"><a href="#gitlab-ci">GitLab CI</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#go-tool-dependencies-go-1-24">Go Tool Dependencies (Go 1.24+)</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#manage-tool-dependencies">Manage Tool Dependencies</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#best-practices">Best Practices</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#module-management">Module Management</a></li>
+                  
+                    <li class="toc__subitem"><a href="#testing-1">Testing</a></li>
+                  
+                    <li class="toc__subitem"><a href="#code-quality">Code Quality</a></li>
+                  
+                    <li class="toc__subitem"><a href="#build-deploy">Build &amp; Deploy</a></li>
+                  
+                    <li class="toc__subitem"><a href="#performance">Performance</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#resources">Resources</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+    </div>
+  </main>
+  
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__meta">/void ! — 2026</p>
+      
+        <a class="footer__link" href="https://github.com/upcreid/upcreid.github.io">GitHub</a>
+      
+      <a class="footer__link" href="https://upcreid.github.io/atom.xml">RSS</a>
+    </div>
+  </footer>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

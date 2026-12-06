@@ -1,0 +1,1394 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>Docker · /void !</title>
+  
+  <meta name="description" content="">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/docker/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = stored || 'light';
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
+      }
+    })();
+  </script>
+  
+</head>
+<body class=""
+        data-copy="Copy"
+        data-copied="Copied"
+        data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="32" height="32">
+        <span class="brand__name">/void !</span>
+      </a>
+
+      <nav class="tabs" aria-label="Menu">
+        
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/"
+             >Home</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/blog/"
+             >Blog</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link tabs__link--active" href="https://upcreid.github.io/cheat-sheet/"
+             aria-current="page">CheatSheet</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/games/"
+             >Games</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/who/"
+             >Who?</a>
+        
+      </nav>
+
+      <div class="header__tools">
+        <button class="icon-button" type="button" data-search-toggle aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/></svg>
+        </button>
+
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Change theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="search-panel" data-search-panel data-search-sources="/search_index.en.json"
+         data-search-empty="No results" hidden>
+      <div class="search-panel__inner">
+        <input class="search-panel__input" type="search" data-search-input
+               placeholder="Search…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <ul class="search-panel__results" id="search-results" data-search-results></ul>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="main" class="main">
+    
+    <div class="layout layout--with-sidebar layout--with-toc">
+      
+  
+  
+    
+    
+      <aside class="sidebar">
+        <nav class="sidebar__nav">
+          <p class="sidebar__title">CheatSheet</p>
+          <ul class="sidebar__list">
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/python-build/">Python Build</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/fastapi/">FastAPI</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/golang/">Go (Golang)</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/hugo/">Hugo</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">C# &amp; .NET</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link sidebar__link--active"
+                   href="https://upcreid.github.io/cheat-sheet/docker/">Docker</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/kubectl/">Kubectl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/k9s/">K9s</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/git/">Git</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/grafana/">Grafana</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/prometheus/">Prometheus</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/linux-filesystem/">Linux File System</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/shell/">Shell</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/curl/">curl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/netcat/">netcat</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/ansible/">Ansible</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/slidev/">Slidev</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/sql/">SQL</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/tmux/">Tmux</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vagrant/">Vagrant</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/terraform/">Terraform</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vim/">Vim</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/macos-filesystem/">Macos File System</a>
+              </li>
+            
+          </ul>
+        </nav>
+      </aside>
+    
+  
+
+      <article class="content">
+        
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://upcreid.github.io/">Home</a>
+    
+      
+      
+    
+      
+      
+        <span class="breadcrumbs__sep">/</span>
+        <a href="https://upcreid.github.io/cheat-sheet/">CheatSheet</a>
+      
+    
+  </nav>
+
+  <h1>Docker</h1>
+
+  <p class="page-meta">
+    
+    <span>1 min read</span>
+    
+    
+  </p>
+
+  
+
+  
+
+  <div class="prose" lang="en">
+    <p>Docker is a containerization platform that allows you to package, distribute, and run applications in isolated environments called containers.</p>
+<h2 id="installation">Installation<a class="zola-anchor" href="#installation" aria-label="Anchor link for: installation">🔗</a></h2>
+<h3 id="linux-ubuntu-debian">Linux (Ubuntu/Debian)<a class="zola-anchor" href="#linux-ubuntu-debian" aria-label="Anchor link for: linux-ubuntu-debian">🔗</a></h3>
+<pre><code data-lang="bash"># Uninstall old versions
+sudo apt-get remove docker docker-engine docker.io containerd runc
+
+# Install dependencies
+sudo apt-get update
+sudo apt-get install ca-certificates curl gnupg lsb-release
+
+# Add Docker&#39;s official GPG key
+sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+
+# Set up the repository
+echo &quot;deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable&quot; | sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null
+
+# Install Docker Engine
+sudo apt-get update
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin
+</code></pre>
+<h3 id="macos">macOS<a class="zola-anchor" href="#macos" aria-label="Anchor link for: macos">🔗</a></h3>
+<pre><code data-lang="bash"># Via Homebrew
+brew install --cask docker
+
+# Or download Docker Desktop
+# https://www.docker.com/products/docker-desktop/
+</code></pre>
+<h3 id="windows">Windows<a class="zola-anchor" href="#windows" aria-label="Anchor link for: windows">🔗</a></h3>
+<pre><code data-lang="powershell"># Via Chocolatey
+choco install docker-desktop
+
+# Or download Docker Desktop
+# https://www.docker.com/products/docker-desktop/
+</code></pre>
+<h3 id="post-installation-linux">Post-installation Linux<a class="zola-anchor" href="#post-installation-linux" aria-label="Anchor link for: post-installation-linux">🔗</a></h3>
+<pre><code data-lang="bash"># Add user to docker group
+sudo usermod -aG docker $USER
+newgrp docker
+
+# Verify installation
+docker --version
+docker run hello-world
+</code></pre>
+<h2 id="basic-commands">Basic Commands<a class="zola-anchor" href="#basic-commands" aria-label="Anchor link for: basic-commands">🔗</a></h2>
+<h3 id="information-and-help">Information and Help<a class="zola-anchor" href="#information-and-help" aria-label="Anchor link for: information-and-help">🔗</a></h3>
+<pre><code data-lang="bash"># Docker version
+docker --version
+docker version
+
+# System information
+docker info
+docker system info
+
+# Help on a command
+docker COMMAND --help
+docker run --help
+</code></pre>
+<h2 id="image-management">Image Management<a class="zola-anchor" href="#image-management" aria-label="Anchor link for: image-management">🔗</a></h2>
+<h3 id="search-and-download">Search and Download<a class="zola-anchor" href="#search-and-download" aria-label="Anchor link for: search-and-download">🔗</a></h3>
+<pre><code data-lang="bash"># Search for an image
+docker search nginx
+docker search --filter stars=100 nginx
+
+# Download an image
+docker pull nginx
+docker pull nginx:1.25
+docker pull nginx:alpine
+
+# Download from a private registry
+docker pull registry.example.com/nginx:latest
+</code></pre>
+<h3 id="list-and-inspect">List and Inspect<a class="zola-anchor" href="#list-and-inspect" aria-label="Anchor link for: list-and-inspect">🔗</a></h3>
+<pre><code data-lang="bash"># List images
+docker images
+docker image ls
+docker image ls -a
+
+# Filter images
+docker images --filter &quot;dangling=true&quot;
+docker images --filter &quot;reference=nginx:*&quot;
+
+# Display image details
+docker image inspect nginx
+docker image inspect nginx:alpine --format &#39;{}&#39;
+
+# Image history
+docker history nginx
+</code></pre>
+<h3 id="create-and-manage">Create and Manage<a class="zola-anchor" href="#create-and-manage" aria-label="Anchor link for: create-and-manage">🔗</a></h3>
+<pre><code data-lang="bash"># Build an image from a Dockerfile
+docker build -t mon-app:1.0 .
+docker build -t mon-app:latest -f Dockerfile.prod .
+docker build --no-cache -t mon-app:1.0 .
+
+# Tag an image
+docker tag mon-app:1.0 mon-app:latest
+docker tag mon-app:1.0 registry.example.com/mon-app:1.0
+
+# Save/Load an image
+docker save mon-app:1.0 -o mon-app.tar
+docker load -i mon-app.tar
+
+# Export/Import from a container
+docker export mon-conteneur -o mon-conteneur.tar
+docker import mon-conteneur.tar mon-app:imported
+
+# Remove images
+docker rmi nginx
+docker rmi $(docker images -q -f &quot;dangling=true&quot;)
+docker image prune
+docker image prune -a
+</code></pre>
+<h3 id="publish-images">Publish Images<a class="zola-anchor" href="#publish-images" aria-label="Anchor link for: publish-images">🔗</a></h3>
+<pre><code data-lang="bash"># Log in to Docker Hub
+docker login
+docker login registry.example.com
+
+# Push an image
+docker push mon-app:1.0
+docker push registry.example.com/mon-app:1.0
+
+# Log out
+docker logout
+</code></pre>
+<h2 id="container-management">Container Management<a class="zola-anchor" href="#container-management" aria-label="Anchor link for: container-management">🔗</a></h2>
+<h3 id="running-containers">Running Containers<a class="zola-anchor" href="#running-containers" aria-label="Anchor link for: running-containers">🔗</a></h3>
+<pre><code data-lang="bash"># Run a simple container
+docker run nginx
+docker run -d nginx                    # Detached mode
+docker run -it ubuntu /bin/bash        # Interactive mode
+
+# Name a container
+docker run --name mon-nginx -d nginx
+
+# Port mapping
+docker run -p 8080:80 nginx            # Host:Container
+docker run -p 127.0.0.1:8080:80 nginx  # Specify interface
+docker run -P nginx                    # All exposed ports
+
+# Environment variables
+docker run -e &quot;MYSQL_ROOT_PASSWORD=secret&quot; mysql
+docker run --env-file .env mon-app
+
+# Resource limits
+docker run -m 512m nginx               # Max memory
+docker run --cpus=&quot;.5&quot; nginx           # 50% of one CPU
+docker run --memory=512m --cpus=1 nginx
+
+# Volumes and mounts
+docker run -v /host/path:/container/path nginx
+docker run -v mon-volume:/data nginx
+docker run --mount type=bind,source=/host/path,target=/container/path nginx
+docker run --mount type=volume,source=mon-volume,target=/data nginx
+
+# Network
+docker run --network mon-reseau nginx
+docker run --network host nginx
+
+# Automatic restart
+docker run --restart unless-stopped nginx
+docker run --restart on-failure:3 nginx
+
+# Automatically remove after stop
+docker run --rm busybox echo &quot;Hello&quot;
+
+# Specific user
+docker run -u 1000:1000 nginx
+docker run --user $(id -u):$(id -g) nginx
+</code></pre>
+<h3 id="lifecycle-management">Lifecycle Management<a class="zola-anchor" href="#lifecycle-management" aria-label="Anchor link for: lifecycle-management">🔗</a></h3>
+<pre><code data-lang="bash"># List containers
+docker ps                              # Active containers
+docker ps -a                           # All containers
+docker ps -a --filter &quot;status=exited&quot;
+docker ps --format &quot;table {}\t{}\t{}&quot;
+
+# Start/Stop
+docker start mon-conteneur
+docker stop mon-conteneur
+docker restart mon-conteneur
+docker pause mon-conteneur
+docker unpause mon-conteneur
+
+# Kill a container
+docker kill mon-conteneur
+docker kill --signal=HUP mon-conteneur
+
+# Remove containers
+docker rm mon-conteneur
+docker rm -f mon-conteneur             # Force removal
+docker rm $(docker ps -a -q)           # All containers
+docker container prune                 # Stopped containers
+docker container prune --filter &quot;until=24h&quot;
+</code></pre>
+<h3 id="inspection-and-logs">Inspection and Logs<a class="zola-anchor" href="#inspection-and-logs" aria-label="Anchor link for: inspection-and-logs">🔗</a></h3>
+<pre><code data-lang="bash"># Inspect a container
+docker inspect mon-conteneur
+docker inspect mon-conteneur --format &#39;{}&#39;
+docker inspect mon-conteneur --format &#39;{}&#39;
+
+# View logs
+docker logs mon-conteneur
+docker logs -f mon-conteneur           # Follow in real-time
+docker logs --tail 100 mon-conteneur   # Last 100 lines
+docker logs --since 10m mon-conteneur  # Since 10 minutes ago
+docker logs --timestamps mon-conteneur
+
+# Real-time statistics
+docker stats
+docker stats mon-conteneur
+docker stats --no-stream               # Snapshot
+
+# Processes in the container
+docker top mon-conteneur
+docker top mon-conteneur aux
+
+# Docker events
+docker events
+docker events --filter &quot;container=mon-conteneur&quot;
+docker events --since &#39;2024-01-01&#39;
+</code></pre>
+<h3 id="interaction-with-containers">Interaction with Containers<a class="zola-anchor" href="#interaction-with-containers" aria-label="Anchor link for: interaction-with-containers">🔗</a></h3>
+<pre><code data-lang="bash"># Execute a command in a container
+docker exec mon-conteneur ls /app
+docker exec -it mon-conteneur /bin/bash
+docker exec -it mon-conteneur sh
+docker exec -u root -it mon-conteneur bash
+
+# Copy files
+docker cp mon-conteneur:/app/file.txt ./file.txt
+docker cp ./file.txt mon-conteneur:/app/file.txt
+docker cp ./config/ mon-conteneur:/etc/app/
+
+# Attach to container
+docker attach mon-conteneur
+
+# Update configuration
+docker update --memory 1g mon-conteneur
+docker update --restart unless-stopped mon-conteneur
+
+# Rename a container
+docker rename ancien-nom nouveau-nom
+
+# View filesystem changes
+docker diff mon-conteneur
+
+# Create an image from a container
+docker commit mon-conteneur mon-nouvelle-image:1.0
+</code></pre>
+<h2 id="volume-management">Volume Management<a class="zola-anchor" href="#volume-management" aria-label="Anchor link for: volume-management">🔗</a></h2>
+<h3 id="creation-and-management">Creation and Management<a class="zola-anchor" href="#creation-and-management" aria-label="Anchor link for: creation-and-management">🔗</a></h3>
+<pre><code data-lang="bash"># Create a volume
+docker volume create mon-volume
+docker volume create --driver local mon-volume
+
+# List volumes
+docker volume ls
+docker volume ls --filter &quot;dangling=true&quot;
+
+# Inspect a volume
+docker volume inspect mon-volume
+
+# Remove volumes
+docker volume rm mon-volume
+docker volume prune
+docker volume prune --filter &quot;label!=keep&quot;
+
+# Use volumes
+docker run -v mon-volume:/data nginx
+docker run --mount source=mon-volume,target=/data nginx
+</code></pre>
+<h3 id="named-vs-anonymous-volumes">Named vs Anonymous Volumes<a class="zola-anchor" href="#named-vs-anonymous-volumes" aria-label="Anchor link for: named-vs-anonymous-volumes">🔗</a></h3>
+<pre><code data-lang="bash"># Named volume (persistent)
+docker run -v mon-volume:/data nginx
+
+# Anonymous volume (automatically generated)
+docker run -v /data nginx
+
+# Bind mount (bind a host directory)
+docker run -v /host/path:/container/path nginx
+docker run -v $(pwd):/app mon-app
+
+# Read-only volume
+docker run -v mon-volume:/data:ro nginx
+docker run -v /host/path:/container/path:ro nginx
+</code></pre>
+<h2 id="network-management">Network Management<a class="zola-anchor" href="#network-management" aria-label="Anchor link for: network-management">🔗</a></h2>
+<h3 id="creation-and-configuration">Creation and Configuration<a class="zola-anchor" href="#creation-and-configuration" aria-label="Anchor link for: creation-and-configuration">🔗</a></h3>
+<pre><code data-lang="bash"># List networks
+docker network ls
+
+# Create a network
+docker network create mon-reseau
+docker network create --driver bridge mon-reseau
+docker network create --subnet=192.168.1.0/24 mon-reseau
+
+# Inspect a network
+docker network inspect mon-reseau
+docker network inspect bridge
+
+# Connect/Disconnect a container
+docker network connect mon-reseau mon-conteneur
+docker network disconnect mon-reseau mon-conteneur
+
+# Remove networks
+docker network rm mon-reseau
+docker network prune
+</code></pre>
+<h3 id="network-types">Network Types<a class="zola-anchor" href="#network-types" aria-label="Anchor link for: network-types">🔗</a></h3>
+<pre><code data-lang="bash"># Bridge (default)
+docker run --network bridge nginx
+
+# Host (use host&#39;s network)
+docker run --network host nginx
+
+# None (no network)
+docker run --network none nginx
+
+# Custom network with DNS
+docker network create --driver bridge app-network
+docker run --network app-network --name db postgres
+docker run --network app-network --name web nginx
+# &#39;web&#39; can access &#39;db&#39; via the hostname &#39;db&#39;
+</code></pre>
+<h2 id="docker-compose">Docker Compose<a class="zola-anchor" href="#docker-compose" aria-label="Anchor link for: docker-compose">🔗</a></h2>
+<h3 id="docker-compose-yml-file">docker-compose.yml File<a class="zola-anchor" href="#docker-compose-yml-file" aria-label="Anchor link for: docker-compose-yml-file">🔗</a></h3>
+<pre><code data-lang="yaml">version: &#39;3.8&#39;
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mon-app:latest
+    container_name: web-app
+    ports:
+      - &quot;8080:80&quot;
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://db:5432/mydb
+    env_file:
+      - .env
+    volumes:
+      - ./app:/usr/src/app
+      - node_modules:/usr/src/app/node_modules
+    networks:
+      - app-network
+    depends_on:
+      - db
+      - redis
+    restart: unless-stopped
+    healthcheck:
+      test: [&quot;CMD&quot;, &quot;curl&quot;, &quot;-f&quot;, &quot;http://localhost/health&quot;]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: &#39;0.5&#39;
+          memory: 512M
+        reservations:
+          cpus: &#39;0.25&#39;
+          memory: 256M
+
+  db:
+    image: postgres:15-alpine
+    container_name: postgres-db
+    environment:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - app-network
+    restart: unless-stopped
+    healthcheck:
+      test: [&quot;CMD-SHELL&quot;, &quot;pg_isready -U user&quot;]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis-cache
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-proxy
+    ports:
+      - &quot;80:80&quot;
+      - &quot;443:443&quot;
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+    networks:
+      - app-network
+    depends_on:
+      - web
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  redis-data:
+  node_modules:
+
+networks:
+  app-network:
+    driver: bridge
+</code></pre>
+<h3 id="docker-compose-commands">Docker Compose Commands<a class="zola-anchor" href="#docker-compose-commands" aria-label="Anchor link for: docker-compose-commands">🔗</a></h3>
+<pre><code data-lang="bash"># Start services
+docker compose up
+docker compose up -d                   # Detached mode
+docker compose up --build              # Rebuild images
+docker compose up --force-recreate     # Recreate containers
+
+# Stop services
+docker compose down
+docker compose down -v                 # Remove volumes too
+docker compose down --rmi all          # Remove images too
+
+# Manage services
+docker compose start
+docker compose stop
+docker compose restart
+docker compose pause
+docker compose unpause
+
+# List services
+docker compose ps
+docker compose ps -a
+
+# View logs
+docker compose logs
+docker compose logs -f                 # Follow
+docker compose logs -f web             # Specific service
+docker compose logs --tail=100 web
+
+# Execute a command
+docker compose exec web sh
+docker compose exec db psql -U user mydb
+
+# Build images
+docker compose build
+docker compose build --no-cache
+docker compose build web
+
+# Scale services
+docker compose up -d --scale web=3
+
+# Validate configuration
+docker compose config
+docker compose config --quiet
+
+# View events
+docker compose events
+docker compose events --json
+
+# Pull images
+docker compose pull
+
+# Create containers without starting them
+docker compose create
+</code></pre>
+<h2 id="dockerfile-best-practices">Dockerfile - Best Practices<a class="zola-anchor" href="#dockerfile-best-practices" aria-label="Anchor link for: dockerfile-best-practices">🔗</a></h2>
+<h3 id="basic-structure">Basic Structure<a class="zola-anchor" href="#basic-structure" aria-label="Anchor link for: basic-structure">🔗</a></h3>
+<pre><code data-lang="dockerfile"># Base image
+FROM node:18-alpine AS base
+
+# Metadata
+LABEL maintainer=&quot;admin@example.com&quot;
+LABEL version=&quot;1.0&quot;
+LABEL description=&quot;Node.js Application&quot;
+
+# Environment variables
+ENV NODE_ENV=production \
+    PORT=3000 \
+    APP_HOME=/usr/src/app
+
+# Working directory
+WORKDIR ${APP_HOME}
+
+# Non-root user
+RUN addgroup -g 1001 -S nodejs &amp;&amp; \
+    adduser -S nodejs -u 1001
+
+# Copy dependency files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci --only=production &amp;&amp; \
+    npm cache clean --force
+
+# Copy source code
+COPY --chown=nodejs:nodejs . .
+
+# Expose port
+EXPOSE ${PORT}
+
+# Switch to non-root user
+USER nodejs
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=30s --retries=3 \
+  CMD node healthcheck.js
+
+# Default command
+CMD [&quot;node&quot;, &quot;server.js&quot;]
+</code></pre>
+<h3 id="multi-stage-build">Multi-Stage Build<a class="zola-anchor" href="#multi-stage-build" aria-label="Anchor link for: multi-stage-build">🔗</a></h3>
+<pre><code data-lang="dockerfile"># Stage 1: Builder
+FROM node:18-alpine AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+
+COPY . .
+RUN npm run build &amp;&amp; \
+    npm prune --production
+
+# Stage 2: Production
+FROM node:18-alpine AS production
+
+WORKDIR /app
+
+RUN addgroup -g 1001 -S nodejs &amp;&amp; \
+    adduser -S nodejs -u 1001
+
+COPY --from=builder --chown=nodejs:nodejs /app/dist ./dist
+COPY --from=builder --chown=nodejs:nodejs /app/node_modules ./node_modules
+COPY --chown=nodejs:nodejs package*.json ./
+
+USER nodejs
+
+EXPOSE 3000
+
+CMD [&quot;node&quot;, &quot;dist/server.js&quot;]
+
+# Stage 3: Development
+FROM node:18 AS development
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+USER node
+
+EXPOSE 3000 9229
+
+CMD [&quot;npm&quot;, &quot;run&quot;, &quot;dev&quot;]
+</code></pre>
+<h3 id="layer-optimization">Layer Optimization<a class="zola-anchor" href="#layer-optimization" aria-label="Anchor link for: layer-optimization">🔗</a></h3>
+<pre><code data-lang="dockerfile"># ❌ Bad - Creates multiple layers
+RUN apt-get update
+RUN apt-get install -y curl
+RUN apt-get install -y git
+RUN apt-get clean
+
+# ✅ Good - Single layer
+RUN apt-get update &amp;&amp; \
+    apt-get install -y \
+        curl \
+        git \
+    &amp;&amp; apt-get clean &amp;&amp; \
+    rm -rf /var/lib/apt/lists/*
+
+# ❌ Bad - COPY invalidates cache on every change
+COPY . .
+RUN npm install
+
+# ✅ Good - Uses Docker cache efficiently
+COPY package*.json ./
+RUN npm install
+COPY . .
+</code></pre>
+<h2 id="docker-system-commands">Docker System Commands<a class="zola-anchor" href="#docker-system-commands" aria-label="Anchor link for: docker-system-commands">🔗</a></h2>
+<h3 id="cleanup-and-maintenance">Cleanup and Maintenance<a class="zola-anchor" href="#cleanup-and-maintenance" aria-label="Anchor link for: cleanup-and-maintenance">🔗</a></h3>
+<pre><code data-lang="bash"># View disk usage
+docker system df
+docker system df -v
+
+# Clean up all unused resources
+docker system prune
+docker system prune -a                 # Unused images too
+docker system prune -a --volumes       # Volumes too
+docker system prune --filter &quot;until=24h&quot;
+
+# System events
+docker system events
+docker system events --since &#39;1h&#39;
+docker system events --filter &#39;type=container&#39;
+</code></pre>
+<h3 id="registry-and-images">Registry and Images<a class="zola-anchor" href="#registry-and-images" aria-label="Anchor link for: registry-and-images">🔗</a></h3>
+<pre><code data-lang="bash"># Log in to a registry
+docker login
+docker login registry.example.com
+docker login -u username -p password registry.example.com
+
+# Push/Pull from a private registry
+docker tag mon-app:1.0 registry.example.com/mon-app:1.0
+docker push registry.example.com/mon-app:1.0
+docker pull registry.example.com/mon-app:1.0
+
+# Start a local registry
+docker run -d -p 5000:5000 --name registry registry:2
+docker tag mon-app:1.0 localhost:5000/mon-app:1.0
+docker push localhost:5000/mon-app:1.0
+</code></pre>
+<h2 id="security">Security<a class="zola-anchor" href="#security" aria-label="Anchor link for: security">🔗</a></h2>
+<h3 id="best-practices">Best Practices<a class="zola-anchor" href="#best-practices" aria-label="Anchor link for: best-practices">🔗</a></h3>
+<pre><code data-lang="bash"># Analyze an image with Docker Scout
+docker scout cves nginx:latest
+docker scout quickview nginx:latest
+
+# Don&#39;t use root
+# In the Dockerfile
+RUN adduser -D appuser
+USER appuser
+
+# Limit capabilities
+docker run --cap-drop ALL --cap-add NET_BIND_SERVICE nginx
+
+# Read-only mode
+docker run --read-only --tmpfs /tmp nginx
+
+# Limit resources
+docker run -m 512m --cpus=&quot;0.5&quot; --pids-limit 100 nginx
+
+# Secrets (with Docker Swarm or Compose)
+echo &quot;my_secret_password&quot; | docker secret create db_password -
+docker service create --secret db_password postgres
+</code></pre>
+<h3 id="vulnerability-scanning">Vulnerability Scanning<a class="zola-anchor" href="#vulnerability-scanning" aria-label="Anchor link for: vulnerability-scanning">🔗</a></h3>
+<pre><code data-lang="bash"># With Trivy
+trivy image nginx:latest
+trivy image --severity HIGH,CRITICAL mon-app:1.0
+
+# With Snyk
+snyk container test nginx:latest
+</code></pre>
+<h2 id="kubernetes-k9s-kubectl">Kubernetes (k9s &amp; kubectl)<a class="zola-anchor" href="#kubernetes-k9s-kubectl" aria-label="Anchor link for: kubernetes-k9s-kubectl">🔗</a></h2>
+<h3 id="k9s-tui-interface-for-kubernetes">K9s - TUI Interface for Kubernetes<a class="zola-anchor" href="#k9s-tui-interface-for-kubernetes" aria-label="Anchor link for: k9s-tui-interface-for-kubernetes">🔗</a></h3>
+<pre><code data-lang="bash"># Launch K9s
+k9s
+
+# Main commands
+:pod         # View pods
+:deploy      # View deployments
+:svc         # View services
+:ns          # Change namespace
+
+# Keyboard shortcuts
+d            # Describe resource
+l            # View logs
+s            # Shell into pod
+Ctrl+d       # Delete
+?            # Help
+</code></pre>
+<h3 id="kubectl-kubernetes-cli">Kubectl - Kubernetes CLI<a class="zola-anchor" href="#kubectl-kubernetes-cli" aria-label="Anchor link for: kubectl-kubernetes-cli">🔗</a></h3>
+<pre><code data-lang="bash"># Configuration
+kubectl config view
+kubectl config get-contexts
+kubectl config use-context mon-contexte
+kubectl config set-context --current --namespace=mon-namespace
+
+# Pods
+kubectl get pods
+kubectl get pods -o wide
+kubectl describe pod mon-pod
+kubectl logs mon-pod
+kubectl logs -f mon-pod
+kubectl exec -it mon-pod -- /bin/bash
+
+# Deployments
+kubectl get deployments
+kubectl create deployment nginx --image=nginx:1.25
+kubectl scale deployment nginx --replicas=3
+kubectl rollout status deployment/nginx
+kubectl rollout undo deployment/nginx
+
+# Services
+kubectl get services
+kubectl expose deployment nginx --port=80 --target-port=80
+kubectl port-forward service/nginx 8080:80
+
+# Apply manifests
+kubectl apply -f deployment.yaml
+kubectl apply -f ./manifests/
+kubectl delete -f deployment.yaml
+
+# Debugging
+kubectl describe pod mon-pod
+kubectl get events
+kubectl top pods
+kubectl top nodes
+</code></pre>
+<h2 id="complete-practical-examples">Complete Practical Examples<a class="zola-anchor" href="#complete-practical-examples" aria-label="Anchor link for: complete-practical-examples">🔗</a></h2>
+<h3 id="web-application-with-database">Web Application with Database<a class="zola-anchor" href="#web-application-with-database" aria-label="Anchor link for: web-application-with-database">🔗</a></h3>
+<pre><code data-lang="yaml"># docker-compose.yml
+version: &#39;3.8&#39;
+
+services:
+  app:
+    build: .
+    ports:
+      - &quot;3000:3000&quot;
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@db:5432/myapp
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes:
+      - ./app:/usr/src/app
+    networks:
+      - app-network
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: myapp
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - app-network
+    healthcheck:
+      test: [&quot;CMD-SHELL&quot;, &quot;pg_isready -U postgres&quot;]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    networks:
+      - app-network
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - &quot;80:80&quot;
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app
+    networks:
+      - app-network
+
+volumes:
+  postgres-data:
+
+networks:
+  app-network:
+    driver: bridge
+</code></pre>
+<h3 id="monitoring-application">Monitoring Application<a class="zola-anchor" href="#monitoring-application" aria-label="Anchor link for: monitoring-application">🔗</a></h3>
+<pre><code data-lang="yaml">version: &#39;3.8&#39;
+
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - &quot;9090:9090&quot;
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - &#39;--config.file=/etc/prometheus/prometheus.yml&#39;
+      - &#39;--storage.tsdb.path=/prometheus&#39;
+    networks:
+      - monitoring
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - &quot;3000:3000&quot;
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - monitoring
+
+  node-exporter:
+    image: prom/node-exporter:latest
+    ports:
+      - &quot;9100:9100&quot;
+    networks:
+      - monitoring
+
+volumes:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  monitoring:
+    driver: bridge
+</code></pre>
+<h2 id="troubleshooting">Troubleshooting<a class="zola-anchor" href="#troubleshooting" aria-label="Anchor link for: troubleshooting">🔗</a></h2>
+<h3 id="common-issues">Common Issues<a class="zola-anchor" href="#common-issues" aria-label="Anchor link for: common-issues">🔗</a></h3>
+<pre><code data-lang="bash"># Container won&#39;t start
+docker logs mon-conteneur
+docker inspect mon-conteneur
+docker events --filter container=mon-conteneur
+
+# Network issues
+docker network inspect bridge
+docker exec mon-conteneur ping autre-conteneur
+docker exec mon-conteneur nslookup autre-conteneur
+
+# Permission issues
+docker exec -u root mon-conteneur chown -R appuser:appuser /data
+
+# Disk space
+docker system df
+docker system prune -a
+docker volume prune
+
+# Performance
+docker stats
+docker top mon-conteneur
+docker inspect --format=&#39;{}&#39; mon-conteneur
+htop -p $(docker inspect --format=&#39;{}&#39; mon-conteneur)
+</code></pre>
+<h2 id="resources">Resources<a class="zola-anchor" href="#resources" aria-label="Anchor link for: resources">🔗</a></h2>
+<ul>
+<li><strong>Official Documentation</strong>: https://docs.docker.com/</li>
+<li><strong>Docker Hub</strong>: https://hub.docker.com/</li>
+<li><strong>Docker Compose</strong>: https://docs.docker.com/compose/</li>
+<li><strong>Dockerfile Best Practices</strong>: https://docs.docker.com/develop/develop-images/dockerfile_best-practices/</li>
+<li><strong>Docker Security</strong>: https://docs.docker.com/engine/security/</li>
+<li><strong>Kubernetes</strong>: https://kubernetes.io/docs/</li>
+</ul>
+<hr />
+<p><em>This Docker guide covers essential and advanced commands for efficiently managing your containers, images, volumes, and networks. Mastering these commands will make you more productive in your deployments and containerized application management.</em></p>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/kubectl/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">Kubectl</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">C# &amp; .NET</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+      </article>
+      
+  
+    <aside class="toc">
+      <nav class="toc__nav">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#installation">Installation</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#linux-ubuntu-debian">Linux (Ubuntu/Debian)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#macos">macOS</a></li>
+                  
+                    <li class="toc__subitem"><a href="#windows">Windows</a></li>
+                  
+                    <li class="toc__subitem"><a href="#post-installation-linux">Post-installation Linux</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#basic-commands">Basic Commands</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#information-and-help">Information and Help</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#image-management">Image Management</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#search-and-download">Search and Download</a></li>
+                  
+                    <li class="toc__subitem"><a href="#list-and-inspect">List and Inspect</a></li>
+                  
+                    <li class="toc__subitem"><a href="#create-and-manage">Create and Manage</a></li>
+                  
+                    <li class="toc__subitem"><a href="#publish-images">Publish Images</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#container-management">Container Management</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#running-containers">Running Containers</a></li>
+                  
+                    <li class="toc__subitem"><a href="#lifecycle-management">Lifecycle Management</a></li>
+                  
+                    <li class="toc__subitem"><a href="#inspection-and-logs">Inspection and Logs</a></li>
+                  
+                    <li class="toc__subitem"><a href="#interaction-with-containers">Interaction with Containers</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#volume-management">Volume Management</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#creation-and-management">Creation and Management</a></li>
+                  
+                    <li class="toc__subitem"><a href="#named-vs-anonymous-volumes">Named vs Anonymous Volumes</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#network-management">Network Management</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#creation-and-configuration">Creation and Configuration</a></li>
+                  
+                    <li class="toc__subitem"><a href="#network-types">Network Types</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#docker-compose">Docker Compose</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#docker-compose-yml-file">docker-compose.yml File</a></li>
+                  
+                    <li class="toc__subitem"><a href="#docker-compose-commands">Docker Compose Commands</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#dockerfile-best-practices">Dockerfile - Best Practices</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-structure">Basic Structure</a></li>
+                  
+                    <li class="toc__subitem"><a href="#multi-stage-build">Multi-Stage Build</a></li>
+                  
+                    <li class="toc__subitem"><a href="#layer-optimization">Layer Optimization</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#docker-system-commands">Docker System Commands</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#cleanup-and-maintenance">Cleanup and Maintenance</a></li>
+                  
+                    <li class="toc__subitem"><a href="#registry-and-images">Registry and Images</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#security">Security</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#best-practices">Best Practices</a></li>
+                  
+                    <li class="toc__subitem"><a href="#vulnerability-scanning">Vulnerability Scanning</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#kubernetes-k9s-kubectl">Kubernetes (k9s &amp; kubectl)</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#k9s-tui-interface-for-kubernetes">K9s - TUI Interface for Kubernetes</a></li>
+                  
+                    <li class="toc__subitem"><a href="#kubectl-kubernetes-cli">Kubectl - Kubernetes CLI</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#complete-practical-examples">Complete Practical Examples</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#web-application-with-database">Web Application with Database</a></li>
+                  
+                    <li class="toc__subitem"><a href="#monitoring-application">Monitoring Application</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#troubleshooting">Troubleshooting</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#common-issues">Common Issues</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#resources">Resources</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+    </div>
+  </main>
+  
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__meta">/void ! — 2026</p>
+      
+        <a class="footer__link" href="https://github.com/upcreid/upcreid.github.io">GitHub</a>
+      
+      <a class="footer__link" href="https://upcreid.github.io/atom.xml">RSS</a>
+    </div>
+  </footer>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

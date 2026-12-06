@@ -1,0 +1,1534 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>Hugo · /void !</title>
+  
+  <meta name="description" content="">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/hugo/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = stored || 'light';
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
+      }
+    })();
+  </script>
+  
+</head>
+<body class=""
+        data-copy="Copy"
+        data-copied="Copied"
+        data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="32" height="32">
+        <span class="brand__name">/void !</span>
+      </a>
+
+      <nav class="tabs" aria-label="Menu">
+        
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/"
+             >Home</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/blog/"
+             >Blog</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link tabs__link--active" href="https://upcreid.github.io/cheat-sheet/"
+             aria-current="page">CheatSheet</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/games/"
+             >Games</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/who/"
+             >Who?</a>
+        
+      </nav>
+
+      <div class="header__tools">
+        <button class="icon-button" type="button" data-search-toggle aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/></svg>
+        </button>
+
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Change theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="search-panel" data-search-panel data-search-sources="/search_index.en.json"
+         data-search-empty="No results" hidden>
+      <div class="search-panel__inner">
+        <input class="search-panel__input" type="search" data-search-input
+               placeholder="Search…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <ul class="search-panel__results" id="search-results" data-search-results></ul>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="main" class="main">
+    
+    <div class="layout layout--with-sidebar layout--with-toc">
+      
+  
+  
+    
+    
+      <aside class="sidebar">
+        <nav class="sidebar__nav">
+          <p class="sidebar__title">CheatSheet</p>
+          <ul class="sidebar__list">
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/python-build/">Python Build</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/fastapi/">FastAPI</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/golang/">Go (Golang)</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link sidebar__link--active"
+                   href="https://upcreid.github.io/cheat-sheet/hugo/">Hugo</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">C# &amp; .NET</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/docker/">Docker</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/kubectl/">Kubectl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/k9s/">K9s</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/git/">Git</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/grafana/">Grafana</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/prometheus/">Prometheus</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/linux-filesystem/">Linux File System</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/shell/">Shell</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/curl/">curl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/netcat/">netcat</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/ansible/">Ansible</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/slidev/">Slidev</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/sql/">SQL</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/tmux/">Tmux</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vagrant/">Vagrant</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/terraform/">Terraform</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vim/">Vim</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/macos-filesystem/">Macos File System</a>
+              </li>
+            
+          </ul>
+        </nav>
+      </aside>
+    
+  
+
+      <article class="content">
+        
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://upcreid.github.io/">Home</a>
+    
+      
+      
+    
+      
+      
+        <span class="breadcrumbs__sep">/</span>
+        <a href="https://upcreid.github.io/cheat-sheet/">CheatSheet</a>
+      
+    
+  </nav>
+
+  <h1>Hugo</h1>
+
+  <p class="page-meta">
+    
+    <span>2 min read</span>
+    
+    
+  </p>
+
+  
+
+  
+
+  <div class="prose" lang="en">
+    <h2 id="overview">Overview<a class="zola-anchor" href="#overview" aria-label="Anchor link for: overview">🔗</a></h2>
+<p>Hugo is the world’s fastest framework for building static websites, written in Go.</p>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li>Extremely fast build times (&lt; 1ms per page)</li>
+<li>Simple and easy to use</li>
+<li>No dependencies (single binary)</li>
+<li>Flexible content organization</li>
+<li>Powerful templating system</li>
+<li>Built-in live reload</li>
+<li>Multilingual support</li>
+</ul>
+<h2 id="installation">Installation<a class="zola-anchor" href="#installation" aria-label="Anchor link for: installation">🔗</a></h2>
+<h3 id="macos">macOS<a class="zola-anchor" href="#macos" aria-label="Anchor link for: macos">🔗</a></h3>
+<pre><code data-lang="bash"># Using Homebrew
+brew install hugo
+
+# Extended version (with Sass/SCSS support)
+brew install hugo
+</code></pre>
+<h3 id="linux">Linux<a class="zola-anchor" href="#linux" aria-label="Anchor link for: linux">🔗</a></h3>
+<pre><code data-lang="bash"># Debian/Ubuntu
+sudo apt install hugo
+
+# Arch Linux
+sudo pacman -S hugo
+
+# Snap
+sudo snap install hugo
+</code></pre>
+<h3 id="windows">Windows<a class="zola-anchor" href="#windows" aria-label="Anchor link for: windows">🔗</a></h3>
+<pre><code data-lang="bash"># Using Chocolatey
+choco install hugo-extended
+
+# Using Scoop
+scoop install hugo-extended
+</code></pre>
+<h3 id="from-binary">From Binary<a class="zola-anchor" href="#from-binary" aria-label="Anchor link for: from-binary">🔗</a></h3>
+<p>Download from https://github.com/gohugoio/hugo/releases</p>
+<h3 id="verify-installation">Verify Installation<a class="zola-anchor" href="#verify-installation" aria-label="Anchor link for: verify-installation">🔗</a></h3>
+<pre><code data-lang="bash">hugo version
+</code></pre>
+<h2 id="quick-start">Quick Start<a class="zola-anchor" href="#quick-start" aria-label="Anchor link for: quick-start">🔗</a></h2>
+<h3 id="create-new-site">Create New Site<a class="zola-anchor" href="#create-new-site" aria-label="Anchor link for: create-new-site">🔗</a></h3>
+<pre><code data-lang="bash">hugo new site mysite
+cd mysite
+</code></pre>
+<h3 id="initialize-git">Initialize Git<a class="zola-anchor" href="#initialize-git" aria-label="Anchor link for: initialize-git">🔗</a></h3>
+<pre><code data-lang="bash">git init
+</code></pre>
+<h3 id="add-a-theme">Add a Theme<a class="zola-anchor" href="#add-a-theme" aria-label="Anchor link for: add-a-theme">🔗</a></h3>
+<pre><code data-lang="bash"># Add theme as Git submodule
+git submodule add https://github.com/theNewDynamic/gohugo-theme-ananke.git themes/ananke
+
+# Set theme in config
+echo &quot;theme = &#39;ananke&#39;&quot; &gt;&gt; hugo.toml
+</code></pre>
+<h3 id="create-content">Create Content<a class="zola-anchor" href="#create-content" aria-label="Anchor link for: create-content">🔗</a></h3>
+<pre><code data-lang="bash">hugo new posts/my-first-post.md
+</code></pre>
+<h3 id="start-development-server">Start Development Server<a class="zola-anchor" href="#start-development-server" aria-label="Anchor link for: start-development-server">🔗</a></h3>
+<pre><code data-lang="bash">hugo server
+
+# With drafts
+hugo server -D
+
+# With custom port
+hugo server -p 1313
+</code></pre>
+<h3 id="build-site">Build Site<a class="zola-anchor" href="#build-site" aria-label="Anchor link for: build-site">🔗</a></h3>
+<pre><code data-lang="bash">hugo
+
+# Include drafts
+hugo -D
+
+# Clean before build
+hugo --cleanDestinationDir
+</code></pre>
+<h2 id="directory-structure">Directory Structure<a class="zola-anchor" href="#directory-structure" aria-label="Anchor link for: directory-structure">🔗</a></h2>
+<pre><code>mysite/
+├── archetypes/          # Content templates
+│   └── default.md
+├── assets/              # Files to be processed (SCSS, JS)
+├── content/             # All content (markdown files)
+│   ├── posts/
+│   └── about.md
+├── data/                # Data files (JSON, YAML, TOML)
+├── layouts/             # Templates and views
+│   ├── _default/
+│   ├── partials/
+│   └── shortcodes/
+├── static/              # Static files (images, CSS, JS)
+│   ├── images/
+│   └── css/
+├── themes/              # Themes directory
+├── hugo.toml           # Main configuration file
+└── public/             # Generated site (gitignored)
+</code></pre>
+<h2 id="configuration">Configuration<a class="zola-anchor" href="#configuration" aria-label="Anchor link for: configuration">🔗</a></h2>
+<h3 id="configuration-file-hugo-toml">Configuration File (hugo.toml)<a class="zola-anchor" href="#configuration-file-hugo-toml" aria-label="Anchor link for: configuration-file-hugo-toml">🔗</a></h3>
+<pre><code data-lang="toml">baseURL = &#39;https://example.com/&#39;
+languageCode = &#39;en-us&#39;
+title = &#39;My Hugo Site&#39;
+theme = &#39;ananke&#39;
+
+[params]
+  description = &#39;A Hugo site&#39;
+  author = &#39;John Doe&#39;
+
+[menu]
+  [[menu.main]]
+    name = &#39;Home&#39;
+    url = &#39;/&#39;
+    weight = 1
+  [[menu.main]]
+    name = &#39;Posts&#39;
+    url = &#39;/posts/&#39;
+    weight = 2
+  [[menu.main]]
+    name = &#39;About&#39;
+    url = &#39;/about/&#39;
+    weight = 3
+</code></pre>
+<h3 id="configuration-yaml">Configuration (YAML)<a class="zola-anchor" href="#configuration-yaml" aria-label="Anchor link for: configuration-yaml">🔗</a></h3>
+<pre><code data-lang="yaml">baseURL: https://example.com/
+languageCode: en-us
+title: My Hugo Site
+theme: ananke
+
+params:
+  description: A Hugo site
+  author: John Doe
+
+menu:
+  main:
+    - name: Home
+      url: /
+      weight: 1
+    - name: Posts
+      url: /posts/
+      weight: 2
+    - name: About
+      url: /about/
+      weight: 3
+</code></pre>
+<h3 id="important-configuration-options">Important Configuration Options<a class="zola-anchor" href="#important-configuration-options" aria-label="Anchor link for: important-configuration-options">🔗</a></h3>
+<pre><code data-lang="toml">baseURL = &#39;https://example.com/&#39;
+title = &#39;My Site&#39;
+theme = &#39;mytheme&#39;
+languageCode = &#39;en-us&#39;
+defaultContentLanguage = &#39;en&#39;
+
+# Content
+contentDir = &#39;content&#39;
+dataDir = &#39;data&#39;
+layoutDir = &#39;layouts&#39;
+publishDir = &#39;public&#39;
+
+# Build
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+# Server
+disableLiveReload = false
+
+# Permalinks
+[permalinks]
+  posts = &#39;/:year/:month/:slug/&#39;
+
+# Taxonomies
+[taxonomies]
+  tag = &#39;tags&#39;
+  category = &#39;categories&#39;
+  series = &#39;series&#39;
+
+# Markup
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true  # Allow HTML in markdown
+
+# Params (custom variables)
+[params]
+  dateFormat = &#39;January 2, 2006&#39;
+  description = &#39;Site description&#39;
+  author = &#39;Author Name&#39;
+</code></pre>
+<h2 id="front-matter">Front Matter<a class="zola-anchor" href="#front-matter" aria-label="Anchor link for: front-matter">🔗</a></h2>
+<h3 id="yaml-front-matter">YAML Front Matter<a class="zola-anchor" href="#yaml-front-matter" aria-label="Anchor link for: yaml-front-matter">🔗</a></h3>
+<pre><code data-lang="yaml">---
+title: &quot;My First Post&quot;
+date: 2025-01-15T10:00:00Z
+draft: false
+description: &quot;This is my first post&quot;
+tags: [&quot;hugo&quot;, &quot;blogging&quot;]
+categories: [&quot;tutorial&quot;]
+author: &quot;John Doe&quot;
+image: &quot;/images/post-1.jpg&quot;
+weight: 1
+---
+
+Your content here...
+</code></pre>
+<h3 id="toml-front-matter">TOML Front Matter<a class="zola-anchor" href="#toml-front-matter" aria-label="Anchor link for: toml-front-matter">🔗</a></h3>
+<pre><code data-lang="toml">+++
+title = &quot;My First Post&quot;
+date = 2025-01-15T10:00:00Z
+draft = false
+description = &quot;This is my first post&quot;
+tags = [&quot;hugo&quot;, &quot;blogging&quot;]
+categories = [&quot;tutorial&quot;]
+author = &quot;John Doe&quot;
+image = &quot;/images/post-1.jpg&quot;
+weight = 1
++++
+
+Your content here...
+</code></pre>
+<h3 id="json-front-matter">JSON Front Matter<a class="zola-anchor" href="#json-front-matter" aria-label="Anchor link for: json-front-matter">🔗</a></h3>
+<pre><code data-lang="json">{
+  &quot;title&quot;: &quot;My First Post&quot;,
+  &quot;date&quot;: &quot;2025-01-15T10:00:00Z&quot;,
+  &quot;draft&quot;: false,
+  &quot;description&quot;: &quot;This is my first post&quot;,
+  &quot;tags&quot;: [&quot;hugo&quot;, &quot;blogging&quot;],
+  &quot;categories&quot;: [&quot;tutorial&quot;],
+  &quot;author&quot;: &quot;John Doe&quot;,
+  &quot;image&quot;: &quot;/images/post-1.jpg&quot;,
+  &quot;weight&quot;: 1
+}
+
+Your content here...
+</code></pre>
+<h3 id="common-front-matter-variables">Common Front Matter Variables<a class="zola-anchor" href="#common-front-matter-variables" aria-label="Anchor link for: common-front-matter-variables">🔗</a></h3>
+<pre><code data-lang="yaml">---
+# Required
+title: &quot;Post Title&quot;
+date: 2025-01-15
+
+# Publishing
+draft: false              # Don&#39;t publish if true
+publishDate: 2025-01-15  # Publish on this date
+expiryDate: 2026-01-15   # Unpublish after this date
+
+# Organization
+weight: 10               # Order in lists
+slug: &quot;my-custom-url&quot;    # Custom URL slug
+aliases: [&quot;/old-url/&quot;]   # URL redirects
+
+# Taxonomies
+tags: [&quot;tag1&quot;, &quot;tag2&quot;]
+categories: [&quot;category1&quot;]
+
+# Display
+description: &quot;Meta description&quot;
+summary: &quot;Custom summary&quot;
+images: [&quot;/img/cover.jpg&quot;]
+
+# Custom params
+author: &quot;Author Name&quot;
+featured: true
+---
+</code></pre>
+<h2 id="content-management">Content Management<a class="zola-anchor" href="#content-management" aria-label="Anchor link for: content-management">🔗</a></h2>
+<h3 id="create-content-1">Create Content<a class="zola-anchor" href="#create-content-1" aria-label="Anchor link for: create-content-1">🔗</a></h3>
+<pre><code data-lang="bash"># Create post
+hugo new posts/my-post.md
+
+# Create page
+hugo new about.md
+
+# Create in section
+hugo new blog/article-1.md
+
+# Use custom archetype
+hugo new --kind chapter docs/chapter1.md
+</code></pre>
+<h3 id="content-organization">Content Organization<a class="zola-anchor" href="#content-organization" aria-label="Anchor link for: content-organization">🔗</a></h3>
+<pre><code>content/
+├── _index.md              # Home page content
+├── about.md              # Single page
+├── posts/
+│   ├── _index.md         # Posts list page
+│   ├── post-1.md
+│   └── post-2.md
+└── docs/
+    ├── _index.md
+    ├── getting-started/
+    │   ├── _index.md
+    │   └── installation.md
+    └── advanced/
+        └── configuration.md
+</code></pre>
+<h3 id="page-bundles">Page Bundles<a class="zola-anchor" href="#page-bundles" aria-label="Anchor link for: page-bundles">🔗</a></h3>
+<h4 id="leaf-bundle">Leaf Bundle<a class="zola-anchor" href="#leaf-bundle" aria-label="Anchor link for: leaf-bundle">🔗</a></h4>
+<pre><code>content/
+└── posts/
+    └── my-post/
+        ├── index.md      # The content file
+        ├── image1.jpg
+        └── image2.jpg
+</code></pre>
+<h4 id="branch-bundle">Branch Bundle<a class="zola-anchor" href="#branch-bundle" aria-label="Anchor link for: branch-bundle">🔗</a></h4>
+<pre><code>content/
+└── posts/
+    ├── _index.md        # List page
+    ├── post-1.md
+    └── post-2.md
+</code></pre>
+<h2 id="archetypes">Archetypes<a class="zola-anchor" href="#archetypes" aria-label="Anchor link for: archetypes">🔗</a></h2>
+<h3 id="default-archetype-archetypes-default-md">Default Archetype (archetypes/default.md)<a class="zola-anchor" href="#default-archetype-archetypes-default-md" aria-label="Anchor link for: default-archetype-archetypes-default-md">🔗</a></h3>
+<pre><code data-lang="yaml">---
+title: &quot;{{ replace .File.ContentBaseName &quot;-&quot; &quot; &quot; | title }}&quot;
+date: {{ .Date }}
+draft: true
+tags: []
+categories: []
+---
+</code></pre>
+<h3 id="custom-archetype-archetypes-posts-md">Custom Archetype (archetypes/posts.md)<a class="zola-anchor" href="#custom-archetype-archetypes-posts-md" aria-label="Anchor link for: custom-archetype-archetypes-posts-md">🔗</a></h3>
+<pre><code data-lang="yaml">---
+title: &quot;{{ replace .File.ContentBaseName &quot;-&quot; &quot; &quot; | title }}&quot;
+date: {{ .Date }}
+draft: false
+author: &quot;{{ .Site.Params.author }}&quot;
+tags: []
+categories: []
+featured_image: &quot;&quot;
+description: &quot;&quot;
+---
+
+## Introduction
+
+Your content here...
+</code></pre>
+<h3 id="use-custom-archetype">Use Custom Archetype<a class="zola-anchor" href="#use-custom-archetype" aria-label="Anchor link for: use-custom-archetype">🔗</a></h3>
+<pre><code data-lang="bash">hugo new posts/my-post.md --kind posts
+</code></pre>
+<h2 id="templates">Templates<a class="zola-anchor" href="#templates" aria-label="Anchor link for: templates">🔗</a></h2>
+<h3 id="basic-template-structure">Basic Template Structure<a class="zola-anchor" href="#basic-template-structure" aria-label="Anchor link for: basic-template-structure">🔗</a></h3>
+<pre><code>layouts/
+├── _default/
+│   ├── baseof.html      # Base template
+│   ├── list.html        # List pages
+│   ├── single.html      # Single pages
+│   └── index.html       # Home page
+├── partials/
+│   ├── header.html
+│   ├── footer.html
+│   └── head.html
+├── shortcodes/
+│   └── myshortcode.html
+└── index.html
+</code></pre>
+<h3 id="base-template-baseof-html">Base Template (baseof.html)<a class="zola-anchor" href="#base-template-baseof-html" aria-label="Anchor link for: base-template-baseof-html">🔗</a></h3>
+<pre><code data-lang="html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;{{ .Site.LanguageCode }}&quot;&gt;
+&lt;head&gt;
+    {{ partial &quot;head.html&quot; . }}
+&lt;/head&gt;
+&lt;body&gt;
+    {{ partial &quot;header.html&quot; . }}
+
+    &lt;main&gt;
+        {{ block &quot;main&quot; . }}{{ end }}
+    &lt;/main&gt;
+
+    {{ partial &quot;footer.html&quot; . }}
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h3 id="single-page-template-single-html">Single Page Template (single.html)<a class="zola-anchor" href="#single-page-template-single-html" aria-label="Anchor link for: single-page-template-single-html">🔗</a></h3>
+<pre><code data-lang="html">{{ define &quot;main&quot; }}
+&lt;article&gt;
+    &lt;h1&gt;{{ .Title }}&lt;/h1&gt;
+    &lt;time&gt;{{ .Date.Format &quot;January 2, 2006&quot; }}&lt;/time&gt;
+
+    {{ .Content }}
+
+    &lt;div class=&quot;tags&quot;&gt;
+        {{ range .Params.tags }}
+        &lt;a href=&quot;{{ &quot;/tags/&quot; | relURL }}{{ . | urlize }}&quot;&gt;{{ . }}&lt;/a&gt;
+        {{ end }}
+    &lt;/div&gt;
+&lt;/article&gt;
+{{ end }}
+</code></pre>
+<h3 id="list-template-list-html">List Template (list.html)<a class="zola-anchor" href="#list-template-list-html" aria-label="Anchor link for: list-template-list-html">🔗</a></h3>
+<pre><code data-lang="html">{{ define &quot;main&quot; }}
+&lt;h1&gt;{{ .Title }}&lt;/h1&gt;
+
+{{ .Content }}
+
+&lt;ul&gt;
+{{ range .Pages }}
+    &lt;li&gt;
+        &lt;a href=&quot;{{ .RelPermalink }}&quot;&gt;{{ .Title }}&lt;/a&gt;
+        &lt;time&gt;{{ .Date.Format &quot;Jan 2, 2006&quot; }}&lt;/time&gt;
+        &lt;p&gt;{{ .Summary }}&lt;/p&gt;
+    &lt;/li&gt;
+{{ end }}
+&lt;/ul&gt;
+{{ end }}
+</code></pre>
+<h3 id="home-page-template-index-html">Home Page Template (index.html)<a class="zola-anchor" href="#home-page-template-index-html" aria-label="Anchor link for: home-page-template-index-html">🔗</a></h3>
+<pre><code data-lang="html">{{ define &quot;main&quot; }}
+&lt;h1&gt;Welcome to {{ .Site.Title }}&lt;/h1&gt;
+
+&lt;section class=&quot;recent-posts&quot;&gt;
+    &lt;h2&gt;Recent Posts&lt;/h2&gt;
+    {{ range first 5 (where .Site.RegularPages &quot;Type&quot; &quot;posts&quot;) }}
+    &lt;article&gt;
+        &lt;h3&gt;&lt;a href=&quot;{{ .RelPermalink }}&quot;&gt;{{ .Title }}&lt;/a&gt;&lt;/h3&gt;
+        &lt;time&gt;{{ .Date.Format &quot;January 2, 2006&quot; }}&lt;/time&gt;
+        &lt;p&gt;{{ .Summary }}&lt;/p&gt;
+    &lt;/article&gt;
+    {{ end }}
+&lt;/section&gt;
+{{ end }}
+</code></pre>
+<h3 id="partial-template-partials-header-html">Partial Template (partials/header.html)<a class="zola-anchor" href="#partial-template-partials-header-html" aria-label="Anchor link for: partial-template-partials-header-html">🔗</a></h3>
+<pre><code data-lang="html">&lt;header&gt;
+    &lt;nav&gt;
+        &lt;a href=&quot;{{ .Site.BaseURL }}&quot;&gt;{{ .Site.Title }}&lt;/a&gt;
+        {{ range .Site.Menus.main }}
+        &lt;a href=&quot;{{ .URL }}&quot;&gt;{{ .Name }}&lt;/a&gt;
+        {{ end }}
+    &lt;/nav&gt;
+&lt;/header&gt;
+</code></pre>
+<h2 id="variables">Variables<a class="zola-anchor" href="#variables" aria-label="Anchor link for: variables">🔗</a></h2>
+<h3 id="site-variables">Site Variables<a class="zola-anchor" href="#site-variables" aria-label="Anchor link for: site-variables">🔗</a></h3>
+<pre><code data-lang="html">{{ .Site.Title }}
+{{ .Site.BaseURL }}
+{{ .Site.Params.description }}
+{{ .Site.LanguageCode }}
+{{ .Site.LastChange }}
+{{ .Site.Pages }}
+{{ .Site.RegularPages }}
+</code></pre>
+<h3 id="page-variables">Page Variables<a class="zola-anchor" href="#page-variables" aria-label="Anchor link for: page-variables">🔗</a></h3>
+<pre><code data-lang="html">{{ .Title }}
+{{ .Content }}
+{{ .Summary }}
+{{ .Description }}
+{{ .Date }}
+{{ .PublishDate }}
+{{ .Permalink }}
+{{ .RelPermalink }}
+{{ .WordCount }}
+{{ .ReadingTime }}
+{{ .Params.author }}
+</code></pre>
+<h3 id="page-collections">Page Collections<a class="zola-anchor" href="#page-collections" aria-label="Anchor link for: page-collections">🔗</a></h3>
+<pre><code data-lang="html">{{ range .Pages }}
+    {{ .Title }}
+{{ end }}
+
+{{ range .Site.RegularPages }}
+    {{ .Title }}
+{{ end }}
+
+{{ range first 5 .Site.RegularPages }}
+    {{ .Title }}
+{{ end }}
+
+{{ range where .Site.RegularPages &quot;Type&quot; &quot;posts&quot; }}
+    {{ .Title }}
+{{ end }}
+</code></pre>
+<h2 id="functions">Functions<a class="zola-anchor" href="#functions" aria-label="Anchor link for: functions">🔗</a></h2>
+<h3 id="common-functions">Common Functions<a class="zola-anchor" href="#common-functions" aria-label="Anchor link for: common-functions">🔗</a></h3>
+<pre><code data-lang="html">&lt;!-- String functions --&gt;
+{{ upper &quot;hello&quot; }}          &lt;!-- HELLO --&gt;
+{{ lower &quot;HELLO&quot; }}          &lt;!-- hello --&gt;
+{{ title &quot;hello world&quot; }}    &lt;!-- Hello World --&gt;
+{{ replace &quot;hello&quot; &quot;l&quot; &quot;w&quot; }} &lt;!-- hewwo --&gt;
+
+&lt;!-- Math functions --&gt;
+{{ add 1 2 }}                &lt;!-- 3 --&gt;
+{{ sub 5 3 }}                &lt;!-- 2 --&gt;
+{{ mul 2 3 }}                &lt;!-- 6 --&gt;
+{{ div 10 2 }}               &lt;!-- 5 --&gt;
+
+&lt;!-- Date functions --&gt;
+{{ .Date.Format &quot;January 2, 2006&quot; }}
+{{ now.Format &quot;2006-01-02&quot; }}
+{{ dateFormat &quot;2006-01-02&quot; .Date }}
+
+&lt;!-- Conditionals --&gt;
+{{ if .Params.featured }}
+    Featured post
+{{ end }}
+
+{{ if eq .Type &quot;posts&quot; }}
+    This is a post
+{{ else }}
+    This is a page
+{{ end }}
+
+&lt;!-- Range --&gt;
+{{ range .Pages }}
+    {{ .Title }}
+{{ end }}
+
+&lt;!-- With --&gt;
+{{ with .Params.author }}
+    Author: {{ . }}
+{{ end }}
+
+&lt;!-- Slice functions --&gt;
+{{ range first 5 .Pages }}
+    {{ .Title }}
+{{ end }}
+
+{{ range after 5 .Pages }}
+    {{ .Title }}
+{{ end }}
+
+&lt;!-- Where --&gt;
+{{ range where .Site.RegularPages &quot;Type&quot; &quot;posts&quot; }}
+    {{ .Title }}
+{{ end }}
+
+{{ range where .Pages &quot;.Params.featured&quot; true }}
+    {{ .Title }}
+{{ end }}
+
+&lt;!-- URLs --&gt;
+{{ .Permalink }}
+{{ .RelPermalink }}
+{{ relURL &quot;about&quot; }}
+{{ absURL &quot;about&quot; }}
+</code></pre>
+<h2 id="shortcodes">Shortcodes<a class="zola-anchor" href="#shortcodes" aria-label="Anchor link for: shortcodes">🔗</a></h2>
+<h3 id="built-in-shortcodes">Built-in Shortcodes<a class="zola-anchor" href="#built-in-shortcodes" aria-label="Anchor link for: built-in-shortcodes">🔗</a></h3>
+<pre><code data-lang="markdown">&lt;!-- YouTube video --&gt;
+{{&lt; youtube VIDEO_ID &gt;}}
+
+&lt;!-- Vimeo video --&gt;
+{{&lt; vimeo VIDEO_ID &gt;}}
+
+&lt;!-- Tweet --&gt;
+{{&lt; twitter TWEET_ID &gt;}}
+
+&lt;!-- Instagram --&gt;
+{{&lt; instagram POST_ID &gt;}}
+
+&lt;!-- Gist --&gt;
+{{&lt; gist USERNAME GIST_ID &gt;}}
+
+&lt;!-- Figure (image with caption) --&gt;
+{{&lt; figure src=&quot;/images/photo.jpg&quot; title=&quot;Photo Title&quot; &gt;}}
+
+&lt;!-- Highlight (syntax highlighting) --&gt;
+{{&lt; highlight python &gt;}}
+def hello():
+    print(&quot;Hello&quot;)
+{{&lt; /highlight &gt;}}
+
+&lt;!-- Ref (reference to page) --&gt;
+{{&lt; ref &quot;about.md&quot; &gt;}}
+
+&lt;!-- Relref (relative reference) --&gt;
+{{&lt; relref &quot;posts/my-post.md&quot; &gt;}}
+</code></pre>
+<h3 id="custom-shortcode-layouts-shortcodes-button-html">Custom Shortcode (layouts/shortcodes/button.html)<a class="zola-anchor" href="#custom-shortcode-layouts-shortcodes-button-html" aria-label="Anchor link for: custom-shortcode-layouts-shortcodes-button-html">🔗</a></h3>
+<pre><code data-lang="html">&lt;a href=&quot;{{ .Get &quot;url&quot; }}&quot; class=&quot;button&quot;&gt;
+    {{ .Inner }}
+&lt;/a&gt;
+</code></pre>
+<p><strong>Usage:</strong></p>
+<pre><code data-lang="markdown">{{&lt; button url=&quot;/contact&quot; &gt;}}Contact Us{{&lt; /button &gt;}}
+</code></pre>
+<h3 id="shortcode-with-named-parameters">Shortcode with Named Parameters<a class="zola-anchor" href="#shortcode-with-named-parameters" aria-label="Anchor link for: shortcode-with-named-parameters">🔗</a></h3>
+<pre><code data-lang="html">&lt;!-- layouts/shortcodes/alert.html --&gt;
+&lt;div class=&quot;alert alert-{{ .Get &quot;type&quot; }}&quot;&gt;
+    {{ .Inner }}
+&lt;/div&gt;
+</code></pre>
+<p><strong>Usage:</strong></p>
+<pre><code data-lang="markdown">{{&lt; alert type=&quot;warning&quot; &gt;}}
+This is a warning message!
+{{&lt; /alert &gt;}}
+</code></pre>
+<h3 id="shortcode-with-positional-parameters">Shortcode with Positional Parameters<a class="zola-anchor" href="#shortcode-with-positional-parameters" aria-label="Anchor link for: shortcode-with-positional-parameters">🔗</a></h3>
+<pre><code data-lang="html">&lt;!-- layouts/shortcodes/image.html --&gt;
+&lt;img src=&quot;{{ .Get 0 }}&quot; alt=&quot;{{ .Get 1 }}&quot;&gt;
+</code></pre>
+<p><strong>Usage:</strong></p>
+<pre><code data-lang="markdown">{{&lt; image &quot;/images/photo.jpg&quot; &quot;Photo description&quot; &gt;}}
+</code></pre>
+<h2 id="taxonomies">Taxonomies<a class="zola-anchor" href="#taxonomies" aria-label="Anchor link for: taxonomies">🔗</a></h2>
+<h3 id="configure-taxonomies-hugo-toml">Configure Taxonomies (hugo.toml)<a class="zola-anchor" href="#configure-taxonomies-hugo-toml" aria-label="Anchor link for: configure-taxonomies-hugo-toml">🔗</a></h3>
+<pre><code data-lang="toml">[taxonomies]
+  tag = &#39;tags&#39;
+  category = &#39;categories&#39;
+  author = &#39;authors&#39;
+</code></pre>
+<h3 id="use-in-front-matter">Use in Front Matter<a class="zola-anchor" href="#use-in-front-matter" aria-label="Anchor link for: use-in-front-matter">🔗</a></h3>
+<pre><code data-lang="yaml">---
+title: &quot;My Post&quot;
+tags: [&quot;hugo&quot;, &quot;web&quot;]
+categories: [&quot;tutorial&quot;]
+authors: [&quot;john&quot;]
+---
+</code></pre>
+<h3 id="list-taxonomy-terms">List Taxonomy Terms<a class="zola-anchor" href="#list-taxonomy-terms" aria-label="Anchor link for: list-taxonomy-terms">🔗</a></h3>
+<pre><code data-lang="html">&lt;!-- List all tags --&gt;
+&lt;ul&gt;
+{{ range .Site.Taxonomies.tags }}
+    &lt;li&gt;&lt;a href=&quot;{{ .Page.Permalink }}&quot;&gt;{{ .Page.Title }}&lt;/a&gt; ({{ .Count }})&lt;/li&gt;
+{{ end }}
+&lt;/ul&gt;
+</code></pre>
+<h3 id="display-terms-on-page">Display Terms on Page<a class="zola-anchor" href="#display-terms-on-page" aria-label="Anchor link for: display-terms-on-page">🔗</a></h3>
+<pre><code data-lang="html">&lt;div class=&quot;tags&quot;&gt;
+{{ range .Params.tags }}
+    &lt;a href=&quot;{{ &quot;tags&quot; | relURL }}/{{ . | urlize }}&quot;&gt;{{ . }}&lt;/a&gt;
+{{ end }}
+&lt;/div&gt;
+</code></pre>
+<h2 id="menus">Menus<a class="zola-anchor" href="#menus" aria-label="Anchor link for: menus">🔗</a></h2>
+<h3 id="configure-in-hugo-toml">Configure in hugo.toml<a class="zola-anchor" href="#configure-in-hugo-toml" aria-label="Anchor link for: configure-in-hugo-toml">🔗</a></h3>
+<pre><code data-lang="toml">[[menu.main]]
+  name = &#39;Home&#39;
+  url = &#39;/&#39;
+  weight = 1
+
+[[menu.main]]
+  name = &#39;Posts&#39;
+  url = &#39;/posts/&#39;
+  weight = 2
+
+[[menu.main]]
+  name = &#39;About&#39;
+  url = &#39;/about/&#39;
+  weight = 3
+</code></pre>
+<h3 id="configure-in-front-matter">Configure in Front Matter<a class="zola-anchor" href="#configure-in-front-matter" aria-label="Anchor link for: configure-in-front-matter">🔗</a></h3>
+<pre><code data-lang="yaml">---
+title: &quot;About&quot;
+menu:
+  main:
+    name: &quot;About&quot;
+    weight: 3
+---
+</code></pre>
+<h3 id="render-menu">Render Menu<a class="zola-anchor" href="#render-menu" aria-label="Anchor link for: render-menu">🔗</a></h3>
+<pre><code data-lang="html">&lt;nav&gt;
+{{ range .Site.Menus.main }}
+    &lt;a href=&quot;{{ .URL }}&quot;&gt;{{ .Name }}&lt;/a&gt;
+{{ end }}
+&lt;/nav&gt;
+</code></pre>
+<h2 id="data-files">Data Files<a class="zola-anchor" href="#data-files" aria-label="Anchor link for: data-files">🔗</a></h2>
+<h3 id="json-data-file-data-authors-json">JSON Data File (data/authors.json)<a class="zola-anchor" href="#json-data-file-data-authors-json" aria-label="Anchor link for: json-data-file-data-authors-json">🔗</a></h3>
+<pre><code data-lang="json">{
+  &quot;john&quot;: {
+    &quot;name&quot;: &quot;John Doe&quot;,
+    &quot;bio&quot;: &quot;Software Developer&quot;,
+    &quot;twitter&quot;: &quot;@johndoe&quot;
+  },
+  &quot;jane&quot;: {
+    &quot;name&quot;: &quot;Jane Smith&quot;,
+    &quot;bio&quot;: &quot;Designer&quot;,
+    &quot;twitter&quot;: &quot;@janesmith&quot;
+  }
+}
+</code></pre>
+<h3 id="use-in-templates">Use in Templates<a class="zola-anchor" href="#use-in-templates" aria-label="Anchor link for: use-in-templates">🔗</a></h3>
+<pre><code data-lang="html">{{ $author := index .Site.Data.authors .Params.author }}
+&lt;div class=&quot;author&quot;&gt;
+    &lt;h3&gt;{{ $author.name }}&lt;/h3&gt;
+    &lt;p&gt;{{ $author.bio }}&lt;/p&gt;
+    &lt;a href=&quot;https://twitter.com/{{ $author.twitter }}&quot;&gt;Twitter&lt;/a&gt;
+&lt;/div&gt;
+</code></pre>
+<h3 id="yaml-data-file-data-social-yaml">YAML Data File (data/social.yaml)<a class="zola-anchor" href="#yaml-data-file-data-social-yaml" aria-label="Anchor link for: yaml-data-file-data-social-yaml">🔗</a></h3>
+<pre><code data-lang="yaml">twitter: https://twitter.com/username
+github: https://github.com/username
+linkedin: https://linkedin.com/in/username
+</code></pre>
+<h3 id="use-in-templates-1">Use in Templates<a class="zola-anchor" href="#use-in-templates-1" aria-label="Anchor link for: use-in-templates-1">🔗</a></h3>
+<pre><code data-lang="html">&lt;div class=&quot;social&quot;&gt;
+{{ range $name, $url := .Site.Data.social }}
+    &lt;a href=&quot;{{ $url }}&quot;&gt;{{ $name }}&lt;/a&gt;
+{{ end }}
+&lt;/div&gt;
+</code></pre>
+<h2 id="image-processing">Image Processing<a class="zola-anchor" href="#image-processing" aria-label="Anchor link for: image-processing">🔗</a></h2>
+<h3 id="using-page-resources">Using Page Resources<a class="zola-anchor" href="#using-page-resources" aria-label="Anchor link for: using-page-resources">🔗</a></h3>
+<pre><code data-lang="html">{{ with .Resources.GetMatch &quot;featured.jpg&quot; }}
+  {{ $image := .Resize &quot;600x&quot; }}
+  &lt;img src=&quot;{{ $image.RelPermalink }}&quot; width=&quot;{{ $image.Width }}&quot; height=&quot;{{ $image.Height }}&quot;&gt;
+{{ end }}
+</code></pre>
+<h3 id="image-operations">Image Operations<a class="zola-anchor" href="#image-operations" aria-label="Anchor link for: image-operations">🔗</a></h3>
+<pre><code data-lang="html">{{ $image := resources.Get &quot;images/photo.jpg&quot; }}
+
+&lt;!-- Resize --&gt;
+{{ $resized := $image.Resize &quot;600x&quot; }}
+
+&lt;!-- Fit (crop to exact dimensions) --&gt;
+{{ $fitted := $image.Fit &quot;300x300&quot; }}
+
+&lt;!-- Fill (crop and resize) --&gt;
+{{ $filled := $image.Fill &quot;400x300&quot; }}
+
+&lt;!-- Filters --&gt;
+{{ $grayscale := $image | images.Grayscale }}
+{{ $blurred := $image | images.GaussianBlur 5 }}
+</code></pre>
+<h2 id="deployment">Deployment<a class="zola-anchor" href="#deployment" aria-label="Anchor link for: deployment">🔗</a></h2>
+<h3 id="build-for-production">Build for Production<a class="zola-anchor" href="#build-for-production" aria-label="Anchor link for: build-for-production">🔗</a></h3>
+<pre><code data-lang="bash"># Basic build
+hugo
+
+# Build with minification
+hugo --minify
+
+# Set base URL
+hugo --baseURL https://example.com/
+</code></pre>
+<h3 id="deploy-to-netlify">Deploy to Netlify<a class="zola-anchor" href="#deploy-to-netlify" aria-label="Anchor link for: deploy-to-netlify">🔗</a></h3>
+<p><strong>netlify.toml:</strong></p>
+<pre><code data-lang="toml">[build]
+  publish = &quot;public&quot;
+  command = &quot;hugo --gc --minify&quot;
+
+[build.environment]
+  HUGO_VERSION = &quot;0.121.0&quot;
+  HUGO_ENV = &quot;production&quot;
+
+[[redirects]]
+  from = &quot;/old-path&quot;
+  to = &quot;/new-path&quot;
+  status = 301
+</code></pre>
+<h3 id="deploy-to-github-pages">Deploy to GitHub Pages<a class="zola-anchor" href="#deploy-to-github-pages" aria-label="Anchor link for: deploy-to-github-pages">🔗</a></h3>
+<p><strong>.github/workflows/hugo.yml:</strong></p>
+<pre><code data-lang="yaml">name: Deploy Hugo site to Pages
+
+on:
+  push:
+    branches: [&quot;main&quot;]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v2
+        with:
+          hugo-version: &#39;latest&#39;
+          extended: true
+
+      - name: Build
+        run: hugo --minify
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+</code></pre>
+<h3 id="deploy-to-vercel">Deploy to Vercel<a class="zola-anchor" href="#deploy-to-vercel" aria-label="Anchor link for: deploy-to-vercel">🔗</a></h3>
+<p><strong>vercel.json:</strong></p>
+<pre><code data-lang="json">{
+  &quot;build&quot;: {
+    &quot;env&quot;: {
+      &quot;HUGO_VERSION&quot;: &quot;0.121.0&quot;
+    }
+  }
+}
+</code></pre>
+<h3 id="deploy-to-cloudflare-pages">Deploy to Cloudflare Pages<a class="zola-anchor" href="#deploy-to-cloudflare-pages" aria-label="Anchor link for: deploy-to-cloudflare-pages">🔗</a></h3>
+<p>Build settings:</p>
+<ul>
+<li>Build command: <code>hugo --minify</code></li>
+<li>Build output directory: <code>public</code></li>
+</ul>
+<h2 id="command-line">Command Line<a class="zola-anchor" href="#command-line" aria-label="Anchor link for: command-line">🔗</a></h2>
+<h3 id="common-commands">Common Commands<a class="zola-anchor" href="#common-commands" aria-label="Anchor link for: common-commands">🔗</a></h3>
+<pre><code data-lang="bash"># Create new site
+hugo new site mysite
+
+# Create new content
+hugo new posts/my-post.md
+
+# Start dev server
+hugo server
+
+# Start with drafts
+hugo server -D
+
+# Build site
+hugo
+
+# Build with options
+hugo --minify --gc
+
+# List content
+hugo list all
+hugo list drafts
+hugo list future
+
+# Check configuration
+hugo config
+
+# Create new theme
+hugo new theme mytheme
+
+# Convert content
+hugo convert toTOML
+hugo convert toYAML
+hugo convert toJSON
+
+# Run benchmarks
+hugo benchmark
+</code></pre>
+<h3 id="environment-variables">Environment Variables<a class="zola-anchor" href="#environment-variables" aria-label="Anchor link for: environment-variables">🔗</a></h3>
+<pre><code data-lang="bash"># Set environment
+HUGO_ENV=production hugo
+
+# Set log level
+HUGO_LOG_LEVEL=debug hugo server
+</code></pre>
+<h2 id="best-practices">Best Practices<a class="zola-anchor" href="#best-practices" aria-label="Anchor link for: best-practices">🔗</a></h2>
+<h3 id="content-organization-1">Content Organization<a class="zola-anchor" href="#content-organization-1" aria-label="Anchor link for: content-organization-1">🔗</a></h3>
+<ul>
+<li>Use page bundles for posts with images</li>
+<li>Organize content into logical sections</li>
+<li>Use consistent front matter</li>
+<li>Add descriptions for SEO</li>
+</ul>
+<h3 id="performance">Performance<a class="zola-anchor" href="#performance" aria-label="Anchor link for: performance">🔗</a></h3>
+<ul>
+<li>Optimize images before adding to <code>static/</code></li>
+<li>Use Hugo’s image processing for responsive images</li>
+<li>Minify output with <code>hugo --minify</code></li>
+<li>Use <code>--gc</code> flag to clean cache</li>
+</ul>
+<h3 id="development">Development<a class="zola-anchor" href="#development" aria-label="Anchor link for: development">🔗</a></h3>
+<ul>
+<li>Use <code>hugo server -D</code> during development</li>
+<li>Test with different base URLs</li>
+<li>Version control your theme</li>
+<li>Use <code>.gitignore</code> for <code>public/</code> and <code>resources/</code></li>
+</ul>
+<h3 id="templates-1">Templates<a class="zola-anchor" href="#templates-1" aria-label="Anchor link for: templates-1">🔗</a></h3>
+<ul>
+<li>Keep templates DRY (Don’t Repeat Yourself)</li>
+<li>Use partials for reusable components</li>
+<li>Cache partial results when possible</li>
+<li>Use <code>.Scratch</code> for complex operations</li>
+</ul>
+<h2 id="resources">Resources<a class="zola-anchor" href="#resources" aria-label="Anchor link for: resources">🔗</a></h2>
+<ul>
+<li>Official documentation: https://gohugo.io/documentation/</li>
+<li>Themes: https://themes.gohugo.io/</li>
+<li>Community forum: https://discourse.gohugo.io/</li>
+<li>GitHub: https://github.com/gohugoio/hugo</li>
+<li>Quick start: https://gohugo.io/getting-started/quick-start/</li>
+</ul>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">C# &amp; .NET</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/golang/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">Go (Golang)</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+      </article>
+      
+  
+    <aside class="toc">
+      <nav class="toc__nav">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#overview">Overview</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#installation">Installation</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#macos">macOS</a></li>
+                  
+                    <li class="toc__subitem"><a href="#linux">Linux</a></li>
+                  
+                    <li class="toc__subitem"><a href="#windows">Windows</a></li>
+                  
+                    <li class="toc__subitem"><a href="#from-binary">From Binary</a></li>
+                  
+                    <li class="toc__subitem"><a href="#verify-installation">Verify Installation</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#quick-start">Quick Start</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#create-new-site">Create New Site</a></li>
+                  
+                    <li class="toc__subitem"><a href="#initialize-git">Initialize Git</a></li>
+                  
+                    <li class="toc__subitem"><a href="#add-a-theme">Add a Theme</a></li>
+                  
+                    <li class="toc__subitem"><a href="#create-content">Create Content</a></li>
+                  
+                    <li class="toc__subitem"><a href="#start-development-server">Start Development Server</a></li>
+                  
+                    <li class="toc__subitem"><a href="#build-site">Build Site</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#directory-structure">Directory Structure</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#configuration">Configuration</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#configuration-file-hugo-toml">Configuration File (hugo.toml)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#configuration-yaml">Configuration (YAML)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#important-configuration-options">Important Configuration Options</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#front-matter">Front Matter</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#yaml-front-matter">YAML Front Matter</a></li>
+                  
+                    <li class="toc__subitem"><a href="#toml-front-matter">TOML Front Matter</a></li>
+                  
+                    <li class="toc__subitem"><a href="#json-front-matter">JSON Front Matter</a></li>
+                  
+                    <li class="toc__subitem"><a href="#common-front-matter-variables">Common Front Matter Variables</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#content-management">Content Management</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#create-content-1">Create Content</a></li>
+                  
+                    <li class="toc__subitem"><a href="#content-organization">Content Organization</a></li>
+                  
+                    <li class="toc__subitem"><a href="#page-bundles">Page Bundles</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#archetypes">Archetypes</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#default-archetype-archetypes-default-md">Default Archetype (archetypes/default.md)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#custom-archetype-archetypes-posts-md">Custom Archetype (archetypes/posts.md)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#use-custom-archetype">Use Custom Archetype</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#templates">Templates</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-template-structure">Basic Template Structure</a></li>
+                  
+                    <li class="toc__subitem"><a href="#base-template-baseof-html">Base Template (baseof.html)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#single-page-template-single-html">Single Page Template (single.html)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#list-template-list-html">List Template (list.html)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#home-page-template-index-html">Home Page Template (index.html)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#partial-template-partials-header-html">Partial Template (partials/header.html)</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#variables">Variables</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#site-variables">Site Variables</a></li>
+                  
+                    <li class="toc__subitem"><a href="#page-variables">Page Variables</a></li>
+                  
+                    <li class="toc__subitem"><a href="#page-collections">Page Collections</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#functions">Functions</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#common-functions">Common Functions</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#shortcodes">Shortcodes</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#built-in-shortcodes">Built-in Shortcodes</a></li>
+                  
+                    <li class="toc__subitem"><a href="#custom-shortcode-layouts-shortcodes-button-html">Custom Shortcode (layouts/shortcodes/button.html)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#shortcode-with-named-parameters">Shortcode with Named Parameters</a></li>
+                  
+                    <li class="toc__subitem"><a href="#shortcode-with-positional-parameters">Shortcode with Positional Parameters</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#taxonomies">Taxonomies</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#configure-taxonomies-hugo-toml">Configure Taxonomies (hugo.toml)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#use-in-front-matter">Use in Front Matter</a></li>
+                  
+                    <li class="toc__subitem"><a href="#list-taxonomy-terms">List Taxonomy Terms</a></li>
+                  
+                    <li class="toc__subitem"><a href="#display-terms-on-page">Display Terms on Page</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#menus">Menus</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#configure-in-hugo-toml">Configure in hugo.toml</a></li>
+                  
+                    <li class="toc__subitem"><a href="#configure-in-front-matter">Configure in Front Matter</a></li>
+                  
+                    <li class="toc__subitem"><a href="#render-menu">Render Menu</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#data-files">Data Files</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#json-data-file-data-authors-json">JSON Data File (data/authors.json)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#use-in-templates">Use in Templates</a></li>
+                  
+                    <li class="toc__subitem"><a href="#yaml-data-file-data-social-yaml">YAML Data File (data/social.yaml)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#use-in-templates-1">Use in Templates</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#image-processing">Image Processing</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#using-page-resources">Using Page Resources</a></li>
+                  
+                    <li class="toc__subitem"><a href="#image-operations">Image Operations</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#deployment">Deployment</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#build-for-production">Build for Production</a></li>
+                  
+                    <li class="toc__subitem"><a href="#deploy-to-netlify">Deploy to Netlify</a></li>
+                  
+                    <li class="toc__subitem"><a href="#deploy-to-github-pages">Deploy to GitHub Pages</a></li>
+                  
+                    <li class="toc__subitem"><a href="#deploy-to-vercel">Deploy to Vercel</a></li>
+                  
+                    <li class="toc__subitem"><a href="#deploy-to-cloudflare-pages">Deploy to Cloudflare Pages</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#command-line">Command Line</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#common-commands">Common Commands</a></li>
+                  
+                    <li class="toc__subitem"><a href="#environment-variables">Environment Variables</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#best-practices">Best Practices</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#content-organization-1">Content Organization</a></li>
+                  
+                    <li class="toc__subitem"><a href="#performance">Performance</a></li>
+                  
+                    <li class="toc__subitem"><a href="#development">Development</a></li>
+                  
+                    <li class="toc__subitem"><a href="#templates-1">Templates</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#resources">Resources</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+    </div>
+  </main>
+  
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__meta">/void ! — 2026</p>
+      
+        <a class="footer__link" href="https://github.com/upcreid/upcreid.github.io">GitHub</a>
+      
+      <a class="footer__link" href="https://upcreid.github.io/atom.xml">RSS</a>
+    </div>
+  </footer>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

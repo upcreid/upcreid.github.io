@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>Git · /void !</title>
+  
+  <meta name="description" content="">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/git/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = stored || 'light';
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
+      }
+    })();
+  </script>
+  
+</head>
+<body class=""
+        data-copy="Copy"
+        data-copied="Copied"
+        data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="32" height="32">
+        <span class="brand__name">/void !</span>
+      </a>
+
+      <nav class="tabs" aria-label="Menu">
+        
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/"
+             >Home</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/blog/"
+             >Blog</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link tabs__link--active" href="https://upcreid.github.io/cheat-sheet/"
+             aria-current="page">CheatSheet</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/games/"
+             >Games</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/who/"
+             >Who?</a>
+        
+      </nav>
+
+      <div class="header__tools">
+        <button class="icon-button" type="button" data-search-toggle aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/></svg>
+        </button>
+
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Change theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="search-panel" data-search-panel data-search-sources="/search_index.en.json"
+         data-search-empty="No results" hidden>
+      <div class="search-panel__inner">
+        <input class="search-panel__input" type="search" data-search-input
+               placeholder="Search…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <ul class="search-panel__results" id="search-results" data-search-results></ul>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="main" class="main">
+    
+    <div class="layout layout--with-sidebar layout--with-toc">
+      
+  
+  
+    
+    
+      <aside class="sidebar">
+        <nav class="sidebar__nav">
+          <p class="sidebar__title">CheatSheet</p>
+          <ul class="sidebar__list">
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/python-build/">Python Build</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/fastapi/">FastAPI</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/golang/">Go (Golang)</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/hugo/">Hugo</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">C# &amp; .NET</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/docker/">Docker</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/kubectl/">Kubectl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/k9s/">K9s</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link sidebar__link--active"
+                   href="https://upcreid.github.io/cheat-sheet/git/">Git</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/grafana/">Grafana</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/prometheus/">Prometheus</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/linux-filesystem/">Linux File System</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/shell/">Shell</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/curl/">curl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/netcat/">netcat</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/ansible/">Ansible</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/slidev/">Slidev</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/sql/">SQL</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/tmux/">Tmux</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vagrant/">Vagrant</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/terraform/">Terraform</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vim/">Vim</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/macos-filesystem/">Macos File System</a>
+              </li>
+            
+          </ul>
+        </nav>
+      </aside>
+    
+  
+
+      <article class="content">
+        
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://upcreid.github.io/">Home</a>
+    
+      
+      
+    
+      
+      
+        <span class="breadcrumbs__sep">/</span>
+        <a href="https://upcreid.github.io/cheat-sheet/">CheatSheet</a>
+      
+    
+  </nav>
+
+  <h1>Git</h1>
+
+  <p class="page-meta">
+    
+    <span>1 min read</span>
+    
+    
+  </p>
+
+  
+
+  
+
+  <div class="prose" lang="en">
+    <p>Git is a powerful and flexible distributed version control system, essential for any modern developer.</p>
+<h2 id="installation">Installation<a class="zola-anchor" href="#installation" aria-label="Anchor link for: installation">🔗</a></h2>
+<h3 id="linux-ubuntu-debian">Linux (Ubuntu/Debian)<a class="zola-anchor" href="#linux-ubuntu-debian" aria-label="Anchor link for: linux-ubuntu-debian">🔗</a></h3>
+<pre><code data-lang="bash">sudo apt update
+sudo apt install git
+
+git --version
+</code></pre>
+<h3 id="macos">macOS<a class="zola-anchor" href="#macos" aria-label="Anchor link for: macos">🔗</a></h3>
+<pre><code data-lang="bash">brew install git
+
+# Or via Xcode Command Line Tools
+xcode-select --install
+</code></pre>
+<h3 id="windows">Windows<a class="zola-anchor" href="#windows" aria-label="Anchor link for: windows">🔗</a></h3>
+<pre><code data-lang="powershell">choco install git
+# Or download from https://git-scm.com/download/win
+</code></pre>
+<h2 id="initial-configuration">Initial Configuration<a class="zola-anchor" href="#initial-configuration" aria-label="Anchor link for: initial-configuration">🔗</a></h2>
+<h3 id="identity">Identity<a class="zola-anchor" href="#identity" aria-label="Anchor link for: identity">🔗</a></h3>
+<pre><code data-lang="bash">git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;email@example.com&quot;
+
+# Verify
+git config --list
+git config user.name
+</code></pre>
+<h3 id="editor-and-tools">Editor and Tools<a class="zola-anchor" href="#editor-and-tools" aria-label="Anchor link for: editor-and-tools">🔗</a></h3>
+<pre><code data-lang="bash">git config --global core.editor &quot;vim&quot;
+git config --global core.editor &quot;code --wait&quot;  # VS Code
+git config --global diff.tool vimdiff
+git config --global merge.tool vimdiff
+git config --global color.ui auto
+</code></pre>
+<h3 id="multi-account-management">Multi-Account Management<a class="zola-anchor" href="#multi-account-management" aria-label="Anchor link for: multi-account-management">🔗</a></h3>
+<pre><code data-lang="bash"># ~/.gitconfig
+[includeIf &quot;gitdir:~/perso/&quot;]
+    path = ~/perso/.gitconfig
+
+[includeIf &quot;gitdir:~/work/&quot;]
+    path = ~/work/.gitconfig
+</code></pre>
+<pre><code data-lang="bash"># ~/perso/.gitconfig
+[user]
+    email = perso@example.com
+    name = Personal Name
+</code></pre>
+<h3 id="useful-aliases">Useful Aliases<a class="zola-anchor" href="#useful-aliases" aria-label="Anchor link for: useful-aliases">🔗</a></h3>
+<pre><code data-lang="bash">git config --global alias.st status
+git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.ci commit
+git config --global alias.unstage &#39;reset HEAD --&#39;
+git config --global alias.last &#39;log -1 HEAD&#39;
+git config --global alias.lg &quot;log --graph --pretty=tformat:&#39;%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%an %cr)%Creset&#39; --abbrev-commit&quot;
+git config --global alias.amend &#39;commit --amend --no-edit&#39;
+</code></pre>
+<h2 id="basic-commands">Basic Commands<a class="zola-anchor" href="#basic-commands" aria-label="Anchor link for: basic-commands">🔗</a></h2>
+<h3 id="initialization">Initialization<a class="zola-anchor" href="#initialization" aria-label="Anchor link for: initialization">🔗</a></h3>
+<pre><code data-lang="bash">git init
+git init my-project
+
+git clone https://github.com/user/repo.git
+git clone https://github.com/user/repo.git my-folder
+git clone --depth 1 https://github.com/user/repo.git  # Shallow clone
+git clone --branch develop https://github.com/user/repo.git
+</code></pre>
+<h3 id="status-and-differences">Status and Differences<a class="zola-anchor" href="#status-and-differences" aria-label="Anchor link for: status-and-differences">🔗</a></h3>
+<pre><code data-lang="bash">git status
+git status -s              # Short format
+
+git diff                   # Unstaged modifications
+git diff --staged          # Staged modifications
+git diff HEAD              # All modifications
+git diff main..develop     # Between branches
+git diff --stat            # Statistics
+git diff --color-words     # Word-by-word differences
+</code></pre>
+<h3 id="staging-and-commits">Staging and Commits<a class="zola-anchor" href="#staging-and-commits" aria-label="Anchor link for: staging-and-commits">🔗</a></h3>
+<pre><code data-lang="bash">git add file.txt
+git add *.js
+git add .
+git add -A                 # All (additions, modifications, deletions)
+git add -u                 # Only modifications/deletions
+git add -p                 # Interactive mode
+
+git reset HEAD file.txt
+git restore --staged file.txt
+
+git commit -m &quot;Message&quot;
+git commit -am &quot;Message&quot;   # Add + commit
+git commit --amend         # Modify the last commit
+git commit --amend --no-edit
+</code></pre>
+<h2 id="advanced-interactive-rebase">Advanced Interactive Rebase<a class="zola-anchor" href="#advanced-interactive-rebase" aria-label="Anchor link for: advanced-interactive-rebase">🔗</a></h2>
+<h3 id="basic-syntax">Basic Syntax<a class="zola-anchor" href="#basic-syntax" aria-label="Anchor link for: basic-syntax">🔗</a></h3>
+<pre><code data-lang="bash"># Rebase the last N commits
+git rebase -i HEAD~5
+git rebase -i main
+
+# Available actions:
+# pick   = use commit
+# reword = modify the message
+# edit   = stop to amend
+# squash = merge with previous
+# fixup  = like squash but ignore the message
+# drop   = delete the commit
+</code></pre>
+<h3 id="complete-interactive-rebase-example">Complete Interactive Rebase Example<a class="zola-anchor" href="#complete-interactive-rebase-example" aria-label="Anchor link for: complete-interactive-rebase-example">🔗</a></h3>
+<pre><code data-lang="bash"># Situation: 5 commits to clean up
+git log --oneline -5
+# abc123 Fix typo
+# def456 Add feature X
+# ghi789 WIP
+# jkl012 Add tests
+# mno345 Update docs
+
+# Start the rebase
+git rebase -i HEAD~5
+
+# In the editor:
+pick mno345 Update docs
+reword jkl012 Add tests              # Modify the message
+squash ghi789 WIP                    # Merge with jkl012
+fixup def456 Add feature X           # Merge with ghi789 without message
+drop abc123 Fix typo                 # Delete this commit
+
+# Result: 2 clean commits instead of 5
+</code></pre>
+<h3 id="squashing-merging-commits">Squashing - Merging Commits<a class="zola-anchor" href="#squashing-merging-commits" aria-label="Anchor link for: squashing-merging-commits">🔗</a></h3>
+<pre><code data-lang="bash"># Method 1: Interactive rebase
+git rebase -i HEAD~3
+# Mark commits with &#39;squash&#39; or &#39;fixup&#39;
+
+# Method 2: Soft reset
+git reset --soft HEAD~3
+git commit -m &quot;Single message for the 3 commits&quot;
+
+# Method 3: Merge --squash
+git checkout main
+git merge --squash feature-branch
+git commit -m &quot;Feature: complete description&quot;
+</code></pre>
+<h3 id="splitting-separating-a-commit">Splitting - Separating a Commit<a class="zola-anchor" href="#splitting-separating-a-commit" aria-label="Anchor link for: splitting-separating-a-commit">🔗</a></h3>
+<pre><code data-lang="bash"># Split a large commit into several smaller ones
+git rebase -i HEAD~3
+
+# Mark the commit with &#39;edit&#39;
+# When the rebase stops:
+git reset HEAD^          # Undo the commit, keep the changes
+
+# Create several commits
+git add file1.txt
+git commit -m &quot;First part: file1&quot;
+
+git add file2.txt
+git commit -m &quot;Second part: file2&quot;
+
+git add file3.txt
+git commit -m &quot;Third part: file3&quot;
+
+git rebase --continue
+</code></pre>
+<h3 id="editing-modifying-a-commit">Editing - Modifying a Commit<a class="zola-anchor" href="#editing-modifying-a-commit" aria-label="Anchor link for: editing-modifying-a-commit">🔗</a></h3>
+<pre><code data-lang="bash">git rebase -i HEAD~5
+
+# Mark with &#39;edit&#39; the commit to modify
+# The rebase stops on this commit
+
+# Make the modifications
+git add modified-file.txt
+git commit --amend
+
+# Or add a new commit
+git add new-file.txt
+git commit -m &quot;Forgotten addition&quot;
+
+git rebase --continue
+</code></pre>
+<h3 id="reordering-reorganizing-commits">Reordering - Reorganizing Commits<a class="zola-anchor" href="#reordering-reorganizing-commits" aria-label="Anchor link for: reordering-reorganizing-commits">🔗</a></h3>
+<pre><code data-lang="bash">git rebase -i HEAD~5
+
+# In the editor, change the order of lines:
+# Before:
+# pick abc123 Commit A
+# pick def456 Commit B
+# pick ghi789 Commit C
+#
+# After (reversed order):
+# pick ghi789 Commit C
+# pick def456 Commit B
+# pick abc123 Commit A
+</code></pre>
+<h3 id="fixup-and-autosquash">Fixup and Autosquash<a class="zola-anchor" href="#fixup-and-autosquash" aria-label="Anchor link for: fixup-and-autosquash">🔗</a></h3>
+<pre><code data-lang="bash"># Create a fixup commit
+git add file.txt
+git commit --fixup HEAD~2
+# Automatic message: &quot;fixup! Message of commit HEAD~2&quot;
+
+# Create a squash commit
+git commit --squash abc123
+
+# Rebase with autosquash
+git rebase -i --autosquash HEAD~10
+# The fixup/squash commits are automatically placed
+
+# Enable autosquash by default
+git config --global rebase.autosquash true
+
+# Complete workflow
+# 1. Make a commit
+git commit -m &quot;Add feature&quot;
+
+# 2. Find a bug in this commit
+git add fix.txt
+git commit --fixup HEAD
+
+# 3. Make other commits
+git commit -m &quot;Other work&quot;
+
+# 4. Clean up the history
+git rebase -i --autosquash HEAD~10
+# The fixup will be automatically merged with the right commit
+</code></pre>
+<h3 id="rebasing-with-conflict-resolution">Rebasing with Conflict Resolution<a class="zola-anchor" href="#rebasing-with-conflict-resolution" aria-label="Anchor link for: rebasing-with-conflict-resolution">🔗</a></h3>
+<pre><code data-lang="bash">git rebase main
+
+# If conflict:
+git status  # See conflicting files
+
+# Manually resolve the files
+# (edit the markers &lt;&lt;&lt;&lt;&lt;&lt;&lt;, =======, &gt;&gt;&gt;&gt;&gt;&gt;&gt;)
+
+git add resolved-file.txt
+git rebase --continue
+
+# Or abort
+git rebase --abort
+
+# Or skip the problematic commit
+git rebase --skip
+
+# Resolution strategies
+git rebase -X theirs main    # Take their version in case of conflict
+git rebase -X ours main      # Take our version
+</code></pre>
+<h3 id="rebase-onto-complex-cases">Rebase –onto (Complex Cases)<a class="zola-anchor" href="#rebase-onto-complex-cases" aria-label="Anchor link for: rebase-onto-complex-cases">🔗</a></h3>
+<pre><code data-lang="bash"># Syntax: git rebase --onto &lt;newbase&gt; &lt;upstream&gt; &lt;branch&gt;
+
+# Example 1: Move a branch
+# State: main &lt;- featureA &lt;- featureB
+# Goal: main &lt;- featureB (without commits from featureA)
+git rebase --onto main featureA featureB
+
+# Example 2: Remove intermediate commits
+# Remove commits between abc123 and def456
+git rebase --onto abc123 def456
+
+# Example 3: Move a series of commits
+# Move commits E-F from D to C
+#     A - B - C        (main)
+#      \
+#       D - E - F      (topic)
+git rebase --onto C D F
+
+# Result:
+#     A - B - C - E&#39; - F&#39;
+</code></pre>
+<h3 id="cherry-picking-and-rebase">Cherry-picking and Rebase<a class="zola-anchor" href="#cherry-picking-and-rebase" aria-label="Anchor link for: cherry-picking-and-rebase">🔗</a></h3>
+<pre><code data-lang="bash"># Cherry-pick a specific commit
+git cherry-pick abc123
+git cherry-pick abc123 def456     # Multiple
+git cherry-pick abc123^..def456   # Range
+
+# Without automatic commit
+git cherry-pick -n abc123
+
+# Edit the message
+git cherry-pick -e abc123
+
+# With signature
+git cherry-pick -x abc123
+
+# In case of conflict
+git cherry-pick --continue
+git cherry-pick --abort
+
+# Cherry-pick a series via rebase
+git rebase --onto target-branch start-commit end-commit
+</code></pre>
+<h2 id="git-workflows">Git Workflows<a class="zola-anchor" href="#git-workflows" aria-label="Anchor link for: git-workflows">🔗</a></h2>
+<h3 id="github-flow">GitHub Flow<a class="zola-anchor" href="#github-flow" aria-label="Anchor link for: github-flow">🔗</a></h3>
+<pre><code data-lang="bash"># 1. Create a branch
+git checkout main
+git pull
+git checkout -b feature/new-feature
+
+# 2. Commits
+git add .
+git commit -m &quot;feat: new feature&quot;
+git push -u origin feature/new-feature
+
+# 3. Pull Request
+gh pr create --title &quot;New feature&quot;
+
+# 4. Review and merge
+gh pr merge --squash
+
+# 5. Cleanup
+git checkout main
+git pull
+git branch -d feature/new-feature
+</code></pre>
+<h3 id="gitflow">Gitflow<a class="zola-anchor" href="#gitflow" aria-label="Anchor link for: gitflow">🔗</a></h3>
+<pre><code data-lang="bash"># Branches: main, develop, feature/*, release/*, hotfix/*
+
+# Feature
+git checkout develop
+git checkout -b feature/my-feature
+# ... development ...
+git checkout develop
+git merge --no-ff feature/my-feature
+git branch -d feature/my-feature
+
+# Release
+git checkout develop
+git checkout -b release/1.0.0
+# ... bump version ...
+git checkout main
+git merge --no-ff release/1.0.0
+git tag -a v1.0.0 -m &quot;Version 1.0.0&quot;
+git checkout develop
+git merge --no-ff release/1.0.0
+git branch -d release/1.0.0
+
+# Hotfix
+git checkout main
+git checkout -b hotfix/critical-bug
+# ... fix ...
+git checkout main
+git merge --no-ff hotfix/critical-bug
+git tag -a v1.0.1 -m &quot;Hotfix 1.0.1&quot;
+git checkout develop
+git merge --no-ff hotfix/critical-bug
+git branch -d hotfix/critical-bug
+</code></pre>
+<h2 id="history-and-investigation">History and Investigation<a class="zola-anchor" href="#history-and-investigation" aria-label="Anchor link for: history-and-investigation">🔗</a></h2>
+<h3 id="advanced-git-log">Advanced git log<a class="zola-anchor" href="#advanced-git-log" aria-label="Anchor link for: advanced-git-log">🔗</a></h3>
+<pre><code data-lang="bash"># Formats
+git log --oneline
+git log --graph --oneline --all
+git log --stat
+git log -p                 # With diffs
+git log -p -2              # Last 2 with diffs
+
+# Time filters
+git log --since=&quot;2 weeks ago&quot;
+git log --since=&quot;2024-01-01&quot; --until=&quot;2024-02-01&quot;
+
+# Author filters
+git log --author=&quot;Name&quot;
+git log --committer=&quot;Name&quot;
+
+# Message filters
+git log --grep=&quot;fix&quot;
+git log --grep=&quot;bug&quot; --grep=&quot;issue&quot; --all-match
+
+# File filters
+git log -- file.txt
+git log --follow -- file.txt    # Follow renames
+git log -- &#39;*.js&#39;
+
+# Content filters
+git log -S &quot;function&quot;      # Commits modifying this text
+git log -G &quot;regex.*pattern&quot;
+
+# Custom format
+git log --pretty=format:&quot;%h - %an, %ar : %s&quot;
+git log --pretty=format:&quot;%C(yellow)%h%Creset %C(blue)%ad%Creset | %s %C(green)[%an]%Creset&quot; --date=short
+
+# Log between branches
+git log main..develop
+git log main...develop
+</code></pre>
+<h3 id="git-reflog-recovery">git reflog - Recovery<a class="zola-anchor" href="#git-reflog-recovery" aria-label="Anchor link for: git-reflog-recovery">🔗</a></h3>
+<pre><code data-lang="bash"># View complete history of movements
+git reflog
+git reflog show HEAD
+
+# Recover a &quot;lost&quot; commit
+git reflog
+git checkout HEAD@{5}
+git checkout -b recovered-branch HEAD@{5}
+
+# Recover a deleted branch
+git reflog
+git checkout -b recovered-branch abc123
+
+# Undo a failed rebase
+git reflog
+git reset --hard HEAD@{5}
+
+# Clean up
+git reflog expire --expire=90.days.ago --all
+</code></pre>
+<h3 id="git-bisect-finding-a-bug">git bisect - Finding a Bug<a class="zola-anchor" href="#git-bisect-finding-a-bug" aria-label="Anchor link for: git-bisect-finding-a-bug">🔗</a></h3>
+<pre><code data-lang="bash"># Start binary search
+git bisect start
+git bisect bad                # Current commit is bad
+git bisect good v1.0.0        # v1.0.0 was good
+
+# Test each commit
+# Git automatically checks out the middle
+git bisect good    # or
+git bisect bad
+
+# Git finds the faulty commit
+# Result: &quot;abc123 is the first bad commit&quot;
+
+git bisect reset   # Finish
+
+# Automated bisect
+git bisect start HEAD v1.0.0
+git bisect run ./test.sh
+
+# test.sh must return:
+# 0 = good
+# 1-127 (except 125) = bad
+# 125 = skip (not testable)
+</code></pre>
+<h3 id="git-blame-annotations">git blame - Annotations<a class="zola-anchor" href="#git-blame-annotations" aria-label="Anchor link for: git-blame-annotations">🔗</a></h3>
+<pre><code data-lang="bash"># Who modified each line
+git blame file.txt
+
+# Specific lines
+git blame -L 10,20 file.txt
+
+# With more info
+git blame -l file.txt       # Full SHA
+git blame -e file.txt       # Emails
+git blame -w file.txt       # Ignore whitespace
+
+# Track movements
+git blame -M file.txt       # Within the file
+git blame -C file.txt       # Within the commit
+git blame -C -C file.txt    # Since creation
+
+# At a specific commit
+git blame abc123 -- file.txt
+
+# Ignore commits (reformatting)
+git blame --ignore-rev abc123 file.txt
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+</code></pre>
+<h2 id="branches-and-merges">Branches and Merges<a class="zola-anchor" href="#branches-and-merges" aria-label="Anchor link for: branches-and-merges">🔗</a></h2>
+<h3 id="branch-management">Branch Management<a class="zola-anchor" href="#branch-management" aria-label="Anchor link for: branch-management">🔗</a></h3>
+<pre><code data-lang="bash"># Create
+git branch new-branch
+git checkout -b new-branch
+git switch -c new-branch    # New syntax
+
+# List
+git branch
+git branch -a          # All (local + remote)
+git branch -v          # With last commit
+git branch -vv         # With tracking
+
+# Switch
+git checkout main
+git switch main
+
+# Rename
+git branch -m old-name new-name
+
+# Delete
+git branch -d branch          # If merged
+git branch -D branch          # Force
+git push origin --delete branch
+
+# Tracking
+git checkout -b local-branch origin/remote-branch
+git branch -u origin/remote-branch
+</code></pre>
+<h3 id="merges">Merges<a class="zola-anchor" href="#merges" aria-label="Anchor link for: merges">🔗</a></h3>
+<pre><code data-lang="bash"># Basic merge
+git merge feature
+
+# Without fast-forward
+git merge --no-ff feature
+
+# With squash
+git merge --squash feature
+git commit -m &quot;Merge feature&quot;
+
+# Strategies
+git merge -X ours feature
+git merge -X theirs feature
+
+# Undo
+git merge --abort
+git reset --merge
+
+# Merged branches
+git branch --merged
+git branch --no-merged
+</code></pre>
+<h3 id="conflict-resolution">Conflict Resolution<a class="zola-anchor" href="#conflict-resolution" aria-label="Anchor link for: conflict-resolution">🔗</a></h3>
+<pre><code data-lang="bash"># Conflicting files
+git status
+git diff --name-only --diff-filter=U
+
+# Choose a version
+git checkout --ours file.txt
+git checkout --theirs file.txt
+
+# Mergetool
+git mergetool
+git mergetool --tool=vimdiff
+
+# After resolution
+git add resolved-file.txt
+git commit
+</code></pre>
+<h2 id="stashing">Stashing<a class="zola-anchor" href="#stashing" aria-label="Anchor link for: stashing">🔗</a></h2>
+<h3 id="usage">Usage<a class="zola-anchor" href="#usage" aria-label="Anchor link for: usage">🔗</a></h3>
+<pre><code data-lang="bash"># Save
+git stash
+git stash save &quot;Message&quot;
+git stash push -m &quot;Message&quot;
+
+# With untracked files
+git stash -u
+git stash --include-untracked
+
+# List
+git stash list
+
+# Apply
+git stash apply
+git stash apply stash@{0}
+git stash pop              # Apply and remove
+
+# Remove
+git stash drop stash@{1}
+git stash clear
+</code></pre>
+<h3 id="advanced-stashing">Advanced Stashing<a class="zola-anchor" href="#advanced-stashing" aria-label="Anchor link for: advanced-stashing">🔗</a></h3>
+<pre><code data-lang="bash"># Specific files
+git stash push -m &quot;Msg&quot; file1.txt file2.txt
+
+# Interactive
+git stash -p
+
+# View content
+git stash show
+git stash show -p
+
+# Create branch from stash
+git stash branch new-branch stash@{0}
+
+# Stash only staged
+git stash --keep-index
+git stash --staged
+</code></pre>
+<h2 id="git-hooks">Git Hooks<a class="zola-anchor" href="#git-hooks" aria-label="Anchor link for: git-hooks">🔗</a></h2>
+<h3 id="pre-commit">Pre-commit<a class="zola-anchor" href="#pre-commit" aria-label="Anchor link for: pre-commit">🔗</a></h3>
+<pre><code data-lang="bash">cat &gt; .git/hooks/pre-commit &lt;&lt; &#39;EOF&#39;
+#!/bin/bash
+
+echo &quot;Running linter...&quot;
+npm run lint
+if [ $? -ne 0 ]; then
+    echo &quot;Linting failed&quot;
+    exit 1
+fi
+
+echo &quot;Running tests...&quot;
+npm test
+if [ $? -ne 0 ]; then
+    echo &quot;Tests failed&quot;
+    exit 1
+fi
+EOF
+
+chmod +x .git/hooks/pre-commit
+</code></pre>
+<h3 id="commit-msg">Commit-msg<a class="zola-anchor" href="#commit-msg" aria-label="Anchor link for: commit-msg">🔗</a></h3>
+<pre><code data-lang="bash">cat &gt; .git/hooks/commit-msg &lt;&lt; &#39;EOF&#39;
+#!/bin/bash
+
+commit_msg=$(cat &quot;$1&quot;)
+
+if ! echo &quot;$commit_msg&quot; | grep -qE &quot;^(feat|fix|docs|style|refactor|test|chore): .+&quot;; then
+    echo &quot;Error: Required format: type: description&quot;
+    exit 1
+fi
+EOF
+
+chmod +x .git/hooks/commit-msg
+</code></pre>
+<h3 id="pre-push">Pre-push<a class="zola-anchor" href="#pre-push" aria-label="Anchor link for: pre-push">🔗</a></h3>
+<pre><code data-lang="bash">cat &gt; .git/hooks/pre-push &lt;&lt; &#39;EOF&#39;
+#!/bin/bash
+
+branch=$(git symbolic-ref HEAD | sed -e &#39;s,.*/\(.*\),\1,&#39;)
+
+if [[ $branch =~ ^(main|master|develop)$ ]]; then
+    read -p &quot;Push to $branch. Continue? [y|n] &quot; -n 1 -r &lt; /dev/tty
+    echo
+    if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+        exit 1
+    fi
+fi
+EOF
+
+chmod +x .git/hooks/pre-push
+</code></pre>
+<h3 id="husky-node-js">Husky (Node.js)<a class="zola-anchor" href="#husky-node-js" aria-label="Anchor link for: husky-node-js">🔗</a></h3>
+<pre><code data-lang="bash">npm install --save-dev husky
+npx husky install
+npm set-script prepare &quot;husky install&quot;
+
+npx husky add .husky/pre-commit &quot;npm test&quot;
+npx husky add .husky/commit-msg &#39;npx --no -- commitlint --edit &quot;$1&quot;&#39;
+</code></pre>
+<h2 id="best-practices">Best Practices<a class="zola-anchor" href="#best-practices" aria-label="Anchor link for: best-practices">🔗</a></h2>
+<h3 id="commit-messages">Commit Messages<a class="zola-anchor" href="#commit-messages" aria-label="Anchor link for: commit-messages">🔗</a></h3>
+<pre><code data-lang="bash"># Conventional Commits Format
+&lt;type&gt;(&lt;scope&gt;): &lt;subject&gt;
+
+# Types:
+# feat     : new feature
+# fix      : bug fix
+# docs     : documentation
+# style    : formatting
+# refactor : refactoring
+# test     : tests
+# chore    : maintenance
+# perf     : performance
+# ci       : CI/CD
+
+# Examples:
+git commit -m &quot;feat(auth): add JWT authentication&quot;
+git commit -m &quot;fix(api): handle null pointer in user service&quot;
+git commit -m &quot;docs(readme): update installation instructions&quot;
+
+# With body and footer:
+git commit -m &quot;feat(shopping-cart): add quantity selector
+
+- Add increment/decrement buttons
+- Update cart total in real-time
+- Validate maximum quantity
+
+Closes #123&quot;
+
+# Breaking changes:
+git commit -m &quot;feat(api): change auth endpoint
+
+BREAKING CHANGE: /auth renamed to /authenticate&quot;
+</code></pre>
+<h3 id="golden-rules">Golden Rules<a class="zola-anchor" href="#golden-rules" aria-label="Anchor link for: golden-rules">🔗</a></h3>
+<pre><code data-lang="bash"># 1. Atomic commits
+# One commit = one logical change
+
+# 2. Clear messages
+# ✅ &quot;fix(login): prevent SQL injection&quot;
+# ❌ &quot;fix stuff&quot;
+
+# 3. Imperative
+# ✅ &quot;add feature&quot;
+# ❌ &quot;added feature&quot;
+
+# 4. Size
+# Subject &lt;= 50 characters
+# Body &lt;= 72 characters/line
+
+# 5. Explain the WHY
+# Not the WHAT (visible in the diff)
+
+# 6. Reference issues
+# &quot;Fixes #456&quot;
+# &quot;Related to #123&quot;
+
+# 7. No secrets
+# Use .gitignore
+
+# 8. Commit regularly
+# Small frequent commits &gt; large rare commits
+
+# 9. Squash before merge
+# Clean up with rebase -i
+
+# 10. Rebase or merge?
+# Rebase: personal branches, clean history
+# Merge: public branches, preserve history
+</code></pre>
+<h3 id="commit-template">Commit Template<a class="zola-anchor" href="#commit-template" aria-label="Anchor link for: commit-template">🔗</a></h3>
+<pre><code data-lang="bash">cat &gt; ~/.gitmessage &lt;&lt; &#39;EOF&#39;
+# &lt;type&gt;(&lt;scope&gt;): &lt;subject&gt;
+#
+# &lt;body&gt;
+#
+# &lt;footer&gt;
+#
+# Types: feat, fix, docs, style, refactor, test, chore
+# Scope: auth, api, ui, db
+# Subject: &lt;= 50 chars
+# Body: why, &lt;= 72 chars/line
+# Footer: Fixes #123, BREAKING CHANGE
+EOF
+
+git config --global commit.template ~/.gitmessage
+</code></pre>
+<h2 id="cleanup-and-maintenance">Cleanup and Maintenance<a class="zola-anchor" href="#cleanup-and-maintenance" aria-label="Anchor link for: cleanup-and-maintenance">🔗</a></h2>
+<h3 id="cleanup">Cleanup<a class="zola-anchor" href="#cleanup" aria-label="Anchor link for: cleanup">🔗</a></h3>
+<pre><code data-lang="bash"># Untracked files
+git clean -n           # Dry run
+git clean -f           # Remove
+git clean -fd          # Files and directories
+git clean -fX          # Only ignored
+
+# Garbage collection
+git gc
+git gc --aggressive --prune=now
+
+# Verify integrity
+git fsck
+
+# Used space
+git count-objects -vH
+</code></pre>
+<h3 id="search">Search<a class="zola-anchor" href="#search" aria-label="Anchor link for: search">🔗</a></h3>
+<pre><code data-lang="bash"># In code
+git grep &quot;function&quot;
+git grep -n &quot;function&quot;     # With line
+git grep -i &quot;function&quot;     # Case insensitive
+
+# In history
+git log -S &quot;function&quot;
+git log -G &quot;regex&quot;
+
+# Author stats
+git shortlog -sn
+</code></pre>
+<h2 id="tags">Tags<a class="zola-anchor" href="#tags" aria-label="Anchor link for: tags">🔗</a></h2>
+<pre><code data-lang="bash"># Create
+git tag v1.0.0
+git tag -a v1.0.0 -m &quot;Version 1.0.0&quot;
+git tag -a v1.0.0 abc123 -m &quot;Version 1.0.0&quot;
+
+# List
+git tag
+git tag -l &quot;v1.*&quot;
+
+# View
+git show v1.0.0
+
+# Push
+git push origin v1.0.0
+git push origin --tags
+git push --follow-tags
+
+# Delete
+git tag -d v1.0.0
+git push origin --delete v1.0.0
+
+# Checkout
+git checkout v1.0.0
+git checkout -b branch-from-tag v1.0.0
+</code></pre>
+<h2 id="remotes">Remotes<a class="zola-anchor" href="#remotes" aria-label="Anchor link for: remotes">🔗</a></h2>
+<pre><code data-lang="bash"># Add
+git remote add origin https://github.com/user/repo.git
+
+# List
+git remote -v
+
+# Multiple remotes
+git remote add gitlab https://gitlab.com/user/repo.git
+
+# Push to multiple
+git push origin main
+git push gitlab main
+
+# Or configure multiple URLs
+git remote set-url --add --push origin https://github.com/user/repo.git
+git remote set-url --add --push origin https://gitlab.com/user/repo.git
+
+# Fetch from all
+git fetch --all
+</code></pre>
+<h2 id="submodules">Submodules<a class="zola-anchor" href="#submodules" aria-label="Anchor link for: submodules">🔗</a></h2>
+<pre><code data-lang="bash"># Add
+git submodule add https://github.com/user/repo.git path/to/submodule
+
+# Clone with submodules
+git clone --recurse-submodules https://github.com/user/repo.git
+
+# Or after clone
+git submodule init
+git submodule update
+
+# Update
+git submodule update --remote
+git submodule update --remote --merge
+
+# Command in all submodules
+git submodule foreach &#39;git pull origin main&#39;
+
+# Remove
+git submodule deinit path/to/submodule
+git rm path/to/submodule
+</code></pre>
+<h2 id="resources">Resources<a class="zola-anchor" href="#resources" aria-label="Anchor link for: resources">🔗</a></h2>
+<ul>
+<li><strong>Documentation</strong>: https://git-scm.com/doc</li>
+<li><strong>Pro Git Book</strong>: https://git-scm.com/book/en/v2</li>
+<li><strong>Learn Git Branching</strong>: https://learngitbranching.js.org/</li>
+<li><strong>Conventional Commits</strong>: https://www.conventionalcommits.org/</li>
+<li><strong>Oh Shit Git</strong>: https://ohshitgit.com/</li>
+</ul>
+<hr />
+<p><em>This complete Git guide covers all advanced rebasing techniques, modern workflows, history management, and best practices. Mastering these concepts is essential for professional development.</em></p>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/grafana/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">Grafana</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/k9s/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">K9s</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+      </article>
+      
+  
+    <aside class="toc">
+      <nav class="toc__nav">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#installation">Installation</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#linux-ubuntu-debian">Linux (Ubuntu/Debian)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#macos">macOS</a></li>
+                  
+                    <li class="toc__subitem"><a href="#windows">Windows</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#initial-configuration">Initial Configuration</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#identity">Identity</a></li>
+                  
+                    <li class="toc__subitem"><a href="#editor-and-tools">Editor and Tools</a></li>
+                  
+                    <li class="toc__subitem"><a href="#multi-account-management">Multi-Account Management</a></li>
+                  
+                    <li class="toc__subitem"><a href="#useful-aliases">Useful Aliases</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#basic-commands">Basic Commands</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#initialization">Initialization</a></li>
+                  
+                    <li class="toc__subitem"><a href="#status-and-differences">Status and Differences</a></li>
+                  
+                    <li class="toc__subitem"><a href="#staging-and-commits">Staging and Commits</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#advanced-interactive-rebase">Advanced Interactive Rebase</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-syntax">Basic Syntax</a></li>
+                  
+                    <li class="toc__subitem"><a href="#complete-interactive-rebase-example">Complete Interactive Rebase Example</a></li>
+                  
+                    <li class="toc__subitem"><a href="#squashing-merging-commits">Squashing - Merging Commits</a></li>
+                  
+                    <li class="toc__subitem"><a href="#splitting-separating-a-commit">Splitting - Separating a Commit</a></li>
+                  
+                    <li class="toc__subitem"><a href="#editing-modifying-a-commit">Editing - Modifying a Commit</a></li>
+                  
+                    <li class="toc__subitem"><a href="#reordering-reorganizing-commits">Reordering - Reorganizing Commits</a></li>
+                  
+                    <li class="toc__subitem"><a href="#fixup-and-autosquash">Fixup and Autosquash</a></li>
+                  
+                    <li class="toc__subitem"><a href="#rebasing-with-conflict-resolution">Rebasing with Conflict Resolution</a></li>
+                  
+                    <li class="toc__subitem"><a href="#rebase-onto-complex-cases">Rebase –onto (Complex Cases)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#cherry-picking-and-rebase">Cherry-picking and Rebase</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#git-workflows">Git Workflows</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#github-flow">GitHub Flow</a></li>
+                  
+                    <li class="toc__subitem"><a href="#gitflow">Gitflow</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#history-and-investigation">History and Investigation</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#advanced-git-log">Advanced git log</a></li>
+                  
+                    <li class="toc__subitem"><a href="#git-reflog-recovery">git reflog - Recovery</a></li>
+                  
+                    <li class="toc__subitem"><a href="#git-bisect-finding-a-bug">git bisect - Finding a Bug</a></li>
+                  
+                    <li class="toc__subitem"><a href="#git-blame-annotations">git blame - Annotations</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#branches-and-merges">Branches and Merges</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#branch-management">Branch Management</a></li>
+                  
+                    <li class="toc__subitem"><a href="#merges">Merges</a></li>
+                  
+                    <li class="toc__subitem"><a href="#conflict-resolution">Conflict Resolution</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#stashing">Stashing</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#usage">Usage</a></li>
+                  
+                    <li class="toc__subitem"><a href="#advanced-stashing">Advanced Stashing</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#git-hooks">Git Hooks</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#pre-commit">Pre-commit</a></li>
+                  
+                    <li class="toc__subitem"><a href="#commit-msg">Commit-msg</a></li>
+                  
+                    <li class="toc__subitem"><a href="#pre-push">Pre-push</a></li>
+                  
+                    <li class="toc__subitem"><a href="#husky-node-js">Husky (Node.js)</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#best-practices">Best Practices</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#commit-messages">Commit Messages</a></li>
+                  
+                    <li class="toc__subitem"><a href="#golden-rules">Golden Rules</a></li>
+                  
+                    <li class="toc__subitem"><a href="#commit-template">Commit Template</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#cleanup-and-maintenance">Cleanup and Maintenance</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#cleanup">Cleanup</a></li>
+                  
+                    <li class="toc__subitem"><a href="#search">Search</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#tags">Tags</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#remotes">Remotes</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#submodules">Submodules</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#resources">Resources</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+    </div>
+  </main>
+  
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__meta">/void ! — 2026</p>
+      
+        <a class="footer__link" href="https://github.com/upcreid/upcreid.github.io">GitHub</a>
+      
+      <a class="footer__link" href="https://upcreid.github.io/atom.xml">RSS</a>
+    </div>
+  </footer>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

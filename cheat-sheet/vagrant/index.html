@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>Vagrant · /void !</title>
+  
+  <meta name="description" content="">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/vagrant/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = stored || 'light';
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
+      }
+    })();
+  </script>
+  
+</head>
+<body class=""
+        data-copy="Copy"
+        data-copied="Copied"
+        data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="32" height="32">
+        <span class="brand__name">/void !</span>
+      </a>
+
+      <nav class="tabs" aria-label="Menu">
+        
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/"
+             >Home</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/blog/"
+             >Blog</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link tabs__link--active" href="https://upcreid.github.io/cheat-sheet/"
+             aria-current="page">CheatSheet</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/games/"
+             >Games</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/who/"
+             >Who?</a>
+        
+      </nav>
+
+      <div class="header__tools">
+        <button class="icon-button" type="button" data-search-toggle aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/></svg>
+        </button>
+
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Change theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="search-panel" data-search-panel data-search-sources="/search_index.en.json"
+         data-search-empty="No results" hidden>
+      <div class="search-panel__inner">
+        <input class="search-panel__input" type="search" data-search-input
+               placeholder="Search…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <ul class="search-panel__results" id="search-results" data-search-results></ul>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="main" class="main">
+    
+    <div class="layout layout--with-sidebar layout--with-toc">
+      
+  
+  
+    
+    
+      <aside class="sidebar">
+        <nav class="sidebar__nav">
+          <p class="sidebar__title">CheatSheet</p>
+          <ul class="sidebar__list">
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/python-build/">Python Build</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/fastapi/">FastAPI</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/golang/">Go (Golang)</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/hugo/">Hugo</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">C# &amp; .NET</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/docker/">Docker</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/kubectl/">Kubectl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/k9s/">K9s</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/git/">Git</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/grafana/">Grafana</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/prometheus/">Prometheus</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/linux-filesystem/">Linux File System</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/shell/">Shell</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/curl/">curl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/netcat/">netcat</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/ansible/">Ansible</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/slidev/">Slidev</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/sql/">SQL</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/tmux/">Tmux</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link sidebar__link--active"
+                   href="https://upcreid.github.io/cheat-sheet/vagrant/">Vagrant</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/terraform/">Terraform</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vim/">Vim</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/macos-filesystem/">Macos File System</a>
+              </li>
+            
+          </ul>
+        </nav>
+      </aside>
+    
+  
+
+      <article class="content">
+        
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://upcreid.github.io/">Home</a>
+    
+      
+      
+    
+      
+      
+        <span class="breadcrumbs__sep">/</span>
+        <a href="https://upcreid.github.io/cheat-sheet/">CheatSheet</a>
+      
+    
+  </nav>
+
+  <h1>Vagrant</h1>
+
+  <p class="page-meta">
+    
+    <span>1 min read</span>
+    
+    
+  </p>
+
+  
+
+  
+
+  <div class="prose" lang="en">
+    <p>Vagrant is a development virtual machine management tool that allows you to create and configure reproducible environments.</p>
+<h2 id="installation">Installation<a class="zola-anchor" href="#installation" aria-label="Anchor link for: installation">🔗</a></h2>
+<h3 id="macos">macOS<a class="zola-anchor" href="#macos" aria-label="Anchor link for: macos">🔗</a></h3>
+<pre><code data-lang="bash"># Via Homebrew Cask
+brew install --cask vagrant
+
+# Install VirtualBox (default provider)
+brew install --cask virtualbox
+
+# Check installation
+vagrant --version
+</code></pre>
+<h3 id="linux-ubuntu-debian">Linux (Ubuntu/Debian)<a class="zola-anchor" href="#linux-ubuntu-debian" aria-label="Anchor link for: linux-ubuntu-debian">🔗</a></h3>
+<pre><code data-lang="bash"># Download from official website
+wget https://releases.hashicorp.com/vagrant/2.4.0/vagrant_2.4.0-1_amd64.deb
+sudo dpkg -i vagrant_2.4.0-1_amd64.deb
+
+# Install VirtualBox
+sudo apt update
+sudo apt install virtualbox
+
+# Check
+vagrant --version
+</code></pre>
+<h3 id="windows">Windows<a class="zola-anchor" href="#windows" aria-label="Anchor link for: windows">🔗</a></h3>
+<pre><code data-lang="powershell"># Via Chocolatey
+choco install vagrant
+
+# Or download the installer from
+# https://www.vagrantup.com/downloads
+</code></pre>
+<h2 id="essential-commands">Essential Commands<a class="zola-anchor" href="#essential-commands" aria-label="Anchor link for: essential-commands">🔗</a></h2>
+<h3 id="initialization-and-startup">Initialization and Startup<a class="zola-anchor" href="#initialization-and-startup" aria-label="Anchor link for: initialization-and-startup">🔗</a></h3>
+<pre><code data-lang="bash"># Initialize a new Vagrant project
+vagrant init ubuntu/focal64
+vagrant init hashicorp/bionic64
+
+# Start the virtual machine
+vagrant up
+
+# Start with a specific provider
+vagrant up --provider=virtualbox
+vagrant up --provider=vmware_desktop
+
+# Start and force provisioning
+vagrant up --provision
+
+# Connect via SSH
+vagrant ssh
+
+# Execute a command via SSH
+vagrant ssh -c &quot;ls -la&quot;
+</code></pre>
+<h3 id="lifecycle-management">Lifecycle Management<a class="zola-anchor" href="#lifecycle-management" aria-label="Anchor link for: lifecycle-management">🔗</a></h3>
+<pre><code data-lang="bash"># Display status
+vagrant status                 # Current machine
+vagrant global-status          # All machines
+
+# Restart
+vagrant reload                 # Restart
+vagrant reload --provision     # With re-provisioning
+
+# Stop
+vagrant halt                   # Clean shutdown
+vagrant suspend                # Suspend (faster)
+
+# Start after suspend
+vagrant resume
+
+# Completely remove
+vagrant destroy
+vagrant destroy -f             # Without confirmation
+
+# Clean up old machines
+vagrant global-status --prune
+</code></pre>
+<h3 id="box-management">Box Management<a class="zola-anchor" href="#box-management" aria-label="Anchor link for: box-management">🔗</a></h3>
+<pre><code data-lang="bash"># List installed boxes
+vagrant box list
+
+# Add a box
+vagrant box add ubuntu/focal64
+vagrant box add hashicorp/bionic64
+
+# Update a box
+vagrant box update
+
+# Remove a box
+vagrant box remove ubuntu/focal64
+vagrant box remove ubuntu/focal64 --box-version 20230215.0.0
+
+# Remove old versions
+vagrant box prune
+</code></pre>
+<h3 id="snapshots">Snapshots<a class="zola-anchor" href="#snapshots" aria-label="Anchor link for: snapshots">🔗</a></h3>
+<pre><code data-lang="bash"># Create a snapshot
+vagrant snapshot save snapshot_name
+
+# List snapshots
+vagrant snapshot list
+
+# Restore a snapshot
+vagrant snapshot restore snapshot_name
+
+# Delete a snapshot
+vagrant snapshot delete snapshot_name
+
+# Return to the last snapshot
+vagrant snapshot pop
+</code></pre>
+<h3 id="provisioning">Provisioning<a class="zola-anchor" href="#provisioning" aria-label="Anchor link for: provisioning">🔗</a></h3>
+<pre><code data-lang="bash"># Provision a running machine
+vagrant provision
+
+# Provision with a specific provisioner
+vagrant provision --provision-with shell
+vagrant provision --provision-with ansible
+</code></pre>
+<h3 id="networking-and-ssh">Networking and SSH<a class="zola-anchor" href="#networking-and-ssh" aria-label="Anchor link for: networking-and-ssh">🔗</a></h3>
+<pre><code data-lang="bash"># View SSH config
+vagrant ssh-config
+
+# Use with standard SSH
+vagrant ssh-config &gt;&gt; ~/.ssh/config
+ssh default
+
+# Forward ports manually
+vagrant port
+</code></pre>
+<h2 id="vagrantfile-configuration">Vagrantfile - Configuration<a class="zola-anchor" href="#vagrantfile-configuration" aria-label="Anchor link for: vagrantfile-configuration">🔗</a></h2>
+<h3 id="basic-structure">Basic Structure<a class="zola-anchor" href="#basic-structure" aria-label="Anchor link for: basic-structure">🔗</a></h3>
+<pre><code data-lang="ruby"># -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure(&quot;2&quot;) do |config|
+  # Box selection
+  config.vm.box = &quot;ubuntu/focal64&quot;
+  config.vm.box_version = &quot;20230215.0.0&quot;
+
+  # Machine name
+  config.vm.hostname = &quot;dev-server&quot;
+
+  # Network configuration
+  config.vm.network &quot;forwarded_port&quot;, guest: 80, host: 8080
+
+  # VirtualBox provider
+  config.vm.provider &quot;virtualbox&quot; do |vb|
+    vb.name = &quot;dev-vm&quot;
+    vb.memory = &quot;2048&quot;
+    vb.cpus = 2
+  end
+
+  # Provisioning
+  config.vm.provision &quot;shell&quot;, inline: &lt;&lt;-SHELL
+    apt-get update
+    apt-get install -y nginx
+  SHELL
+end
+</code></pre>
+<h3 id="network-configuration">Network Configuration<a class="zola-anchor" href="#network-configuration" aria-label="Anchor link for: network-configuration">🔗</a></h3>
+<h4 id="port-forwarding">Port Forwarding<a class="zola-anchor" href="#port-forwarding" aria-label="Anchor link for: port-forwarding">🔗</a></h4>
+<pre><code data-lang="ruby"># Simple port forwarding
+config.vm.network &quot;forwarded_port&quot;, guest: 80, host: 8080
+
+# Multiple ports
+config.vm.network &quot;forwarded_port&quot;, guest: 80, host: 8080
+config.vm.network &quot;forwarded_port&quot;, guest: 443, host: 8443
+config.vm.network &quot;forwarded_port&quot;, guest: 3306, host: 3306
+
+# With specific protocol
+config.vm.network &quot;forwarded_port&quot;, guest: 80, host: 8080, protocol: &quot;tcp&quot;
+
+# On a specific interface
+config.vm.network &quot;forwarded_port&quot;, guest: 80, host: 8080, host_ip: &quot;127.0.0.1&quot;
+
+# Avoid collisions
+config.vm.network &quot;forwarded_port&quot;, guest: 80, host: 8080, auto_correct: true
+</code></pre>
+<h4 id="private-network">Private Network<a class="zola-anchor" href="#private-network" aria-label="Anchor link for: private-network">🔗</a></h4>
+<pre><code data-lang="ruby"># Static IP
+config.vm.network &quot;private_network&quot;, ip: &quot;192.168.33.10&quot;
+
+# DHCP
+config.vm.network &quot;private_network&quot;, type: &quot;dhcp&quot;
+
+# With network name
+config.vm.network &quot;private_network&quot;,
+  ip: &quot;192.168.33.10&quot;,
+  virtualbox__intnet: &quot;my_network&quot;
+</code></pre>
+<h4 id="public-network">Public Network<a class="zola-anchor" href="#public-network" aria-label="Anchor link for: public-network">🔗</a></h4>
+<pre><code data-lang="ruby"># Public DHCP
+config.vm.network &quot;public_network&quot;
+
+# Bridge on a specific interface
+config.vm.network &quot;public_network&quot;, bridge: &quot;en0: Wi-Fi (Wireless)&quot;
+
+# Static IP on public network
+config.vm.network &quot;public_network&quot;, ip: &quot;192.168.1.100&quot;
+</code></pre>
+<h3 id="shared-folders">Shared Folders<a class="zola-anchor" href="#shared-folders" aria-label="Anchor link for: shared-folders">🔗</a></h3>
+<pre><code data-lang="ruby"># Default mount (./  =&gt; /vagrant)
+config.vm.synced_folder &quot;.&quot;, &quot;/vagrant&quot;
+
+# Custom folder
+config.vm.synced_folder &quot;./src&quot;, &quot;/var/www/html&quot;
+
+# Multiple folders
+config.vm.synced_folder &quot;./app&quot;, &quot;/opt/app&quot;
+config.vm.synced_folder &quot;./data&quot;, &quot;/data&quot;
+
+# Specific mount type
+config.vm.synced_folder &quot;.&quot;, &quot;/vagrant&quot;, type: &quot;nfs&quot;
+config.vm.synced_folder &quot;.&quot;, &quot;/vagrant&quot;, type: &quot;rsync&quot;
+
+# Mount options
+config.vm.synced_folder &quot;.&quot;, &quot;/vagrant&quot;,
+  owner: &quot;www-data&quot;,
+  group: &quot;www-data&quot;,
+  mount_options: [&quot;dmode=775,fmode=664&quot;]
+
+# Disable default folder
+config.vm.synced_folder &quot;.&quot;, &quot;/vagrant&quot;, disabled: true
+
+# NFS (more performant on Mac/Linux)
+config.vm.synced_folder &quot;.&quot;, &quot;/vagrant&quot;,
+  type: &quot;nfs&quot;,
+  nfs_version: 4,
+  nfs_udp: false
+
+# Rsync (unidirectional)
+config.vm.synced_folder &quot;.&quot;, &quot;/vagrant&quot;,
+  type: &quot;rsync&quot;,
+  rsync__exclude: [&quot;.git/&quot;, &quot;node_modules/&quot;]
+</code></pre>
+<h3 id="provider-configuration">Provider Configuration<a class="zola-anchor" href="#provider-configuration" aria-label="Anchor link for: provider-configuration">🔗</a></h3>
+<h4 id="virtualbox">VirtualBox<a class="zola-anchor" href="#virtualbox" aria-label="Anchor link for: virtualbox">🔗</a></h4>
+<pre><code data-lang="ruby">config.vm.provider &quot;virtualbox&quot; do |vb|
+  # VM name
+  vb.name = &quot;my-dev-vm&quot;
+
+  # Resources
+  vb.memory = &quot;4096&quot;
+  vb.cpus = 2
+
+  # Graphical interface
+  vb.gui = false
+
+  # Advanced customizations
+  vb.customize [&quot;modifyvm&quot;, :id, &quot;--natdnshostresolver1&quot;, &quot;on&quot;]
+  vb.customize [&quot;modifyvm&quot;, :id, &quot;--natdnsproxy1&quot;, &quot;on&quot;]
+  vb.customize [&quot;modifyvm&quot;, :id, &quot;--ioapic&quot;, &quot;on&quot;]
+
+  # Linked clone (faster)
+  vb.linked_clone = true
+end
+</code></pre>
+<h4 id="vmware">VMware<a class="zola-anchor" href="#vmware" aria-label="Anchor link for: vmware">🔗</a></h4>
+<pre><code data-lang="ruby">config.vm.provider &quot;vmware_desktop&quot; do |vmware|
+  vmware.vmx[&quot;memsize&quot;] = &quot;4096&quot;
+  vmware.vmx[&quot;numvcpus&quot;] = &quot;2&quot;
+  vmware.gui = false
+end
+</code></pre>
+<h3 id="provisioning-1">Provisioning<a class="zola-anchor" href="#provisioning-1" aria-label="Anchor link for: provisioning-1">🔗</a></h3>
+<h4 id="inline-shell-script">Inline Shell Script<a class="zola-anchor" href="#inline-shell-script" aria-label="Anchor link for: inline-shell-script">🔗</a></h4>
+<pre><code data-lang="ruby">config.vm.provision &quot;shell&quot;, inline: &lt;&lt;-SHELL
+  apt-get update
+  apt-get install -y nginx
+  systemctl enable nginx
+  systemctl start nginx
+SHELL
+</code></pre>
+<h4 id="external-shell-script">External Shell Script<a class="zola-anchor" href="#external-shell-script" aria-label="Anchor link for: external-shell-script">🔗</a></h4>
+<pre><code data-lang="ruby">config.vm.provision &quot;shell&quot;, path: &quot;scripts/setup.sh&quot;
+
+# With arguments
+config.vm.provision &quot;shell&quot;,
+  path: &quot;scripts/setup.sh&quot;,
+  args: [&quot;arg1&quot;, &quot;arg2&quot;]
+
+# As a specific user
+config.vm.provision &quot;shell&quot;,
+  path: &quot;scripts/setup.sh&quot;,
+  privileged: false  # Execute as vagrant user
+</code></pre>
+<h4 id="ansible">Ansible<a class="zola-anchor" href="#ansible" aria-label="Anchor link for: ansible">🔗</a></h4>
+<pre><code data-lang="ruby">config.vm.provision &quot;ansible&quot; do |ansible|
+  ansible.playbook = &quot;playbook.yml&quot;
+  ansible.inventory_path = &quot;inventory&quot;
+  ansible.limit = &quot;all&quot;
+  ansible.verbose = &quot;v&quot;
+
+  ansible.extra_vars = {
+    env: &quot;development&quot;,
+    version: &quot;1.0.0&quot;
+  }
+end
+</code></pre>
+<h4 id="docker">Docker<a class="zola-anchor" href="#docker" aria-label="Anchor link for: docker">🔗</a></h4>
+<pre><code data-lang="ruby"># Install Docker
+config.vm.provision &quot;docker&quot;
+
+# Pull images
+config.vm.provision &quot;docker&quot; do |d|
+  d.pull_images &quot;nginx&quot;
+  d.pull_images &quot;postgres:15&quot;
+  d.pull_images &quot;redis:7-alpine&quot;
+end
+
+# Run containers
+config.vm.provision &quot;docker&quot; do |d|
+  d.run &quot;nginx&quot;,
+    args: &quot;-p 80:80 -v /vagrant:/usr/share/nginx/html&quot;
+end
+
+# Docker Compose
+config.vm.provision &quot;docker_compose&quot; do |docker_compose|
+  docker_compose.yml = &quot;/vagrant/docker-compose.yml&quot;
+  docker_compose.rebuild = true
+  docker_compose.run = &quot;always&quot;
+end
+</code></pre>
+<h4 id="multiple-provisioning">Multiple Provisioning<a class="zola-anchor" href="#multiple-provisioning" aria-label="Anchor link for: multiple-provisioning">🔗</a></h4>
+<pre><code data-lang="ruby"># Execution order
+config.vm.provision &quot;shell&quot;, inline: &quot;echo &#39;First&#39;&quot;
+config.vm.provision &quot;shell&quot;, inline: &quot;echo &#39;Second&#39;&quot;
+
+# With names
+config.vm.provision &quot;bootstrap&quot;, type: &quot;shell&quot;, inline: &quot;apt-get update&quot;
+config.vm.provision &quot;install&quot;, type: &quot;shell&quot;, inline: &quot;apt-get install -y nginx&quot;
+
+# Run only specific ones
+# vagrant provision --provision-with bootstrap
+</code></pre>
+<h3 id="multi-machine">Multi-Machine<a class="zola-anchor" href="#multi-machine" aria-label="Anchor link for: multi-machine">🔗</a></h3>
+<pre><code data-lang="ruby">Vagrant.configure(&quot;2&quot;) do |config|
+  config.vm.box = &quot;ubuntu/focal64&quot;
+
+  # Web machine
+  config.vm.define &quot;web&quot; do |web|
+    web.vm.hostname = &quot;web-server&quot;
+    web.vm.network &quot;private_network&quot;, ip: &quot;192.168.33.10&quot;
+
+    web.vm.provider &quot;virtualbox&quot; do |vb|
+      vb.memory = &quot;1024&quot;
+      vb.cpus = 1
+    end
+
+    web.vm.provision &quot;shell&quot;, inline: &lt;&lt;-SHELL
+      apt-get update
+      apt-get install -y nginx
+    SHELL
+  end
+
+  # Database machine
+  config.vm.define &quot;db&quot; do |db|
+    db.vm.hostname = &quot;db-server&quot;
+    db.vm.network &quot;private_network&quot;, ip: &quot;192.168.33.11&quot;
+
+    db.vm.provider &quot;virtualbox&quot; do |vb|
+      vb.memory = &quot;2048&quot;
+      vb.cpus = 2
+    end
+
+    db.vm.provision &quot;shell&quot;, inline: &lt;&lt;-SHELL
+      apt-get update
+      apt-get install -y postgresql
+    SHELL
+  end
+end
+</code></pre>
+<h3 id="conditional-configuration">Conditional Configuration<a class="zola-anchor" href="#conditional-configuration" aria-label="Anchor link for: conditional-configuration">🔗</a></h3>
+<pre><code data-lang="ruby">Vagrant.configure(&quot;2&quot;) do |config|
+  # Based on host OS
+  if Vagrant::Util::Platform.windows?
+    config.vm.synced_folder &quot;.&quot;, &quot;/vagrant&quot;, type: &quot;smb&quot;
+  elsif Vagrant::Util::Platform.darwin?
+    config.vm.synced_folder &quot;.&quot;, &quot;/vagrant&quot;, type: &quot;nfs&quot;
+  else
+    config.vm.synced_folder &quot;.&quot;, &quot;/vagrant&quot;, type: &quot;virtualbox&quot;
+  end
+
+  # Environment variables
+  memory = ENV[&#39;VAGRANT_MEMORY&#39;] || &quot;1024&quot;
+  cpus = ENV[&#39;VAGRANT_CPUS&#39;] || &quot;1&quot;
+
+  config.vm.provider &quot;virtualbox&quot; do |vb|
+    vb.memory = memory
+    vb.cpus = cpus
+  end
+end
+</code></pre>
+<h2 id="practical-examples">Practical Examples<a class="zola-anchor" href="#practical-examples" aria-label="Anchor link for: practical-examples">🔗</a></h2>
+<h3 id="lamp-stack">LAMP Stack<a class="zola-anchor" href="#lamp-stack" aria-label="Anchor link for: lamp-stack">🔗</a></h3>
+<pre><code data-lang="ruby">Vagrant.configure(&quot;2&quot;) do |config|
+  config.vm.box = &quot;ubuntu/focal64&quot;
+  config.vm.hostname = &quot;lamp-server&quot;
+
+  config.vm.network &quot;private_network&quot;, ip: &quot;192.168.33.10&quot;
+  config.vm.network &quot;forwarded_port&quot;, guest: 80, host: 8080
+
+  config.vm.synced_folder &quot;./www&quot;, &quot;/var/www/html&quot;,
+    owner: &quot;www-data&quot;,
+    group: &quot;www-data&quot;
+
+  config.vm.provider &quot;virtualbox&quot; do |vb|
+    vb.name = &quot;LAMP-Dev&quot;
+    vb.memory = &quot;2048&quot;
+    vb.cpus = 2
+  end
+
+  config.vm.provision &quot;shell&quot;, inline: &lt;&lt;-SHELL
+    # Update
+    apt-get update
+
+    # Apache
+    apt-get install -y apache2
+
+    # MySQL
+    debconf-set-selections &lt;&lt;&lt; &#39;mysql-server mysql-server/root_password password root&#39;
+    debconf-set-selections &lt;&lt;&lt; &#39;mysql-server mysql-server/root_password_again password root&#39;
+    apt-get install -y mysql-server
+
+    # PHP
+    apt-get install -y php libapache2-mod-php php-mysql
+
+    # Enable mod_rewrite
+    a2enmod rewrite
+    systemctl restart apache2
+  SHELL
+end
+</code></pre>
+<h3 id="docker-environment">Docker Environment<a class="zola-anchor" href="#docker-environment" aria-label="Anchor link for: docker-environment">🔗</a></h3>
+<pre><code data-lang="ruby">Vagrant.configure(&quot;2&quot;) do |config|
+  config.vm.box = &quot;ubuntu/focal64&quot;
+  config.vm.hostname = &quot;docker-host&quot;
+
+  config.vm.network &quot;private_network&quot;, ip: &quot;192.168.33.20&quot;
+
+  config.vm.provider &quot;virtualbox&quot; do |vb|
+    vb.name = &quot;Docker-Dev&quot;
+    vb.memory = &quot;4096&quot;
+    vb.cpus = 2
+  end
+
+  # Install Docker
+  config.vm.provision &quot;docker&quot;
+
+  # Install Docker Compose
+  config.vm.provision &quot;shell&quot;, inline: &lt;&lt;-SHELL
+    curl -L &quot;https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)&quot; \
+      -o /usr/local/bin/docker-compose
+    chmod +x /usr/local/bin/docker-compose
+  SHELL
+
+  # Start containers
+  config.vm.provision &quot;docker_compose&quot; do |compose|
+    compose.yml = &quot;/vagrant/docker-compose.yml&quot;
+  end
+end
+</code></pre>
+<h3 id="multi-node-cluster">Multi-Node Cluster<a class="zola-anchor" href="#multi-node-cluster" aria-label="Anchor link for: multi-node-cluster">🔗</a></h3>
+<pre><code data-lang="ruby">Vagrant.configure(&quot;2&quot;) do |config|
+  config.vm.box = &quot;ubuntu/focal64&quot;
+
+  # Define number of workers
+  NUM_WORKERS = 3
+
+  # Master node
+  config.vm.define &quot;master&quot; do |master|
+    master.vm.hostname = &quot;k8s-master&quot;
+    master.vm.network &quot;private_network&quot;, ip: &quot;192.168.33.10&quot;
+
+    master.vm.provider &quot;virtualbox&quot; do |vb|
+      vb.memory = &quot;2048&quot;
+      vb.cpus = 2
+    end
+
+    master.vm.provision &quot;shell&quot;, path: &quot;scripts/k8s-master.sh&quot;
+  end
+
+  # Worker nodes
+  (1..NUM_WORKERS).each do |i|
+    config.vm.define &quot;worker-#{i}&quot; do |worker|
+      worker.vm.hostname = &quot;k8s-worker-#{i}&quot;
+      worker.vm.network &quot;private_network&quot;, ip: &quot;192.168.33.#{10 + i}&quot;
+
+      worker.vm.provider &quot;virtualbox&quot; do |vb|
+        vb.memory = &quot;1024&quot;
+        vb.cpus = 1
+      end
+
+      worker.vm.provision &quot;shell&quot;, path: &quot;scripts/k8s-worker.sh&quot;
+    end
+  end
+end
+</code></pre>
+<h2 id="useful-plugins">Useful Plugins<a class="zola-anchor" href="#useful-plugins" aria-label="Anchor link for: useful-plugins">🔗</a></h2>
+<h3 id="plugin-installation">Plugin Installation<a class="zola-anchor" href="#plugin-installation" aria-label="Anchor link for: plugin-installation">🔗</a></h3>
+<pre><code data-lang="bash"># Install a plugin
+vagrant plugin install vagrant-vbguest
+
+# List plugins
+vagrant plugin list
+
+# Update plugins
+vagrant plugin update
+
+# Uninstall a plugin
+vagrant plugin uninstall vagrant-vbguest
+</code></pre>
+<h3 id="popular-plugins">Popular Plugins<a class="zola-anchor" href="#popular-plugins" aria-label="Anchor link for: popular-plugins">🔗</a></h3>
+<pre><code data-lang="bash"># vagrant-vbguest: Automatically updates Guest Additions
+vagrant plugin install vagrant-vbguest
+
+# vagrant-hostmanager: Manages /etc/hosts automatically
+vagrant plugin install vagrant-hostmanager
+
+# vagrant-disksize: Resize disks
+vagrant plugin install vagrant-disksize
+
+# vagrant-env: Load variables from .env
+vagrant plugin install vagrant-env
+</code></pre>
+<h3 id="plugin-usage">Plugin Usage<a class="zola-anchor" href="#plugin-usage" aria-label="Anchor link for: plugin-usage">🔗</a></h3>
+<h4 id="vagrant-vbguest">vagrant-vbguest<a class="zola-anchor" href="#vagrant-vbguest" aria-label="Anchor link for: vagrant-vbguest">🔗</a></h4>
+<pre><code data-lang="ruby">config.vbguest.auto_update = true
+config.vbguest.no_remote = false
+</code></pre>
+<h4 id="vagrant-hostmanager">vagrant-hostmanager<a class="zola-anchor" href="#vagrant-hostmanager" aria-label="Anchor link for: vagrant-hostmanager">🔗</a></h4>
+<pre><code data-lang="ruby">config.hostmanager.enabled = true
+config.hostmanager.manage_host = true
+config.hostmanager.manage_guest = true
+
+config.vm.define &quot;web&quot; do |web|
+  web.vm.hostname = &quot;web.local&quot;
+  web.vm.network &quot;private_network&quot;, ip: &quot;192.168.33.10&quot;
+end
+</code></pre>
+<h4 id="vagrant-disksize">vagrant-disksize<a class="zola-anchor" href="#vagrant-disksize" aria-label="Anchor link for: vagrant-disksize">🔗</a></h4>
+<pre><code data-lang="ruby">config.disksize.size = &quot;50GB&quot;
+</code></pre>
+<h2 id="best-practices">Best Practices<a class="zola-anchor" href="#best-practices" aria-label="Anchor link for: best-practices">🔗</a></h2>
+<h3 id="project-organization">Project Organization<a class="zola-anchor" href="#project-organization" aria-label="Anchor link for: project-organization">🔗</a></h3>
+<pre><code>project/
+  Vagrantfile
+  README.md
+  .vagrant/          # Generated, ignore in git
+  scripts/
+    setup.sh
+    provision.sh
+  ansible/
+    playbook.yml
+  docker/
+    docker-compose.yml
+</code></pre>
+<h3 id="gitignore-file">.gitignore File<a class="zola-anchor" href="#gitignore-file" aria-label="Anchor link for: gitignore-file">🔗</a></h3>
+<pre><code data-lang="gitignore">.vagrant/
+*.box
+.DS_Store
+</code></pre>
+<h3 id="environment-variables">Environment Variables<a class="zola-anchor" href="#environment-variables" aria-label="Anchor link for: environment-variables">🔗</a></h3>
+<pre><code data-lang="ruby"># .env
+VAGRANT_MEMORY=2048
+VAGRANT_CPUS=2
+</code></pre>
+<pre><code data-lang="ruby"># Vagrantfile
+require &#39;dotenv&#39;
+Dotenv.load
+
+Vagrant.configure(&quot;2&quot;) do |config|
+  config.vm.provider &quot;virtualbox&quot; do |vb|
+    vb.memory = ENV[&#39;VAGRANT_MEMORY&#39;] || &quot;1024&quot;
+    vb.cpus = ENV[&#39;VAGRANT_CPUS&#39;] || &quot;1&quot;
+  end
+end
+</code></pre>
+<h3 id="performance-optimization">Performance Optimization<a class="zola-anchor" href="#performance-optimization" aria-label="Anchor link for: performance-optimization">🔗</a></h3>
+<h4 id="nfs-for-shared-folders-mac-linux">NFS for Shared Folders (Mac/Linux)<a class="zola-anchor" href="#nfs-for-shared-folders-mac-linux" aria-label="Anchor link for: nfs-for-shared-folders-mac-linux">🔗</a></h4>
+<pre><code data-lang="ruby">config.vm.synced_folder &quot;.&quot;, &quot;/vagrant&quot;,
+  type: &quot;nfs&quot;,
+  nfs_version: 4,
+  nfs_udp: false
+</code></pre>
+<h4 id="package-cache">Package Cache<a class="zola-anchor" href="#package-cache" aria-label="Anchor link for: package-cache">🔗</a></h4>
+<pre><code data-lang="ruby"># With vagrant-cachier plugin
+if Vagrant.has_plugin?(&quot;vagrant-cachier&quot;)
+  config.cache.scope = :box
+end
+</code></pre>
+<h4 id="linked-clones">Linked Clones<a class="zola-anchor" href="#linked-clones" aria-label="Anchor link for: linked-clones">🔗</a></h4>
+<pre><code data-lang="ruby">config.vm.provider &quot;virtualbox&quot; do |vb|
+  vb.linked_clone = true
+end
+</code></pre>
+<h2 id="troubleshooting">Troubleshooting<a class="zola-anchor" href="#troubleshooting" aria-label="Anchor link for: troubleshooting">🔗</a></h2>
+<h3 id="common-issues">Common Issues<a class="zola-anchor" href="#common-issues" aria-label="Anchor link for: common-issues">🔗</a></h3>
+<pre><code data-lang="bash"># Completely reset
+vagrant destroy -f
+vagrant box remove ubuntu/focal64
+vagrant up
+
+# Network issues
+vagrant reload --provision
+
+# Shared folder issues
+vagrant plugin install vagrant-vbguest
+vagrant vbguest --do install --no-cleanup
+
+# Check logs
+vagrant up --debug 2&gt;&amp;1 | tee vagrant.log
+
+# Clean up old machines
+vagrant global-status --prune
+</code></pre>
+<h3 id="debug-commands">Debug Commands<a class="zola-anchor" href="#debug-commands" aria-label="Anchor link for: debug-commands">🔗</a></h3>
+<pre><code data-lang="bash"># Full debug mode
+VAGRANT_LOG=debug vagrant up
+
+# View SSH details
+vagrant ssh-config
+
+# Verify configuration
+vagrant validate
+</code></pre>
+<h2 id="resources">Resources<a class="zola-anchor" href="#resources" aria-label="Anchor link for: resources">🔗</a></h2>
+<ul>
+<li><strong>Official documentation</strong>: https://www.vagrantup.com/docs</li>
+<li><strong>Vagrant Cloud (Boxes)</strong>: https://app.vagrantup.com/boxes/search</li>
+<li><strong>GitHub</strong>: https://github.com/hashicorp/vagrant</li>
+<li><strong>Community</strong>: https://discuss.hashicorp.com/c/vagrant</li>
+</ul>
+<hr />
+<p><em>This Vagrant guide covers the essentials for creating and efficiently managing reproducible virtualized development environments.</em></p>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/terraform/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">Terraform</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/tmux/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">Tmux</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+      </article>
+      
+  
+    <aside class="toc">
+      <nav class="toc__nav">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#installation">Installation</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#macos">macOS</a></li>
+                  
+                    <li class="toc__subitem"><a href="#linux-ubuntu-debian">Linux (Ubuntu/Debian)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#windows">Windows</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#essential-commands">Essential Commands</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#initialization-and-startup">Initialization and Startup</a></li>
+                  
+                    <li class="toc__subitem"><a href="#lifecycle-management">Lifecycle Management</a></li>
+                  
+                    <li class="toc__subitem"><a href="#box-management">Box Management</a></li>
+                  
+                    <li class="toc__subitem"><a href="#snapshots">Snapshots</a></li>
+                  
+                    <li class="toc__subitem"><a href="#provisioning">Provisioning</a></li>
+                  
+                    <li class="toc__subitem"><a href="#networking-and-ssh">Networking and SSH</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#vagrantfile-configuration">Vagrantfile - Configuration</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-structure">Basic Structure</a></li>
+                  
+                    <li class="toc__subitem"><a href="#network-configuration">Network Configuration</a></li>
+                  
+                    <li class="toc__subitem"><a href="#shared-folders">Shared Folders</a></li>
+                  
+                    <li class="toc__subitem"><a href="#provider-configuration">Provider Configuration</a></li>
+                  
+                    <li class="toc__subitem"><a href="#provisioning-1">Provisioning</a></li>
+                  
+                    <li class="toc__subitem"><a href="#multi-machine">Multi-Machine</a></li>
+                  
+                    <li class="toc__subitem"><a href="#conditional-configuration">Conditional Configuration</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#practical-examples">Practical Examples</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#lamp-stack">LAMP Stack</a></li>
+                  
+                    <li class="toc__subitem"><a href="#docker-environment">Docker Environment</a></li>
+                  
+                    <li class="toc__subitem"><a href="#multi-node-cluster">Multi-Node Cluster</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#useful-plugins">Useful Plugins</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#plugin-installation">Plugin Installation</a></li>
+                  
+                    <li class="toc__subitem"><a href="#popular-plugins">Popular Plugins</a></li>
+                  
+                    <li class="toc__subitem"><a href="#plugin-usage">Plugin Usage</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#best-practices">Best Practices</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#project-organization">Project Organization</a></li>
+                  
+                    <li class="toc__subitem"><a href="#gitignore-file">.gitignore File</a></li>
+                  
+                    <li class="toc__subitem"><a href="#environment-variables">Environment Variables</a></li>
+                  
+                    <li class="toc__subitem"><a href="#performance-optimization">Performance Optimization</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#troubleshooting">Troubleshooting</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#common-issues">Common Issues</a></li>
+                  
+                    <li class="toc__subitem"><a href="#debug-commands">Debug Commands</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#resources">Resources</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+    </div>
+  </main>
+  
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__meta">/void ! — 2026</p>
+      
+        <a class="footer__link" href="https://github.com/upcreid/upcreid.github.io">GitHub</a>
+      
+      <a class="footer__link" href="https://upcreid.github.io/atom.xml">RSS</a>
+    </div>
+  </footer>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>Blog · /void !</title>
+  
+  <meta name="description" content="Notes, feedback and opinions about dev, AI and everything else.">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/blog/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = stored || 'light';
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
+      }
+    })();
+  </script>
+  
+</head>
+<body class=""
+        data-copy="Copy"
+        data-copied="Copied"
+        data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="32" height="32">
+        <span class="brand__name">/void !</span>
+      </a>
+
+      <nav class="tabs" aria-label="Menu">
+        
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/"
+             >Home</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link tabs__link--active" href="https://upcreid.github.io/blog/"
+             aria-current="page">Blog</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/cheat-sheet/"
+             >CheatSheet</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/games/"
+             >Games</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/who/"
+             >Who?</a>
+        
+      </nav>
+
+      <div class="header__tools">
+        <button class="icon-button" type="button" data-search-toggle aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/></svg>
+        </button>
+
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Change theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="search-panel" data-search-panel data-search-sources="/search_index.en.json"
+         data-search-empty="No results" hidden>
+      <div class="search-panel__inner">
+        <input class="search-panel__input" type="search" data-search-input
+               placeholder="Search…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <ul class="search-panel__results" id="search-results" data-search-results></ul>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="main" class="main">
+    
+    <div class="layout">
+      
+      <article class="content">
+        
+  <h1>Blog</h1>
+  
+
+  <div class="cards cards--posts">
+    
+      <article class="card card--post">
+  
+    <img class="card__media" src="https://upcreid.github.io/images/blog/t3-code-app.webp" alt="T3 Code desktop app: a thread list on the left, an agent conversation in the centre and the current diff on the right."
+         width="1200" height="675" loading="lazy" decoding="async">
+  
+  <h2 class="card__title"><a class="card__link" href="https://upcreid.github.io/blog/t3-code-agent-control-surface/">T3 Code: one control surface for all your coding agents</a></h2>
+  <p class="card__meta">
+    <time datetime="2026-11-11T09:00:00+01:00">November 11, 2026</time>
+    <span class="card__sep">·</span>
+    <span>2 min read</span>
+  </p>
+  
+    <p class="card__excerpt">Not a harness, not another subscription: T3 Code drives the Claude Code, Codex and Cursor agents you already pay for, from desktop, browser or phone.</p>
+  
+  <span class="card__more">Read more →</span>
+</article>
+
+    
+      <article class="card card--post">
+  
+    <img class="card__media" src="https://upcreid.github.io/images/blog/thinkrail-workbench.webp" alt="ThinkRail workbench: the projects rail with git-worktree workspaces, an agent conversation with its tool steps, the resulting diff, and the spec tree."
+         width="1200" height="675" loading="lazy" decoding="async">
+  
+  <h2 class="card__title"><a class="card__link" href="https://upcreid.github.io/blog/thinkrail-agentic-ide/">ThinkRail: JetBrains builds a real IDE around the pi coding agent</a></h2>
+  <p class="card__meta">
+    <time datetime="2026-11-10T10:00:00+01:00">November 10, 2026</time>
+    <span class="card__sep">·</span>
+    <span>10 min read</span>
+  </p>
+  
+    <p class="card__excerpt">ThinkRail wraps the pi coding agent in a desktop-class IDE: isolated git worktrees, a spec graph the agent actually reads, and turn-by-turn code review. Here is what it does, how to install it, and where it still hurts.</p>
+  
+  <span class="card__more">Read more →</span>
+</article>
+
+    
+      <article class="card card--post">
+  
+    <img class="card__media" src="https://upcreid.github.io/images/blog/deepseek-agentic.webp" alt="Bar chart comparing DeepSeek V4.1-Flash with other models on agentic benchmarks."
+         width="1200" height="675" loading="lazy" decoding="async">
+  
+  <h2 class="card__title"><a class="card__link" href="https://upcreid.github.io/blog/deepseek-flash-4-1/">DeepSeek Flash 4.1: the open source model putting pressure on the American players</a></h2>
+  <p class="card__meta">
+    <time datetime="2026-10-13T09:00:00+02:00">October 13, 2026</time>
+    <span class="card__sep">·</span>
+    <span>3 min read</span>
+  </p>
+  
+    <p class="card__excerpt">DeepSeek&#39;s latest model is open, very cheap, and already very good. Enough to seriously worry the closed American models.</p>
+  
+  <span class="card__more">Read more →</span>
+</article>
+
+    
+      <article class="card card--post">
+  
+    <img class="card__media" src="https://upcreid.github.io/images/blog/orchestrator-review.webp" alt="Two developers examining code on a large screen in an office, discussing the changes."
+         width="1200" height="675" loading="lazy" decoding="async">
+  
+  <h2 class="card__title"><a class="card__link" href="https://upcreid.github.io/blog/code-monkey-to-systemic-orchestrator/">From « Code Monkey » to Systemic Orchestrator: how the developer job is changing</a></h2>
+  <p class="card__meta">
+    <time datetime="2026-09-19T15:30:00+02:00">September 19, 2026</time>
+    <span class="card__sep">·</span>
+    <span>2 min read</span>
+  </p>
+  
+    <p class="card__excerpt">How AI is changing our daily work: less code by the mile, more architecture, critical review, and common sense.</p>
+  
+  <span class="card__more">Read more →</span>
+</article>
+
+    
+      <article class="card card--post">
+  
+    <img class="card__media" src="https://upcreid.github.io/images/blog/alacritty-window.webp" alt="An Alacritty terminal window showing coloured command output and a shell prompt."
+         width="1200" height="675" loading="lazy" decoding="async">
+  
+  <h2 class="card__title"><a class="card__link" href="https://upcreid.github.io/blog/alacritty-terminal/">Alacritty: my everyday terminal ⚡</a></h2>
+  <p class="card__meta">
+    <time datetime="2026-09-19T15:00:00+02:00">September 19, 2026</time>
+    <span class="card__sep">·</span>
+    <span>1 min read</span>
+  </p>
+  
+    <p class="card__excerpt">Alacritty, the fast and robust terminal emulator for everyday use.</p>
+  
+  <span class="card__more">Read more →</span>
+</article>
+
+    
+      <article class="card card--post">
+  
+    <img class="card__media" src="https://upcreid.github.io/images/blog/herdr-overview.webp" alt="The Herdr app: a sidebar of spaces and agents next to several terminal panes."
+         width="1200" height="675" loading="lazy" decoding="async">
+  
+  <h2 class="card__title"><a class="card__link" href="https://upcreid.github.io/blog/herdr-terminal-multiplexer/">Herdr: the terminal multiplexer built for AI agents 🤖</a></h2>
+  <p class="card__meta">
+    <time datetime="2026-09-19T14:30:00+02:00">September 19, 2026</time>
+    <span class="card__sep">·</span>
+    <span>1 min read</span>
+  </p>
+  
+    <p class="card__excerpt">Discovering Herdr, the persistent terminal multiplexer built to orchestrate and track your AI coding agents.</p>
+  
+  <span class="card__more">Read more →</span>
+</article>
+
+    
+      <article class="card card--post">
+  
+    <img class="card__media" src="https://upcreid.github.io/images/blog/exa-screenshot.webp" alt="A terminal running exa: files listed in columns with colours, icons and git status."
+         width="1200" height="675" loading="lazy" decoding="async">
+  
+  <h2 class="card__title"><a class="card__link" href="https://upcreid.github.io/blog/rust-application-in-the-terminal/">Rust app in terminal 🖥️</a></h2>
+  <p class="card__meta">
+    <time datetime="2021-07-08T09:19:42+01:00">July 8, 2021</time>
+    <span class="card__sep">·</span>
+    <span>1 min read</span>
+  </p>
+  
+    <p class="card__excerpt">Rust app in terminal.</p>
+  
+  <span class="card__more">Read more →</span>
+</article>
+
+    
+      <article class="card card--post">
+  
+    <img class="card__media" src="https://upcreid.github.io/images/blog/gitlab-mark.webp" alt="The GitLab logo: the tanuki mark."
+         width="1200" height="675" loading="lazy" decoding="async">
+  
+  <h2 class="card__title"><a class="card__link" href="https://upcreid.github.io/blog/gitlab-and-github-push-the-same-time/">🚧 Gitlab and Github pages handling the same code 🤓</a></h2>
+  <p class="card__meta">
+    <time datetime="2021-04-11T09:19:42+01:00">April 11, 2021</time>
+    <span class="card__sep">·</span>
+    <span>2 min read</span>
+  </p>
+  
+    <p class="card__excerpt">Automatisation</p>
+  
+  <span class="card__more">Read more →</span>
+</article>
+
+    
+      <article class="card card--post">
+  
+    <img class="card__media" src="https://upcreid.github.io/images/blog/tgv-cize-bolozon.webp" alt="A TGV high-speed train crossing the Cize-Bolozon viaduct above a wooded valley in the Ain, France."
+         width="1200" height="675" loading="lazy" decoding="async">
+  
+  <h2 class="card__title"><a class="card__link" href="https://upcreid.github.io/blog/the-move/">TheMove 🛴</a></h2>
+  <p class="card__meta">
+    <time datetime="2021-04-08T09:19:42+01:00">April 8, 2021</time>
+    <span class="card__sep">·</span>
+    <span>1 min read</span>
+  </p>
+  
+    <p class="card__excerpt">The move.</p>
+  
+  <span class="card__more">Read more →</span>
+</article>
+
+    
+      <article class="card card--post">
+  
+    <img class="card__media" src="https://upcreid.github.io/images/blog/git-mark.webp" alt="The Git logo: a branching graph on an orange field."
+         width="1200" height="675" loading="lazy" decoding="async">
+  
+  <h2 class="card__title"><a class="card__link" href="https://upcreid.github.io/blog/git-two-accounts-alias/">Git two accounts alias</a></h2>
+  <p class="card__meta">
+    <time datetime="2019-05-09">May 9, 2019</time>
+    <span class="card__sep">·</span>
+    <span>1 min read</span>
+  </p>
+  
+    <p class="card__excerpt">Handling two Git accounts</p>
+  
+  <span class="card__more">Read more →</span>
+</article>
+
+    
+  </div>
+
+  
+
+      </article>
+      
+    </div>
+  </main>
+  
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__meta">/void ! — 2026</p>
+      
+        <a class="footer__link" href="https://github.com/upcreid/upcreid.github.io">GitHub</a>
+      
+      <a class="footer__link" href="https://upcreid.github.io/atom.xml">RSS</a>
+    </div>
+  </footer>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+</body>
+</html>

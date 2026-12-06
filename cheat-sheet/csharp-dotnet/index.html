@@ -1,0 +1,1514 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>C# &amp; .NET · /void !</title>
+  
+  <meta name="description" content="">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = stored || 'light';
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
+      }
+    })();
+  </script>
+  
+</head>
+<body class=""
+        data-copy="Copy"
+        data-copied="Copied"
+        data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="32" height="32">
+        <span class="brand__name">/void !</span>
+      </a>
+
+      <nav class="tabs" aria-label="Menu">
+        
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/"
+             >Home</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/blog/"
+             >Blog</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link tabs__link--active" href="https://upcreid.github.io/cheat-sheet/"
+             aria-current="page">CheatSheet</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/games/"
+             >Games</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/who/"
+             >Who?</a>
+        
+      </nav>
+
+      <div class="header__tools">
+        <button class="icon-button" type="button" data-search-toggle aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/></svg>
+        </button>
+
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Change theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="search-panel" data-search-panel data-search-sources="/search_index.en.json"
+         data-search-empty="No results" hidden>
+      <div class="search-panel__inner">
+        <input class="search-panel__input" type="search" data-search-input
+               placeholder="Search…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <ul class="search-panel__results" id="search-results" data-search-results></ul>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="main" class="main">
+    
+    <div class="layout layout--with-sidebar layout--with-toc">
+      
+  
+  
+    
+    
+      <aside class="sidebar">
+        <nav class="sidebar__nav">
+          <p class="sidebar__title">CheatSheet</p>
+          <ul class="sidebar__list">
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/python-build/">Python Build</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/fastapi/">FastAPI</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/golang/">Go (Golang)</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/hugo/">Hugo</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link sidebar__link--active"
+                   href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">C# &amp; .NET</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/docker/">Docker</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/kubectl/">Kubectl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/k9s/">K9s</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/git/">Git</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/grafana/">Grafana</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/prometheus/">Prometheus</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/linux-filesystem/">Linux File System</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/shell/">Shell</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/curl/">curl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/netcat/">netcat</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/ansible/">Ansible</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/slidev/">Slidev</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/sql/">SQL</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/tmux/">Tmux</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vagrant/">Vagrant</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/terraform/">Terraform</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vim/">Vim</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/macos-filesystem/">Macos File System</a>
+              </li>
+            
+          </ul>
+        </nav>
+      </aside>
+    
+  
+
+      <article class="content">
+        
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://upcreid.github.io/">Home</a>
+    
+      
+      
+    
+      
+      
+        <span class="breadcrumbs__sep">/</span>
+        <a href="https://upcreid.github.io/cheat-sheet/">CheatSheet</a>
+      
+    
+  </nav>
+
+  <h1>C# &amp; .NET</h1>
+
+  <p class="page-meta">
+    
+    <span>2 min read</span>
+    
+    
+  </p>
+
+  
+
+  
+
+  <div class="prose" lang="en">
+    <h2 id="net-ecosystem-overview">.NET Ecosystem Overview<a class="zola-anchor" href="#net-ecosystem-overview" aria-label="Anchor link for: net-ecosystem-overview">🔗</a></h2>
+<p>.NET is a cross-platform development platform for building web, desktop, mobile, cloud, IoT, and gaming applications.</p>
+<p><strong>Main versions:</strong></p>
+<ul>
+<li><strong>.NET Framework</strong> (Windows only, legacy)</li>
+<li><strong>.NET Core</strong> (cross-platform, deprecated)</li>
+<li><strong>.NET 6/7/8/9+</strong> (modern, cross-platform, LTS every 2 years)</li>
+</ul>
+<h2 id="dotnet-cli-essential-commands">dotnet CLI - Essential Commands<a class="zola-anchor" href="#dotnet-cli-essential-commands" aria-label="Anchor link for: dotnet-cli-essential-commands">🔗</a></h2>
+<h3 id="project-management">Project Management<a class="zola-anchor" href="#project-management" aria-label="Anchor link for: project-management">🔗</a></h3>
+<pre><code data-lang="bash"># Create a new solution
+dotnet new sln -n MySolution
+
+# Create different types of projects
+dotnet new console -n MyApp                  # Console application
+dotnet new classlib -n MyLibrary            # Class library
+dotnet new web -n MyApi                     # Minimal Web API
+dotnet new webapi -n MyApi                  # Web API with controllers
+dotnet new mvc -n MyMvcApp                  # MVC application
+dotnet new blazorserver -n MyBlazorApp      # Blazor Server application
+dotnet new xunit -n MyTests                 # xUnit test project
+dotnet new nunit -n MyTests                 # NUnit test project
+dotnet new mstest -n MyTests                # MSTest test project
+
+# List available templates
+dotnet new list
+
+# Add a project to a solution
+dotnet sln add MyApp/MyApp.csproj
+
+# Add a project reference
+dotnet add MyApp/MyApp.csproj reference MyLibrary/MyLibrary.csproj
+
+# Remove a project from the solution
+dotnet sln remove MyApp/MyApp.csproj
+</code></pre>
+<h3 id="build-and-execution">Build and Execution<a class="zola-anchor" href="#build-and-execution" aria-label="Anchor link for: build-and-execution">🔗</a></h3>
+<pre><code data-lang="bash"># Restore dependencies
+dotnet restore
+
+# Build the project/solution
+dotnet build
+dotnet build --configuration Release
+dotnet build -c Release --no-restore
+
+# Clean build artifacts
+dotnet clean
+
+# Run the application
+dotnet run
+dotnet run --project MyApp/MyApp.csproj
+dotnet run --configuration Release
+
+# Run with arguments
+dotnet run -- arg1 arg2 --option=value
+
+# Watch mode (automatic rebuild)
+dotnet watch run
+dotnet watch test
+</code></pre>
+<h3 id="publishing">Publishing<a class="zola-anchor" href="#publishing" aria-label="Anchor link for: publishing">🔗</a></h3>
+<pre><code data-lang="bash"># Publish the application
+dotnet publish -c Release -o ./publish
+
+# Publish as self-contained (includes runtime)
+dotnet publish -c Release -r win-x64 --self-contained
+dotnet publish -c Release -r linux-x64 --self-contained
+dotnet publish -c Release -r osx-x64 --self-contained
+
+# Publish as framework-dependent (requires .NET installed)
+dotnet publish -c Release -r win-x64 --self-contained false
+
+# Publish as single-file
+dotnet publish -c Release -r win-x64 -p:PublishSingleFile=true
+
+# Publish with trimming (size reduction)
+dotnet publish -c Release -r linux-x64 -p:PublishTrimmed=true
+
+# Publish as AOT (Ahead-of-Time compilation, .NET 7+)
+dotnet publish -c Release -r linux-x64 -p:PublishAot=true
+</code></pre>
+<h3 id="nuget-package-management">NuGet Package Management<a class="zola-anchor" href="#nuget-package-management" aria-label="Anchor link for: nuget-package-management">🔗</a></h3>
+<pre><code data-lang="bash"># Add a NuGet package
+dotnet add package Newtonsoft.Json
+dotnet add package Microsoft.EntityFrameworkCore --version 8.0.0
+
+# Remove a package
+dotnet remove package Newtonsoft.Json
+
+# List packages
+dotnet list package
+dotnet list package --outdated
+dotnet list package --vulnerable
+
+# Restore packages
+dotnet restore
+
+# Update packages
+dotnet add package PackageName
+</code></pre>
+<h2 id="csproj-file">.csproj File<a class="zola-anchor" href="#csproj-file" aria-label="Anchor link for: csproj-file">🔗</a></h2>
+<p>The <code>.csproj</code> (C# Project) file defines the project configuration.</p>
+<h3 id="basic-structure-modern-net">Basic Structure (modern .NET)<a class="zola-anchor" href="#basic-structure-modern-net" aria-label="Anchor link for: basic-structure-modern-net">🔗</a></h3>
+<pre><code data-lang="xml">&lt;Project Sdk=&quot;Microsoft.NET.Sdk&quot;&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;OutputType&gt;Exe&lt;/OutputType&gt;
+    &lt;TargetFramework&gt;net8.0&lt;/TargetFramework&gt;
+    &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
+    &lt;Nullable&gt;enable&lt;/Nullable&gt;
+  &lt;/PropertyGroup&gt;
+
+&lt;/Project&gt;
+</code></pre>
+<h3 id="common-properties">Common Properties<a class="zola-anchor" href="#common-properties" aria-label="Anchor link for: common-properties">🔗</a></h3>
+<pre><code data-lang="xml">&lt;Project Sdk=&quot;Microsoft.NET.Sdk&quot;&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;!-- Output type --&gt;
+    &lt;OutputType&gt;Exe&lt;/OutputType&gt;              &lt;!-- Exe, Library, WinExe --&gt;
+
+    &lt;!-- Target framework --&gt;
+    &lt;TargetFramework&gt;net8.0&lt;/TargetFramework&gt;
+    &lt;!-- Multi-targeting --&gt;
+    &lt;TargetFrameworks&gt;net6.0;net8.0&lt;/TargetFrameworks&gt;
+
+    &lt;!-- C# language version --&gt;
+    &lt;LangVersion&gt;12.0&lt;/LangVersion&gt;           &lt;!-- latest, preview, 12.0, 11.0 --&gt;
+
+    &lt;!-- Nullable reference types --&gt;
+    &lt;Nullable&gt;enable&lt;/Nullable&gt;                &lt;!-- enable, disable, warnings --&gt;
+
+    &lt;!-- Implicit usings --&gt;
+    &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
+
+    &lt;!-- Assembly info --&gt;
+    &lt;AssemblyName&gt;MyApplication&lt;/AssemblyName&gt;
+    &lt;RootNamespace&gt;MyApplication&lt;/RootNamespace&gt;
+    &lt;Version&gt;1.0.0&lt;/Version&gt;
+    &lt;AssemblyVersion&gt;1.0.0.0&lt;/AssemblyVersion&gt;
+    &lt;FileVersion&gt;1.0.0.0&lt;/FileVersion&gt;
+
+    &lt;!-- Package metadata --&gt;
+    &lt;PackageId&gt;MyPackage&lt;/PackageId&gt;
+    &lt;Authors&gt;Your Name&lt;/Authors&gt;
+    &lt;Company&gt;Your Company&lt;/Company&gt;
+    &lt;Product&gt;Your Product&lt;/Product&gt;
+    &lt;Description&gt;Package description&lt;/Description&gt;
+    &lt;Copyright&gt;Copyright © 2025&lt;/Copyright&gt;
+    &lt;PackageLicenseExpression&gt;MIT&lt;/PackageLicenseExpression&gt;
+    &lt;PackageProjectUrl&gt;https://github.com/user/repo&lt;/PackageProjectUrl&gt;
+    &lt;RepositoryUrl&gt;https://github.com/user/repo&lt;/RepositoryUrl&gt;
+    &lt;RepositoryType&gt;git&lt;/RepositoryType&gt;
+    &lt;PackageTags&gt;tag1;tag2;tag3&lt;/PackageTags&gt;
+
+    &lt;!-- Build options --&gt;
+    &lt;GenerateDocumentationFile&gt;true&lt;/GenerateDocumentationFile&gt;
+    &lt;TreatWarningsAsErrors&gt;true&lt;/TreatWarningsAsErrors&gt;
+    &lt;WarningsAsErrors&gt;CS8600;CS8602&lt;/WarningsAsErrors&gt;
+    &lt;NoWarn&gt;CS1591&lt;/NoWarn&gt;
+
+    &lt;!-- Publishing --&gt;
+    &lt;PublishSingleFile&gt;true&lt;/PublishSingleFile&gt;
+    &lt;SelfContained&gt;true&lt;/SelfContained&gt;
+    &lt;RuntimeIdentifier&gt;win-x64&lt;/RuntimeIdentifier&gt;
+    &lt;PublishTrimmed&gt;true&lt;/PublishTrimmed&gt;
+    &lt;PublishReadyToRun&gt;true&lt;/PublishReadyToRun&gt;
+  &lt;/PropertyGroup&gt;
+
+&lt;/Project&gt;
+</code></pre>
+<h3 id="nuget-package-references">NuGet Package References<a class="zola-anchor" href="#nuget-package-references" aria-label="Anchor link for: nuget-package-references">🔗</a></h3>
+<pre><code data-lang="xml">&lt;ItemGroup&gt;
+  &lt;PackageReference Include=&quot;Newtonsoft.Json&quot; Version=&quot;13.0.3&quot; /&gt;
+  &lt;PackageReference Include=&quot;Microsoft.EntityFrameworkCore&quot; Version=&quot;8.0.0&quot; /&gt;
+  &lt;PackageReference Include=&quot;Serilog&quot; Version=&quot;3.1.1&quot; /&gt;
+
+  &lt;!-- With specific options --&gt;
+  &lt;PackageReference Include=&quot;Moq&quot; Version=&quot;4.20.70&quot;&gt;
+    &lt;PrivateAssets&gt;all&lt;/PrivateAssets&gt;
+    &lt;IncludeAssets&gt;runtime; build; native; contentfiles; analyzers&lt;/IncludeAssets&gt;
+  &lt;/PackageReference&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<h3 id="project-references">Project References<a class="zola-anchor" href="#project-references" aria-label="Anchor link for: project-references">🔗</a></h3>
+<pre><code data-lang="xml">&lt;ItemGroup&gt;
+  &lt;ProjectReference Include=&quot;..\MyLibrary\MyLibrary.csproj&quot; /&gt;
+  &lt;ProjectReference Include=&quot;..\Shared\Shared.csproj&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<h3 id="files-to-include-exclude">Files to Include/Exclude<a class="zola-anchor" href="#files-to-include-exclude" aria-label="Anchor link for: files-to-include-exclude">🔗</a></h3>
+<pre><code data-lang="xml">&lt;ItemGroup&gt;
+  &lt;!-- Include specific files --&gt;
+  &lt;None Include=&quot;appsettings.json&quot; CopyToOutputDirectory=&quot;PreserveNewest&quot; /&gt;
+  &lt;None Include=&quot;data\*.json&quot; CopyToOutputDirectory=&quot;Always&quot; /&gt;
+
+  &lt;!-- Embedded content --&gt;
+  &lt;EmbeddedResource Include=&quot;Resources\**\*&quot; /&gt;
+
+  &lt;!-- Exclude files --&gt;
+  &lt;Compile Remove=&quot;OldCode\**&quot; /&gt;
+  &lt;EmbeddedResource Remove=&quot;OldCode\**&quot; /&gt;
+  &lt;None Remove=&quot;OldCode\**&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<h3 id="complete-example-web-api">Complete Example - Web API<a class="zola-anchor" href="#complete-example-web-api" aria-label="Anchor link for: complete-example-web-api">🔗</a></h3>
+<pre><code data-lang="xml">&lt;Project Sdk=&quot;Microsoft.NET.Sdk.Web&quot;&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;TargetFramework&gt;net8.0&lt;/TargetFramework&gt;
+    &lt;Nullable&gt;enable&lt;/Nullable&gt;
+    &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
+    &lt;GenerateDocumentationFile&gt;true&lt;/GenerateDocumentationFile&gt;
+    &lt;NoWarn&gt;$(NoWarn);1591&lt;/NoWarn&gt;
+    &lt;UserSecretsId&gt;aspnet-MyApi-12345&lt;/UserSecretsId&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;PackageReference Include=&quot;Microsoft.AspNetCore.OpenApi&quot; Version=&quot;8.0.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;Swashbuckle.AspNetCore&quot; Version=&quot;6.5.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;Microsoft.EntityFrameworkCore.SqlServer&quot; Version=&quot;8.0.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;Serilog.AspNetCore&quot; Version=&quot;8.0.0&quot; /&gt;
+  &lt;/ItemGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;ProjectReference Include=&quot;..\MyApi.Core\MyApi.Core.csproj&quot; /&gt;
+    &lt;ProjectReference Include=&quot;..\MyApi.Infrastructure\MyApi.Infrastructure.csproj&quot; /&gt;
+  &lt;/ItemGroup&gt;
+
+&lt;/Project&gt;
+</code></pre>
+<h2 id="configuration-appsettings-json">Configuration - appsettings.json<a class="zola-anchor" href="#configuration-appsettings-json" aria-label="Anchor link for: configuration-appsettings-json">🔗</a></h2>
+<h3 id="basic-structure">Basic Structure<a class="zola-anchor" href="#basic-structure" aria-label="Anchor link for: basic-structure">🔗</a></h3>
+<pre><code data-lang="json">{
+  &quot;Logging&quot;: {
+    &quot;LogLevel&quot;: {
+      &quot;Default&quot;: &quot;Information&quot;,
+      &quot;Microsoft.AspNetCore&quot;: &quot;Warning&quot;
+    }
+  },
+  &quot;AllowedHosts&quot;: &quot;*&quot;
+}
+</code></pre>
+<h3 id="complete-configuration">Complete Configuration<a class="zola-anchor" href="#complete-configuration" aria-label="Anchor link for: complete-configuration">🔗</a></h3>
+<pre><code data-lang="json">{
+  &quot;Logging&quot;: {
+    &quot;LogLevel&quot;: {
+      &quot;Default&quot;: &quot;Information&quot;,
+      &quot;Microsoft&quot;: &quot;Warning&quot;,
+      &quot;Microsoft.Hosting.Lifetime&quot;: &quot;Information&quot;,
+      &quot;System&quot;: &quot;Warning&quot;
+    },
+    &quot;Console&quot;: {
+      &quot;IncludeScopes&quot;: true,
+      &quot;LogLevel&quot;: {
+        &quot;Default&quot;: &quot;Debug&quot;
+      }
+    }
+  },
+
+  &quot;ConnectionStrings&quot;: {
+    &quot;DefaultConnection&quot;: &quot;Server=localhost;Database=MyDb;User Id=sa;Password=P@ssw0rd;TrustServerCertificate=True&quot;,
+    &quot;RedisConnection&quot;: &quot;localhost:6379,password=redis123&quot;
+  },
+
+  &quot;AppSettings&quot;: {
+    &quot;JwtSecret&quot;: &quot;YourVeryLongAndSecureSecretKey&quot;,
+    &quot;JwtExpirationDays&quot;: 7,
+    &quot;ApiUrl&quot;: &quot;https://api.example.com&quot;,
+    &quot;MaxUploadSizeInMb&quot;: 10
+  },
+
+  &quot;EmailSettings&quot;: {
+    &quot;SmtpServer&quot;: &quot;smtp.gmail.com&quot;,
+    &quot;SmtpPort&quot;: 587,
+    &quot;SenderEmail&quot;: &quot;noreply@example.com&quot;,
+    &quot;SenderName&quot;: &quot;My Application&quot;,
+    &quot;EnableSsl&quot;: true
+  },
+
+  &quot;Cors&quot;: {
+    &quot;AllowedOrigins&quot;: [
+      &quot;https://localhost:4200&quot;,
+      &quot;https://example.com&quot;
+    ]
+  },
+
+  &quot;FeatureFlags&quot;: {
+    &quot;EnableNewFeature&quot;: false,
+    &quot;EnableBetaFeatures&quot;: true
+  },
+
+  &quot;AllowedHosts&quot;: &quot;*&quot;
+}
+</code></pre>
+<h3 id="configuration-hierarchy">Configuration Hierarchy<a class="zola-anchor" href="#configuration-hierarchy" aria-label="Anchor link for: configuration-hierarchy">🔗</a></h3>
+<pre><code>appsettings.json                      (Base)
+  ↓ (override)
+appsettings.Development.json          (Environment-specific)
+  ↓ (override)
+appsettings.{Environment}.json        (Production, Staging, etc.)
+  ↓ (override)
+User Secrets (development)
+  ↓ (override)
+Environment Variables
+  ↓ (override)
+Command-line arguments
+</code></pre>
+<h3 id="usage-in-c">Usage in C#<a class="zola-anchor" href="#usage-in-c" aria-label="Anchor link for: usage-in-c">🔗</a></h3>
+<p><strong>1. Strongly-typed configuration with IOptions:</strong></p>
+<pre><code data-lang="csharp">// Configuration class
+public class AppSettings
+{
+    public string JwtSecret { get; set; } = string.Empty;
+    public int JwtExpirationDays { get; set; }
+    public string ApiUrl { get; set; } = string.Empty;
+    public int MaxUploadSizeInMb { get; set; }
+}
+
+// Program.cs
+builder.Services.Configure&lt;AppSettings&gt;(
+    builder.Configuration.GetSection(&quot;AppSettings&quot;)
+);
+
+// Injection in a service
+public class MyService
+{
+    private readonly AppSettings _settings;
+
+    public MyService(IOptions&lt;AppSettings&gt; options)
+    {
+        _settings = options.Value;
+    }
+
+    public void DoSomething()
+    {
+        var url = _settings.ApiUrl;
+        var maxSize = _settings.MaxUploadSizeInMb;
+    }
+}
+</code></pre>
+<p><strong>2. Direct access via IConfiguration:</strong></p>
+<pre><code data-lang="csharp">public class MyService
+{
+    private readonly IConfiguration _configuration;
+
+    public MyService(IConfiguration configuration)
+    {
+        _configuration = configuration;
+    }
+
+    public void DoSomething()
+    {
+        // Simple read
+        var logLevel = _configuration[&quot;Logging:LogLevel:Default&quot;];
+
+        // Read with default value
+        var maxSize = _configuration.GetValue&lt;int&gt;(&quot;AppSettings:MaxUploadSizeInMb&quot;, 10);
+
+        // Read ConnectionString
+        var connString = _configuration.GetConnectionString(&quot;DefaultConnection&quot;);
+
+        // Read section
+        var emailSettings = _configuration.GetSection(&quot;EmailSettings&quot;);
+        var smtpServer = emailSettings[&quot;SmtpServer&quot;];
+    }
+}
+</code></pre>
+<p><strong>3. Bind to an object:</strong></p>
+<pre><code data-lang="csharp">var emailSettings = new EmailSettings();
+builder.Configuration.GetSection(&quot;EmailSettings&quot;).Bind(emailSettings);
+</code></pre>
+<h3 id="user-secrets-development">User Secrets (development)<a class="zola-anchor" href="#user-secrets-development" aria-label="Anchor link for: user-secrets-development">🔗</a></h3>
+<pre><code data-lang="bash"># Initialize secrets
+dotnet user-secrets init
+
+# Add a secret
+dotnet user-secrets set &quot;AppSettings:JwtSecret&quot; &quot;my-secret-key&quot;
+dotnet user-secrets set &quot;ConnectionStrings:DefaultConnection&quot; &quot;Server=...&quot;
+
+# List secrets
+dotnet user-secrets list
+
+# Remove a secret
+dotnet user-secrets remove &quot;AppSettings:JwtSecret&quot;
+
+# Clear all secrets
+dotnet user-secrets clear
+</code></pre>
+<p><strong>Storage:</strong> <code>~/.microsoft/usersecrets/{UserSecretsId}/secrets.json</code></p>
+<h3 id="environment-variables">Environment Variables<a class="zola-anchor" href="#environment-variables" aria-label="Anchor link for: environment-variables">🔗</a></h3>
+<pre><code data-lang="bash"># Linux/macOS
+export AppSettings__JwtSecret=&quot;my-key&quot;
+export ConnectionStrings__DefaultConnection=&quot;Server=...&quot;
+
+# Windows (PowerShell)
+$env:AppSettings__JwtSecret=&quot;my-key&quot;
+$env:ConnectionStrings__DefaultConnection=&quot;Server=...&quot;
+
+# Windows (CMD)
+set AppSettings__JwtSecret=my-key
+</code></pre>
+<p><strong>Note:</strong> Use <code>__</code> (double underscore) for nested sections.</p>
+<h2 id="tests">Tests<a class="zola-anchor" href="#tests" aria-label="Anchor link for: tests">🔗</a></h2>
+<h3 id="xunit-most-popular">xUnit (most popular)<a class="zola-anchor" href="#xunit-most-popular" aria-label="Anchor link for: xunit-most-popular">🔗</a></h3>
+<p><strong>Installation:</strong></p>
+<pre><code data-lang="bash">dotnet new xunit -n MyTests
+dotnet add package xunit
+dotnet add package xunit.runner.visualstudio
+dotnet add package Microsoft.NET.Test.Sdk
+</code></pre>
+<p><strong>Test Examples:</strong></p>
+<pre><code data-lang="csharp">using Xunit;
+
+public class CalculatorTests
+{
+    [Fact]
+    public void Addition_TwoNumbers_ReturnsCorrectResult()
+    {
+        // Arrange
+        var calculator = new Calculator();
+
+        // Act
+        var result = calculator.Add(2, 3);
+
+        // Assert
+        Assert.Equal(5, result);
+    }
+
+    [Theory]
+    [InlineData(2, 3, 5)]
+    [InlineData(0, 0, 0)]
+    [InlineData(-1, 1, 0)]
+    [InlineData(10, -5, 5)]
+    public void Addition_DifferentValues_ReturnsCorrectResult(
+        int a, int b, int expected)
+    {
+        // Arrange
+        var calculator = new Calculator();
+
+        // Act
+        var result = calculator.Add(a, b);
+
+        // Assert
+        Assert.Equal(expected, result);
+    }
+
+    [Fact]
+    public void Division_ByZero_ThrowsException()
+    {
+        // Arrange
+        var calculator = new Calculator();
+
+        // Act &amp; Assert
+        Assert.Throws&lt;DivideByZeroException&gt;(() =&gt;
+            calculator.Divide(10, 0)
+        );
+    }
+
+    [Fact]
+    public async Task GetUser_WithValidId_ReturnsUser()
+    {
+        // Arrange
+        var service = new UserService();
+
+        // Act
+        var user = await service.GetUserAsync(1);
+
+        // Assert
+        Assert.NotNull(user);
+        Assert.Equal(&quot;John&quot;, user.Name);
+    }
+}
+</code></pre>
+<p><strong>Common Assertions:</strong></p>
+<pre><code data-lang="csharp">// Equality
+Assert.Equal(expected, actual);
+Assert.NotEqual(expected, actual);
+
+// Null
+Assert.Null(obj);
+Assert.NotNull(obj);
+
+// Booleans
+Assert.True(condition);
+Assert.False(condition);
+
+// Collections
+Assert.Empty(collection);
+Assert.NotEmpty(collection);
+Assert.Contains(item, collection);
+Assert.DoesNotContain(item, collection);
+Assert.Collection(collection,
+    item =&gt; Assert.Equal(&quot;a&quot;, item),
+    item =&gt; Assert.Equal(&quot;b&quot;, item)
+);
+
+// Strings
+Assert.StartsWith(&quot;Hello&quot;, text);
+Assert.EndsWith(&quot;World&quot;, text);
+Assert.Contains(&quot;middle&quot;, text);
+Assert.Matches(@&quot;\d{3}&quot;, text); // Regex
+
+// Exceptions
+Assert.Throws&lt;InvalidOperationException&gt;(() =&gt; method());
+var ex = Assert.Throws&lt;ArgumentException&gt;(() =&gt; method());
+Assert.Equal(&quot;paramName&quot;, ex.ParamName);
+
+// Types
+Assert.IsType&lt;string&gt;(obj);
+Assert.IsAssignableFrom&lt;IEnumerable&gt;(obj);
+
+// Ranges
+Assert.InRange(value, low, high);
+Assert.NotInRange(value, low, high);
+</code></pre>
+<h3 id="nunit">NUnit<a class="zola-anchor" href="#nunit" aria-label="Anchor link for: nunit">🔗</a></h3>
+<pre><code data-lang="bash">dotnet add package NUnit
+dotnet add package NUnit3TestAdapter
+dotnet add package Microsoft.NET.Test.Sdk
+</code></pre>
+<pre><code data-lang="csharp">using NUnit.Framework;
+
+[TestFixture]
+public class CalculatorTests
+{
+    private Calculator _calculator;
+
+    [SetUp]
+    public void Setup()
+    {
+        _calculator = new Calculator();
+    }
+
+    [Test]
+    public void Addition_TwoNumbers_ReturnsCorrectResult()
+    {
+        var result = _calculator.Add(2, 3);
+        Assert.That(result, Is.EqualTo(5));
+    }
+
+    [TestCase(2, 3, 5)]
+    [TestCase(0, 0, 0)]
+    [TestCase(-1, 1, 0)]
+    public void Addition_DifferentValues(int a, int b, int expected)
+    {
+        var result = _calculator.Add(a, b);
+        Assert.That(result, Is.EqualTo(expected));
+    }
+
+    [TearDown]
+    public void Cleanup()
+    {
+        _calculator = null;
+    }
+}
+</code></pre>
+<h3 id="moq-mocking-framework">Moq - Mocking Framework<a class="zola-anchor" href="#moq-mocking-framework" aria-label="Anchor link for: moq-mocking-framework">🔗</a></h3>
+<pre><code data-lang="bash">dotnet add package Moq
+</code></pre>
+<pre><code data-lang="csharp">using Moq;
+using Xunit;
+
+public interface IUserRepository
+{
+    Task&lt;User&gt; GetAsync(int id);
+    Task&lt;bool&gt; SaveAsync(User user);
+}
+
+public class UserServiceTests
+{
+    [Fact]
+    public async Task GetUser_WithValidId_CallsRepository()
+    {
+        // Arrange
+        var mockRepo = new Mock&lt;IUserRepository&gt;();
+        mockRepo
+            .Setup(r =&gt; r.GetAsync(1))
+            .ReturnsAsync(new User { Id = 1, Name = &quot;John&quot; });
+
+        var service = new UserService(mockRepo.Object);
+
+        // Act
+        var user = await service.GetUserAsync(1);
+
+        // Assert
+        Assert.NotNull(user);
+        Assert.Equal(&quot;John&quot;, user.Name);
+        mockRepo.Verify(r =&gt; r.GetAsync(1), Times.Once);
+    }
+
+    [Fact]
+    public async Task SaveUser_WithEmptyName_ThrowsException()
+    {
+        // Arrange
+        var mockRepo = new Mock&lt;IUserRepository&gt;();
+        var service = new UserService(mockRepo.Object);
+
+        // Act &amp; Assert
+        await Assert.ThrowsAsync&lt;ArgumentException&gt;(
+            () =&gt; service.SaveAsync(new User { Name = &quot;&quot; })
+        );
+
+        // Verify repository was not called
+        mockRepo.Verify(r =&gt; r.SaveAsync(It.IsAny&lt;User&gt;()), Times.Never);
+    }
+}
+</code></pre>
+<p><strong>Advanced Moq Setup:</strong></p>
+<pre><code data-lang="csharp">// Return different values
+mock.SetupSequence(m =&gt; m.GetValue())
+    .Returns(1)
+    .Returns(2)
+    .Returns(3);
+
+// Callback
+mock.Setup(m =&gt; m.Save(It.IsAny&lt;User&gt;()))
+    .Callback&lt;User&gt;(u =&gt; Console.WriteLine($&quot;Saving {u.Name}&quot;))
+    .Returns(true);
+
+// With conditions
+mock.Setup(m =&gt; m.GetById(It.Is&lt;int&gt;(id =&gt; id &gt; 0)))
+    .Returns(new User());
+
+// Properties
+mock.SetupGet(m =&gt; m.Count).Returns(5);
+mock.SetupSet(m =&gt; m.Name = &quot;test&quot;);
+
+// Exceptions
+mock.Setup(m =&gt; m.Delete(It.IsAny&lt;int&gt;()))
+    .Throws&lt;InvalidOperationException&gt;();
+</code></pre>
+<h3 id="running-tests">Running Tests<a class="zola-anchor" href="#running-tests" aria-label="Anchor link for: running-tests">🔗</a></h3>
+<pre><code data-lang="bash"># Run all tests
+dotnet test
+
+# With verbosity
+dotnet test --verbosity normal
+
+# Tests from a specific project
+dotnet test MyTests/MyTests.csproj
+
+# Filter by name
+dotnet test --filter &quot;FullyQualifiedName~CalculatorTests&quot;
+dotnet test --filter &quot;Name~Addition&quot;
+
+# Filter by category
+dotnet test --filter &quot;Category=Integration&quot;
+
+# With code coverage
+dotnet test --collect:&quot;XPlat Code Coverage&quot;
+
+# Watch mode
+dotnet watch test
+</code></pre>
+<h3 id="code-coverage-with-coverlet">Code Coverage with Coverlet<a class="zola-anchor" href="#code-coverage-with-coverlet" aria-label="Anchor link for: code-coverage-with-coverlet">🔗</a></h3>
+<pre><code data-lang="bash"># Install coverlet
+dotnet add package coverlet.collector
+
+# Generate coverage
+dotnet test --collect:&quot;XPlat Code Coverage&quot;
+
+# With ReportGenerator for HTML
+dotnet tool install -g dotnet-reportgenerator-globaltool
+
+reportgenerator \
+  -reports:&quot;**/coverage.cobertura.xml&quot; \
+  -targetdir:&quot;coveragereport&quot; \
+  -reporttypes:Html
+
+# View the report
+open coveragereport/index.html
+</code></pre>
+<h2 id="nuget-package-management-1">NuGet - Package Management<a class="zola-anchor" href="#nuget-package-management-1" aria-label="Anchor link for: nuget-package-management-1">🔗</a></h2>
+<h3 id="creating-a-nuget-package">Creating a NuGet Package<a class="zola-anchor" href="#creating-a-nuget-package" aria-label="Anchor link for: creating-a-nuget-package">🔗</a></h3>
+<p><strong>1. Configure the .csproj:</strong></p>
+<pre><code data-lang="xml">&lt;Project Sdk=&quot;Microsoft.NET.Sdk&quot;&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;TargetFramework&gt;net8.0&lt;/TargetFramework&gt;
+
+    &lt;!-- Package metadata --&gt;
+    &lt;PackageId&gt;MyPackage.Utils&lt;/PackageId&gt;
+    &lt;Version&gt;1.0.0&lt;/Version&gt;
+    &lt;Authors&gt;Your Name&lt;/Authors&gt;
+    &lt;Company&gt;Your Company&lt;/Company&gt;
+    &lt;Description&gt;Utilities to simplify development&lt;/Description&gt;
+    &lt;PackageLicenseExpression&gt;MIT&lt;/PackageLicenseExpression&gt;
+    &lt;PackageProjectUrl&gt;https://github.com/user/repo&lt;/PackageProjectUrl&gt;
+    &lt;RepositoryUrl&gt;https://github.com/user/repo&lt;/RepositoryUrl&gt;
+    &lt;RepositoryType&gt;git&lt;/RepositoryType&gt;
+    &lt;PackageTags&gt;utils;helpers;extensions&lt;/PackageTags&gt;
+    &lt;PackageReleaseNotes&gt;Initial version&lt;/PackageReleaseNotes&gt;
+    &lt;PackageReadmeFile&gt;README.md&lt;/PackageReadmeFile&gt;
+    &lt;PackageIcon&gt;icon.png&lt;/PackageIcon&gt;
+
+    &lt;!-- Package generation --&gt;
+    &lt;GeneratePackageOnBuild&gt;true&lt;/GeneratePackageOnBuild&gt;
+    &lt;IncludeSymbols&gt;true&lt;/IncludeSymbols&gt;
+    &lt;SymbolPackageFormat&gt;snupkg&lt;/SymbolPackageFormat&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;None Include=&quot;README.md&quot; Pack=&quot;true&quot; PackagePath=&quot;\&quot; /&gt;
+    &lt;None Include=&quot;icon.png&quot; Pack=&quot;true&quot; PackagePath=&quot;\&quot; /&gt;
+  &lt;/ItemGroup&gt;
+
+&lt;/Project&gt;
+</code></pre>
+<p><strong>2. Create the package:</strong></p>
+<pre><code data-lang="bash"># Pack the project
+dotnet pack -c Release
+
+# Specify version
+dotnet pack -c Release -p:PackageVersion=1.2.3
+
+# Custom output
+dotnet pack -c Release -o ./nupkgs
+</code></pre>
+<p><strong>3. Publish to NuGet.org:</strong></p>
+<pre><code data-lang="bash"># Get an API key from nuget.org
+# Publish the package
+dotnet nuget push MyPackage.1.0.0.nupkg --api-key YOUR_API_KEY --source https://api.nuget.org/v3/index.json
+</code></pre>
+<h3 id="custom-nuget-sources">Custom NuGet Sources<a class="zola-anchor" href="#custom-nuget-sources" aria-label="Anchor link for: custom-nuget-sources">🔗</a></h3>
+<p><strong>Configuration in <code>nuget.config</code>:</strong></p>
+<pre><code data-lang="xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;configuration&gt;
+  &lt;packageSources&gt;
+    &lt;clear /&gt;
+    &lt;add key=&quot;nuget.org&quot; value=&quot;https://api.nuget.org/v3/index.json&quot; /&gt;
+    &lt;add key=&quot;MyPrivateFeed&quot; value=&quot;https://pkgs.dev.azure.com/myorg/_packaging/myfeed/nuget/v3/index.json&quot; /&gt;
+    &lt;add key=&quot;LocalFeed&quot; value=&quot;./local-packages&quot; /&gt;
+  &lt;/packageSources&gt;
+
+  &lt;packageSourceCredentials&gt;
+    &lt;MyPrivateFeed&gt;
+      &lt;add key=&quot;Username&quot; value=&quot;myusername&quot; /&gt;
+      &lt;add key=&quot;ClearTextPassword&quot; value=&quot;mypassword&quot; /&gt;
+    &lt;/MyPrivateFeed&gt;
+  &lt;/packageSourceCredentials&gt;
+&lt;/configuration&gt;
+</code></pre>
+<p><strong>Commands:</strong></p>
+<pre><code data-lang="bash"># List sources
+dotnet nuget list source
+
+# Add a source
+dotnet nuget add source https://api.myget.org/F/myfeed/api/v3/index.json -n MyGetFeed
+
+# Remove a source
+dotnet nuget remove source MyGetFeed
+
+# Enable/disable a source
+dotnet nuget enable source MyGetFeed
+dotnet nuget disable source MyGetFeed
+</code></pre>
+<h3 id="local-feed">Local Feed<a class="zola-anchor" href="#local-feed" aria-label="Anchor link for: local-feed">🔗</a></h3>
+<pre><code data-lang="bash"># Create a folder for packages
+mkdir local-packages
+
+# Copy packages
+dotnet pack -o ./local-packages
+
+# Add as source
+dotnet nuget add source ./local-packages -n LocalFeed
+
+# Use
+dotnet add package MyPackage --source LocalFeed
+</code></pre>
+<h2 id="project-structure-examples">Project Structure Examples<a class="zola-anchor" href="#project-structure-examples" aria-label="Anchor link for: project-structure-examples">🔗</a></h2>
+<h3 id="minimal-web-api-net-8">Minimal Web API (.NET 8)<a class="zola-anchor" href="#minimal-web-api-net-8" aria-label="Anchor link for: minimal-web-api-net-8">🔗</a></h3>
+<p><strong>Program.cs:</strong></p>
+<pre><code data-lang="csharp">using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Configuration
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+builder.Services.AddDbContext&lt;AppDbContext&gt;(options =&gt;
+    options.UseSqlServer(builder.Configuration.GetConnectionString(&quot;DefaultConnection&quot;))
+);
+
+// CORS
+builder.Services.AddCors(options =&gt;
+{
+    options.AddPolicy(&quot;AllowAll&quot;, policy =&gt;
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
+var app = builder.Build();
+
+// Middleware
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+app.UseCors(&quot;AllowAll&quot;);
+
+// Endpoints
+app.MapGet(&quot;/api/users&quot;, async (AppDbContext db) =&gt;
+{
+    return await db.Users.ToListAsync();
+});
+
+app.MapGet(&quot;/api/users/{id}&quot;, async (int id, AppDbContext db) =&gt;
+{
+    var user = await db.Users.FindAsync(id);
+    return user is not null ? Results.Ok(user) : Results.NotFound();
+});
+
+app.MapPost(&quot;/api/users&quot;, async (User user, AppDbContext db) =&gt;
+{
+    db.Users.Add(user);
+    await db.SaveChangesAsync();
+    return Results.Created($&quot;/api/users/{user.Id}&quot;, user);
+});
+
+app.MapPut(&quot;/api/users/{id}&quot;, async (int id, User user, AppDbContext db) =&gt;
+{
+    var existingUser = await db.Users.FindAsync(id);
+    if (existingUser is null) return Results.NotFound();
+
+    existingUser.Name = user.Name;
+    existingUser.Email = user.Email;
+    await db.SaveChangesAsync();
+
+    return Results.NoContent();
+});
+
+app.MapDelete(&quot;/api/users/{id}&quot;, async (int id, AppDbContext db) =&gt;
+{
+    var user = await db.Users.FindAsync(id);
+    if (user is null) return Results.NotFound();
+
+    db.Users.Remove(user);
+    await db.SaveChangesAsync();
+
+    return Results.NoContent();
+});
+
+app.Run();
+</code></pre>
+<h3 id="web-api-with-controllers">Web API with Controllers<a class="zola-anchor" href="#web-api-with-controllers" aria-label="Anchor link for: web-api-with-controllers">🔗</a></h3>
+<p><strong>Program.cs:</strong></p>
+<pre><code data-lang="csharp">var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+// Dependency injection
+builder.Services.AddScoped&lt;IUserService, UserService&gt;();
+builder.Services.AddScoped&lt;IUserRepository, UserRepository&gt;();
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+app.UseAuthorization();
+app.MapControllers();
+
+app.Run();
+</code></pre>
+<p><strong>Controller:</strong></p>
+<pre><code data-lang="csharp">using Microsoft.AspNetCore.Mvc;
+
+[ApiController]
+[Route(&quot;api/[controller]&quot;)]
+public class UsersController : ControllerBase
+{
+    private readonly IUserService _userService;
+    private readonly ILogger&lt;UsersController&gt; _logger;
+
+    public UsersController(IUserService userService, ILogger&lt;UsersController&gt; logger)
+    {
+        _userService = userService;
+        _logger = logger;
+    }
+
+    [HttpGet]
+    public async Task&lt;ActionResult&lt;IEnumerable&lt;UserDto&gt;&gt;&gt; GetAll()
+    {
+        var users = await _userService.GetAllUsersAsync();
+        return Ok(users);
+    }
+
+    [HttpGet(&quot;{id}&quot;)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task&lt;ActionResult&lt;UserDto&gt;&gt; GetById(int id)
+    {
+        var user = await _userService.GetUserByIdAsync(id);
+        if (user == null)
+        {
+            _logger.LogWarning(&quot;User {UserId} not found&quot;, id);
+            return NotFound();
+        }
+
+        return Ok(user);
+    }
+
+    [HttpPost]
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task&lt;ActionResult&lt;UserDto&gt;&gt; Create([FromBody] CreateUserDto dto)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest(ModelState);
+
+        var user = await _userService.CreateUserAsync(dto);
+        return CreatedAtAction(nameof(GetById), new { id = user.Id }, user);
+    }
+
+    [HttpPut(&quot;{id}&quot;)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task&lt;IActionResult&gt; Update(int id, [FromBody] UpdateUserDto dto)
+    {
+        var success = await _userService.UpdateUserAsync(id, dto);
+        if (!success)
+            return NotFound();
+
+        return NoContent();
+    }
+
+    [HttpDelete(&quot;{id}&quot;)]
+    public async Task&lt;IActionResult&gt; Delete(int id)
+    {
+        await _userService.DeleteUserAsync(id);
+        return NoContent();
+    }
+}
+</code></pre>
+<h2 id="useful-tools">Useful Tools<a class="zola-anchor" href="#useful-tools" aria-label="Anchor link for: useful-tools">🔗</a></h2>
+<h3 id="dotnet-cli-extensions">dotnet CLI Extensions<a class="zola-anchor" href="#dotnet-cli-extensions" aria-label="Anchor link for: dotnet-cli-extensions">🔗</a></h3>
+<pre><code data-lang="bash"># Install global tools
+dotnet tool install -g dotnet-ef                    # Entity Framework
+dotnet tool install -g dotnet-outdated-tool         # Check outdated packages
+dotnet tool install -g dotnet-format                # Code formatting
+dotnet tool install -g dotnet-aspnet-codegenerator  # Scaffolding
+
+# List installed tools
+dotnet tool list -g
+
+# Update a tool
+dotnet tool update -g dotnet-ef
+</code></pre>
+<h3 id="entity-framework-core">Entity Framework Core<a class="zola-anchor" href="#entity-framework-core" aria-label="Anchor link for: entity-framework-core">🔗</a></h3>
+<pre><code data-lang="bash"># Migrations
+dotnet ef migrations add InitialCreate
+dotnet ef migrations remove
+dotnet ef migrations list
+
+# Database
+dotnet ef database update
+dotnet ef database drop
+
+# Scaffolding (database-first)
+dotnet ef dbcontext scaffold &quot;Connection String&quot; Microsoft.EntityFrameworkCore.SqlServer -o Models
+</code></pre>
+<h3 id="formatting-and-analysis">Formatting and Analysis<a class="zola-anchor" href="#formatting-and-analysis" aria-label="Anchor link for: formatting-and-analysis">🔗</a></h3>
+<pre><code data-lang="bash"># Format code
+dotnet format
+
+# Analyze code
+dotnet build --no-incremental /p:TreatWarningsAsErrors=true
+
+# Code style analysis
+dotnet build /p:EnforceCodeStyleInBuild=true
+</code></pre>
+<h2 id="best-practices">Best Practices<a class="zola-anchor" href="#best-practices" aria-label="Anchor link for: best-practices">🔗</a></h2>
+<h3 id="white-check-mark-recommendations">✅ Recommendations<a class="zola-anchor" href="#white-check-mark-recommendations" aria-label="Anchor link for: white-check-mark-recommendations">🔗</a></h3>
+<ol>
+<li><strong>Use .NET 8 or newer</strong> (LTS)</li>
+<li><strong>Enable nullable reference types</strong> (<code>&lt;Nullable&gt;enable&lt;/Nullable&gt;</code>)</li>
+<li><strong>Use appsettings.json</strong> for configuration</li>
+<li><strong>User Secrets</strong> for sensitive data in development</li>
+<li><strong>Dependency Injection</strong> for decoupling</li>
+<li><strong>Structured logging</strong> (Serilog, NLog)</li>
+<li><strong>Unit tests</strong> with coverage &gt; 80%</li>
+<li><strong>Semantic versioning</strong> for NuGet packages</li>
+<li><strong>CI/CD</strong> with GitHub Actions, Azure DevOps, etc.</li>
+<li><strong>XML documentation</strong> for public APIs</li>
+</ol>
+<h3 id="x-to-avoid">❌ To Avoid<a class="zola-anchor" href="#x-to-avoid" aria-label="Anchor link for: x-to-avoid">🔗</a></h3>
+<ol>
+<li>❌ Storing secrets in appsettings.json</li>
+<li>❌ Using <code>#pragma warning disable</code></li>
+<li>❌ Circular references between projects</li>
+<li>❌ Business logic in controllers</li>
+<li>❌ Generic catch without logging: <code>catch (Exception) { }</code></li>
+</ol>
+<h2 id="resources">Resources<a class="zola-anchor" href="#resources" aria-label="Anchor link for: resources">🔗</a></h2>
+<ul>
+<li><a rel="noopener noreferrer external" target="_blank" href="https://learn.microsoft.com/dotnet/">.NET Documentation</a></li>
+<li><a rel="noopener noreferrer external" target="_blank" href="https://learn.microsoft.com/dotnet/csharp/">C# Guide</a></li>
+<li><a rel="noopener noreferrer external" target="_blank" href="https://learn.microsoft.com/aspnet/core/">ASP.NET Core</a></li>
+<li><a rel="noopener noreferrer external" target="_blank" href="https://learn.microsoft.com/ef/core/">Entity Framework Core</a></li>
+<li><a rel="noopener noreferrer external" target="_blank" href="https://www.nuget.org/">NuGet Gallery</a></li>
+<li><a rel="noopener noreferrer external" target="_blank" href="https://learn.microsoft.com/dotnet/core/tools/">.NET CLI Reference</a></li>
+</ul>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/docker/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">Docker</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/hugo/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">Hugo</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+      </article>
+      
+  
+    <aside class="toc">
+      <nav class="toc__nav">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#net-ecosystem-overview">.NET Ecosystem Overview</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#dotnet-cli-essential-commands">dotnet CLI - Essential Commands</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#project-management">Project Management</a></li>
+                  
+                    <li class="toc__subitem"><a href="#build-and-execution">Build and Execution</a></li>
+                  
+                    <li class="toc__subitem"><a href="#publishing">Publishing</a></li>
+                  
+                    <li class="toc__subitem"><a href="#nuget-package-management">NuGet Package Management</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#csproj-file">.csproj File</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-structure-modern-net">Basic Structure (modern .NET)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#common-properties">Common Properties</a></li>
+                  
+                    <li class="toc__subitem"><a href="#nuget-package-references">NuGet Package References</a></li>
+                  
+                    <li class="toc__subitem"><a href="#project-references">Project References</a></li>
+                  
+                    <li class="toc__subitem"><a href="#files-to-include-exclude">Files to Include/Exclude</a></li>
+                  
+                    <li class="toc__subitem"><a href="#complete-example-web-api">Complete Example - Web API</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#configuration-appsettings-json">Configuration - appsettings.json</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-structure">Basic Structure</a></li>
+                  
+                    <li class="toc__subitem"><a href="#complete-configuration">Complete Configuration</a></li>
+                  
+                    <li class="toc__subitem"><a href="#configuration-hierarchy">Configuration Hierarchy</a></li>
+                  
+                    <li class="toc__subitem"><a href="#usage-in-c">Usage in C#</a></li>
+                  
+                    <li class="toc__subitem"><a href="#user-secrets-development">User Secrets (development)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#environment-variables">Environment Variables</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#tests">Tests</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#xunit-most-popular">xUnit (most popular)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#nunit">NUnit</a></li>
+                  
+                    <li class="toc__subitem"><a href="#moq-mocking-framework">Moq - Mocking Framework</a></li>
+                  
+                    <li class="toc__subitem"><a href="#running-tests">Running Tests</a></li>
+                  
+                    <li class="toc__subitem"><a href="#code-coverage-with-coverlet">Code Coverage with Coverlet</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#nuget-package-management-1">NuGet - Package Management</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#creating-a-nuget-package">Creating a NuGet Package</a></li>
+                  
+                    <li class="toc__subitem"><a href="#custom-nuget-sources">Custom NuGet Sources</a></li>
+                  
+                    <li class="toc__subitem"><a href="#local-feed">Local Feed</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#project-structure-examples">Project Structure Examples</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#minimal-web-api-net-8">Minimal Web API (.NET 8)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#web-api-with-controllers">Web API with Controllers</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#useful-tools">Useful Tools</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#dotnet-cli-extensions">dotnet CLI Extensions</a></li>
+                  
+                    <li class="toc__subitem"><a href="#entity-framework-core">Entity Framework Core</a></li>
+                  
+                    <li class="toc__subitem"><a href="#formatting-and-analysis">Formatting and Analysis</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#best-practices">Best Practices</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#white-check-mark-recommendations">✅ Recommendations</a></li>
+                  
+                    <li class="toc__subitem"><a href="#x-to-avoid">❌ To Avoid</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#resources">Resources</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+    </div>
+  </main>
+  
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__meta">/void ! — 2026</p>
+      
+        <a class="footer__link" href="https://github.com/upcreid/upcreid.github.io">GitHub</a>
+      
+      <a class="footer__link" href="https://upcreid.github.io/atom.xml">RSS</a>
+    </div>
+  </footer>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

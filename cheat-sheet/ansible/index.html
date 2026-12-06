@@ -1,0 +1,1856 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>Ansible · /void !</title>
+  
+  <meta name="description" content="">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/ansible/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = stored || 'light';
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
+      }
+    })();
+  </script>
+  
+</head>
+<body class=""
+        data-copy="Copy"
+        data-copied="Copied"
+        data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="32" height="32">
+        <span class="brand__name">/void !</span>
+      </a>
+
+      <nav class="tabs" aria-label="Menu">
+        
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/"
+             >Home</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/blog/"
+             >Blog</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link tabs__link--active" href="https://upcreid.github.io/cheat-sheet/"
+             aria-current="page">CheatSheet</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/games/"
+             >Games</a>
+        
+          
+          
+          
+            
+            
+              
+            
+          
+          <a class="tabs__link" href="https://upcreid.github.io/who/"
+             >Who?</a>
+        
+      </nav>
+
+      <div class="header__tools">
+        <button class="icon-button" type="button" data-search-toggle aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/></svg>
+        </button>
+
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Change theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="search-panel" data-search-panel data-search-sources="/search_index.en.json"
+         data-search-empty="No results" hidden>
+      <div class="search-panel__inner">
+        <input class="search-panel__input" type="search" data-search-input
+               placeholder="Search…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <ul class="search-panel__results" id="search-results" data-search-results></ul>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="main" class="main">
+    
+    <div class="layout layout--with-sidebar layout--with-toc">
+      
+  
+  
+    
+    
+      <aside class="sidebar">
+        <nav class="sidebar__nav">
+          <p class="sidebar__title">CheatSheet</p>
+          <ul class="sidebar__list">
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/python-build/">Python Build</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/fastapi/">FastAPI</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/golang/">Go (Golang)</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/hugo/">Hugo</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/">C# &amp; .NET</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/docker/">Docker</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/kubectl/">Kubectl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/k9s/">K9s</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/git/">Git</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/grafana/">Grafana</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/prometheus/">Prometheus</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/linux-filesystem/">Linux File System</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/shell/">Shell</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/curl/">curl</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/netcat/">netcat</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link sidebar__link--active"
+                   href="https://upcreid.github.io/cheat-sheet/ansible/">Ansible</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/slidev/">Slidev</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/sql/">SQL</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/tmux/">Tmux</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vagrant/">Vagrant</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/terraform/">Terraform</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/vim/">Vim</a>
+              </li>
+            
+              <li>
+                <a class="sidebar__link"
+                   href="https://upcreid.github.io/cheat-sheet/macos-filesystem/">Macos File System</a>
+              </li>
+            
+          </ul>
+        </nav>
+      </aside>
+    
+  
+
+      <article class="content">
+        
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://upcreid.github.io/">Home</a>
+    
+      
+      
+    
+      
+      
+        <span class="breadcrumbs__sep">/</span>
+        <a href="https://upcreid.github.io/cheat-sheet/">CheatSheet</a>
+      
+    
+  </nav>
+
+  <h1>Ansible</h1>
+
+  <p class="page-meta">
+    
+    <span>2 min read</span>
+    
+    
+  </p>
+
+  
+
+  
+
+  <div class="prose" lang="en">
+    <p>Ansible is an open-source IT automation tool that allows you to manage configuration, deploy applications, and orchestrate tasks across multiple servers.</p>
+<h2 id="installation">Installation<a class="zola-anchor" href="#installation" aria-label="Anchor link for: installation">🔗</a></h2>
+<h3 id="linux-ubuntu-debian">Linux (Ubuntu/Debian)<a class="zola-anchor" href="#linux-ubuntu-debian" aria-label="Anchor link for: linux-ubuntu-debian">🔗</a></h3>
+<pre><code data-lang="bash"># Via APT
+sudo apt update
+sudo apt install software-properties-common
+sudo add-apt-repository --yes --update ppa:ansible/ansible
+sudo apt install ansible
+
+# Via pip
+python3 -m pip install --user ansible
+
+# Check installation
+ansible --version
+</code></pre>
+<h3 id="macos">macOS<a class="zola-anchor" href="#macos" aria-label="Anchor link for: macos">🔗</a></h3>
+<pre><code data-lang="bash"># Via Homebrew
+brew install ansible
+
+# Via pip
+python3 -m pip install --user ansible
+</code></pre>
+<h3 id="centos-rhel">CentOS/RHEL<a class="zola-anchor" href="#centos-rhel" aria-label="Anchor link for: centos-rhel">🔗</a></h3>
+<pre><code data-lang="bash"># Via DNF/YUM
+sudo dnf install ansible
+# or
+sudo yum install ansible
+
+# Via pip
+python3 -m pip install --user ansible
+</code></pre>
+<h2 id="initial-configuration">Initial Configuration<a class="zola-anchor" href="#initial-configuration" aria-label="Anchor link for: initial-configuration">🔗</a></h2>
+<h3 id="configuration-file">Configuration File<a class="zola-anchor" href="#configuration-file" aria-label="Anchor link for: configuration-file">🔗</a></h3>
+<pre><code data-lang="bash"># Global configuration
+/etc/ansible/ansible.cfg
+
+# User configuration
+~/.ansible.cfg
+
+# Project configuration
+./ansible.cfg
+</code></pre>
+<h3 id="basic-ansible-cfg">Basic ansible.cfg<a class="zola-anchor" href="#basic-ansible-cfg" aria-label="Anchor link for: basic-ansible-cfg">🔗</a></h3>
+<pre><code data-lang="ini">[defaults]
+inventory = ./inventory
+remote_user = admin
+host_key_checking = False
+retry_files_enabled = False
+gathering = smart
+fact_caching = jsonfile
+fact_caching_connection = /tmp/ansible_facts
+fact_caching_timeout = 3600
+
+[privilege_escalation]
+become = True
+become_method = sudo
+become_user = root
+become_ask_pass = False
+
+[ssh_connection]
+pipelining = True
+</code></pre>
+<h3 id="inventory">Inventory<a class="zola-anchor" href="#inventory" aria-label="Anchor link for: inventory">🔗</a></h3>
+<pre><code data-lang="ini"># inventory/production
+[webservers]
+web01.example.com
+web02.example.com ansible_host=192.168.1.10
+
+[dbservers]
+db01.example.com ansible_port=2222
+db02.example.com
+
+[production:children]
+webservers
+dbservers
+
+[production:vars]
+ansible_user=admin
+ansible_become=yes
+</code></pre>
+<h2 id="ad-hoc-commands">Ad-Hoc Commands<a class="zola-anchor" href="#ad-hoc-commands" aria-label="Anchor link for: ad-hoc-commands">🔗</a></h2>
+<h3 id="basic-syntax">Basic Syntax<a class="zola-anchor" href="#basic-syntax" aria-label="Anchor link for: basic-syntax">🔗</a></h3>
+<pre><code data-lang="bash">ansible [pattern] -m [module] -a &quot;[module options]&quot;
+</code></pre>
+<h3 id="practical-examples">Practical Examples<a class="zola-anchor" href="#practical-examples" aria-label="Anchor link for: practical-examples">🔗</a></h3>
+<pre><code data-lang="bash"># Ping all servers
+ansible all -m ping
+
+# Check uptime
+ansible all -m command -a &quot;uptime&quot;
+ansible all -a &quot;uptime&quot;  # command is the default module
+
+# Copy a file
+ansible webservers -m copy -a &quot;src=/tmp/file dest=/tmp/file&quot;
+
+# Install a package
+ansible webservers -m apt -a &quot;name=nginx state=present&quot; -b
+ansible dbservers -m dnf -a &quot;name=postgresql state=latest&quot; -b
+
+# Restart a service
+ansible webservers -m service -a &quot;name=nginx state=restarted&quot; -b
+
+# Create a user
+ansible all -m user -a &quot;name=john state=present&quot; -b
+
+# Get facts
+ansible all -m setup
+ansible all -m setup -a &quot;filter=ansible_distribution*&quot;
+
+# Execute in parallel (10 servers at a time)
+ansible webservers -a &quot;/sbin/reboot&quot; -f 10 -b
+
+# Use a specific inventory
+ansible all -i inventory/staging -m ping
+</code></pre>
+<h2 id="playbooks">Playbooks<a class="zola-anchor" href="#playbooks" aria-label="Anchor link for: playbooks">🔗</a></h2>
+<h3 id="basic-structure">Basic Structure<a class="zola-anchor" href="#basic-structure" aria-label="Anchor link for: basic-structure">🔗</a></h3>
+<pre><code data-lang="yaml">---
+- name: Configure web servers
+  hosts: webservers
+  become: yes
+  vars:
+    http_port: 80
+    max_clients: 200
+
+  tasks:
+    - name: Install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Start Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: yes
+</code></pre>
+<h3 id="complete-playbook-with-variables-and-handlers">Complete Playbook with Variables and Handlers<a class="zola-anchor" href="#complete-playbook-with-variables-and-handlers" aria-label="Anchor link for: complete-playbook-with-variables-and-handlers">🔗</a></h3>
+<pre><code data-lang="yaml">---
+- name: Deploy web application
+  hosts: webservers
+  become: yes
+
+  vars:
+    app_name: myapp
+    app_port: 8080
+
+  vars_files:
+    - vars/common.yml
+    - vars/secrets.yml  # Encrypted with Ansible Vault
+
+  tasks:
+    - name: Install dependencies
+      ansible.builtin.apt:
+        name:
+          - nginx
+          - python3
+          - python3-pip
+        state: present
+        update_cache: yes
+
+    - name: Create application directory
+      ansible.builtin.file:
+        path: &quot;/opt/{{ app_name }}&quot;
+        state: directory
+        owner: www-data
+        group: www-data
+        mode: &#39;0755&#39;
+
+    - name: Deploy Nginx configuration
+      ansible.builtin.template:
+        src: templates/nginx.conf.j2
+        dest: /etc/nginx/sites-available/{{ app_name }}
+        owner: root
+        group: root
+        mode: &#39;0644&#39;
+      notify: Reload Nginx
+
+    - name: Enable site
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/{{ app_name }}
+        dest: /etc/nginx/sites-enabled/{{ app_name }}
+        state: link
+      notify: Reload Nginx
+
+  handlers:
+    - name: Reload Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
+
+    - name: Restart Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: restarted
+</code></pre>
+<h3 id="executing-playbooks">Executing Playbooks<a class="zola-anchor" href="#executing-playbooks" aria-label="Anchor link for: executing-playbooks">🔗</a></h3>
+<pre><code data-lang="bash"># Execute a playbook
+ansible-playbook site.yml
+
+# Dry-run mode (simulation)
+ansible-playbook site.yml --check
+
+# Show differences
+ansible-playbook site.yml --check --diff
+
+# Limit to specific hosts
+ansible-playbook site.yml --limit web01.example.com
+ansible-playbook site.yml --limit webservers
+
+# Use tags
+ansible-playbook site.yml --tags configuration
+ansible-playbook site.yml --skip-tags packages
+
+# Verbose mode
+ansible-playbook site.yml -v    # Verbose
+ansible-playbook site.yml -vv   # More verbose
+ansible-playbook site.yml -vvv  # Very verbose
+
+# With additional variables
+ansible-playbook site.yml -e &quot;version=1.2.3&quot;
+ansible-playbook site.yml -e &quot;@vars/extra.yml&quot;
+
+# Ask for sudo password
+ansible-playbook site.yml --ask-become-pass
+</code></pre>
+<h2 id="roles">Roles<a class="zola-anchor" href="#roles" aria-label="Anchor link for: roles">🔗</a></h2>
+<h3 id="role-structure">Role Structure<a class="zola-anchor" href="#role-structure" aria-label="Anchor link for: role-structure">🔗</a></h3>
+<pre><code>roles/
+  webserver/
+    tasks/
+      main.yml      # Main tasks
+    handlers/
+      main.yml      # Handlers
+    templates/
+      nginx.conf.j2
+    files/
+      index.html
+    vars/
+      main.yml      # Variables (high priority)
+    defaults/
+      main.yml      # Default variables (low priority)
+    meta/
+      main.yml      # Dependencies and metadata
+</code></pre>
+<h3 id="role-example-tasks-main-yml">Role Example - tasks/main.yml<a class="zola-anchor" href="#role-example-tasks-main-yml" aria-label="Anchor link for: role-example-tasks-main-yml">🔗</a></h3>
+<pre><code data-lang="yaml">---
+# roles/webserver/tasks/main.yml
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: Copy configuration
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/nginx.conf
+    owner: root
+    group: root
+    mode: &#39;0644&#39;
+  notify: Reload Nginx
+
+- name: Deploy website
+  ansible.builtin.copy:
+    src: index.html
+    dest: /var/www/html/index.html
+    owner: www-data
+    group: www-data
+    mode: &#39;0644&#39;
+
+- name: Ensure Nginx is started
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: yes
+</code></pre>
+<h3 id="using-roles">Using Roles<a class="zola-anchor" href="#using-roles" aria-label="Anchor link for: using-roles">🔗</a></h3>
+<pre><code data-lang="yaml">---
+- name: Configure servers
+  hosts: all
+  become: yes
+
+  roles:
+    - common
+    - webserver
+    - monitoring
+
+- name: Configuration with variables
+  hosts: webservers
+  become: yes
+
+  roles:
+    - role: nginx
+      vars:
+        nginx_port: 8080
+        nginx_user: www-data
+
+- name: Dynamic inclusion
+  hosts: all
+  tasks:
+    - name: Include role conditionally
+      include_role:
+        name: apache
+      when: ansible_facts[&#39;os_family&#39;] == &quot;Debian&quot;
+</code></pre>
+<h3 id="role-dependencies-meta-main-yml">Role Dependencies - meta/main.yml<a class="zola-anchor" href="#role-dependencies-meta-main-yml" aria-label="Anchor link for: role-dependencies-meta-main-yml">🔗</a></h3>
+<pre><code data-lang="yaml">---
+# roles/webserver/meta/main.yml
+dependencies:
+  - role: common
+  - role: firewall
+    vars:
+      firewall_allowed_ports:
+        - 80
+        - 443
+</code></pre>
+<h2 id="variables">Variables<a class="zola-anchor" href="#variables" aria-label="Anchor link for: variables">🔗</a></h2>
+<h3 id="defining-variables">Defining Variables<a class="zola-anchor" href="#defining-variables" aria-label="Anchor link for: defining-variables">🔗</a></h3>
+<pre><code data-lang="yaml"># In a playbook
+vars:
+  http_port: 80
+  server_name: web01
+
+# From a file
+vars_files:
+  - vars/common.yml
+  - vars/{{ ansible_facts[&#39;distribution&#39;] }}.yml
+
+# From command line
+ansible-playbook site.yml -e &quot;version=1.2.3&quot;
+ansible-playbook site.yml -e &quot;@vars/extra.yml&quot;
+</code></pre>
+<h3 id="variable-types">Variable Types<a class="zola-anchor" href="#variable-types" aria-label="Anchor link for: variable-types">🔗</a></h3>
+<pre><code data-lang="yaml"># Simple
+app_name: myapp
+
+# List
+packages:
+  - nginx
+  - php
+  - mysql-server
+
+# Dictionary
+user:
+  name: john
+  uid: 1000
+  shell: /bin/bash
+  groups:
+    - sudo
+    - docker
+
+# Usage
+- name: Install packages
+  apt:
+    name: &quot;{{ packages }}&quot;
+    state: present
+
+- name: Create user
+  user:
+    name: &quot;{{ user.name }}&quot;
+    uid: &quot;{{ user.uid }}&quot;
+    shell: &quot;{{ user.shell }}&quot;
+    groups: &quot;{{ user.groups }}&quot;
+</code></pre>
+<h3 id="group-vars-and-host-vars">group_vars and host_vars<a class="zola-anchor" href="#group-vars-and-host-vars" aria-label="Anchor link for: group-vars-and-host-vars">🔗</a></h3>
+<pre><code data-lang="bash"># Structure
+inventory/
+  production
+group_vars/
+  all.yml
+  webservers.yml
+  dbservers.yml
+host_vars/
+  web01.example.com.yml
+  db01.example.com.yml
+</code></pre>
+<pre><code data-lang="yaml"># group_vars/webservers.yml
+---
+http_port: 80
+max_clients: 200
+enable_ssl: true
+
+# host_vars/web01.example.com.yml
+---
+server_id: 1
+local_ip: 192.168.1.10
+</code></pre>
+<h3 id="ansible-facts">Ansible Facts<a class="zola-anchor" href="#ansible-facts" aria-label="Anchor link for: ansible-facts">🔗</a></h3>
+<pre><code data-lang="yaml"># Using facts
+- name: Display operating system
+  debug:
+    msg: &quot;OS: {{ ansible_facts[&#39;distribution&#39;] }} {{ ansible_facts[&#39;distribution_version&#39;] }}&quot;
+
+# Commonly used facts
+ansible_facts[&#39;hostname&#39;]
+ansible_facts[&#39;fqdn&#39;]
+ansible_facts[&#39;default_ipv4&#39;][&#39;address&#39;]
+ansible_facts[&#39;os_family&#39;]  # Debian, RedHat, etc.
+ansible_facts[&#39;distribution&#39;]  # Ubuntu, CentOS, etc.
+ansible_facts[&#39;distribution_major_version&#39;]
+ansible_facts[&#39;processor_cores&#39;]
+ansible_facts[&#39;memtotal_mb&#39;]
+ansible_facts[&#39;mounts&#39;]
+
+# Disable fact gathering
+- hosts: all
+  gather_facts: no
+
+# Gather manually
+- name: Gather facts
+  setup:
+</code></pre>
+<h3 id="registered-variables">Registered Variables<a class="zola-anchor" href="#registered-variables" aria-label="Anchor link for: registered-variables">🔗</a></h3>
+<pre><code data-lang="yaml">- name: Check if file exists
+  stat:
+    path: /etc/myapp/config.conf
+  register: config_file
+
+- name: Create file if it doesn&#39;t exist
+  file:
+    path: /etc/myapp/config.conf
+    state: touch
+  when: not config_file.stat.exists
+
+- name: Execute a command
+  command: /usr/bin/mycommand
+  register: result
+
+- name: Display result
+  debug:
+    var: result.stdout_lines
+</code></pre>
+<h2 id="jinja2-templates">Jinja2 Templates<a class="zola-anchor" href="#jinja2-templates" aria-label="Anchor link for: jinja2-templates">🔗</a></h2>
+<h3 id="basic-template">Basic Template<a class="zola-anchor" href="#basic-template" aria-label="Anchor link for: basic-template">🔗</a></h3>
+<pre><code data-lang="jinja2">
+# Nginx configuration for {{ ansible_facts[&#39;hostname&#39;] }}
+user {{ nginx_user }};
+worker_processes {{ ansible_facts[&#39;processor_cores&#39;] }};
+
+events {
+    worker_connections {{ worker_connections | default(1024) }};
+}
+
+http {
+    server {
+        listen {{ http_port }};
+        server_name {{ server_name }};
+
+        {% if enable_ssl %}
+        listen 443 ssl;
+        ssl_certificate {{ ssl_cert_path }};
+        ssl_certificate_key {{ ssl_key_path }};
+        {% endif %}
+
+        location / {
+            root /var/www/html;
+            index index.html;
+        }
+    }
+
+    {% for backend in backend_servers %}
+    upstream {{ backend.name }} {
+        server {{ backend.host }}:{{ backend.port }};
+    }
+    {% endfor %}
+}
+</code></pre>
+<h3 id="common-jinja2-filters">Common Jinja2 Filters<a class="zola-anchor" href="#common-jinja2-filters" aria-label="Anchor link for: common-jinja2-filters">🔗</a></h3>
+<pre><code data-lang="jinja2"># String manipulation
+{{ &#39;hello&#39; | upper }}  # HELLO
+{{ &#39;HELLO&#39; | lower }}  # hello
+{{ path | basename }}  # Filename
+{{ path | dirname }}   # Directory
+
+# Default values
+{{ variable | default(&#39;default_value&#39;) }}
+{{ variable | default(omit) }}  # Omit if not defined
+
+# List operations
+{{ [1,2,3,4,5] | max }}  # 5
+{{ [1,2,3,4,5] | min }}  # 1
+{{ list | unique }}     # Deduplicate
+{{ list | sort }}       # Sort
+{{ list | length }}     # Length
+
+# Type conversions
+{{ &#39;42&#39; | int }}        # Integer
+{{ 42 | string }}       # String
+{{ &#39;yes&#39; | bool }}      # Boolean
+
+# Hashing and encoding
+{{ &#39;password&#39; | hash(&#39;sha256&#39;) }}
+{{ &#39;text&#39; | b64encode }}
+{{ encoded | b64decode }}
+
+# Dictionary manipulation
+{{ dict | dict2items }}
+{{ list | items2dict }}
+
+# Random
+{{ [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;] | random }}
+{{ 100 | random }}  # Between 0 and 100
+</code></pre>
+<h3 id="conditionals-and-loops">Conditionals and Loops<a class="zola-anchor" href="#conditionals-and-loops" aria-label="Anchor link for: conditionals-and-loops">🔗</a></h3>
+<pre><code data-lang="jinja2">{% if ansible_facts[&#39;os_family&#39;] == &quot;Debian&quot; %}
+  # Debian configuration
+{% elif ansible_facts[&#39;os_family&#39;] == &quot;RedHat&quot; %}
+  # RedHat configuration
+{% else %}
+  # Default configuration
+{% endif %}
+
+{% for user in users %}
+User {{ user.name }} {
+    uid = {{ user.uid }}
+    shell = {{ user.shell }}
+}
+{% endfor %}
+
+{% for key, value in dict.items() %}
+{{ key }} = {{ value }}
+{% endfor %}
+</code></pre>
+<h2 id="handlers">Handlers<a class="zola-anchor" href="#handlers" aria-label="Anchor link for: handlers">🔗</a></h2>
+<h3 id="definition-and-usage">Definition and Usage<a class="zola-anchor" href="#definition-and-usage" aria-label="Anchor link for: definition-and-usage">🔗</a></h3>
+<pre><code data-lang="yaml"># In a playbook
+handlers:
+  - name: Reload Nginx
+    service:
+      name: nginx
+      state: reloaded
+
+  - name: Restart Nginx
+    service:
+      name: nginx
+      state: restarted
+
+tasks:
+  - name: Copy configuration
+    copy:
+      src: nginx.conf
+      dest: /etc/nginx/nginx.conf
+    notify:
+      - Reload Nginx
+
+  - name: Update SSL certificate
+    copy:
+      src: cert.pem
+      dest: /etc/ssl/cert.pem
+    notify:
+      - Restart Nginx
+</code></pre>
+<h3 id="force-immediate-execution">Force Immediate Execution<a class="zola-anchor" href="#force-immediate-execution" aria-label="Anchor link for: force-immediate-execution">🔗</a></h3>
+<pre><code data-lang="yaml">- name: Update configuration
+  template:
+    src: config.j2
+    dest: /etc/app/config.conf
+  notify: Restart app
+
+- name: Force handler execution
+  meta: flush_handlers
+
+- name: This task runs after handler
+  debug:
+    msg: &quot;Handler executed&quot;
+</code></pre>
+<h3 id="grouping-with-listen">Grouping with Listen<a class="zola-anchor" href="#grouping-with-listen" aria-label="Anchor link for: grouping-with-listen">🔗</a></h3>
+<pre><code data-lang="yaml">handlers:
+  - name: Restart web services
+    service:
+      name: &quot;{{ item }}&quot;
+      state: restarted
+    loop:
+      - nginx
+      - php-fpm
+    listen: &quot;restart web stack&quot;
+
+tasks:
+  - name: Update configuration
+    template:
+      src: config.j2
+      dest: /etc/config.conf
+    notify: restart web stack
+</code></pre>
+<h2 id="conditionals">Conditionals<a class="zola-anchor" href="#conditionals" aria-label="Anchor link for: conditionals">🔗</a></h2>
+<h3 id="basic-conditions">Basic Conditions<a class="zola-anchor" href="#basic-conditions" aria-label="Anchor link for: basic-conditions">🔗</a></h3>
+<pre><code data-lang="yaml">- name: Install Apache on Debian
+  apt:
+    name: apache2
+    state: present
+  when: ansible_facts[&#39;os_family&#39;] == &quot;Debian&quot;
+
+- name: Install Apache on RedHat
+  dnf:
+    name: httpd
+    state: present
+  when: ansible_facts[&#39;os_family&#39;] == &quot;RedHat&quot;
+
+- name: Multiple conditions (AND)
+  command: /bin/something
+  when:
+    - ansible_facts[&#39;distribution&#39;] == &quot;Ubuntu&quot;
+    - ansible_facts[&#39;distribution_major_version&#39;] == &quot;20&quot;
+
+- name: Multiple conditions (OR)
+  command: /bin/something
+  when: &gt;
+    ansible_facts[&#39;distribution&#39;] == &quot;Ubuntu&quot; or
+    ansible_facts[&#39;distribution&#39;] == &quot;Debian&quot;
+</code></pre>
+<h3 id="variable-tests">Variable Tests<a class="zola-anchor" href="#variable-tests" aria-label="Anchor link for: variable-tests">🔗</a></h3>
+<pre><code data-lang="yaml">- name: Variable defined
+  debug:
+    msg: &quot;Variable exists&quot;
+  when: my_variable is defined
+
+- name: Variable not defined
+  debug:
+    msg: &quot;Variable doesn&#39;t exist&quot;
+  when: my_variable is not defined
+
+- name: Test if list is empty
+  debug:
+    msg: &quot;Empty list&quot;
+  when: my_list | length == 0
+
+- name: Test boolean
+  debug:
+    msg: &quot;Enabled&quot;
+  when: enable_feature | bool
+
+- name: Test command result
+  command: /usr/bin/test -f /tmp/file
+  register: result
+  ignore_errors: yes
+
+- name: Use result
+  debug:
+    msg: &quot;File exists&quot;
+  when: result.rc == 0
+</code></pre>
+<h2 id="loops">Loops<a class="zola-anchor" href="#loops" aria-label="Anchor link for: loops">🔗</a></h2>
+<h3 id="simple-loops">Simple Loops<a class="zola-anchor" href="#simple-loops" aria-label="Anchor link for: simple-loops">🔗</a></h3>
+<pre><code data-lang="yaml">- name: Create multiple users
+  user:
+    name: &quot;{{ item }}&quot;
+    state: present
+  loop:
+    - alice
+    - bob
+    - charlie
+
+- name: Install multiple packages
+  apt:
+    name: &quot;{{ item }}&quot;
+    state: present
+  loop:
+    - nginx
+    - php
+    - mysql-server
+</code></pre>
+<h3 id="loops-with-dictionaries">Loops with Dictionaries<a class="zola-anchor" href="#loops-with-dictionaries" aria-label="Anchor link for: loops-with-dictionaries">🔗</a></h3>
+<pre><code data-lang="yaml">- name: Create users with details
+  user:
+    name: &quot;{{ item.name }}&quot;
+    uid: &quot;{{ item.uid }}&quot;
+    groups: &quot;{{ item.groups }}&quot;
+  loop:
+    - { name: &#39;alice&#39;, uid: 1001, groups: &#39;wheel&#39; }
+    - { name: &#39;bob&#39;, uid: 1002, groups: &#39;users&#39; }
+
+- name: Iterate over dictionary
+  debug:
+    msg: &quot;{{ item.key }} = {{ item.value }}&quot;
+  loop: &quot;{{ my_dict | dict2items }}&quot;
+</code></pre>
+<h3 id="advanced-loops">Advanced Loops<a class="zola-anchor" href="#advanced-loops" aria-label="Anchor link for: advanced-loops">🔗</a></h3>
+<pre><code data-lang="yaml">- name: Loop with index
+  debug:
+    msg: &quot;Index {{ item.0 }}: {{ item.1 }}&quot;
+  loop: &quot;{{ list | zip(range(list|length)) | list }}&quot;
+
+- name: Nested loops
+  debug:
+    msg: &quot;{{ item.0 }} - {{ item.1 }}&quot;
+  loop: &quot;{{ list1 | product(list2) | list }}&quot;
+
+- name: Loop until condition
+  shell: /usr/bin/check_status
+  register: result
+  until: result.stdout.find(&quot;ready&quot;) != -1
+  retries: 5
+  delay: 10
+</code></pre>
+<h2 id="error-handling">Error Handling<a class="zola-anchor" href="#error-handling" aria-label="Anchor link for: error-handling">🔗</a></h2>
+<h3 id="blocks-try-catch">Blocks (Try/Catch)<a class="zola-anchor" href="#blocks-try-catch" aria-label="Anchor link for: blocks-try-catch">🔗</a></h3>
+<pre><code data-lang="yaml">- block:
+    - name: Task that may fail
+      command: /bin/false
+
+    - name: This task won&#39;t run if previous fails
+      debug:
+        msg: &quot;Success&quot;
+  rescue:
+    - name: Handle error
+      debug:
+        msg: &quot;An error occurred&quot;
+
+    - name: Corrective actions
+      command: /bin/fix_problem
+  always:
+    - name: Always executed (cleanup)
+      debug:
+        msg: &quot;Cleanup&quot;
+</code></pre>
+<h3 id="ignoring-errors">Ignoring Errors<a class="zola-anchor" href="#ignoring-errors" aria-label="Anchor link for: ignoring-errors">🔗</a></h3>
+<pre><code data-lang="yaml">- name: This task may fail
+  command: /bin/might_fail
+  ignore_errors: yes
+
+- name: Change failure status
+  command: /usr/bin/check
+  register: result
+  failed_when: &quot;&#39;FAILED&#39; in result.stderr&quot;
+
+- name: Define when it&#39;s a change
+  command: /usr/bin/update
+  register: result
+  changed_when: &quot;&#39;Updated&#39; in result.stdout&quot;
+</code></pre>
+<h2 id="essential-modules">Essential Modules<a class="zola-anchor" href="#essential-modules" aria-label="Anchor link for: essential-modules">🔗</a></h2>
+<h3 id="file-management">File Management<a class="zola-anchor" href="#file-management" aria-label="Anchor link for: file-management">🔗</a></h3>
+<h4 id="ansible-builtin-copy">ansible.builtin.copy<a class="zola-anchor" href="#ansible-builtin-copy" aria-label="Anchor link for: ansible-builtin-copy">🔗</a></h4>
+<pre><code data-lang="yaml">- name: Copy a file
+  copy:
+    src: /source/file
+    dest: /dest/file
+    owner: root
+    group: root
+    mode: &#39;0644&#39;
+    backup: yes
+
+- name: Copy with inline content
+  copy:
+    content: |
+      Line 1
+      Line 2
+    dest: /etc/myfile.conf
+</code></pre>
+<h4 id="ansible-builtin-file">ansible.builtin.file<a class="zola-anchor" href="#ansible-builtin-file" aria-label="Anchor link for: ansible-builtin-file">🔗</a></h4>
+<pre><code data-lang="yaml">- name: Create directory
+  file:
+    path: /etc/myapp
+    state: directory
+    mode: &#39;0755&#39;
+
+- name: Create symbolic link
+  file:
+    src: /original/path
+    dest: /link/path
+    state: link
+
+- name: Delete file
+  file:
+    path: /tmp/file
+    state: absent
+
+- name: Change permissions
+  file:
+    path: /etc/myfile
+    mode: &#39;0644&#39;
+    owner: root
+    group: root
+</code></pre>
+<h4 id="ansible-builtin-lineinfile">ansible.builtin.lineinfile<a class="zola-anchor" href="#ansible-builtin-lineinfile" aria-label="Anchor link for: ansible-builtin-lineinfile">🔗</a></h4>
+<pre><code data-lang="yaml">- name: Ensure line exists
+  lineinfile:
+    path: /etc/hosts
+    line: &#39;192.168.1.100 server.example.com&#39;
+    state: present
+
+- name: Replace line via regex
+  lineinfile:
+    path: /etc/selinux/config
+    regexp: &#39;^SELINUX=&#39;
+    line: &#39;SELINUX=enforcing&#39;
+
+- name: Add after pattern
+  lineinfile:
+    path: /etc/hosts
+    line: &#39;192.168.1.100 myserver&#39;
+    insertafter: &#39;^127\.0\.0\.1&#39;
+
+- name: Remove line
+  lineinfile:
+    path: /etc/hosts
+    regexp: &#39;^192\.168\.1\.100&#39;
+    state: absent
+</code></pre>
+<h4 id="ansible-builtin-blockinfile">ansible.builtin.blockinfile<a class="zola-anchor" href="#ansible-builtin-blockinfile" aria-label="Anchor link for: ansible-builtin-blockinfile">🔗</a></h4>
+<pre><code data-lang="yaml">- name: Add configuration block
+  blockinfile:
+    path: /etc/hosts
+    block: |
+      192.168.1.10 web01
+      192.168.1.11 web02
+      192.168.1.20 db01
+    marker: &quot;# {mark} ANSIBLE MANAGED BLOCK&quot;
+</code></pre>
+<h3 id="package-management">Package Management<a class="zola-anchor" href="#package-management" aria-label="Anchor link for: package-management">🔗</a></h3>
+<h4 id="ansible-builtin-apt-debian-ubuntu">ansible.builtin.apt (Debian/Ubuntu)<a class="zola-anchor" href="#ansible-builtin-apt-debian-ubuntu" aria-label="Anchor link for: ansible-builtin-apt-debian-ubuntu">🔗</a></h4>
+<pre><code data-lang="yaml">- name: Install package
+  apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: Install multiple packages
+  apt:
+    name:
+      - nginx
+      - php
+      - mysql-server
+    state: present
+
+- name: Update all packages
+  apt:
+    name: &quot;*&quot;
+    state: latest
+    update_cache: yes
+
+- name: Remove package
+  apt:
+    name: apache2
+    state: absent
+    purge: yes
+</code></pre>
+<h4 id="ansible-builtin-dnf-yum-redhat-centos">ansible.builtin.dnf/yum (RedHat/CentOS)<a class="zola-anchor" href="#ansible-builtin-dnf-yum-redhat-centos" aria-label="Anchor link for: ansible-builtin-dnf-yum-redhat-centos">🔗</a></h4>
+<pre><code data-lang="yaml">- name: Install package
+  dnf:
+    name: httpd
+    state: present
+
+- name: Install specific version
+  dnf:
+    name: httpd-2.4.6
+    state: present
+
+- name: Update all packages
+  dnf:
+    name: &quot;*&quot;
+    state: latest
+
+- name: Remove package
+  dnf:
+    name: httpd
+    state: absent
+</code></pre>
+<h3 id="service-management">Service Management<a class="zola-anchor" href="#service-management" aria-label="Anchor link for: service-management">🔗</a></h3>
+<pre><code data-lang="yaml">- name: Start service
+  service:
+    name: nginx
+    state: started
+
+- name: Stop service
+  service:
+    name: nginx
+    state: stopped
+
+- name: Restart service
+  service:
+    name: nginx
+    state: restarted
+
+- name: Reload service
+  service:
+    name: nginx
+    state: reloaded
+
+- name: Enable at boot
+  service:
+    name: nginx
+    enabled: yes
+
+- name: Start and enable
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+</code></pre>
+<h3 id="user-and-group-management">User and Group Management<a class="zola-anchor" href="#user-and-group-management" aria-label="Anchor link for: user-and-group-management">🔗</a></h3>
+<pre><code data-lang="yaml">- name: Create user
+  user:
+    name: johnd
+    uid: 1040
+    group: admin
+    groups: docker,sudo
+    shell: /bin/bash
+    create_home: yes
+    password: &quot;{{ &#39;password&#39; | password_hash(&#39;sha512&#39;) }}&quot;
+
+- name: Remove user
+  user:
+    name: johnd
+    state: absent
+    remove: yes
+
+- name: Generate SSH key
+  user:
+    name: jsmith
+    generate_ssh_key: yes
+    ssh_key_bits: 4096
+
+- name: Create group
+  group:
+    name: developers
+    gid: 1050
+    state: present
+</code></pre>
+<h3 id="command-execution">Command Execution<a class="zola-anchor" href="#command-execution" aria-label="Anchor link for: command-execution">🔗</a></h3>
+<pre><code data-lang="yaml">- name: Simple command
+  command: /usr/bin/mycommand arg1 arg2
+
+- name: With working directory
+  command:
+    cmd: ls -la
+    chdir: /tmp
+
+- name: Don&#39;t execute if file exists
+  command: /usr/bin/create_file
+  args:
+    creates: /path/to/file
+
+- name: Shell with pipes
+  shell: ls -l | grep log
+
+- name: Script with environment variables
+  shell: mycommand
+  environment:
+    PATH: &quot;/custom/path:{{ ansible_env.PATH }}&quot;
+    DB_PASSWORD: &quot;{{ db_password }}&quot;
+</code></pre>
+<h3 id="git">Git<a class="zola-anchor" href="#git" aria-label="Anchor link for: git">🔗</a></h3>
+<pre><code data-lang="yaml">- name: Clone repository
+  git:
+    repo: &#39;https://github.com/user/repo.git&#39;
+    dest: /opt/myapp
+    version: main
+
+- name: Update to specific tag
+  git:
+    repo: &#39;https://github.com/user/repo.git&#39;
+    dest: /opt/myapp
+    version: v1.2.3
+    force: yes
+
+- name: Clone with authentication
+  git:
+    repo: &#39;https://{{ github_token }}@github.com/user/private-repo.git&#39;
+    dest: /opt/myapp
+</code></pre>
+<h2 id="ansible-vault-encryption">Ansible Vault (Encryption)<a class="zola-anchor" href="#ansible-vault-encryption" aria-label="Anchor link for: ansible-vault-encryption">🔗</a></h2>
+<h3 id="vault-commands">Vault Commands<a class="zola-anchor" href="#vault-commands" aria-label="Anchor link for: vault-commands">🔗</a></h3>
+<pre><code data-lang="bash"># Create encrypted file
+ansible-vault create secrets.yml
+
+# Edit encrypted file
+ansible-vault edit secrets.yml
+
+# Encrypt existing file
+ansible-vault encrypt vars.yml
+
+# Decrypt file
+ansible-vault decrypt vars.yml
+
+# View encrypted file content
+ansible-vault view secrets.yml
+
+# Change password
+ansible-vault rekey secrets.yml
+
+# Encrypt string
+ansible-vault encrypt_string &#39;secret_password&#39; --name &#39;db_password&#39;
+</code></pre>
+<h3 id="using-in-playbooks">Using in Playbooks<a class="zola-anchor" href="#using-in-playbooks" aria-label="Anchor link for: using-in-playbooks">🔗</a></h3>
+<pre><code data-lang="yaml"># vars/secrets.yml (encrypted)
+---
+db_password: secret123
+api_key: abc123xyz
+
+# playbook.yml
+- hosts: all
+  vars_files:
+    - vars/secrets.yml
+  tasks:
+    - name: Use secret
+      debug:
+        msg: &quot;Password: {{ db_password }}&quot;
+</code></pre>
+<h3 id="executing-with-vault">Executing with Vault<a class="zola-anchor" href="#executing-with-vault" aria-label="Anchor link for: executing-with-vault">🔗</a></h3>
+<pre><code data-lang="bash"># Ask for password
+ansible-playbook site.yml --ask-vault-pass
+
+# Use password file
+ansible-playbook site.yml --vault-password-file ~/.vault_pass
+
+# With multiple vault IDs
+ansible-playbook site.yml --vault-id prod@prompt --vault-id dev@~/.vault_dev
+</code></pre>
+<h2 id="tags">Tags<a class="zola-anchor" href="#tags" aria-label="Anchor link for: tags">🔗</a></h2>
+<h3 id="definition-and-usage-1">Definition and Usage<a class="zola-anchor" href="#definition-and-usage-1" aria-label="Anchor link for: definition-and-usage-1">🔗</a></h3>
+<pre><code data-lang="yaml">- name: Server configuration
+  hosts: all
+  tasks:
+    - name: Install packages
+      apt:
+        name: nginx
+        state: present
+      tags:
+        - packages
+        - nginx
+
+    - name: Configure application
+      template:
+        src: config.j2
+        dest: /etc/app/config.conf
+      tags:
+        - configuration
+        - app
+
+    - name: Start services
+      service:
+        name: nginx
+        state: started
+      tags:
+        - services
+        - nginx
+</code></pre>
+<h3 id="executing-with-tags">Executing with Tags<a class="zola-anchor" href="#executing-with-tags" aria-label="Anchor link for: executing-with-tags">🔗</a></h3>
+<pre><code data-lang="bash"># Execute only tasks with a tag
+ansible-playbook site.yml --tags configuration
+
+# Execute multiple tags
+ansible-playbook site.yml --tags &quot;packages,services&quot;
+
+# Skip certain tags
+ansible-playbook site.yml --skip-tags configuration
+
+# List all available tags
+ansible-playbook site.yml --list-tags
+
+# Special tags
+ansible-playbook site.yml --tags always    # Always executed
+ansible-playbook site.yml --tags never     # Never executed
+</code></pre>
+<h2 id="best-practices">Best Practices<a class="zola-anchor" href="#best-practices" aria-label="Anchor link for: best-practices">🔗</a></h2>
+<h3 id="recommended-project-structure">Recommended Project Structure<a class="zola-anchor" href="#recommended-project-structure" aria-label="Anchor link for: recommended-project-structure">🔗</a></h3>
+<pre><code>production/
+  ansible.cfg
+  inventory/
+    production
+    staging
+  group_vars/
+    all.yml
+    webservers.yml
+    dbservers.yml
+  host_vars/
+    web01.example.com.yml
+  roles/
+    common/
+    webserver/
+    database/
+  playbooks/
+    site.yml
+    webservers.yml
+    dbservers.yml
+  vars/
+    common.yml
+    secrets.yml
+  files/
+  templates/
+</code></pre>
+<h3 id="general-principles">General Principles<a class="zola-anchor" href="#general-principles" aria-label="Anchor link for: general-principles">🔗</a></h3>
+<ol>
+<li><strong>Always name plays and tasks</strong></li>
+</ol>
+<pre><code data-lang="yaml"># ✅ Good
+- name: Install and configure Nginx
+  hosts: webservers
+  tasks:
+    - name: Install Nginx
+      apt: name=nginx state=present
+
+# ❌ Bad
+- hosts: webservers
+  tasks:
+    - apt: name=nginx state=present
+</code></pre>
+<ol start="2">
+<li><strong>Use modules instead of commands</strong></li>
+</ol>
+<pre><code data-lang="yaml"># ✅ Good
+- name: Create directory
+  file:
+    path: /opt/app
+    state: directory
+
+# ❌ Bad
+- name: Create directory
+  command: mkdir -p /opt/app
+</code></pre>
+<ol start="3">
+<li><strong>Make playbooks idempotent</strong></li>
+</ol>
+<pre><code data-lang="yaml"># ✅ Good - Idempotent
+- name: Ensure file exists
+  file:
+    path: /tmp/file
+    state: touch
+    modification_time: preserve
+    access_time: preserve
+
+# ❌ Bad - Not idempotent
+- name: Create file
+  command: touch /tmp/file
+</code></pre>
+<ol start="4">
+<li><strong>Use Ansible Vault for secrets</strong></li>
+</ol>
+<pre><code data-lang="bash"># Encrypt sensitive files
+ansible-vault encrypt group_vars/production/vault.yml
+
+# Never commit secrets in clear text
+echo &quot;vault.yml&quot; &gt;&gt; .gitignore
+</code></pre>
+<ol start="5">
+<li><strong>Test before deploying</strong></li>
+</ol>
+<pre><code data-lang="bash"># Syntax check
+ansible-playbook site.yml --syntax-check
+
+# Dry run
+ansible-playbook site.yml --check --diff
+
+# Linter
+ansible-lint site.yml
+</code></pre>
+<ol start="6">
+<li><strong>Document and comment</strong></li>
+</ol>
+<pre><code data-lang="yaml"># Document roles in README.md
+# Comment complex code
+- name: Complex configuration
+  # This task configures XYZ because...
+  template:
+    src: complex.j2
+    dest: /etc/app/config.conf
+</code></pre>
+<ol start="7">
+<li><strong>Use version control</strong></li>
+</ol>
+<pre><code data-lang="bash">git init
+git add .
+git commit -m &quot;Initial Ansible setup&quot;
+</code></pre>
+<h2 id="practical-examples-1">Practical Examples<a class="zola-anchor" href="#practical-examples-1" aria-label="Anchor link for: practical-examples-1">🔗</a></h2>
+<h3 id="lamp-deployment">LAMP Deployment<a class="zola-anchor" href="#lamp-deployment" aria-label="Anchor link for: lamp-deployment">🔗</a></h3>
+<pre><code data-lang="yaml">---
+- name: Deploy LAMP stack
+  hosts: webservers
+  become: yes
+
+  vars:
+    mysql_root_password: &quot;{{ vault_mysql_root_password }}&quot;
+
+  tasks:
+    - name: Install packages
+      apt:
+        name:
+          - apache2
+          - mysql-server
+          - php
+          - libapache2-mod-php
+          - php-mysql
+          - python3-pymysql
+        state: present
+        update_cache: yes
+
+    - name: Start and enable Apache
+      service:
+        name: apache2
+        state: started
+        enabled: yes
+
+    - name: Configure MySQL root password
+      mysql_user:
+        name: root
+        password: &quot;{{ mysql_root_password }}&quot;
+        login_unix_socket: /var/run/mysqld/mysqld.sock
+
+    - name: Deploy site
+      copy:
+        src: files/index.php
+        dest: /var/www/html/index.php
+        owner: www-data
+        group: www-data
+        mode: &#39;0644&#39;
+</code></pre>
+<h3 id="system-update">System Update<a class="zola-anchor" href="#system-update" aria-label="Anchor link for: system-update">🔗</a></h3>
+<pre><code data-lang="yaml">---
+- name: System update
+  hosts: all
+  become: yes
+  serial: 2  # 2 servers at a time
+
+  tasks:
+    - name: Update APT cache
+      apt:
+        update_cache: yes
+      when: ansible_facts[&#39;os_family&#39;] == &quot;Debian&quot;
+
+    - name: Update all packages
+      apt:
+        name: &quot;*&quot;
+        state: latest
+      when: ansible_facts[&#39;os_family&#39;] == &quot;Debian&quot;
+
+    - name: Check if reboot is required
+      stat:
+        path: /var/run/reboot-required
+      register: reboot_required
+
+    - name: Reboot server
+      reboot:
+        msg: &quot;Reboot for system update&quot;
+        reboot_timeout: 300
+      when: reboot_required.stat.exists
+
+    - name: Wait for server to be ready
+      wait_for_connection:
+        delay: 60
+        timeout: 300
+      when: reboot_required.stat.exists
+</code></pre>
+<h2 id="resources">Resources<a class="zola-anchor" href="#resources" aria-label="Anchor link for: resources">🔗</a></h2>
+<ul>
+<li><strong>Official documentation</strong>: https://docs.ansible.com/</li>
+<li><strong>Ansible Galaxy</strong>: https://galaxy.ansible.com/</li>
+<li><strong>Ansible Lint</strong>: https://ansible-lint.readthedocs.io/</li>
+<li><strong>Best Practices</strong>: https://docs.ansible.com/ansible/latest/user_guide/playbooks_best_practices.html</li>
+<li><strong>Community</strong>: https://www.ansible.com/community</li>
+</ul>
+<hr />
+<p><em>This Ansible guide covers essential and advanced concepts to effectively automate the management of your infrastructures. Mastering these practices will allow you to manage your servers in a reproducible and reliable manner.</em></p>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/slidev/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">Slidev</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/netcat/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">netcat</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+      </article>
+      
+  
+    <aside class="toc">
+      <nav class="toc__nav">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#installation">Installation</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#linux-ubuntu-debian">Linux (Ubuntu/Debian)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#macos">macOS</a></li>
+                  
+                    <li class="toc__subitem"><a href="#centos-rhel">CentOS/RHEL</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#initial-configuration">Initial Configuration</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#configuration-file">Configuration File</a></li>
+                  
+                    <li class="toc__subitem"><a href="#basic-ansible-cfg">Basic ansible.cfg</a></li>
+                  
+                    <li class="toc__subitem"><a href="#inventory">Inventory</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#ad-hoc-commands">Ad-Hoc Commands</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-syntax">Basic Syntax</a></li>
+                  
+                    <li class="toc__subitem"><a href="#practical-examples">Practical Examples</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#playbooks">Playbooks</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-structure">Basic Structure</a></li>
+                  
+                    <li class="toc__subitem"><a href="#complete-playbook-with-variables-and-handlers">Complete Playbook with Variables and Handlers</a></li>
+                  
+                    <li class="toc__subitem"><a href="#executing-playbooks">Executing Playbooks</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#roles">Roles</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#role-structure">Role Structure</a></li>
+                  
+                    <li class="toc__subitem"><a href="#role-example-tasks-main-yml">Role Example - tasks/main.yml</a></li>
+                  
+                    <li class="toc__subitem"><a href="#using-roles">Using Roles</a></li>
+                  
+                    <li class="toc__subitem"><a href="#role-dependencies-meta-main-yml">Role Dependencies - meta/main.yml</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#variables">Variables</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#defining-variables">Defining Variables</a></li>
+                  
+                    <li class="toc__subitem"><a href="#variable-types">Variable Types</a></li>
+                  
+                    <li class="toc__subitem"><a href="#group-vars-and-host-vars">group_vars and host_vars</a></li>
+                  
+                    <li class="toc__subitem"><a href="#ansible-facts">Ansible Facts</a></li>
+                  
+                    <li class="toc__subitem"><a href="#registered-variables">Registered Variables</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#jinja2-templates">Jinja2 Templates</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-template">Basic Template</a></li>
+                  
+                    <li class="toc__subitem"><a href="#common-jinja2-filters">Common Jinja2 Filters</a></li>
+                  
+                    <li class="toc__subitem"><a href="#conditionals-and-loops">Conditionals and Loops</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#handlers">Handlers</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#definition-and-usage">Definition and Usage</a></li>
+                  
+                    <li class="toc__subitem"><a href="#force-immediate-execution">Force Immediate Execution</a></li>
+                  
+                    <li class="toc__subitem"><a href="#grouping-with-listen">Grouping with Listen</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#conditionals">Conditionals</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-conditions">Basic Conditions</a></li>
+                  
+                    <li class="toc__subitem"><a href="#variable-tests">Variable Tests</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#loops">Loops</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#simple-loops">Simple Loops</a></li>
+                  
+                    <li class="toc__subitem"><a href="#loops-with-dictionaries">Loops with Dictionaries</a></li>
+                  
+                    <li class="toc__subitem"><a href="#advanced-loops">Advanced Loops</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#error-handling">Error Handling</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#blocks-try-catch">Blocks (Try/Catch)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#ignoring-errors">Ignoring Errors</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#essential-modules">Essential Modules</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#file-management">File Management</a></li>
+                  
+                    <li class="toc__subitem"><a href="#package-management">Package Management</a></li>
+                  
+                    <li class="toc__subitem"><a href="#service-management">Service Management</a></li>
+                  
+                    <li class="toc__subitem"><a href="#user-and-group-management">User and Group Management</a></li>
+                  
+                    <li class="toc__subitem"><a href="#command-execution">Command Execution</a></li>
+                  
+                    <li class="toc__subitem"><a href="#git">Git</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#ansible-vault-encryption">Ansible Vault (Encryption)</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#vault-commands">Vault Commands</a></li>
+                  
+                    <li class="toc__subitem"><a href="#using-in-playbooks">Using in Playbooks</a></li>
+                  
+                    <li class="toc__subitem"><a href="#executing-with-vault">Executing with Vault</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#tags">Tags</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#definition-and-usage-1">Definition and Usage</a></li>
+                  
+                    <li class="toc__subitem"><a href="#executing-with-tags">Executing with Tags</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#best-practices">Best Practices</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#recommended-project-structure">Recommended Project Structure</a></li>
+                  
+                    <li class="toc__subitem"><a href="#general-principles">General Principles</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#practical-examples-1">Practical Examples</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#lamp-deployment">LAMP Deployment</a></li>
+                  
+                    <li class="toc__subitem"><a href="#system-update">System Update</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#resources">Resources</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+    </div>
+  </main>
+  
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__meta">/void ! — 2026</p>
+      
+        <a class="footer__link" href="https://github.com/upcreid/upcreid.github.io">GitHub</a>
+      
+      <a class="footer__link" href="https://upcreid.github.io/atom.xml">RSS</a>
+    </div>
+  </footer>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>
