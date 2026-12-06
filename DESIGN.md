@@ -173,8 +173,8 @@ Deux rayons seulement : `2px` et `3px`. Les blocs (code, encadrés, panneau de r
 
 ### Icônes de fiche
 - **Jeu:** marques des outils au trait plein, 24 px, rendues en `mask-image` avec `background-color: currentColor` — donc monochromes, en encre discrète, et qui passent au violet au survol de la ligne. Les fichiers vivent dans `static/icons/` (aucune requête tierce au chargement).
-- **Source:** Simple Icons (CC0) pour les marques ; trois pictogrammes dessinés à la main au même gabarit 24 pour ce qui n'a pas de marque (base de données, netcat, slidev).
-- **Portée:** uniquement les lignes de l'index des aide-mémoire ; ajouter une icône se fait par `[extra] icon = "docker"` dans le front matter de la fiche.
+- **Source:** Simple Icons (CC0) pour les marques ; pictogrammes dessinés à la main au même gabarit 24 pour ce qui n'a pas de marque et pour ce qui n'existe pas en 24 px lisible : base de données, netcat, slidev, StarCraft 2, hôtel (Accor), institution (Caisse des dépôts), cible (Criteo), lyre (Opéra de Paris), antenne (Towercast), goutte (Veolia). Les logos de ces entreprises sont des logotypes avec du texte, illisibles à 24 px : un pictogramme métier dit plus qu'une marque réduite à une tache.
+- **Portée:** lignes de l'index des aide-mémoire, cartes de section (jeux) et fiches de parcours dans `Who?`. Ajouter une icône se fait par `[extra] icon = "docker"` dans le front matter.
 
 ### Lignes d'index (sections de plus de huit entrées)
 - **Style:** liste filaire, titre demi-gras, description atténuée, `0.85rem` de padding vertical (≥ 44 px de hauteur de cible).

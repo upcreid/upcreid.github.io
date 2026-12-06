@@ -6,6 +6,7 @@ date = 2001-09-11
 weight = 80
 
 [extra]
+icon = "bosch"
 lead = "Software / embedded electronics technician · 2001 – 2004"
 +++
 

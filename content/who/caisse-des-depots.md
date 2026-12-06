@@ -6,6 +6,7 @@ date = 2013-09-11
 weight = 40
 
 [extra]
+icon = "bank"
 lead = "Consultant — technical expertise and data migration · 2013 – 2015"
 +++
 

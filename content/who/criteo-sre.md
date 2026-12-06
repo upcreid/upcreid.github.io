@@ -6,6 +6,7 @@ date = 2022-01-01
 weight = 10
 
 [extra]
+icon = "target"
 lead = "SRE Engineer · 2022 – present"
 +++
 

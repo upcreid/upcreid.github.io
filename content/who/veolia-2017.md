@@ -6,6 +6,7 @@ date = 2015-04-11
 weight = 30
 
 [extra]
+icon = "water"
 lead = "Technical consultant — treasury management software · 2015 – 2017"
 +++
 

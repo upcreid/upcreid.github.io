@@ -6,6 +6,7 @@ date = 2005-01-11
 weight = 70
 
 [extra]
+icon = "lyre"
 lead = "Operations technician · 2005 – 2007"
 +++
 

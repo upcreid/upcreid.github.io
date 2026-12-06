@@ -6,6 +6,7 @@ date = 2018-02-11
 weight = 20
 
 [extra]
+icon = "target"
 lead = "Escalation Engineer · 2018 – 2022"
 +++
 

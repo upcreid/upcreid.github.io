@@ -6,6 +6,7 @@ date = 2001-03-11
 weight = 90
 
 [extra]
+icon = "antenna"
 lead = "Internship — software analyst / developer · 2001"
 +++
 

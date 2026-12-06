@@ -6,6 +6,7 @@ date = 2007-09-11
 weight = 60
 
 [extra]
+icon = "hotel"
 lead = "Production operations analyst · 2007 – 2011"
 +++
 

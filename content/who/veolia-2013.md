@@ -6,6 +6,7 @@ date = 2011-08-11
 weight = 50
 
 [extra]
+icon = "water"
 lead = "IT technical consultant · 2011 – 2013"
 +++
 
