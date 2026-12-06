@@ -40,7 +40,7 @@ And also because it's fun, at least i think it's fun :)
 let's pretend our repo name is `upcreid.gitlab.io` and it's a [hugo](https://gohugo.io/) static website.
 Let's create it and make it public
 
-![glrepocreation](/images/glrepocreation.png)
+![glrepocreation](/images/glrepocreation.webp)
 
 then the usual stuff:
 
@@ -154,7 +154,7 @@ Now, let's handle github.
 
 ### create our static website repo
 
-![ghrepocreation](/images/ghrepocreation.png)
+![ghrepocreation](/images/ghrepocreation.webp)
 
 ### Branch configuration
 

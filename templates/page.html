@@ -137,13 +137,13 @@
 {% endblock %}
 
 {% block scripts %}
-  {% if "$$" in page.content %}
+  {% if page.extra.math %}
     <script>
       window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] } };
     </script>
     <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   {% endif %}
-  {% if "mermaid" in page.content %}
+  {% if page.extra.mermaid %}
     <script type="module">
       import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
       mermaid.initialize({ startOnLoad: false });

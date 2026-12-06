@@ -43,7 +43,7 @@ aliases = ["/games/starcraft2/params/starcraft2/"]
 
 ## mouse
 
-![mouse](/images/mouse.jpeg)
+![mouse](/images/mouse.webp)
 
 - Mouse sensitivity: **Enable**
 - Mouse sensitivity: **52%**

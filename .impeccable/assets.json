@@ -73,12 +73,6 @@
       "credit": "Jason Long",
       "license": "CC BY 3.0, Wikimedia Commons"
     },
-    "rust-mark.webp": {
-      "origin": "https://commons.wikimedia.org/wiki/File:Rust_programming_language_black_logo.svg",
-      "what": "Rust logo",
-      "credit": "Rust project",
-      "license": "CC-BY, Wikimedia Commons"
-    },
     "exa-screenshot.webp": {
       "origin": "https://raw.githubusercontent.com/ogham/exa/master/screenshots.png",
       "what": "exa terminal screenshot (left pane of the official two-pane shot, trimmed)",
@@ -96,6 +90,24 @@
       "what": "TGV Duplex on the Cize-Bolozon viaduct, Ain, France",
       "credit": "Kabelleger / David Gubler",
       "license": "CC BY-SA 4.0, Wikimedia Commons (resized to 1600 px)"
+    },
+    "glrepocreation.webp": {
+      "origin": "asset local du dépôt (capture GitLab)",
+      "what": "création de dépôt GitLab",
+      "credit": "auteur du site",
+      "license": "asset du site, converti en WebP"
+    },
+    "ghrepocreation.webp": {
+      "origin": "asset local du dépôt (capture GitHub)",
+      "what": "création de dépôt GitHub",
+      "credit": "auteur du site",
+      "license": "asset du site, converti en WebP"
+    },
+    "mouse.webp": {
+      "origin": "asset local du dépôt",
+      "what": "bande de réglages souris StarCraft 2",
+      "credit": "auteur du site",
+      "license": "asset du site, converti en WebP"
     }
   }
 }
