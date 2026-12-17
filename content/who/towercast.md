@@ -1,28 +1,24 @@
 +++
 aliases = ["/fr/who/towercast/"]
 title = "Towercast"
-description = "First internship: a small Windows app to receive and decode GPS data."
+description = "First internship: a Windows application in Delphi to receive and decode GPS NMEA data."
 date = 2001-03-11
 weight = 90
 
 [extra]
 icon = "antenna"
-lead = "Internship — software analyst / developer · 2001"
+lead = "Software Analyst / Developer Intern · 2001"
 +++
 
-My first internship: building a small Windows application to read GPS data. It taught me a lot about serial links, data frames, and keeping an interface readable.
+My first internship: building a Windows application to receive, parse, and visualize live GPS data over a serial link.
 
 ## What I did
 
-- Understand how the GPS system works
-- Receive NMEA data from a GARMIN GPS over an RS232 serial link
-- Parse and transform the NMEA frames
-- Program the reception in Delphi
-- Build a GUI to make the receiver output readable
+- Analyzed the GPS protocol (NMEA frames over RS232 serial link)
+- Developed a Windows application in Delphi to receive, parse, and display real-time data from a Garmin GPS receiver
 
 ## Tech stack
 
 - Delphi, Visual Studio
 - RS232 serial link
-- GPS NMEA data
-- GPS technology
+- GPS NMEA protocol

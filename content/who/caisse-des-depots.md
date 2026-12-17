@@ -7,40 +7,21 @@ weight = 40
 
 [extra]
 icon = "bank"
-lead = "Consultant — technical expertise and data migration · 2013 – 2015"
+lead = "Data Migration & Application Reliability Engineer · 2013 – 2015"
 +++
 
-A data migration project for a public financial institution: take decades of data out of legacy systems and put it into a clean Oracle database, without losing a single row. Half engineer, half translator between the business and the systems.
+Mission-critical data migration project for a public financial institution: extract decades of legacy data into a target Oracle database with a zero-data-loss requirement.
 
 ## What I did
 
-### Solutions analyst
-
-- Shell scripts to recover legacy data (MVS, DB2, Oracle, Sybase, XML)
-- Clean, enrich and reshape the data before loading
-- Load it into Oracle (reference data, derivations, banking flows)
-- Reconcile counts between source and target
-- Update secure file transfers (CFT)
-- Batch scripting to format data automatically (WinSCP, Excel)
-- Orchestrate the jobs with Control-M
-- Write and tune SQL queries
-- Package everything in a dedicated SVN repository (KSH, SQL, ENV)
-- Train the team on SVN and continuous delivery habits
-- Build shell functions used across the CDC infrastructure
-- Validate deliverables (technical documents, product)
-
-### Business analyst
-
-- Run workshops with business teams to define migration rules from source analysis
-- Analyse the data to migrate
-- Define the migration sequence and rules
-- Assist the business teams during acceptance testing
-- Define flow matrices and configure the transfer tools
-- Write documentation and communicate in French and English
+- **Migration Automation & Pipelines**: Built Shell (KSH) and batch (WinSCP, Excel) pipelines to extract multi-source legacy data (MVS, DB2, Oracle, Sybase, XML), cleanse, enrich, and load it into Oracle (reference data, derivations, banking flows)
+- **Data Integrity & Query Performance**: Implemented automated source-to-target reconciliation and count verification controls; wrote and tuned high-performance SQL queries
+- **Orchestration, Secure Transfers & Engineering Practices**: Orchestrated jobs via Control-M, updated secure file transfers (CFT), built reusable Shell libraries across the CDC infrastructure; established a dedicated SVN repository (KSH, SQL, ENV) and trained the team on version control and continuous delivery habits
+- **Business Alignment & Migration Delivery**: Facilitated workshops with business teams to define migration rules, flow matrices, and sequencing; supported acceptance testing and produced technical documentation (EN/FR)
 
 ## Tech stack
 
-- CFT (SOPRA)
+- CFT (Sopra)
 - Unix, KSH, Windows Server 2003, VBS, Citrix, Cisco
 - Oracle, Sybase, MVS, DB2
 - SVN, Quality Center, JIRA, Control-M

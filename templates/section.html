@@ -3,43 +3,31 @@
 {% block title %}{{ section.title }} · {{ config.title }}{% endblock %}
 
 {% block description %}
-  <meta name="description" content="{{ section.description | default(value=config.description) }}">
+  <meta name="description" content="{% if section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
 {% endblock %}
 
-{% block layout_class %}{% set_global docs = section %}{% if section.extra.docs_section %}{% set_global docs = get_section(path=section.extra.docs_section, lang=section.extra.docs_lang) %}{% endif %}{% if section.extra.sidebar and docs.pages | length <= 8 %} layout--with-sidebar{% endif %}{% endblock %}
-
-{% block sidebar %}
-  {% set_global docs = section %}
-  {% if section.extra.docs_section %}
-    {% set_global docs = get_section(path=section.extra.docs_section, lang=section.extra.docs_lang) %}
-  {% endif %}
-  {% if section.extra.sidebar and docs.pages | length > 0 and docs.pages | length <= 8 %}
-    <aside class="sidebar">
-      <nav class="sidebar__nav">
-        <p class="sidebar__title">{{ docs.title }}</p>
-        <ul class="sidebar__list">
-          {% for p in docs.pages %}
-            <li><a class="sidebar__link" href="{{ p.permalink }}">{{ p.title }}</a></li>
-          {% endfor %}
-        </ul>
-      </nav>
-    </aside>
-  {% endif %}
-{% endblock %}
+{% block status_meta %}~/{{ section.components | join(sep="/") }}/ · {{ section.pages | length }} {{ trans(key='nodes', lang=lang) }}{% endblock %}
 
 {% block content %}
-  <h1>{{ section.title }}</h1>
-  {% if section.description %}
-    <p class="page-lead">{{ section.description }}</p>
-  {% endif %}
-
-  {% if section.content %}
-    <div class="prose">{{ section.content | safe }}</div>
-  {% endif %}
-
   {% set_global docs = section %}
   {% if section.extra.docs_section %}
     {% set_global docs = get_section(path=section.extra.docs_section, lang=section.extra.docs_lang) %}
+  {% endif %}
+  {% set total_items = (docs.pages | length) + (docs.subsections | length) %}
+
+  <header class="dir-header">
+    <div class="dir-header__meta">
+      <span class="dir-header__path">~/void/{{ section.components | join(sep="/") }}/</span>
+      <span class="dir-header__count">{{ total_items }} {{ trans(key="nodes", lang=lang) }}</span>
+    </div>
+    <h1>{{ section.title }}</h1>
+    {% if section.description %}
+      <p class="page-lead">{{ section.description }}</p>
+    {% endif %}
+  </header>
+
+  {% if section.content %}
+    <div class="prose dir-prose">{{ section.content | safe }}</div>
   {% endif %}
 
   {% if docs.subsections | length > 0 %}
@@ -52,18 +40,40 @@
   {% endif %}
 
   {% if docs.pages | length > 8 %}
-    <div class="section-index-head">
-      <h2 class="section-heading">{{ docs.title }} <span class="section-count">{{ docs.pages | length }}</span></h2>
+    <div class="dir-toolbar">
+      <span class="dir-toolbar__label">DIRECTORY LISTING // {{ docs.pages | length }} ENTRIES</span>
+      <input class="dir-filter" type="search" data-section-filter
+             placeholder="Filter {{ docs.title | lower }}…"
+             aria-label="Filter {{ docs.title }}" autocomplete="off">
     </div>
-    <ul class="section-index">
+
+    <ul class="section-index" data-section-list>
       {% for p in docs.pages %}
-        <li class="section-index__item">
+        {% set snips = p.content | split(pat="<pre") | length - 1 %}
+        <li class="section-index__item" data-filter-text="{{ p.title | lower }}{% if p.description %} {{ p.description | lower }}{% endif %}{% if p.extra.lead %} {{ p.extra.lead | lower }}{% endif %}">
           <a class="section-index__row" href="{{ p.permalink }}">
             {% if p.extra.icon %}
               <span class="section-index__icon" style="--icon: url('{{ get_url(path='icons/' ~ p.extra.icon ~ '.svg') }}')" aria-hidden="true"></span>
+            {% else %}
+              <span class="section-index__dot" aria-hidden="true"></span>
             {% endif %}
-            <span class="section-index__title">{{ p.title }}</span>
-            {% if p.description %}<span class="section-index__desc">{{ p.description }}</span>{% endif %}
+            <div class="section-index__main">
+              <div class="section-index__head">
+                <span class="section-index__title">{{ p.title }}</span>
+                <span class="section-index__badge">
+                  {% if snips > 0 %}
+                    {{ snips }} {{ trans(key="snippets", lang=lang) }}
+                  {% elif p.extra.lead %}
+                    {{ p.extra.lead }}
+                  {% else %}
+                    {{ p.reading_time }}m
+                  {% endif %}
+                </span>
+              </div>
+              {% if p.description %}
+                <span class="section-index__desc">{{ p.description }}</span>
+              {% endif %}
+            </div>
           </a>
         </li>
       {% endfor %}

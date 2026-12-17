@@ -7,37 +7,23 @@ weight = 30
 
 [extra]
 icon = "water"
-lead = "Technical consultant — treasury management software · 2015 – 2017"
+lead = "Reliability Engineer & Technical Consultant · 2015 – 2017"
 +++
 
-I was the technical consultant on a treasury management suite (Wallstreet Systems). Over those two years, the platform moved out of its old hosting, got connected to more banks, and had to keep running the whole time.
+Technical lead supporting the hosting migration, outsourcing, and continuous operation of a mission-critical treasury management suite (Wallstreet Systems). Over those two years, the platform moved out of its legacy hosting, integrated more banking flows, and had to stay reliable throughout.
 
 ## What I did
 
-### Analysis and delivery
-
-- Python tooling to inject bulk transactions from CSV for new entities
-- BugZilla migration from Windows to Linux (apache2, mysql, Bugzilla)
-- Accounting exports (xml, xsl) to SAP and SAGE
-- Support for outsourcing the back office (Next → Datalog): MT940, then MT101 / MT210 / MT300
-- Reference data export (banks, entities, accounts) to Datalog
-- FxAll rollout with Reuters and WSS
-- Hosting migration: HP-UX → Linux, ISO environment (PROD replica at D-1, RMAN), network setup (two datacenters, MPLS), operations review
-
-### Continuous improvement
-
-- Development, packaging, integration and delivery
-- Stored procedures to speed up reporting
-- XML framework for banking flows: AFB120, MT101, MT940
-- Change control in SVN
-- SQL tuning (views, indexes, triggers)
-- Reports and activity dashboards in the WSS suite
+- **Infrastructure Migration & Service Continuity**: Led the technical hosting outsourcing (HP-UX → Linux migration), built an ISO-production environment (D-1 PROD replication via RMAN scripts), configured multi-datacenter networking (MPLS link), and overhauled operations and monitoring
+- **Service Migration & Automation**: Migrated BugZilla from Windows to Linux (Apache2, MySQL reconfiguration); developed Python tooling for bulk CSV transaction ingestion to streamline onboarding of new business entities
+- **Critical Financial Flow Integration**: Supported back-office outsourcing (Next → Datalog: SWIFT MT940, MT101, MT210, MT300 flows), built accounting exports (XML/XSL to SAP, SAGE) and reference data exports (banks, entities, accounts), and led the FxAll rollout with Reuters and WSS
+- **Release Engineering & Database Performance**: Handled development, packaging, integration, delivery, and SVN change control; tuned Oracle SQL performance (views, indexes, triggers, stored procedures) and maintained the XML banking flow framework (AFB120, MT101, MT940)
 
 ## Tech stack
 
-- HP-UX, Windows Server 2003, Citrix
+- Linux, HP-UX, Windows Server 2003, Citrix
 - Oracle, SQL Developer, PL/SQL
-- Weblogic, WSS Suite (CMM, TRM, ACM), activeMQ
+- WebLogic, WSS Suite (CMM, TRM, ACM), ActiveMQ
 - SVN
 - shell, Python, Perl
-- SWIFT Alliance, esiadapter, FTP
+- SWIFT Alliance, Esiadapter, FTP

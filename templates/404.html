@@ -2,15 +2,24 @@
 
 {% block title %}{{ trans(key="not_found_title", lang=lang) }} · {{ config.title }}{% endblock %}
 
+{% block status_meta %}ERR_404 · NODE_NOT_FOUND{% endblock %}
+
 {% block content %}
-  <div class="error-page">
-    <p class="error-page__code">404</p>
-    <h1>{{ trans(key="not_found_title", lang=lang) }}</h1>
-    <p>{{ trans(key="not_found_text", lang=lang) }}</p>
-    <p class="error-page__actions">
-      <a class="button" href="{{ home_url }}">{{ trans(key="back_home", lang=lang) }}</a>
-      <a class="error-page__link" href="{{ get_url(path='@/cheat-sheet/_index.md') }}">{{ trans(key="nav_cheatsheet", lang=lang) }}</a>
-      <a class="error-page__link" href="{{ get_url(path='@/blog/_index.md') }}">{{ trans(key="nav_blog", lang=lang) }}</a>
-    </p>
+  <div class="error-page console-panel">
+    <div class="panel-bar">
+      <span class="panel-bar__id">DIAGNOSTIC // ERR_404</span>
+      <span class="panel-bar__badge">STATUS: MISSING</span>
+    </div>
+    <div class="error-page__body">
+      <p class="error-page__code">404 // NODE_NOT_FOUND</p>
+      <h1>{{ trans(key="not_found_title", lang=lang) }}</h1>
+      <p>{{ trans(key="not_found_text", lang=lang) }}</p>
+      <div class="error-page__actions">
+        <a class="btn-deck btn-deck--primary" href="{{ home_url }}">~/void ({{ trans(key="back_home", lang=lang) }})</a>
+        <a class="btn-deck" href="{{ get_url(path='@/cheat-sheet/_index.md') }}">~/cheat-sheet/</a>
+        <a class="btn-deck" href="{{ get_url(path='@/blog/_index.md') }}">~/blog/</a>
+        <button class="btn-deck" type="button" data-search-toggle>{{ trans(key="search", lang=lang) }} <kbd class="kbd">⌘K</kbd></button>
+      </div>
+    </div>
   </div>
 {% endblock %}

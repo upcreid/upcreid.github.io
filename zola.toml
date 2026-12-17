@@ -27,6 +27,11 @@ github_alerts = true
 external_links_target_blank = true
 external_links_no_referrer = true
 
+[markdown.highlighting]
+light_theme = "catppuccin-latte"
+dark_theme = "catppuccin-macchiato"
+add_color_scheme = false
+
 [search]
 include_title = true
 include_description = true
@@ -114,8 +119,14 @@ une_latest = "Latest"
 une_index = "Cheat sheet index"
 une_all = "Full index"
 copy = "Copy"
+copy_raw = "Copy Raw"
 copied = "Copied"
 copy_failed = "Failed"
+filter_tree = "Filter nodes…"
+snippets = "snippets"
+words = "words"
+nodes = "nodes"
+toggle_sidebar = "Toggle explorer"
 une_all_roles = "Full background"
 une_g_containers = "Containers & orchestration"
 une_g_iac = "Infrastructure as code"

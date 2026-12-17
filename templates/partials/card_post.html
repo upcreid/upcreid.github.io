@@ -3,14 +3,18 @@
     <img class="card__media" src="{{ get_url(path=post.extra.image) }}" alt="{{ post.extra.image_alt | default(value='') }}"
          width="1200" height="675" loading="lazy" decoding="async">
   {% endif %}
-  <h2 class="card__title"><a class="card__link" href="{{ post.permalink }}">{{ post.title }}</a></h2>
-  <p class="card__meta">
-    <time datetime="{{ post.date }}">{{ post.date | date(format=trans(key="date_format", lang=lang), locale=lang) }}</time>
-    <span class="card__sep">·</span>
-    <span>{{ post.reading_time }} {{ trans(key="reading_time", lang=lang) }}</span>
-  </p>
-  {% if post.description %}
-    <p class="card__excerpt">{{ post.description }}</p>
-  {% endif %}
-  <span class="card__more">{{ trans(key="read_more", lang=lang) }} →</span>
+  <div class="card__body">
+    <p class="card__meta">
+      <time datetime="{{ post.date }}">{{ post.date | date(format="%Y-%m-%d") }}</time>
+      <span class="card__sep">·</span>
+      <span>{{ post.reading_time }} {{ trans(key="reading_time", lang=lang) }}</span>
+      <span class="card__sep">·</span>
+      <span>{{ post.word_count }} {{ trans(key="words", lang=lang) }}</span>
+    </p>
+    <h2 class="card__title"><a class="card__link" href="{{ post.permalink }}">{{ post.title }}</a></h2>
+    {% if post.description %}
+      <p class="card__excerpt">{{ post.description }}</p>
+    {% endif %}
+    <span class="card__more">{{ trans(key="read_more", lang=lang) }} →</span>
+  </div>
 </article>

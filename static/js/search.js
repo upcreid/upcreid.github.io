@@ -70,34 +70,58 @@
 
   function score(doc, terms) {
     var title = (doc.title || '').toLowerCase();
+    var url = (doc.url || '').toLowerCase();
     var body = (doc.body || '').toLowerCase();
     var total = 0;
     for (var i = 0; i < terms.length; i++) {
       var term = terms[i];
-      if (title.indexOf(term) !== -1) total += 6;
+      if (title.indexOf(term) !== -1) total += 8;
+      if (url.indexOf(term) !== -1) total += 4;
       if (body.indexOf(term) !== -1) total += 1;
     }
     return total;
   }
 
   function excerpt(doc, terms) {
-    var body = doc.body || '';
+    var body = (doc.body || '').trim();
+    if (!terms.length) return body.slice(0, 120) + (body.length > 120 ? '…' : '');
     var lower = body.toLowerCase();
     var at = -1;
     for (var i = 0; i < terms.length && at === -1; i++) {
       at = lower.indexOf(terms[i]);
     }
-    if (at === -1) return body.slice(0, 140);
-    var start = Math.max(0, at - 60);
-    var text = body.slice(start, start + 170).trim();
+    if (at === -1) return body.slice(0, 130);
+    var start = Math.max(0, at - 55);
+    var text = body.slice(start, start + 155).trim();
     return (start > 0 ? '…' : '') + text + '…';
   }
 
-  function render(term) {
-    var terms = term.toLowerCase().split(/\s+/).filter(function (t) { return t.length > 1; });
-    if (!terms.length) {
+  function renderDefaultList() {
+    var all = (documents || []).filter(function (d) { return d.title && d.url && d.url !== '/'; });
+    var quick = all.slice(0, 10);
+    if (!quick.length) {
       results.innerHTML = '';
       setStatus('');
+      return;
+    }
+    setStatus(all.length + ' indexed nodes — type to filter');
+    activeIndex = 0;
+    results.innerHTML = quick
+      .map(function (doc, idx) {
+        return (
+          '<li><a class="' + (idx === 0 ? 'is-active' : '') + '" href="' + escapeHtml(doc.url) + '">' +
+          '<span class="search-result__title">' + escapeHtml(doc.title) + '</span>' +
+          '<span class="search-result__path">~' + escapeHtml(doc.url) + '</span>' +
+          '</a></li>'
+        );
+      })
+      .join('');
+  }
+
+  function render(term) {
+    var terms = term.toLowerCase().split(/\s+/).filter(function (t) { return t.length > 0; });
+    if (!terms.length) {
+      renderDefaultList();
       return;
     }
     var hits = (documents || [])
@@ -107,7 +131,7 @@
       .slice(0, 20);
 
     setStatus(hits.length + ' ' + (panel.dataset.searchResultsLabel || ''));
-    activeIndex = -1;
+    activeIndex = hits.length ? 0 : -1;
 
     if (!hits.length) {
       results.innerHTML = '<li class="search-empty">' + escapeHtml(panel.dataset.searchEmpty || '') + '</li>';
@@ -115,11 +139,11 @@
     }
 
     results.innerHTML = hits
-      .map(function (hit) {
+      .map(function (hit, idx) {
         return (
-          '<li><a href="' + escapeHtml(hit.doc.url) + '">' +
+          '<li><a class="' + (idx === 0 ? 'is-active' : '') + '" href="' + escapeHtml(hit.doc.url) + '">' +
           '<span class="search-result__title">' + escapeHtml(hit.doc.title || hit.doc.url) + '</span>' +
-          '<span class="search-result__path">' + escapeHtml(hit.doc.url) + '</span>' +
+          '<span class="search-result__path">~' + escapeHtml(hit.doc.url) + '</span>' +
           '<span class="search-result__excerpt">' + escapeHtml(excerpt(hit.doc, terms)) + '</span>' +
           '</a></li>'
         );
@@ -145,18 +169,23 @@
     items[activeIndex].scrollIntoView({ block: 'nearest' });
   }
 
+  input.addEventListener('palette:open', function () {
+    load().then(function () {
+      if (!input.value.trim()) renderDefaultList();
+    });
+  });
+
   input.addEventListener('input', function () {
     var value = input.value.trim();
+    clearTimeout(timer);
     if (!value) {
-      results.innerHTML = '';
-      setStatus('');
+      load().then(renderDefaultList);
       return;
     }
-    clearTimeout(timer);
     timer = setTimeout(function () {
       setStatus('…');
       load().then(function () { render(value); });
-    }, 120);
+    }, 90);
   });
 
   input.addEventListener('keydown', function (event) {

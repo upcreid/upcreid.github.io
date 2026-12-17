@@ -1,4 +1,7 @@
 <a class="card card--link" href="{{ item.permalink }}">
+  <div class="card__top">
+    <span class="card__slug">~{{ item.path }}</span>
+  </div>
   <h2 class="card__title">
     {% if item.extra.icon %}
       <span class="card__icon" style="--icon: url('{{ get_url(path='icons/' ~ item.extra.icon ~ '.svg') }}')" aria-hidden="true"></span>

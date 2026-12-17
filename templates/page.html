@@ -3,65 +3,84 @@
 {% block title %}{{ page.title }} · {{ config.title }}{% endblock %}
 
 {% block description %}
-  <meta name="description" content="{{ page.description | default(value=config.description) }}">
+  <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}">
 {% endblock %}
 
-{% block layout_class %}{% set nav_parent = page.ancestors | last | default(value="") %}{% if nav_parent != "" %}{% set_global nav_section = get_section(path=nav_parent) %}{% if nav_section.extra.sidebar %} layout--with-sidebar{% endif %}{% endif %}{% if page.toc | length > 0 %} layout--with-toc{% endif %}{% endblock %}
+{% block layout_class %}{% if page.toc | length > 0 %} layout--with-toc{% endif %}{% endblock %}
 
-{% block sidebar %}
-  {% set parent_path = page.ancestors | last | default(value="") %}
-  {% if parent_path != "" %}
-    {% set_global parent = get_section(path=parent_path) %}
-    {% if parent.extra.sidebar %}
-      <aside class="sidebar">
-        <nav class="sidebar__nav">
-          <p class="sidebar__title">{{ parent.title }}</p>
-          <ul class="sidebar__list">
-            {% for p in parent.pages %}
-              <li>
-                <a class="sidebar__link{% if p.permalink == page.permalink %} sidebar__link--active{% endif %}"
-                   href="{{ p.permalink }}">{{ p.title }}</a>
-              </li>
-            {% endfor %}
-          </ul>
-        </nav>
-      </aside>
-    {% endif %}
-  {% endif %}
-{% endblock %}
+{% block status_meta %}{{ page.slug }}.md · {{ page.reading_time }} {{ trans(key='reading_time', lang=lang) }} · {{ page.word_count }} {{ trans(key='words', lang=lang) }}{% endblock %}
 
 {% block content %}
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="{{ get_url(path='@/_index.md') }}">{{ trans(key="nav_overview", lang=lang) }}</a>
-    {% for anc in page.ancestors %}
-      {% set_global anc_section = get_section(path=anc) %}
-      {% if anc_section.title and anc_section.components | length > 0 %}
-        <span class="breadcrumbs__sep">/</span>
-        <a href="{{ anc_section.permalink }}">{{ anc_section.title }}</a>
+  {% set n_snippets = page.content | split(pat="<pre") | length - 1 %}
+
+  <header class="doc-header">
+    <div class="doc-header__title-row">
+      {% if page.extra.icon %}
+        <span class="doc-header__icon" style="--icon: url('{{ get_url(path='icons/' ~ page.extra.icon ~ '.svg') }}')" aria-hidden="true"></span>
       {% endif %}
-    {% endfor %}
-  </nav>
+      <h1>{{ page.title }}</h1>
+    </div>
 
-  <h1>{{ page.title }}</h1>
+    {% if page.extra.lead %}
+      <p class="page-lead">{{ page.extra.lead }}</p>
+    {% elif page.description %}
+      <p class="page-lead">{{ page.description }}</p>
+    {% endif %}
 
-  <p class="page-meta">
-    {% if page.date %}
-      <time datetime="{{ page.date }}">{{ page.date | date(format=trans(key="date_format", lang=lang), locale=lang) }}</time>
-      <span class="card__sep">·</span>
-    {% endif %}
-    <span>{{ page.reading_time }} {{ trans(key="reading_time", lang=lang) }}</span>
-    {% if page.extra.authors %}
-      <span class="card__sep">·</span>
-      <span>{{ page.extra.authors | join(sep=", ") }}</span>
-    {% endif %}
-    {% if page.updated and page.updated != page.date %}
-      <span class="card__sep">·</span>
-      <span>{{ trans(key="updated_on", lang=lang) }} {{ page.updated | date(format=trans(key="date_format", lang=lang), locale=lang) }}</span>
-    {% endif %}
-  </p>
+    <div class="doc-telemetry" aria-label="Document telemetry">
+      <div class="doc-telemetry__cell">
+        <span class="doc-telemetry__key">PATH</span>
+        <span class="doc-telemetry__val">~{{ page.path }}</span>
+      </div>
+      {% if n_snippets > 0 %}
+        <div class="doc-telemetry__cell">
+          <span class="doc-telemetry__key">SNIPPETS</span>
+          <span class="doc-telemetry__val doc-telemetry__val--signal">{{ n_snippets }} {{ trans(key="snippets", lang=lang) }}</span>
+        </div>
+      {% endif %}
+      <div class="doc-telemetry__cell">
+        <span class="doc-telemetry__key">READ</span>
+        <span class="doc-telemetry__val">{{ page.reading_time }} {{ trans(key="reading_time", lang=lang) }} · {{ page.word_count }} {{ trans(key="words", lang=lang) }}</span>
+      </div>
+      {% if page.date %}
+        <div class="doc-telemetry__cell">
+          <span class="doc-telemetry__key">{{ trans(key="published_on", lang=lang) }}</span>
+          <time class="doc-telemetry__val" datetime="{{ page.date }}">{{ page.date | date(format=trans(key="date_format", lang=lang), locale=lang) }}</time>
+        </div>
+      {% endif %}
+      {% if page.updated and page.updated != page.date %}
+        <div class="doc-telemetry__cell">
+          <span class="doc-telemetry__key">{{ trans(key="updated_on", lang=lang) }}</span>
+          <time class="doc-telemetry__val" datetime="{{ page.updated }}">{{ page.updated | date(format=trans(key="date_format", lang=lang), locale=lang) }}</time>
+        </div>
+      {% endif %}
+      {% if page.extra.authors %}
+        <div class="doc-telemetry__cell">
+          <span class="doc-telemetry__key">AUTHOR</span>
+          <span class="doc-telemetry__val">{{ page.extra.authors | join(sep=", ") }}</span>
+        </div>
+      {% endif %}
+    </div>
+  </header>
 
-  {% if page.extra.lead %}
-    <p class="page-lead">{{ page.extra.lead }}</p>
+  {% if page.toc | length > 1 %}
+    <details class="toc-inline">
+      <summary class="toc-inline__sum">{{ trans(key="toc", lang=lang) }} ({{ page.toc | length }})</summary>
+      <ul class="toc-inline__list">
+        {% for h in page.toc %}
+          <li>
+            <a href="#{{ h.id }}">{{ h.title }}</a>
+            {% if h.children %}
+              <ul>
+                {% for c in h.children %}
+                  <li><a href="#{{ c.id }}">{{ c.title }}</a></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
   {% endif %}
 
   {% if page.extra.gallery %}
@@ -115,7 +134,7 @@
 {% block toc %}
   {% if page.toc | length > 0 %}
     <aside class="toc">
-      <nav class="toc__nav">
+      <nav class="toc__nav" aria-label="{{ trans(key='toc', lang=lang) }}">
         <p class="toc__title">{{ trans(key="toc", lang=lang) }}</p>
         <ul class="toc__list">
           {% for h in page.toc %}

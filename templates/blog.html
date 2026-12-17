@@ -3,12 +3,26 @@
 {% block title %}{{ section.title }} · {{ config.title }}{% endblock %}
 
 {% block description %}
-  <meta name="description" content="{{ section.description | default(value=config.description) }}">
+  <meta name="description" content="{% if section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
 {% endblock %}
 
+{% block status_meta %}~/blog/ · {{ section.pages | length }} {{ trans(key='une_articles', lang=lang) }}{% endblock %}
+
 {% block content %}
-  <h1>{{ section.title }}</h1>
-  {{ section.content | safe }}
+  <header class="dir-header">
+    <div class="dir-header__meta">
+      <span class="dir-header__path">~/void/blog/</span>
+      <span class="dir-header__count">{{ section.pages | length }} {{ trans(key="une_articles", lang=lang) }}</span>
+    </div>
+    <h1>{{ section.title }}</h1>
+    {% if section.description %}
+      <p class="page-lead">{{ section.description }}</p>
+    {% endif %}
+  </header>
+
+  {% if section.content %}
+    <div class="prose dir-prose">{{ section.content | safe }}</div>
+  {% endif %}
 
   <div class="cards cards--posts">
     {% for post in paginator.pages %}
@@ -23,7 +37,7 @@
       {% else %}
         <span class="pagination__link pagination__link--disabled">← {{ trans(key="pagination_newer", lang=lang) }}</span>
       {% endif %}
-      <span class="pagination__info">{{ paginator.current_index }} / {{ paginator.number_pagers }}</span>
+      <span class="pagination__info">PAGE {{ paginator.current_index }} / {{ paginator.number_pagers }}</span>
       {% if paginator.next %}
         <a class="pagination__link" href="{{ paginator.next }}">{{ trans(key="pagination_older", lang=lang) }} →</a>
       {% else %}

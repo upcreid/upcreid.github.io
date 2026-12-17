@@ -7,44 +7,23 @@ weight = 50
 
 [extra]
 icon = "water"
-lead = "IT technical consultant · 2011 – 2013"
+lead = "Operations, Integration & L2/L3 Support Engineer · 2011 – 2013"
 +++
 
-Technical consultant on the Next treasury project (Wallstreet Systems, SwiftNet, Reuters). I owned the production environments and helped carry a major version upgrade all the way from integration to go-live, while keeping support and operations in the loop.
+Owned all non-production and production environments (INT, REC, VAL, PROD) and delivered a major version upgrade of the Next treasury platform (Wallstreet Systems, SwiftNet, Reuters).
 
 ## What I did
 
-### Integration and environments
-
-- Integrate every vendor release across the integration platforms
-- Set up monitoring to see how each delivered version behaves
-- Shell scripts for filesystem checks, log purging and backups
-- Daily database refresh for the data warehouse (RMAN, SQL, shell)
-- Lead the setup of file transfers with other Veolia entities (Dalkia, transport, water…)
-- Build an analysis database from application logs
-- SQL reporting and control queries
-- Manage SVN configuration across INT / REC / VAL / PROD with the VEIT production teams
-- Create SVN branches to track each environment
-- Analyse and set up banking flows
-- Translate user needs into technical specs for the vendor
-- Write functional specs and operations runbooks
-
-### TMA / L2-L3 support
-
-- Train L2 and L3 support on the new version
-- Write the installation procedure
-- Package deliverables for production
-- Optimise production (SQL analysis, vendor feedback, Oracle and server config)
-- Set up alerting and email notifications
-- Communicate and escalate on incidents
-- Manage disaster recovery plans
-- Adopt ITIL practices (change management)
+- **Release Management & Configuration Management**: Integrated vendor releases across all environments, managed SVN configuration and branching strategy with VEIT production teams, packaged deliverables, and authored installation procedures and operational runbooks
+- **Observability, Monitoring & Automation**: Deployed Centreon monitoring to track release behavior, built an analysis database from application logs, automated operations via Shell scripts (filesystem checks, log purging, backups), and set up daily Data Warehouse refreshes (RMAN, SQL, Shell)
+- **Incident Management, DRP & ITIL**: Provided L2/L3 escalation support, configured alerting and incident notifications, tuned production performance (SQL analysis, Oracle and server configuration), managed technical Disaster Recovery Plans (DRP), and applied ITIL change management practices (ServiceNow)
+- **Cross-Entity Flows & Enablement**: Led file transfer integration across Veolia group entities (Dalkia, Transport, Water…); trained L2/L3 support teams on the upgraded platform
 
 ## Tech stack
 
 - HP-UX, Windows Server 2003, Citrix, IIS
 - Oracle 10g, SQL, PL/SQL, SQL Developer
-- Weblogic, Apache, WSS Suite, activeMQ
+- WebLogic, Apache, WSS Suite, ActiveMQ
 - Java, shell, Python, Perl
-- SWIFT Alliance, esiadapter, RMDS, CFT, FTP, Samba
+- SWIFT Alliance, Esiadapter, RMDS, CFT, FTP, Samba
 - SVN, Centreon, ServiceNow

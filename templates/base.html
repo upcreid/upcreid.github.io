@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="{{ lang }}" data-theme="light">
+<html lang="{{ lang }}" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% set node = page | default(value=section) | default(value=false) %}
+  {% set cur_path = current_path | default(value="") %}
   {% set_global home_url = "/" %}
   <title>{% block title %}{{ config.title }}{% endblock %}</title>
   {% block description %}{% endblock %}
@@ -11,102 +12,349 @@
     <link rel="canonical" href="{{ node.permalink }}">
   {% endif %}
   <link rel="icon" href="{{ get_url(path='images/logo.png') }}">
-  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <meta name="theme-color" content="#0b0f14" data-theme-color>
   <link rel="stylesheet" href="{{ get_url(path='css/style.css') }}">
   <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') }}">
   <script>
     (function () {
       var stored = null;
       try { stored = localStorage.getItem('theme'); } catch (e) {}
-      document.documentElement.dataset.theme = stored || 'light';
+      var theme = stored || 'dark';
+      document.documentElement.dataset.theme = theme;
       var themeColor = document.querySelector('[data-theme-color]');
       if (themeColor) {
-        themeColor.content = document.documentElement.dataset.theme === 'dark' ? '#14171b' : '#ffffff';
+        themeColor.content = theme === 'dark' ? '#0b0f14' : '#f4f6f9';
       }
+      try {
+        if (localStorage.getItem('railCollapsed') === '1') {
+          document.documentElement.dataset.rail = 'collapsed';
+        }
+      } catch (e) {}
     })();
   </script>
   {% block head %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}"
-        data-copy="{{ trans(key='copy', lang=lang) }}"
-        data-copied="{{ trans(key='copied', lang=lang) }}"
-        data-copy-failed="{{ trans(key='copy_failed', lang=lang) }}">
+<body class="deck-body {% block body_class %}{% endblock %}"
+      data-copy="{{ trans(key='copy', lang=lang) }}"
+      data-copy-raw="{{ trans(key='copy_raw', lang=lang) }}"
+      data-copied="{{ trans(key='copied', lang=lang) }}"
+      data-copy-failed="{{ trans(key='copy_failed', lang=lang) }}">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="header">
-    <div class="header__inner">
-      <a class="brand" href="{{ home_url }}">
-        <img class="brand__logo" src="{{ get_url(path='images/logo.png') }}" alt="" width="32" height="32">
-        <span class="brand__name">{{ config.title }}</span>
-      </a>
+  {% set cs_sec = get_section(path="cheat-sheet/_index.md", lang=lang) %}
+  {% set blog_sec = get_section(path="blog/_index.md", lang=lang) %}
+  {% set who_sec = get_section(path="who/_index.md", lang=lang) %}
+  {% set games_sec = get_section(path="games/_index.md", lang=lang) %}
+  {% set n_fiches = cs_sec.pages | length %}
+  {% set n_posts = blog_sec.pages | length %}
+  {% set n_roles = who_sec.pages | length %}
+  {% set n_guides = games_sec.subsections | length %}
+  {% set n_total = n_fiches + n_posts + n_roles + n_guides %}
 
-      <nav class="tabs" aria-label="{{ trans(key='menu', lang=lang) }}">
-        {% set_global root_prefix = "" %}
-        {% for item in config.extra.nav %}
-          {% set_global item_url = "#" %}
-          {% set_global is_active = false %}
-          {% if node %}
-            {% set_global item_url = get_url(path=item.path) %}
-            {% if item.prefix == "" %}
-              {% set_global is_active = (current_path | replace(from="/", to="")) == root_prefix %}
-            {% else %}
-              {% set_global is_active = item.prefix in current_path %}
-            {% endif %}
-          {% endif %}
-          <a class="tabs__link{% if is_active %} tabs__link--active{% endif %}" href="{{ item_url }}"
-             {% if is_active %}aria-current="page"{% endif %}>{{ trans(key=item.key, lang=lang) }}</a>
-        {% endfor %}
+  <div class="deck-shell">
+    <!-- Backdrop for mobile drawer -->
+    <div class="deck-backdrop" data-rail-backdrop hidden></div>
+
+    <!-- Persistent Spatial Filesystem Explorer Rail -->
+    <aside class="deck-rail" id="deck-rail" aria-label="{{ trans(key='menu', lang=lang) }}">
+      <div class="deck-rail__head">
+        <a class="brand" href="{{ home_url }}">
+          <img class="brand__logo" src="{{ get_url(path='images/logo.png') }}" alt="" width="26" height="26">
+          <span class="brand__text">
+            <span class="brand__name">{{ config.title }}</span>
+            <span class="brand__tag">{{ config.author }} · SRE</span>
+          </span>
+        </a>
+        <span class="rail-led" title="System online" aria-hidden="true"></span>
+      </div>
+
+      <div class="deck-rail__filter">
+        <input class="tree-filter" type="search" data-tree-filter
+               placeholder="{{ trans(key='filter_tree', lang=lang) }}"
+               aria-label="{{ trans(key='filter_tree', lang=lang) }}" autocomplete="off">
+      </div>
+
+      <nav class="fs-tree" data-fs-tree aria-label="Workspace tree">
+        <div class="fs-tree__root-label">~/void</div>
+
+        <a class="fs-node fs-node--root{% if cur_path == '/' %} is-active{% endif %}"
+           href="{{ home_url }}" {% if cur_path == '/' %}aria-current="page"{% endif %}>
+          <span class="fs-node__bullet" aria-hidden="true">◆</span>
+          <span class="fs-node__name">overview.md</span>
+        </a>
+
+        <!-- cheat-sheet/ -->
+        {% set in_cs = "/cheat-sheet/" in cur_path %}
+        {% set is_home = cur_path == "/" or cur_path == "" %}
+        <details class="fs-folder" data-folder="cheat-sheet" {% if in_cs or is_home %}open{% endif %}>
+          <summary class="fs-folder__sum{% if cur_path == '/cheat-sheet/' %} is-active{% endif %}">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">cheat-sheet/</span>
+            <span class="fs-folder__count">{{ n_fiches }}</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index{% if cur_path == '/cheat-sheet/' %} is-active{% endif %}"
+                 href="{{ cs_sec.permalink }}">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            {% for p in cs_sec.pages %}
+              {% set active_p = cur_path == p.path %}
+              <li data-tree-item="{{ p.title | lower }} {{ p.slug | lower }}">
+                <a class="fs-node{% if active_p %} is-active{% endif %}" href="{{ p.permalink }}"
+                   {% if active_p %}aria-current="page"{% endif %}>
+                  {% if p.extra.icon %}
+                    <span class="fs-node__icon" style="--icon: url('{{ get_url(path='icons/' ~ p.extra.icon ~ '.svg') }}')" aria-hidden="true"></span>
+                  {% else %}
+                    <span class="fs-node__bullet" aria-hidden="true">•</span>
+                  {% endif %}
+                  <span class="fs-node__name">{{ p.title }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+
+        <!-- blog/ -->
+        {% set in_blog = "/blog/" in cur_path %}
+        <details class="fs-folder" data-folder="blog" {% if in_blog %}open{% endif %}>
+          <summary class="fs-folder__sum{% if cur_path == '/blog/' %} is-active{% endif %}">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">blog/</span>
+            <span class="fs-folder__count">{{ n_posts }}</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index{% if cur_path == '/blog/' %} is-active{% endif %}"
+                 href="{{ blog_sec.permalink }}">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            {% for p in blog_sec.pages %}
+              {% set active_p = cur_path == p.path %}
+              <li data-tree-item="{{ p.title | lower }} {{ p.slug | lower }}">
+                <a class="fs-node{% if active_p %} is-active{% endif %}" href="{{ p.permalink }}"
+                   {% if active_p %}aria-current="page"{% endif %}>
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">{{ p.title }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+
+        <!-- who/ -->
+        {% set in_who = "/who/" in cur_path %}
+        <details class="fs-folder" data-folder="who" {% if in_who %}open{% endif %}>
+          <summary class="fs-folder__sum{% if cur_path == '/who/' %} is-active{% endif %}">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">who/</span>
+            <span class="fs-folder__count">{{ n_roles }}</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index{% if cur_path == '/who/' %} is-active{% endif %}"
+                 href="{{ who_sec.permalink }}">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            {% for p in who_sec.pages %}
+              {% set active_p = cur_path == p.path %}
+              <li data-tree-item="{{ p.title | lower }} {{ p.slug | lower }}">
+                <a class="fs-node{% if active_p %} is-active{% endif %}" href="{{ p.permalink }}"
+                   {% if active_p %}aria-current="page"{% endif %}>
+                  {% if p.extra.icon %}
+                    <span class="fs-node__icon" style="--icon: url('{{ get_url(path='icons/' ~ p.extra.icon ~ '.svg') }}')" aria-hidden="true"></span>
+                  {% else %}
+                    <span class="fs-node__bullet" aria-hidden="true">•</span>
+                  {% endif %}
+                  <span class="fs-node__name">{{ p.title }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+
+        <!-- games/ -->
+        {% set in_games = "/games/" in cur_path %}
+        <details class="fs-folder" data-folder="games" {% if in_games %}open{% endif %}>
+          <summary class="fs-folder__sum{% if cur_path == '/games/' %} is-active{% endif %}">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">games/</span>
+            <span class="fs-folder__count">{{ n_guides }}</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index{% if cur_path == '/games/' %} is-active{% endif %}"
+                 href="{{ games_sec.permalink }}">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            {% for sub_path in games_sec.subsections %}
+              {% set_global sub_sec = get_section(path=sub_path) %}
+              {% set active_sub = cur_path == sub_sec.path %}
+              <li data-tree-item="{{ sub_sec.title | lower }}">
+                <a class="fs-node{% if active_sub %} is-active{% endif %}" href="{{ sub_sec.permalink }}"
+                   {% if active_sub %}aria-current="page"{% endif %}>
+                  {% if sub_sec.extra.icon %}
+                    <span class="fs-node__icon" style="--icon: url('{{ get_url(path='icons/' ~ sub_sec.extra.icon ~ '.svg') }}')" aria-hidden="true"></span>
+                  {% else %}
+                    <span class="fs-node__bullet" aria-hidden="true">▸</span>
+                  {% endif %}
+                  <span class="fs-node__name">{{ sub_sec.title }}/</span>
+                </a>
+              </li>
+              {% for gp in sub_sec.pages %}
+                {% set active_gp = cur_path == gp.path %}
+                <li data-tree-item="{{ gp.title | lower }} {{ sub_sec.title | lower }}">
+                  <a class="fs-node fs-node--nested{% if active_gp %} is-active{% endif %}" href="{{ gp.permalink }}"
+                     {% if active_gp %}aria-current="page"{% endif %}>
+                    <span class="fs-node__bullet" aria-hidden="true">└</span>
+                    <span class="fs-node__name">{{ gp.title }}</span>
+                  </a>
+                </li>
+              {% endfor %}
+            {% endfor %}
+          </ul>
+        </details>
       </nav>
 
-      <div class="header__tools">
-        <button class="icon-button" type="button" data-search-toggle aria-label="{{ trans(key='search', lang=lang) }}" aria-expanded="false">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/></svg>
-        </button>
-
-        <button class="icon-button" type="button" data-theme-toggle aria-label="{{ trans(key='theme_toggle', lang=lang) }}">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09l-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.19-3L14.82 4zm5.91 12.91-1.97 1.66.69 2.33-2.01-1.38-2 1.38.69-2.33-1.67-1.31 2.24-.15L20.8 14l.94 2.35zm-15.44.98L6.25 19.4l.98 3.48-2.79-2-2.79 2 .98-3.48-1.97-1.42h2.26L4.18 15zM5.5 2.5l1.06 2.62 2.44.1-1.9 1.5.61 2.38L5.5 7.86 3.79 9.1l.61-2.38-1.9-1.5 2.44-.1z"/></svg>
-        </button>
-
+      <div class="deck-rail__foot">
+        <span>{{ n_total }} {{ trans(key='nodes', lang=lang) }}</span>
+        <span class="deck-rail__links">
+          {% if config.extra.repo_url %}
+            <a href="{{ config.extra.repo_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          {% endif %}
+          <a href="{{ get_url(path='atom.xml') }}">RSS</a>
+        </span>
       </div>
-    </div>
+    </aside>
 
-    <div class="search-panel" data-search-panel data-search-sources="{{ config.extra.search_sources | join(sep=',') }}"
-         data-search-empty="{{ trans(key='search_no_results', lang=lang) }}" hidden>
-      <div class="search-panel__inner">
-        <input class="search-panel__input" type="search" data-search-input
-               placeholder="{{ trans(key='search_placeholder', lang=lang) }}" autocomplete="off"
+    <!-- Main Workspace Column -->
+    <div class="deck-stage">
+      <!-- Sticky Top Command & Path Bar -->
+      <header class="deck-topbar">
+        <div class="deck-topbar__left">
+          <button class="icon-button" type="button" data-rail-toggle
+                  aria-label="{{ trans(key='toggle_sidebar', lang=lang) }}" aria-controls="deck-rail">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v12h5V6H4zm7 0v12h9V6h-9z"/>
+            </svg>
+          </button>
+
+          <nav class="deck-path" aria-label="Breadcrumb">
+            <a class="deck-path__root" href="{{ home_url }}">~/void</a>
+            {% if page is defined %}
+              {% for anc in page.ancestors %}
+                {% set_global anc_sec = get_section(path=anc) %}
+                {% if anc_sec.components | length > 0 %}
+                  <span class="deck-path__sep">/</span>
+                  <a class="deck-path__seg" href="{{ anc_sec.permalink }}">{{ anc_sec.components | last }}</a>
+                {% endif %}
+              {% endfor %}
+              <span class="deck-path__sep">/</span>
+              <span class="deck-path__leaf">{{ page.slug }}.md</span>
+            {% elif section is defined %}
+              {% if section.components | length > 0 %}
+                {% for anc in section.ancestors %}
+                  {% set_global anc_sec = get_section(path=anc) %}
+                  {% if anc_sec.components | length > 0 %}
+                    <span class="deck-path__sep">/</span>
+                    <a class="deck-path__seg" href="{{ anc_sec.permalink }}">{{ anc_sec.components | last }}</a>
+                  {% endif %}
+                {% endfor %}
+                <span class="deck-path__sep">/</span>
+                <span class="deck-path__leaf">{{ section.components | last }}/</span>
+              {% else %}
+                <span class="deck-path__sep">/</span>
+                <span class="deck-path__leaf">overview.md</span>
+              {% endif %}
+            {% else %}
+              <span class="deck-path__sep">/</span>
+              <span class="deck-path__leaf deck-path__leaf--err">ERR_404</span>
+            {% endif %}
+          </nav>
+        </div>
+
+        <div class="deck-topbar__right">
+          <button class="cmd-trigger" type="button" data-search-toggle
+                  aria-label="{{ trans(key='search', lang=lang) }}" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/>
+            </svg>
+            <span class="cmd-trigger__label">{{ trans(key='search_placeholder', lang=lang) }}</span>
+            <span class="cmd-trigger__keys"><kbd class="kbd">/</kbd><kbd class="kbd">⌘K</kbd></span>
+          </button>
+
+          <button class="icon-button" type="button" data-theme-toggle
+                  aria-label="{{ trans(key='theme_toggle', lang=lang) }}"
+                  title="{{ trans(key='theme_toggle', lang=lang) }}">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Canvas -->
+      {% block body %}
+      <main id="main" class="main">
+        {% block hero %}{% endblock %}
+        <div class="layout{% block layout_class %}{% endblock %}">
+          <article class="content">
+            {% block content %}{% endblock %}
+          </article>
+          {% block toc %}{% endblock %}
+        </div>
+      </main>
+      {% endblock %}
+
+      <!-- Bottom Telemetry Status Bar -->
+      <footer class="deck-statusbar">
+        <div class="deck-statusbar__left">
+          <span class="status-online"><span class="status-online__dot" aria-hidden="true"></span>READY</span>
+          <span class="status-sep">·</span>
+          <span>{% block status_meta %}{{ n_total }} {{ trans(key='nodes', lang=lang) }}{% endblock %}</span>
+        </div>
+        <div class="deck-statusbar__right">
+          <span>UTF-8 · ZOLA</span>
+          {% if config.extra.repo_url %}
+            <span class="status-sep">·</span>
+            <a href="{{ config.extra.repo_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          {% endif %}
+          <span class="status-sep">·</span>
+          <a href="{{ get_url(path='atom.xml') }}">Atom</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Centered Command Palette Overlay -->
+  <div class="search-modal" data-search-panel
+       data-search-sources="{{ config.extra.search_sources | join(sep=',') }}"
+       data-search-empty="{{ trans(key='search_no_results', lang=lang) }}" hidden>
+    <div class="search-modal__backdrop" data-search-close></div>
+    <div class="search-modal__dialog" role="dialog" aria-modal="true" aria-label="{{ trans(key='search', lang=lang) }}">
+      <div class="search-modal__bar">
+        <span class="search-modal__prompt" aria-hidden="true">&gt;_</span>
+        <input class="search-modal__input" type="search" data-search-input
+               placeholder="Jump to cheat sheet, command, blog post, or role…" autocomplete="off"
                aria-label="{{ trans(key='search', lang=lang) }}"
                aria-controls="search-results" aria-describedby="search-status">
+        <kbd class="kbd" data-search-close title="Close">ESC</kbd>
+      </div>
+      <div class="search-modal__meta">
         <p class="search-status" id="search-status" data-search-status
            data-search-results-label="{{ trans(key='search_results', lang=lang) }}" aria-live="polite"></p>
-        <ul class="search-panel__results" id="search-results" data-search-results></ul>
+        <span class="search-modal__hints"><kbd class="kbd">↑↓</kbd> select · <kbd class="kbd">↵</kbd> open</span>
       </div>
+      <ul class="search-panel__results" id="search-results" data-search-results></ul>
     </div>
-  </header>
-
-  {% block body %}
-  <main id="main" class="main">
-    {% block hero %}{% endblock %}
-    <div class="layout{% block layout_class %}{% endblock %}">
-      {% block sidebar %}{% endblock %}
-      <article class="content">
-        {% block content %}{% endblock %}
-      </article>
-      {% block toc %}{% endblock %}
-    </div>
-  </main>
-  {% endblock %}
-
-  <footer class="footer">
-    <div class="footer__inner">
-      <p class="footer__meta">{{ config.title }} — {{ now() | date(format="%Y") }}</p>
-      {% if config.extra.repo_url %}
-        <a class="footer__link" href="{{ config.extra.repo_url }}">GitHub</a>
-      {% endif %}
-      <a class="footer__link" href="{{ get_url(path='atom.xml') }}">RSS</a>
-    </div>
-  </footer>
+  </div>
 
   <script src="{{ get_url(path='js/main.js') }}" defer></script>
   <script src="{{ get_url(path='js/search.js') }}" defer></script>
