@@ -20,13 +20,10 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Checkout upcreid/cours
-        uses: actions/checkout@v4
-        with:
-          repository: upcreid/cours
-          path: _cours_src
-          fetch-depth: 1
-          # Fine-Grained PAT en lecture seule (Contents: Read-only) sur upcreid/cours
-          token: ${{ secrets.COURS_REPO_TOKEN }}
+        env:
+          COURS_REPO_TOKEN: ${{ secrets.COURS_REPO_TOKEN }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${COURS_REPO_TOKEN}@github.com/upcreid/cours.git" _cours_src
 
       - name: Sync & encrypt courses into Zola data and static/cours
         env:
