@@ -21,13 +21,12 @@ jobs:
 
       - name: Checkout upcreid/cours
         uses: actions/checkout@v4
-        continue-on-error: true
         with:
           repository: upcreid/cours
           path: _cours_src
           fetch-depth: 1
-          # Requis tant que upcreid/cours est privé (Fine-Grained PAT en lecture sur upcreid/cours)
-          token: ${{ secrets.COURS_REPO_TOKEN || github.token }}
+          # Fine-Grained PAT en lecture seule (Contents: Read-only) sur upcreid/cours
+          token: ${{ secrets.COURS_REPO_TOKEN }}
 
       - name: Sync & encrypt courses into Zola data and static/cours
         env:

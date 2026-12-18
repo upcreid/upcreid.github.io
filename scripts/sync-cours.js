@@ -359,6 +359,11 @@ for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
   });
 }
 
+if (courses.length === 0 && process.env.CI) {
+  console.error(`[sync-cours] ERREUR : 0 cours trouvé dans ${srcDir}. Vérifie COURS_REPO_TOKEN et le checkout de upcreid/cours.`);
+  process.exit(1);
+}
+
 courses.sort((a, b) => {
   if (a.updated_at !== b.updated_at) return (b.updated_at || "").localeCompare(a.updated_at || "");
   return a.title.localeCompare(b.title);
