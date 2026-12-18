@@ -45,11 +45,14 @@
   {% set blog_sec = get_section(path="blog/_index.md", lang=lang) %}
   {% set who_sec = get_section(path="who/_index.md", lang=lang) %}
   {% set games_sec = get_section(path="games/_index.md", lang=lang) %}
+  {% set cours_sec = get_section(path="cours/_index.md", lang=lang) %}
+  {% set cours_catalog = load_data(path="data/cours.json") %}
   {% set n_fiches = cs_sec.pages | length %}
   {% set n_posts = blog_sec.pages | length %}
   {% set n_roles = who_sec.pages | length %}
   {% set n_guides = games_sec.subsections | length %}
-  {% set n_total = n_fiches + n_posts + n_roles + n_guides %}
+  {% set n_cours = cours_catalog.total_courses %}
+  {% set n_total = n_fiches + n_posts + n_roles + n_guides + n_cours %}
 
   <div class="deck-shell">
     <!-- Backdrop for mobile drawer -->
@@ -220,6 +223,25 @@
                 </li>
               {% endfor %}
             {% endfor %}
+          </ul>
+        </details>
+
+        <!-- cours/ (chiffré AES-256-GCM : aucun titre exposé en clair) -->
+        {% set in_cours = "/cours/" in cur_path %}
+        <details class="fs-folder" data-folder="cours" {% if in_cours %}open{% endif %}>
+          <summary class="fs-folder__sum{% if cur_path == '/cours/' %} is-active{% endif %}">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">cours/ 🔒</span>
+            <span class="fs-folder__count">{{ n_cours }}</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index{% if cur_path == '/cours/' %} is-active{% endif %}"
+                 href="{{ cours_sec.permalink }}">
+                <span class="fs-node__bullet" aria-hidden="true">🔒</span>
+                <span class="fs-node__name">vault.enc</span>
+              </a>
+            </li>
           </ul>
         </details>
       </nav>

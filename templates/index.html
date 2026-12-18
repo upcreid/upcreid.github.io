@@ -13,12 +13,15 @@
 {% set blog = get_section(path="blog/_index.md", lang=lang) %}
 {% set who = get_section(path="who/_index.md", lang=lang) %}
 {% set games = get_section(path="games/_index.md", lang=lang) %}
+{% set cours = get_section(path="cours/_index.md", lang=lang) %}
+{% set cours_catalog = load_data(path="data/cours.json") %}
 
 {% set n_fiches = cs.pages | length %}
 {% set n_posts = blog.pages | length %}
 {% set n_roles = who.pages | length %}
 {% set n_guides = games.subsections | length %}
-{% set n_total = n_fiches + n_posts + n_roles + n_guides %}
+{% set n_cours = cours_catalog.total_courses %}
+{% set n_total = n_fiches + n_posts + n_roles + n_guides + n_cours %}
 
 <main id="main" class="deck-home">
 
@@ -104,6 +107,16 @@
       <span class="telemetry-cell__num">{{ n_guides }}</span>
       <span class="telemetry-cell__label">{{ trans(key="une_guides", lang=lang) }}</span>
       <span class="telemetry-cell__note">{{ games.description }}</span>
+    </a>
+
+    <a class="telemetry-cell" href="{{ cours.permalink }}">
+      <div class="telemetry-cell__top">
+        <span class="telemetry-cell__path">~/cours/</span>
+        <span class="telemetry-cell__led" aria-hidden="true"></span>
+      </div>
+      <span class="telemetry-cell__num">{{ n_cours }}</span>
+      <span class="telemetry-cell__label">{{ trans(key="une_cours", lang=lang) }}</span>
+      <span class="telemetry-cell__note">{{ cours.description }}</span>
     </a>
   </nav>
 

@@ -87,3 +87,7 @@ dmypy.json
 
 # Zola build output
 /public/
+
+# Synced courses (pulled from upcreid/cours at build time)
+/static/cours/
+/_cours_src/

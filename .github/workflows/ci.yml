@@ -5,6 +5,9 @@ on:
     branches:
       - main
       - master
+  schedule:
+    # Resynchronise automatiquement les nouveaux cours de upcreid/cours chaque nuit
+    - cron: "0 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,6 +18,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Checkout upcreid/cours
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: upcreid/cours
+          path: _cours_src
+          fetch-depth: 1
+          # Requis tant que upcreid/cours est privé (Fine-Grained PAT en lecture sur upcreid/cours)
+          token: ${{ secrets.COURS_REPO_TOKEN || github.token }}
+
+      - name: Sync & encrypt courses into Zola data and static/cours
+        env:
+          COURS_PASSCODE: ${{ secrets.COURS_PASSCODE }}
+        run: node scripts/sync-cours.js _cours_src
 
       - name: Install Zola
         run: |

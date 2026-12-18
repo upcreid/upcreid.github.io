@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock %}
+
+{% block description %}
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Encrypted course vault (AES-256-GCM).">
+{% endblock %}
+
+{% block status_meta %}
+  {% set catalog = load_data(path="data/cours.json") %}
+  ~/cours/ · 🔒 {{ catalog.total_courses }} {{ trans(key='une_cours', lang=lang) }} · AES-256-GCM
+{% endblock %}
+
+{% block content %}
+  {% set catalog = load_data(path="data/cours.json") %}
+
+  <header class="dir-header">
+    <div class="dir-header__meta">
+      <span class="dir-header__path">~/void/cours/</span>
+      <span class="dir-header__count">🔒 {{ catalog.total_courses }} {{ trans(key="une_cours", lang=lang) }} · AES-256-GCM</span>
+    </div>
+    <h1>{{ section.title }}</h1>
+    {% if section.description %}
+      <p class="page-lead">{{ section.description }}</p>
+    {% endif %}
+  </header>
+
+  <!-- Gate de déverrouillage AES-256-GCM -->
+  <section id="cours-vault-gate" class="console-panel cours-vault-gate">
+    <div class="panel-bar">
+      <span class="panel-bar__id panel-bar__id--signal">● AUTH // ENCRYPTED COURSE VAULT</span>
+      <span class="panel-bar__meta">AES-256-GCM · PBKDF2-SHA256</span>
+    </div>
+    <div class="cours-vault-gate__body">
+      <p class="cours-vault-gate__desc">
+        Le catalogue et le contenu des cours sont chiffrés au build. Saisis ton code pour déverrouiller l'accès pour cette session navigateur.
+      </p>
+      <form id="cours-vault-form" class="cours-vault-form">
+        <input id="cours-vault-input" class="dir-filter cours-vault-input" type="password"
+               autocomplete="current-password" placeholder="Code d'accès…" aria-label="Code d'accès" required>
+        <button type="submit" class="btn-deck btn-deck--primary">Déverrouiller →</button>
+      </form>
+      <p id="cours-vault-err" class="cours-vault-err" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- Zone rendue dynamiquement après déchiffrement -->
+  <section id="cours-vault-unlocked" hidden>
+    <div class="dir-toolbar">
+      <span class="dir-toolbar__label" id="cours-vault-stats">COURSE REGISTRY // UNLOCKED</span>
+      <div class="cours-vault-actions">
+        <input id="cours-vault-filter" class="dir-filter" type="search"
+               placeholder="Filter courses…" aria-label="Filter courses" autocomplete="off">
+        <button id="cours-vault-lock" type="button" class="btn-deck" title="Verrouiller la session">🔒 Verrouiller</button>
+      </div>
+    </div>
+    <div id="cours-vault-grid" class="cards cours-cards"></div>
+  </section>
+
+  <script>
+    (function () {
+      "use strict";
+      var STORAGE_KEY = "void_cours_passcode";
+      var gateEl = document.getElementById("cours-vault-gate");
+      var formEl = document.getElementById("cours-vault-form");
+      var inputEl = document.getElementById("cours-vault-input");
+      var errEl = document.getElementById("cours-vault-err");
+      var unlockedEl = document.getElementById("cours-vault-unlocked");
+      var statsEl = document.getElementById("cours-vault-stats");
+      var gridEl = document.getElementById("cours-vault-grid");
+      var filterEl = document.getElementById("cours-vault-filter");
+      var lockBtn = document.getElementById("cours-vault-lock");
+
+      function esc(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function b64ToBytes(b64) {
+        var bin = atob(b64);
+        var out = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      async function decryptJson(payload, passcode) {
+        var enc = new TextEncoder();
+        var baseKey = await crypto.subtle.importKey(
+          "raw",
+          enc.encode(passcode),
+          { name: "PBKDF2" },
+          false,
+          ["deriveKey"]
+        );
+        var key = await crypto.subtle.deriveKey(
+          {
+            name: "PBKDF2",
+            salt: b64ToBytes(payload.salt),
+            iterations: payload.iter,
+            hash: "SHA-256"
+          },
+          baseKey,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+        var plainBuf = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: b64ToBytes(payload.iv) },
+          key,
+          b64ToBytes(payload.ct)
+        );
+        return JSON.parse(new TextDecoder().decode(plainBuf));
+      }
+
+      function renderCatalog(data) {
+        var hrs = Math.floor((data.total_minutes || 0) / 60);
+        var mins = (data.total_minutes || 0) % 60;
+        statsEl.textContent = "COURSE REGISTRY // " + data.total_courses + " COURS · " + hrs + "H" + String(mins).padStart(2, "0") + " · " + data.total_questions + " QUIZ";
+
+        gridEl.innerHTML = (data.courses || []).map(function (c) {
+          var thumb = c.hero_image
+            ? '<div class="cours-card__thumb"><img src="' + esc(c.hero_image) + '" alt="' + esc(c.title) + '" loading="lazy" decoding="async"></div>'
+            : "";
+          var labsTag = c.has_labs ? '<span>·</span><span class="cours-card__tag">GitHub Labs</span>' : "";
+          var filterText = (c.title + " " + c.subtitle + " " + c.slug + " " + c.level).toLowerCase();
+          return (
+            '<a class="card card--link cours-card" href="' + esc(c.url) + '" data-filter-text="' + esc(filterText) + '">' +
+              thumb +
+              '<div class="card__top">' +
+                '<span class="card__slug">~/cours/' + esc(c.slug) + '/</span>' +
+                '<span class="cours-card__dur">' + esc(c.duration_label) + '</span>' +
+              '</div>' +
+              '<h2 class="card__title">' + esc(c.title) + '</h2>' +
+              (c.subtitle ? '<p class="card__excerpt">' + esc(c.subtitle) + '</p>' : '') +
+              '<div class="cours-card__meta">' +
+                '<span>' + c.chapters + ' ch.</span><span>·</span>' +
+                '<span>' + c.subchapters + ' leçons</span><span>·</span>' +
+                '<span>' + c.questions + ' quiz</span>' +
+                labsTag +
+              '</div>' +
+            '</a>'
+          );
+        }).join("");
+
+        gateEl.hidden = true;
+        unlockedEl.hidden = false;
+      }
+
+      var encryptedPayloadPromise = fetch("/cours/catalog.enc.json", { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("Catalogue chiffré introuvable.");
+          return r.json();
+        });
+
+      async function tryUnlock(passcode, silent) {
+        if (!silent) errEl.textContent = "Déchiffrement…";
+        try {
+          var payload = await encryptedPayloadPromise;
+          var catalog = await decryptJson(payload, passcode);
+          try { sessionStorage.setItem(STORAGE_KEY, passcode); } catch (_) {}
+          errEl.textContent = "";
+          renderCatalog(catalog);
+        } catch (e) {
+          try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) {}
+          if (!silent) {
+            errEl.textContent = "Code invalide (déchiffrement AES-256-GCM refusé).";
+            inputEl.select();
+          }
+        }
+      }
+
+      formEl.addEventListener("submit", function (e) {
+        e.preventDefault();
+        tryUnlock(inputEl.value, false);
+      });
+
+      filterEl.addEventListener("input", function () {
+        var q = filterEl.value.trim().toLowerCase();
+        var cards = gridEl.querySelectorAll(".cours-card");
+        cards.forEach(function (card) {
+          var txt = card.getAttribute("data-filter-text") || "";
+          card.style.display = (!q || txt.indexOf(q) !== -1) ? "" : "none";
+        });
+      });
+
+      lockBtn.addEventListener("click", function () {
+        try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        gridEl.innerHTML = "";
+        inputEl.value = "";
+        unlockedEl.hidden = true;
+        gateEl.hidden = false;
+        inputEl.focus();
+      });
+
+      var saved = "";
+      try { saved = sessionStorage.getItem(STORAGE_KEY) || ""; } catch (_) {}
+      if (saved) {
+        tryUnlock(saved, true);
+      } else {
+        inputEl.focus();
+      }
+    })();
+  </script>
+{% endblock %}
