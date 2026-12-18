@@ -55,6 +55,7 @@
         <button id="cours-vault-lock" type="button" class="btn-deck" title="Verrouiller la session">🔒 Verrouiller</button>
       </div>
     </div>
+    <nav id="cours-cat-menu" class="cours-cat-menu" aria-label="Thématiques de cours"></nav>
     <div id="cours-vault-grid" class="cards cours-cards"></div>
   </section>
 
@@ -69,8 +70,10 @@
       var unlockedEl = document.getElementById("cours-vault-unlocked");
       var statsEl = document.getElementById("cours-vault-stats");
       var gridEl = document.getElementById("cours-vault-grid");
+      var catMenuEl = document.getElementById("cours-cat-menu");
       var filterEl = document.getElementById("cours-vault-filter");
       var lockBtn = document.getElementById("cours-vault-lock");
+      var activeCategory = "ALL";
 
       function esc(s) {
         return String(s || "")
@@ -116,22 +119,69 @@
         return JSON.parse(new TextDecoder().decode(plainBuf));
       }
 
+      function applyFilters() {
+        var q = filterEl.value.trim().toLowerCase();
+        var cards = gridEl.querySelectorAll(".cours-card");
+        cards.forEach(function (card) {
+          var txt = card.getAttribute("data-filter-text") || "";
+          var cat = card.getAttribute("data-category") || "";
+          var matchCat = (activeCategory === "ALL" || cat === activeCategory);
+          var matchText = (!q || txt.indexOf(q) !== -1);
+          card.style.display = (matchCat && matchText) ? "" : "none";
+        });
+      }
+
       function renderCatalog(data) {
+        var courses = data.courses || [];
         var hrs = Math.floor((data.total_minutes || 0) / 60);
         var mins = (data.total_minutes || 0) % 60;
         statsEl.textContent = "COURSE REGISTRY // " + data.total_courses + " COURS · " + hrs + "H" + String(mins).padStart(2, "0") + " · " + data.total_questions + " QUIZ";
 
-        gridEl.innerHTML = (data.courses || []).map(function (c) {
+        // Construire le menu par thématique
+        var catOrder = ["Coding & Langages", "Architecture & Systèmes", "SRE & Cloud", "Basket", "Jeux", "Autres"];
+        var counts = {};
+        courses.forEach(function (c) {
+          var cat = c.category || "Autres";
+          counts[cat] = (counts[cat] || 0) + 1;
+        });
+        var categories = Object.keys(counts).sort(function (a, b) {
+          var ia = catOrder.indexOf(a);
+          var ib = catOrder.indexOf(b);
+          if (ia === -1 && ib === -1) return a.localeCompare(b);
+          if (ia === -1) return 1;
+          if (ib === -1) return -1;
+          return ia - ib;
+        });
+
+        activeCategory = "ALL";
+        catMenuEl.innerHTML =
+          '<button type="button" class="cours-cat-btn is-active" data-cat="ALL">Tous <span class="cours-cat-count">' + courses.length + '</span></button>' +
+          categories.map(function (cat) {
+            return '<button type="button" class="cours-cat-btn" data-cat="' + esc(cat) + '">' + esc(cat) + ' <span class="cours-cat-count">' + counts[cat] + '</span></button>';
+          }).join("");
+
+        catMenuEl.querySelectorAll(".cours-cat-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeCategory = btn.getAttribute("data-cat") || "ALL";
+            catMenuEl.querySelectorAll(".cours-cat-btn").forEach(function (b) {
+              b.classList.toggle("is-active", b === btn);
+            });
+            applyFilters();
+          });
+        });
+
+        gridEl.innerHTML = courses.map(function (c) {
+          var cat = c.category || "Autres";
           var thumb = c.hero_image
             ? '<div class="cours-card__thumb"><img src="' + esc(c.hero_image) + '" alt="' + esc(c.title) + '" loading="lazy" decoding="async"></div>'
             : "";
           var labsTag = c.has_labs ? '<span>·</span><span class="cours-card__tag">GitHub Labs</span>' : "";
-          var filterText = (c.title + " " + c.subtitle + " " + c.slug + " " + c.level).toLowerCase();
+          var filterText = (c.title + " " + c.subtitle + " " + c.slug + " " + c.level + " " + cat).toLowerCase();
           return (
-            '<a class="card card--link cours-card" href="' + esc(c.url) + '" data-filter-text="' + esc(filterText) + '">' +
+            '<a class="card card--link cours-card" href="' + esc(c.url) + '" data-category="' + esc(cat) + '" data-filter-text="' + esc(filterText) + '">' +
               thumb +
               '<div class="card__top">' +
-                '<span class="card__slug">~/cours/' + esc(c.slug) + '/</span>' +
+                '<span class="cours-card__cat">' + esc(cat) + '</span>' +
                 '<span class="cours-card__dur">' + esc(c.duration_label) + '</span>' +
               '</div>' +
               '<h2 class="card__title">' + esc(c.title) + '</h2>' +
@@ -178,18 +228,12 @@
         tryUnlock(inputEl.value, false);
       });
 
-      filterEl.addEventListener("input", function () {
-        var q = filterEl.value.trim().toLowerCase();
-        var cards = gridEl.querySelectorAll(".cours-card");
-        cards.forEach(function (card) {
-          var txt = card.getAttribute("data-filter-text") || "";
-          card.style.display = (!q || txt.indexOf(q) !== -1) ? "" : "none";
-        });
-      });
+      filterEl.addEventListener("input", applyFilters);
 
       lockBtn.addEventListener("click", function () {
         try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) {}
         gridEl.innerHTML = "";
+        catMenuEl.innerHTML = "";
         inputEl.value = "";
         unlockedEl.hidden = true;
         gateEl.hidden = false;

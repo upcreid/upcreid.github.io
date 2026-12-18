@@ -1073,6 +1073,54 @@ html:not([data-theme="dark"]) .btn-deck--primary:hover {
   flex-wrap: wrap;
 }
 
+.cours-cat-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.85rem 0 1.15rem;
+}
+
+.cours-cat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm, 3px);
+  border: 1px solid var(--border);
+  background: var(--bg-panel, #121821);
+  color: var(--ink);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.cours-cat-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink-strong);
+}
+
+.cours-cat-btn.is-active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.cours-cat-count {
+  opacity: 0.75;
+  font-size: 0.7rem;
+}
+
+.cours-card__cat {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.7rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-sm, 3px);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+}
+
 .telemetry-cell {
   display: flex;
   flex-direction: column;

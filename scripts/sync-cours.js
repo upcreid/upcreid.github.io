@@ -84,6 +84,19 @@ function formatDuration(minutes) {
   return rem === 0 ? `${h}h` : `${h}h ${String(rem).padStart(2, "0")}`;
 }
 
+function inferCategory(slug, title, explicitCategory) {
+  if (explicitCategory && String(explicitCategory).trim()) {
+    return String(explicitCategory).trim();
+  }
+  const s = `${slug} ${title}`.toLowerCase();
+  if (/sre|cloud|aws|ebpf|cilium|k8s|kubernetes|devops|infra/.test(s)) return "SRE & Cloud";
+  if (/basket|sport|tactique|nba|fiba/.test(s)) return "Basket";
+  if (/poe2|path of exile|game|jeu|jeux/.test(s)) return "Jeux";
+  if (/archi|bas-niveau|bas niveau|\bmit\b|\bsyst[eè]mes?\b/.test(s)) return "Architecture & Systèmes";
+  if (/rust|csharp|c#|dotnet|\.net|algo|python|go|coding|langage/.test(s)) return "Coding & Langages";
+  return "Autres";
+}
+
 function buildUnlockScript(orderedPostScripts) {
   return `(function () {
   "use strict";
@@ -344,6 +357,7 @@ for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
     id: c.id || slug,
     title: c.title || slug,
     subtitle: c.subtitle || "",
+    category: inferCategory(slug, c.title || "", c.category),
     level: c.level || "",
     language: c.language || "fr",
     updated_at: c.updatedAt || "",
