@@ -1,0 +1,7 @@
+aws_region         = "eu-west-1"
+project_name       = "sre-lab"
+environment        = "lab"
+monthly_budget_usd = 20
+alert_email        = "ton.email@exemple.com"
+enable_nat_gateway = true
+single_nat_gateway = true

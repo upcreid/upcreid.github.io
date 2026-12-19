@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+  <rect width="1200" height="640" fill="#171412"/>
+  <g fill="none" stroke="#e7e2da" stroke-opacity="0.24" stroke-width="2">
+    <rect x="80" y="44" width="1040" height="552" rx="10"/>
+    <rect x="456" y="44" width="288" height="278" fill="#fb923c" fill-opacity="0.06"/>
+    <circle cx="600" cy="322" r="88"/>
+    <path d="M 168,44 L 168,200 A 432,350 0 0,0 1032,200 L 1032,44"/>
+    <circle cx="600" cy="88" r="12" stroke="#fb923c" stroke-width="3.5"/>
+  </g>
+
+  <!-- Pick & Roll 3-way reads -->
+  <g fill="none" stroke-linecap="round">
+    <!-- Ball handler drive -->
+    <path d="M 600,490 Q 700,430 740,335" stroke="#fb923c" stroke-width="4"/>
+    <!-- Roll to rim -->
+    <path d="M 668,418 Q 625,270 600,130" stroke="#38bdf8" stroke-width="4"/>
+    <!-- Tag defender help -->
+    <path d="M 330,190 Q 470,175 568,165" stroke="#f87171" stroke-width="3" stroke-dasharray="7 6"/>
+    <!-- Skip pass to open corner -->
+    <path d="M 740,335 Q 440,250 155,115" stroke="#4ade80" stroke-width="4" stroke-dasharray="10 8"/>
+  </g>
+
+  <!-- Screen T-bar -->
+  <line x1="646" y1="436" x2="690" y2="400" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Defenders -->
+  <g font-family="system-ui, sans-serif" font-weight="700" font-size="15" text-anchor="middle">
+    <g transform="translate(612,428)"><circle r="18" fill="#2a1515" stroke="#f87171" stroke-width="2.2"/><text y="5" fill="#fca5a5">X1</text></g>
+    <g transform="translate(618,270)"><circle r="18" fill="#2a1515" stroke="#f87171" stroke-width="2.2"/><text y="5" fill="#fca5a5">X5</text></g>
+    <g transform="translate(568,165)"><circle r="18" fill="#2a1515" stroke="#f87171" stroke-width="2.2"/><text y="5" fill="#fca5a5">X4</text></g>
+  </g>
+
+  <!-- Offense -->
+  <g font-family="system-ui, sans-serif" font-weight="800" font-size="18" text-anchor="middle">
+    <g transform="translate(600,490)"><circle r="23" fill="#c2410c" stroke="#fed7aa" stroke-width="2.8"/><text y="6" fill="#fff">1</text></g>
+    <g transform="translate(668,418)"><circle r="23" fill="#0369a1" stroke="#bae6fd" stroke-width="2.8"/><text y="6" fill="#fff">5</text></g>
+    <g transform="translate(155,115)"><circle r="23" fill="#15803d" stroke="#bbf7d0" stroke-width="2.8"/><text y="6" fill="#fff">4</text></g>
+    <g transform="translate(1030,120)"><circle r="23" fill="#57534e" stroke="#e7e2da" stroke-width="2.2"/><text y="6" fill="#fff">2</text></g>
+    <g transform="translate(210,335)"><circle r="23" fill="#57534e" stroke="#e7e2da" stroke-width="2.2"/><text y="6" fill="#fff">3</text></g>
+  </g>
+
+  <!-- Crisp callout labels -->
+  <g font-family="system-ui, sans-serif" font-weight="700" font-size="14">
+    <text x="760" y="340" fill="#fed7aa">1. Drive / Pull-up</text>
+    <text x="630" y="138" fill="#bae6fd">2. Pocket Pass / Lob (Roll)</text>
+    <text x="194" y="102" fill="#86efac">3. Skip Pass (Tag puni !)</text>
+    <text x="480" y="150" fill="#fca5a5">Tag Man (X4)</text>
+  </g>
+</svg>

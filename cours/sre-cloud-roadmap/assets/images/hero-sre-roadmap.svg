@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Bannière Parcours SRE Senior vers Cloud AWS, Kubernetes, eBPF et Infra IA">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="55%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#172542"/>
+    </linearGradient>
+    <linearGradient id="accent1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="accent2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-opacity="0.22" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <circle cx="1060" cy="140" r="240" fill="#38bdf8" opacity="0.08"/>
+  <circle cx="220" cy="600" r="260" fill="#818cf8" opacity="0.09"/>
+
+  <!-- Header badge -->
+  <rect x="76" y="72" width="330" height="36" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <circle cx="98" cy="90" r="5" fill="#34d399"/>
+  <text x="114" y="95" fill="#cbd5e1" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="1.2">PARCOURS AUTONOME · 2027</text>
+
+  <!-- Main Title -->
+  <text x="76" y="176" fill="#f8fafc" font-family="Newsreader, Georgia, serif" font-size="56" font-weight="700">SRE Senior → Cloud, eBPF &amp; IA</text>
+  <text x="76" y="224" fill="#94a3b8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22">Du bare-metal à haute échelle aux architectures AWS, EKS, Cilium &amp; vLLM</text>
+
+  <!-- Connecting pipeline line -->
+  <path d="M 180 420 L 1100 420" stroke="url(#accent1)" stroke-width="3" stroke-dasharray="8 8" opacity="0.7"/>
+
+  <!-- 5 Pillar Cards -->
+  <!-- Pillar 1: AWS -->
+  <g transform="translate(76, 310)">
+    <rect width="208" height="220" rx="16" fill="#131f36" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="20" y="22" width="44" height="26" rx="6" fill="#0ea5e9" fill-opacity="0.2"/>
+    <text x="42" y="40" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">01</text>
+    <text x="20" y="84" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">AWS &amp; FinOps</text>
+    <text x="20" y="114" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">VPC Multi-AZ</text>
+    <text x="20" y="138" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">IAM &amp; PrivateLink</text>
+    <text x="20" y="162" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">Terraform &amp; Coûts</text>
+    <rect x="20" y="186" width="168" height="6" rx="3" fill="#1e293b"/>
+    <rect x="20" y="186" width="120" height="6" rx="3" fill="#38bdf8"/>
+  </g>
+
+  <!-- Pillar 2: EKS -->
+  <g transform="translate(306, 310)">
+    <rect width="208" height="220" rx="16" fill="#131f36" stroke="#818cf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="20" y="22" width="44" height="26" rx="6" fill="#6366f1" fill-opacity="0.22"/>
+    <text x="42" y="40" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">02</text>
+    <text x="20" y="84" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">K8s Cloud</text>
+    <text x="20" y="114" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">EKS &amp; Pod Identity</text>
+    <text x="20" y="138" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">Karpenter &amp; Spot</text>
+    <text x="20" y="162" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">Gateway API &amp; ArgoCD</text>
+    <rect x="20" y="186" width="168" height="6" rx="3" fill="#1e293b"/>
+    <rect x="20" y="186" width="136" height="6" rx="3" fill="#818cf8"/>
+  </g>
+
+  <!-- Pillar 3: eBPF -->
+  <g transform="translate(536, 310)">
+    <rect width="208" height="220" rx="16" fill="#131f36" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="20" y="22" width="44" height="26" rx="6" fill="#10b981" fill-opacity="0.22"/>
+    <text x="42" y="40" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">03</text>
+    <text x="20" y="84" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">eBPF &amp; Cilium</text>
+    <text x="20" y="114" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">Kernel XDP / TC</text>
+    <text x="20" y="138" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">Hubble L3/L4/L7</text>
+    <text x="20" y="162" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">Tetragon Runtime</text>
+    <rect x="20" y="186" width="168" height="6" rx="3" fill="#1e293b"/>
+    <rect x="20" y="186" width="150" height="6" rx="3" fill="#34d399"/>
+  </g>
+
+  <!-- Pillar 4: AI/ML -->
+  <g transform="translate(766, 310)">
+    <rect width="208" height="220" rx="16" fill="#131f36" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="20" y="22" width="44" height="26" rx="6" fill="#f59e0b" fill-opacity="0.22"/>
+    <text x="42" y="40" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">04</text>
+    <text x="20" y="84" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">Infra IA / ML</text>
+    <text x="20" y="114" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">vLLM &amp; PagedAttention</text>
+    <text x="20" y="138" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">GPU Operator &amp; MIG</text>
+    <text x="20" y="162" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">TTFT / ITL &amp; KEDA</text>
+    <rect x="20" y="186" width="168" height="6" rx="3" fill="#1e293b"/>
+    <rect x="20" y="186" width="142" height="6" rx="3" fill="#fbbf24"/>
+  </g>
+
+  <!-- Pillar 5: Staff SRE -->
+  <g transform="translate(996, 310)">
+    <rect width="208" height="220" rx="16" fill="#131f36" stroke="#f472b6" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="20" y="22" width="44" height="26" rx="6" fill="#ec4899" fill-opacity="0.22"/>
+    <text x="42" y="40" text-anchor="middle" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">05</text>
+    <text x="20" y="84" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">Staff SRE</text>
+    <text x="20" y="114" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">System Design Infra</text>
+    <text x="20" y="138" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">Coding Go / Python</text>
+    <text x="20" y="162" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="14">Storytelling &amp; Labs</text>
+    <rect x="20" y="186" width="168" height="6" rx="3" fill="#1e293b"/>
+    <rect x="20" y="186" width="160" height="6" rx="3" fill="#f472b6"/>
+  </g>
+
+  <!-- Footer bar -->
+  <rect x="76" y="596" width="1128" height="54" rx="12" fill="#0f172a" stroke="#334155"/>
+  <text x="104" y="628" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="14">5 chapitres · 15 sous-chapitres · Quiz interactifs · Schémas Flow Stage · 5 labs GitHub prêts à l'emploi</text>
+</svg>

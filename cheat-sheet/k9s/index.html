@@ -1,0 +1,1602 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  
+  <title>K9s · /void !</title>
+  
+  <meta name="description" content="Personal documentation - Guides, cheat sheets and technical resources">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/k9s/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#0b0f14" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      var theme = stored || 'dark';
+      document.documentElement.dataset.theme = theme;
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = theme === 'dark' ? '#0b0f14' : '#f4f6f9';
+      }
+      try {
+        if (localStorage.getItem('railCollapsed') === '1') {
+          document.documentElement.dataset.rail = 'collapsed';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  
+</head>
+<body class="deck-body "
+      data-copy="Copy"
+      data-copy-raw="Copy Raw"
+      data-copied="Copied"
+      data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="deck-shell">
+    <!-- Backdrop for mobile drawer -->
+    <div class="deck-backdrop" data-rail-backdrop hidden></div>
+
+    <!-- Persistent Spatial Filesystem Explorer Rail -->
+    <aside class="deck-rail" id="deck-rail" aria-label="Menu">
+      <div class="deck-rail__head">
+        <a class="brand" href="/">
+          <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="26" height="26">
+          <span class="brand__text">
+            <span class="brand__name">/void !</span>
+            <span class="brand__tag">upcreid · SRE</span>
+          </span>
+        </a>
+        <span class="rail-led" title="System online" aria-hidden="true"></span>
+      </div>
+
+      <div class="deck-rail__filter">
+        <input class="tree-filter" type="search" data-tree-filter
+               placeholder="Filter nodes…"
+               aria-label="Filter nodes…" autocomplete="off">
+      </div>
+
+      <nav class="fs-tree" data-fs-tree aria-label="Workspace tree">
+        <div class="fs-tree__root-label">~/void</div>
+
+        <a class="fs-node fs-node--root"
+           href="/" >
+          <span class="fs-node__bullet" aria-hidden="true">◆</span>
+          <span class="fs-node__name">overview.md</span>
+        </a>
+
+        <!-- cheat-sheet/ -->
+        
+        
+        <details class="fs-folder" data-folder="cheat-sheet" open>
+          <summary class="fs-folder__sum">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">cheat-sheet/</span>
+            <span class="fs-folder__count">23</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index"
+                 href="https://upcreid.github.io/cheat-sheet/">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            
+              
+              <li data-tree-item="python build python-build">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/python-build/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/python.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Python Build</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="fastapi fastapi">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/fastapi/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/fastapi.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">FastAPI</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="go (golang) golang">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/golang/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/go.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Go (Golang)</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="hugo hugo">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/hugo/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/hugo.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Hugo</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="c# &amp; .net csharp-dotnet">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/dotnet.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">C# &amp; .NET</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="docker docker">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/docker/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/docker.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Docker</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="kubectl kubectl">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/kubectl/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/kubernetes.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Kubectl</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="k9s k9s">
+                <a class="fs-node is-active" href="https://upcreid.github.io/cheat-sheet/k9s/"
+                   aria-current="page">
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/kubernetes.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">K9s</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="git git">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/git/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/git.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Git</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="grafana grafana">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/grafana/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/grafana.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Grafana</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="prometheus prometheus">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/prometheus/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/prometheus.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Prometheus</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="linux file system linux-filesystem">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/linux-filesystem/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/linux.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Linux File System</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="shell shell">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/shell/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/shell.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Shell</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="curl curl">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/curl/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/curl.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">curl</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="netcat netcat">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/netcat/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/netcat.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">netcat</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="ansible ansible">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/ansible/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/ansible.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Ansible</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="slidev slidev">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/slidev/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/slidev.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Slidev</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="sql sql">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/sql/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/database.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">SQL</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="tmux tmux">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/tmux/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/tmux.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Tmux</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="vagrant vagrant">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/vagrant/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/vagrant.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Vagrant</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="terraform terraform">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/terraform/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/terraform.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Terraform</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="vim vim">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/vim/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/vim.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Vim</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="macos file system macos-filesystem">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/macos-filesystem/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/apple.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Macos File System</span>
+                </a>
+              </li>
+            
+          </ul>
+        </details>
+
+        <!-- blog/ -->
+        
+        <details class="fs-folder" data-folder="blog" >
+          <summary class="fs-folder__sum">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">blog/</span>
+            <span class="fs-folder__count">11</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index"
+                 href="https://upcreid.github.io/blog/">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            
+              
+              <li data-tree-item="gemini 4 neon: google showed up late, and it is rock solid gemini-4-neon">
+                <a class="fs-node" href="https://upcreid.github.io/blog/gemini-4-neon/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">Gemini 4 Neon: Google showed up late, and it is rock solid</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="t3 code: one control surface for all your coding agents t3-code-agent-control-surface">
+                <a class="fs-node" href="https://upcreid.github.io/blog/t3-code-agent-control-surface/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">T3 Code: one control surface for all your coding agents</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="thinkrail: jetbrains builds a real ide around the pi coding agent thinkrail-agentic-ide">
+                <a class="fs-node" href="https://upcreid.github.io/blog/thinkrail-agentic-ide/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">ThinkRail: JetBrains builds a real IDE around the pi coding agent</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="deepseek flash 4.1: the open source model putting pressure on the american players deepseek-flash-4-1">
+                <a class="fs-node" href="https://upcreid.github.io/blog/deepseek-flash-4-1/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">DeepSeek Flash 4.1: the open source model putting pressure on the American players</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="from « code monkey » to systemic orchestrator: how the developer job is changing code-monkey-to-systemic-orchestrator">
+                <a class="fs-node" href="https://upcreid.github.io/blog/code-monkey-to-systemic-orchestrator/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">From « Code Monkey » to Systemic Orchestrator: how the developer job is changing</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="alacritty: my everyday terminal ⚡ alacritty-terminal">
+                <a class="fs-node" href="https://upcreid.github.io/blog/alacritty-terminal/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">Alacritty: my everyday terminal ⚡</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="herdr: the terminal multiplexer built for ai agents 🤖 herdr-terminal-multiplexer">
+                <a class="fs-node" href="https://upcreid.github.io/blog/herdr-terminal-multiplexer/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">Herdr: the terminal multiplexer built for AI agents 🤖</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="rust app in terminal 🖥️ rust-application-in-the-terminal">
+                <a class="fs-node" href="https://upcreid.github.io/blog/rust-application-in-the-terminal/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">Rust app in terminal 🖥️</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="🚧 gitlab and github pages handling the same code 🤓 gitlab-and-github-push-the-same-time">
+                <a class="fs-node" href="https://upcreid.github.io/blog/gitlab-and-github-push-the-same-time/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">🚧 Gitlab and Github pages handling the same code 🤓</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="themove 🛴 the-move">
+                <a class="fs-node" href="https://upcreid.github.io/blog/the-move/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">TheMove 🛴</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="git two accounts alias git-two-accounts-alias">
+                <a class="fs-node" href="https://upcreid.github.io/blog/git-two-accounts-alias/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">Git two accounts alias</span>
+                </a>
+              </li>
+            
+          </ul>
+        </details>
+
+        <!-- who/ -->
+        
+        <details class="fs-folder" data-folder="who" >
+          <summary class="fs-folder__sum">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">who/</span>
+            <span class="fs-folder__count">9</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index"
+                 href="https://upcreid.github.io/who/">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            
+              
+              <li data-tree-item="criteo — sre criteo-sre">
+                <a class="fs-node" href="https://upcreid.github.io/who/criteo-sre/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/target.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Criteo — SRE</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="criteo — escalation engineer criteo">
+                <a class="fs-node" href="https://upcreid.github.io/who/criteo/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/target.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Criteo — Escalation Engineer</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="veolia — treasury suite veolia-2017">
+                <a class="fs-node" href="https://upcreid.github.io/who/veolia-2017/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/water.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Veolia — Treasury suite</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="caisse des dépôts caisse-des-depots">
+                <a class="fs-node" href="https://upcreid.github.io/who/caisse-des-depots/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/bank.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Caisse des dépôts</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="veolia — next treasury project veolia-2013">
+                <a class="fs-node" href="https://upcreid.github.io/who/veolia-2013/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/water.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Veolia — Next treasury project</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="accor / edenred accor">
+                <a class="fs-node" href="https://upcreid.github.io/who/accor/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/hotel.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Accor / Edenred</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="opéra national de paris opera-national-de-paris">
+                <a class="fs-node" href="https://upcreid.github.io/who/opera-national-de-paris/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/lyre.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Opéra National de Paris</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="bosch bosch">
+                <a class="fs-node" href="https://upcreid.github.io/who/bosch/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/bosch.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Bosch</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="towercast towercast">
+                <a class="fs-node" href="https://upcreid.github.io/who/towercast/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/antenna.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Towercast</span>
+                </a>
+              </li>
+            
+          </ul>
+        </details>
+
+        <!-- games/ -->
+        
+        <details class="fs-folder" data-folder="games" >
+          <summary class="fs-folder__sum">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">games/</span>
+            <span class="fs-folder__count">1</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index"
+                 href="https://upcreid.github.io/games/">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            
+              
+              
+              <li data-tree-item="starcraft 2">
+                <a class="fs-node" href="https://upcreid.github.io/games/starcraft2/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/starcraft.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">StarCraft 2/</span>
+                </a>
+              </li>
+              
+                
+                <li data-tree-item="parameters starcraft 2">
+                  <a class="fs-node fs-node--nested" href="https://upcreid.github.io/games/starcraft2/params/"
+                     >
+                    <span class="fs-node__bullet" aria-hidden="true">└</span>
+                    <span class="fs-node__name">Parameters</span>
+                  </a>
+                </li>
+              
+            
+          </ul>
+        </details>
+
+        <!-- cours/ (chiffré AES-256-GCM : aucun titre exposé en clair) -->
+        
+        <details class="fs-folder" data-folder="cours" >
+          <summary class="fs-folder__sum">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">cours/ 🔒</span>
+            <span class="fs-folder__count">9</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index"
+                 href="https://upcreid.github.io/cours/">
+                <span class="fs-node__bullet" aria-hidden="true">🔒</span>
+                <span class="fs-node__name">vault.enc</span>
+              </a>
+            </li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="deck-rail__foot">
+        <span>53 nodes</span>
+        <span class="deck-rail__links">
+          
+            <a href="https://github.com/upcreid/upcreid.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+          
+          <a href="https://upcreid.github.io/atom.xml">RSS</a>
+        </span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="deck-stage">
+      <!-- Sticky Top Command & Path Bar -->
+      <header class="deck-topbar">
+        <div class="deck-topbar__left">
+          <button class="icon-button" type="button" data-rail-toggle
+                  aria-label="Toggle explorer" aria-controls="deck-rail">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v12h5V6H4zm7 0v12h9V6h-9z"/>
+            </svg>
+          </button>
+
+          <nav class="deck-path" aria-label="Breadcrumb">
+            <a class="deck-path__root" href="/">~/void</a>
+            
+              
+                
+                
+              
+                
+                
+                  <span class="deck-path__sep">/</span>
+                  <a class="deck-path__seg" href="https://upcreid.github.io/cheat-sheet/">cheat-sheet</a>
+                
+              
+              <span class="deck-path__sep">/</span>
+              <span class="deck-path__leaf">k9s.md</span>
+            
+          </nav>
+        </div>
+
+        <div class="deck-topbar__right">
+          <button class="cmd-trigger" type="button" data-search-toggle
+                  aria-label="Search" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/>
+            </svg>
+            <span class="cmd-trigger__label">Search…</span>
+            <span class="cmd-trigger__keys"><kbd class="kbd">/</kbd><kbd class="kbd">⌘K</kbd></span>
+          </button>
+
+          <button class="icon-button" type="button" data-theme-toggle
+                  aria-label="Change theme"
+                  title="Change theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Canvas -->
+      
+      <main id="main" class="main">
+        
+        <div class="layout layout--with-toc">
+          <article class="content">
+            
+  
+
+  <header class="doc-header">
+    <div class="doc-header__title-row">
+      
+        <span class="doc-header__icon" style="--icon: url('https://upcreid.github.io/icons/kubernetes.svg')" aria-hidden="true"></span>
+      
+      <h1>K9s</h1>
+    </div>
+
+    
+
+    <div class="doc-telemetry" aria-label="Document telemetry">
+      <div class="doc-telemetry__cell">
+        <span class="doc-telemetry__key">PATH</span>
+        <span class="doc-telemetry__val">~/cheat-sheet/k9s/</span>
+      </div>
+      
+        <div class="doc-telemetry__cell">
+          <span class="doc-telemetry__key">SNIPPETS</span>
+          <span class="doc-telemetry__val doc-telemetry__val--signal">24 snippets</span>
+        </div>
+      
+      <div class="doc-telemetry__cell">
+        <span class="doc-telemetry__key">READ</span>
+        <span class="doc-telemetry__val">3 min read · 517 words</span>
+      </div>
+      
+      
+      
+    </div>
+  </header>
+
+  
+    <details class="toc-inline">
+      <summary class="toc-inline__sum">On this page (12)</summary>
+      <ul class="toc-inline__list">
+        
+          <li>
+            <a href="#cli-arguments">CLI Arguments</a>
+            
+              <ul>
+                
+                  <li><a href="#basic-commands">Basic Commands</a></li>
+                
+              </ul>
+            
+          </li>
+        
+          <li>
+            <a href="#essential-key-bindings">Essential Key Bindings</a>
+            
+              <ul>
+                
+                  <li><a href="#navigation-help">Navigation &amp; Help</a></li>
+                
+                  <li><a href="#resource-navigation">Resource Navigation</a></li>
+                
+                  <li><a href="#namespace-context-operations">Namespace &amp; Context Operations</a></li>
+                
+                  <li><a href="#filtering-search">Filtering &amp; Search</a></li>
+                
+                  <li><a href="#label-based-filtering">Label-based Filtering</a></li>
+                
+              </ul>
+            
+          </li>
+        
+          <li>
+            <a href="#resource-management">Resource Management</a>
+            
+              <ul>
+                
+                  <li><a href="#common-resource-actions">Common Resource Actions</a></li>
+                
+                  <li><a href="#resource-lifecycle">Resource Lifecycle</a></li>
+                
+                  <li><a href="#advanced-views">Advanced Views</a></li>
+                
+              </ul>
+            
+          </li>
+        
+          <li>
+            <a href="#configuration">Configuration</a>
+            
+              <ul>
+                
+                  <li><a href="#main-config-file">Main Config File</a></li>
+                
+                  <li><a href="#context-specific-configuration">Context-Specific Configuration</a></li>
+                
+              </ul>
+            
+          </li>
+        
+          <li>
+            <a href="#aliases">Aliases</a>
+            
+              <ul>
+                
+                  <li><a href="#creating-custom-aliases">Creating Custom Aliases</a></li>
+                
+                  <li><a href="#using-aliases">Using Aliases</a></li>
+                
+              </ul>
+            
+          </li>
+        
+          <li>
+            <a href="#hotkeys">HotKeys</a>
+            
+              <ul>
+                
+                  <li><a href="#creating-custom-hotkeys">Creating Custom HotKeys</a></li>
+                
+              </ul>
+            
+          </li>
+        
+          <li>
+            <a href="#advanced-features">Advanced Features</a>
+            
+              <ul>
+                
+                  <li><a href="#xray-views">XRay Views</a></li>
+                
+                  <li><a href="#pulses-dashboard">Pulses Dashboard</a></li>
+                
+                  <li><a href="#log-management">Log Management</a></li>
+                
+                  <li><a href="#port-forwarding">Port Forwarding</a></li>
+                
+                  <li><a href="#shell-access">Shell Access</a></li>
+                
+              </ul>
+            
+          </li>
+        
+          <li>
+            <a href="#environment-variables">Environment Variables</a>
+            
+              <ul>
+                
+                  <li><a href="#global-overrides">Global Overrides</a></li>
+                
+              </ul>
+            
+          </li>
+        
+          <li>
+            <a href="#practical-examples">Practical Examples</a>
+            
+              <ul>
+                
+                  <li><a href="#daily-workflow-examples">Daily Workflow Examples</a></li>
+                
+                  <li><a href="#troubleshooting-workflows">Troubleshooting Workflows</a></li>
+                
+              </ul>
+            
+          </li>
+        
+          <li>
+            <a href="#tips-best-practices">Tips &amp; Best Practices</a>
+            
+              <ul>
+                
+                  <li><a href="#performance-tips">Performance Tips</a></li>
+                
+                  <li><a href="#security-tips">Security Tips</a></li>
+                
+                  <li><a href="#customization-tips">Customization Tips</a></li>
+                
+                  <li><a href="#efficiency-tips">Efficiency Tips</a></li>
+                
+              </ul>
+            
+          </li>
+        
+          <li>
+            <a href="#common-issues-solutions">Common Issues &amp; Solutions</a>
+            
+              <ul>
+                
+                  <li><a href="#terminal-issues">Terminal Issues</a></li>
+                
+                  <li><a href="#permission-issues">Permission Issues</a></li>
+                
+                  <li><a href="#configuration-issues">Configuration Issues</a></li>
+                
+              </ul>
+            
+          </li>
+        
+          <li>
+            <a href="#resources">Resources</a>
+            
+          </li>
+        
+      </ul>
+    </details>
+  
+
+  
+
+  <div class="prose" lang="en">
+    <p>K9s is a terminal-based UI to interact with Kubernetes clusters, making it easier to navigate, observe, and manage deployed applications. It continuously watches Kubernetes for changes and offers commands to interact with resources.</p>
+<h2 id="cli-arguments">CLI Arguments<a class="zola-anchor" href="#cli-arguments" aria-label="Anchor link for: cli-arguments">🔗</a></h2>
+<h3 id="basic-commands">Basic Commands<a class="zola-anchor" href="#basic-commands" aria-label="Anchor link for: basic-commands">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Launch K9s</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">k9s</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Show help and available options</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">k9s</span><span style="color: light-dark(#40A02B, #A6DA95);"> help</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Get info about K9s runtime (logs, configs, etc.)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">k9s</span><span style="color: light-dark(#40A02B, #A6DA95);"> info</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Run K9s in a specific namespace</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">k9s</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">n</span><span style="color: light-dark(#40A02B, #A6DA95);"> my-namespace</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Launch K9s directly in pod view</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">k9s</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">c</span><span style="color: light-dark(#40A02B, #A6DA95);"> pod</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Start K9s in a different context</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">k9s</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">-context</span><span style="color: light-dark(#40A02B, #A6DA95);"> my-context</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Start K9s in readonly mode (no modifications allowed)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">k9s</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">-readonly</span></span></code></pre><h2 id="essential-key-bindings">Essential Key Bindings<a class="zola-anchor" href="#essential-key-bindings" aria-label="Anchor link for: essential-key-bindings">🔗</a></h2>
+<h3 id="navigation-help">Navigation &amp; Help<a class="zola-anchor" href="#navigation-help" aria-label="Anchor link for: navigation-help">🔗</a></h3>
+<table><thead><tr><th>Key</th><th>Action</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>?</code></td><td>Show help</td><td>Display active keyboard shortcuts and help</td></tr>
+<tr><td><code>Ctrl+a</code></td><td>Show aliases</td><td>List all available resource aliases</td></tr>
+<tr><td><code>:q</code> or <code>Ctrl+c</code></td><td>Exit</td><td>Quit K9s</td></tr>
+<tr><td><code>Esc</code></td><td>Back/Cancel</td><td>Exit current view/command/filter mode</td></tr>
+</tbody></table>
+<h3 id="resource-navigation">Resource Navigation<a class="zola-anchor" href="#resource-navigation" aria-label="Anchor link for: resource-navigation">🔗</a></h3>
+<table><thead><tr><th>Command</th><th>Action</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>:pod⏎</code></td><td>View pods</td><td>Shows all pods (accepts singular/plural/short names)</td></tr>
+<tr><td><code>:deploy⏎</code></td><td>View deployments</td><td>Shows all deployments</td></tr>
+<tr><td><code>:svc⏎</code></td><td>View services</td><td>Shows all services</td></tr>
+<tr><td><code>:ns⏎</code></td><td>View namespaces</td><td>Shows and allows switching namespaces</td></tr>
+<tr><td><code>:ctx⏎</code></td><td>View contexts</td><td>Shows and allows switching contexts</td></tr>
+</tbody></table>
+<h3 id="namespace-context-operations">Namespace &amp; Context Operations<a class="zola-anchor" href="#namespace-context-operations" aria-label="Anchor link for: namespace-context-operations">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> View pods in specific namespace</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:pod</span><span style="color: light-dark(#40A02B, #A6DA95);"> my-namespace⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> View pods with specific context</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:pod</span><span style="color: light-dark(#40A02B, #A6DA95);"> @my-context⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Switch to namespace and keep current view</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:ns</span><span style="color: light-dark(#40A02B, #A6DA95);"> my-namespace⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Switch to context and keep current view  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:ctx</span><span style="color: light-dark(#40A02B, #A6DA95);"> my-context⏎</span></span></code></pre><h3 id="filtering-search">Filtering &amp; Search<a class="zola-anchor" href="#filtering-search" aria-label="Anchor link for: filtering-search">🔗</a></h3>
+<table><thead><tr><th>Command</th><th>Action</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>/filter⏎</code></td><td>Filter resources</td><td><code>/nginx⏎</code> shows resources containing “nginx”</td></tr>
+<tr><td><code>/!filter⏎</code></td><td>Inverse filter</td><td><code>/!system⏎</code> excludes resources containing “system”</td></tr>
+<tr><td><code>/-l label⏎</code></td><td>Filter by labels</td><td><code>/-l app=nginx⏎</code></td></tr>
+<tr><td><code>/-f filter⏎</code></td><td>Fuzzy search</td><td><code>/-f web⏎</code> fuzzy finds “web”</td></tr>
+</tbody></table>
+<h3 id="label-based-filtering">Label-based Filtering<a class="zola-anchor" href="#label-based-filtering" aria-label="Anchor link for: label-based-filtering">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> View pods with specific labels</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:pod</span><span style="color: light-dark(#40A02B, #A6DA95);"> app=nginx,env=prod⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> View pods in namespace with labels</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:pod</span><span style="color: light-dark(#40A02B, #A6DA95);"> my-namespace</span><span style="color: light-dark(#40A02B, #A6DA95);"> app=web⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Filter current view by labels</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">/-l</span><span style="color: light-dark(#40A02B, #A6DA95);"> app=nginx,tier=frontend⏎</span></span></code></pre><h2 id="resource-management">Resource Management<a class="zola-anchor" href="#resource-management" aria-label="Anchor link for: resource-management">🔗</a></h2>
+<h3 id="common-resource-actions">Common Resource Actions<a class="zola-anchor" href="#common-resource-actions" aria-label="Anchor link for: common-resource-actions">🔗</a></h3>
+<table><thead><tr><th>Key</th><th>Action</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>d</code></td><td>Describe</td><td>Show detailed resource information</td></tr>
+<tr><td><code>v</code></td><td>View YAML</td><td>Display resource YAML definition</td></tr>
+<tr><td><code>e</code></td><td>Edit</td><td>Edit resource (opens in $KUBE_EDITOR)</td></tr>
+<tr><td><code>l</code></td><td>Logs</td><td>View container logs</td></tr>
+<tr><td><code>s</code></td><td>Shell</td><td>Shell into container</td></tr>
+<tr><td><code>f</code></td><td>Port-forward</td><td>Forward local port to pod</td></tr>
+</tbody></table>
+<h3 id="resource-lifecycle">Resource Lifecycle<a class="zola-anchor" href="#resource-lifecycle" aria-label="Anchor link for: resource-lifecycle">🔗</a></h3>
+<table><thead><tr><th>Key</th><th>Action</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>Ctrl+d</code></td><td>Delete</td><td>Delete resource (with confirmation)</td></tr>
+<tr><td><code>Ctrl+k</code></td><td>Kill</td><td>Force delete resource (no confirmation)</td></tr>
+<tr><td><code>r</code></td><td>Restart</td><td>Restart resource (deployments, etc.)</td></tr>
+</tbody></table>
+<h3 id="advanced-views">Advanced Views<a class="zola-anchor" href="#advanced-views" aria-label="Anchor link for: advanced-views">🔗</a></h3>
+<table><thead><tr><th>Command</th><th>Action</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>:pulses⏎</code> or <code>:pu⏎</code></td><td>Pulses view</td><td>Cluster dashboard overview</td></tr>
+<tr><td><code>:xray pod⏎</code></td><td>XRay view</td><td>Resource dependency visualization</td></tr>
+<tr><td><code>:screendump⏎</code> or <code>:sd⏎</code></td><td>Screen dump</td><td>View saved resources</td></tr>
+</tbody></table>
+<h2 id="configuration">Configuration<a class="zola-anchor" href="#configuration" aria-label="Anchor link for: configuration">🔗</a></h2>
+<h3 id="main-config-file">Main Config File<a class="zola-anchor" href="#main-config-file" aria-label="Anchor link for: main-config-file">🔗</a></h3>
+<p>Location: <code>$XDG_CONFIG_HOME/k9s/config.yaml</code> (usually <code>~/.config/k9s/config.yaml</code>)</p>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="yaml"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> ~/.config/k9s/config.yaml</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">k</span><span style="color: light-dark(#1E66F5, #8AADF4);">9s</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> UI refresh rate in seconds</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  r</span><span style="color: light-dark(#1E66F5, #8AADF4);">efreshRate</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> 2</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Enable auto-refresh of resource views</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  l</span><span style="color: light-dark(#1E66F5, #8AADF4);">iveViewAutoRefresh</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> false</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> API server timeout</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  a</span><span style="color: light-dark(#1E66F5, #8AADF4);">piServerTimeout</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> 1</span><span style="color: light-dark(#40A02B, #A6DA95);">5s</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Max connection retries</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  m</span><span style="color: light-dark(#1E66F5, #8AADF4);">axConnRetry</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> 5</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Disable modification commands</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  r</span><span style="color: light-dark(#1E66F5, #8AADF4);">eadOnly</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> false</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Default view on startup</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  d</span><span style="color: light-dark(#1E66F5, #8AADF4);">efaultView</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">pods</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Exit on Ctrl+C (false means use :quit command)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  n</span><span style="color: light-dark(#1E66F5, #8AADF4);">oExitOnCtrlC</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> false</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Port forward default address</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  p</span><span style="color: light-dark(#1E66F5, #8AADF4);">ortForwardAddress</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> l</span><span style="color: light-dark(#40A02B, #A6DA95);">ocalhost</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  u</span><span style="color: light-dark(#1E66F5, #8AADF4);">i</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">    #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Enable mouse support</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    e</span><span style="color: light-dark(#1E66F5, #8AADF4);">nableMouse</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> false</span></span>
+<span class="giallo-l"><span>    </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">    #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Hide header/logo/crumbs</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    h</span><span style="color: light-dark(#1E66F5, #8AADF4);">eadless</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> false</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    l</span><span style="color: light-dark(#1E66F5, #8AADF4);">ogoless</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> false</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    c</span><span style="color: light-dark(#1E66F5, #8AADF4);">rumbsless</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> false</span></span>
+<span class="giallo-l"><span>    </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">    #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Live update UI on config changes</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    r</span><span style="color: light-dark(#1E66F5, #8AADF4);">eactive</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> false</span></span>
+<span class="giallo-l"><span>    </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">    #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Disable icons for unsupported terminals</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    n</span><span style="color: light-dark(#1E66F5, #8AADF4);">oIcons</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> false</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Skip version check</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  s</span><span style="color: light-dark(#1E66F5, #8AADF4);">kipLatestRevCheck</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> false</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Logs configuration</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  l</span><span style="color: light-dark(#1E66F5, #8AADF4);">ogger</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">    #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Number of log lines to show</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    t</span><span style="color: light-dark(#1E66F5, #8AADF4);">ail</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> 100</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">    #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Total log buffer size</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    b</span><span style="color: light-dark(#1E66F5, #8AADF4);">uffer</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> 5000</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">    #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> How far back to look in seconds (-1 for tail)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    s</span><span style="color: light-dark(#1E66F5, #8AADF4);">inceSeconds</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> 300</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">    #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Full screen logs</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    f</span><span style="color: light-dark(#1E66F5, #8AADF4);">ullScreen</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> false</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">    #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Wrap long lines</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    t</span><span style="color: light-dark(#1E66F5, #8AADF4);">extWrap</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> false</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">    #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Show timestamps</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    s</span><span style="color: light-dark(#1E66F5, #8AADF4);">howTime</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> false</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Resource thresholds for alerts</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  t</span><span style="color: light-dark(#1E66F5, #8AADF4);">hresholds</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    c</span><span style="color: light-dark(#1E66F5, #8AADF4);">pu</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">      c</span><span style="color: light-dark(#1E66F5, #8AADF4);">ritical</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> 90</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">      w</span><span style="color: light-dark(#1E66F5, #8AADF4);">arn</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> 70</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    m</span><span style="color: light-dark(#1E66F5, #8AADF4);">emory</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">      c</span><span style="color: light-dark(#1E66F5, #8AADF4);">ritical</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> 90</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">      w</span><span style="color: light-dark(#1E66F5, #8AADF4);">arn</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> 70</span></span></code></pre><h3 id="context-specific-configuration">Context-Specific Configuration<a class="zola-anchor" href="#context-specific-configuration" aria-label="Anchor link for: context-specific-configuration">🔗</a></h3>
+<p>Location: <code>$XDG_DATA_HOME/k9s/clusters/{cluster}/{context}/config.yaml</code></p>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="yaml"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Context-specific config</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">k</span><span style="color: light-dark(#1E66F5, #8AADF4);">9s</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  c</span><span style="color: light-dark(#1E66F5, #8AADF4);">luster</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> m</span><span style="color: light-dark(#40A02B, #A6DA95);">y-cluster</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  r</span><span style="color: light-dark(#1E66F5, #8AADF4);">eadOnly</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> false</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  s</span><span style="color: light-dark(#1E66F5, #8AADF4);">kin</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> m</span><span style="color: light-dark(#40A02B, #A6DA95);">y_custom_skin</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  n</span><span style="color: light-dark(#1E66F5, #8AADF4);">amespace</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    a</span><span style="color: light-dark(#1E66F5, #8AADF4);">ctive</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> d</span><span style="color: light-dark(#40A02B, #A6DA95);">efault</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    l</span><span style="color: light-dark(#1E66F5, #8AADF4);">ockFavorites</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> false</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    f</span><span style="color: light-dark(#1E66F5, #8AADF4);">avorites</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">      -</span><span style="color: light-dark(#40A02B, #A6DA95);"> a</span><span style="color: light-dark(#40A02B, #A6DA95);">ll</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">      -</span><span style="color: light-dark(#40A02B, #A6DA95);"> k</span><span style="color: light-dark(#40A02B, #A6DA95);">ube-system</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">      -</span><span style="color: light-dark(#40A02B, #A6DA95);"> d</span><span style="color: light-dark(#40A02B, #A6DA95);">efault</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">      -</span><span style="color: light-dark(#40A02B, #A6DA95);"> m</span><span style="color: light-dark(#40A02B, #A6DA95);">y-app</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  v</span><span style="color: light-dark(#1E66F5, #8AADF4);">iew</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    a</span><span style="color: light-dark(#1E66F5, #8AADF4);">ctive</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> p</span><span style="color: light-dark(#40A02B, #A6DA95);">ods</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  f</span><span style="color: light-dark(#1E66F5, #8AADF4);">eatureGates</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    n</span><span style="color: light-dark(#1E66F5, #8AADF4);">odeShell</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#FE640B, #F5A97F);"> true</span></span></code></pre><h2 id="aliases">Aliases<a class="zola-anchor" href="#aliases" aria-label="Anchor link for: aliases">🔗</a></h2>
+<h3 id="creating-custom-aliases">Creating Custom Aliases<a class="zola-anchor" href="#creating-custom-aliases" aria-label="Anchor link for: creating-custom-aliases">🔗</a></h3>
+<p>File: <code>$XDG_CONFIG_HOME/k9s/aliases.yaml</code></p>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="yaml"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> ~/.config/k9s/aliases.yaml</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">a</span><span style="color: light-dark(#1E66F5, #8AADF4);">liases</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Resource aliases</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  p</span><span style="color: light-dark(#1E66F5, #8AADF4);">p</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> v</span><span style="color: light-dark(#40A02B, #A6DA95);">1/pods</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">                          #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Use :pp instead of :pods</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  d</span><span style="color: light-dark(#1E66F5, #8AADF4);">ep</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> a</span><span style="color: light-dark(#40A02B, #A6DA95);">pps/v1/deployments</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">            #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Use :dep instead of :deployments</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  s</span><span style="color: light-dark(#1E66F5, #8AADF4);">vc</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> v</span><span style="color: light-dark(#40A02B, #A6DA95);">1/services</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">                    #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Use :svc instead of :services</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  i</span><span style="color: light-dark(#1E66F5, #8AADF4);">ng</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> n</span><span style="color: light-dark(#40A02B, #A6DA95);">etworking.k8s.io/v1/ingresses</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Use :ing instead of :ingresses</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Custom resource aliases</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  f</span><span style="color: light-dark(#1E66F5, #8AADF4);">red</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> a</span><span style="color: light-dark(#40A02B, #A6DA95);">cme.io/v1alpha1/fredericks</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">   #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Custom CRD alias</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Command aliases with filters</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  w</span><span style="color: light-dark(#1E66F5, #8AADF4);">eb-pods</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> p</span><span style="color: light-dark(#40A02B, #A6DA95);">od default app=web</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">                    #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Pods with app=web label</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  s</span><span style="color: light-dark(#1E66F5, #8AADF4);">ys-pods</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> p</span><span style="color: light-dark(#40A02B, #A6DA95);">od kube-system</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">                       #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> All kube-system pods</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  n</span><span style="color: light-dark(#1E66F5, #8AADF4);">ginx-ing</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> i</span><span style="color: light-dark(#40A02B, #A6DA95);">ngress default app=nginx</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">            #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Nginx ingresses</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  c</span><span style="color: light-dark(#1E66F5, #8AADF4);">ritical-pods</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> p</span><span style="color: light-dark(#40A02B, #A6DA95);">od -l priority=critical</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">         #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> High priority pods</span></span></code></pre><h3 id="using-aliases">Using Aliases<a class="zola-anchor" href="#using-aliases" aria-label="Anchor link for: using-aliases">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Use aliases in command mode</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:pp⏎</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">              #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> List pods</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:dep⏎</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">             #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> List deployments  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:web-pods⏎</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">        #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> List web application pods</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:sys-pods⏎</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">        #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> List system pods</span></span></code></pre><h2 id="hotkeys">HotKeys<a class="zola-anchor" href="#hotkeys" aria-label="Anchor link for: hotkeys">🔗</a></h2>
+<h3 id="creating-custom-hotkeys">Creating Custom HotKeys<a class="zola-anchor" href="#creating-custom-hotkeys" aria-label="Anchor link for: creating-custom-hotkeys">🔗</a></h3>
+<p>File: <code>$XDG_DATA_HOME/k9s/hotkeys.yaml</code></p>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="yaml"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> ~/.local/share/k9s/hotkeys.yaml</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">h</span><span style="color: light-dark(#1E66F5, #8AADF4);">otKeys</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Quick navigation shortcuts</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  s</span><span style="color: light-dark(#1E66F5, #8AADF4);">hift-1</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    s</span><span style="color: light-dark(#1E66F5, #8AADF4);">hortCut</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> S</span><span style="color: light-dark(#40A02B, #A6DA95);">hift-1</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    d</span><span style="color: light-dark(#1E66F5, #8AADF4);">escription</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> V</span><span style="color: light-dark(#40A02B, #A6DA95);">iew all pods</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    c</span><span style="color: light-dark(#1E66F5, #8AADF4);">ommand</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> p</span><span style="color: light-dark(#40A02B, #A6DA95);">ods</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  s</span><span style="color: light-dark(#1E66F5, #8AADF4);">hift-2</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    s</span><span style="color: light-dark(#1E66F5, #8AADF4);">hortCut</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> S</span><span style="color: light-dark(#40A02B, #A6DA95);">hift-2</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    d</span><span style="color: light-dark(#1E66F5, #8AADF4);">escription</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> V</span><span style="color: light-dark(#40A02B, #A6DA95);">iew deployments</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    c</span><span style="color: light-dark(#1E66F5, #8AADF4);">ommand</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> d</span><span style="color: light-dark(#40A02B, #A6DA95);">eployments</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  s</span><span style="color: light-dark(#1E66F5, #8AADF4);">hift-3</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    s</span><span style="color: light-dark(#1E66F5, #8AADF4);">hortCut</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> S</span><span style="color: light-dark(#40A02B, #A6DA95);">hift-3</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    d</span><span style="color: light-dark(#1E66F5, #8AADF4);">escription</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> V</span><span style="color: light-dark(#40A02B, #A6DA95);">iew services</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    c</span><span style="color: light-dark(#1E66F5, #8AADF4);">ommand</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> s</span><span style="color: light-dark(#40A02B, #A6DA95);">ervices</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Filtered views</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  s</span><span style="color: light-dark(#1E66F5, #8AADF4);">hift-w</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    s</span><span style="color: light-dark(#1E66F5, #8AADF4);">hortCut</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> S</span><span style="color: light-dark(#40A02B, #A6DA95);">hift-w</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    d</span><span style="color: light-dark(#1E66F5, #8AADF4);">escription</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> W</span><span style="color: light-dark(#40A02B, #A6DA95);">eb application pods</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    c</span><span style="color: light-dark(#1E66F5, #8AADF4);">ommand</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> p</span><span style="color: light-dark(#40A02B, #A6DA95);">ods app=web</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  s</span><span style="color: light-dark(#1E66F5, #8AADF4);">hift-s</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    s</span><span style="color: light-dark(#1E66F5, #8AADF4);">hortCut</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> S</span><span style="color: light-dark(#40A02B, #A6DA95);">hift-s</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    d</span><span style="color: light-dark(#1E66F5, #8AADF4);">escription</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> S</span><span style="color: light-dark(#40A02B, #A6DA95);">ystem pods</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    c</span><span style="color: light-dark(#1E66F5, #8AADF4);">ommand</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> p</span><span style="color: light-dark(#40A02B, #A6DA95);">ods kube-system</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> XRay views</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  s</span><span style="color: light-dark(#1E66F5, #8AADF4);">hift-x</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    s</span><span style="color: light-dark(#1E66F5, #8AADF4);">hortCut</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> S</span><span style="color: light-dark(#40A02B, #A6DA95);">hift-x</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    d</span><span style="color: light-dark(#1E66F5, #8AADF4);">escription</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> X</span><span style="color: light-dark(#40A02B, #A6DA95);">Ray deployments</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    c</span><span style="color: light-dark(#1E66F5, #8AADF4);">ommand</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> x</span><span style="color: light-dark(#40A02B, #A6DA95);">ray deploy</span></span>
+<span class="giallo-l"><span>  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Custom namespace shortcuts</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">  s</span><span style="color: light-dark(#1E66F5, #8AADF4);">hift-p</span><span style="color: light-dark(#179299, #8BD5CA);">:</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    s</span><span style="color: light-dark(#1E66F5, #8AADF4);">hortCut</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> S</span><span style="color: light-dark(#40A02B, #A6DA95);">hift-p</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    d</span><span style="color: light-dark(#1E66F5, #8AADF4);">escription</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> P</span><span style="color: light-dark(#40A02B, #A6DA95);">roduction namespace</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);">    c</span><span style="color: light-dark(#1E66F5, #8AADF4);">ommand</span><span style="color: light-dark(#179299, #8BD5CA);">:</span><span style="color: light-dark(#40A02B, #A6DA95);"> p</span><span style="color: light-dark(#40A02B, #A6DA95);">ods production</span></span></code></pre><h2 id="advanced-features">Advanced Features<a class="zola-anchor" href="#advanced-features" aria-label="Anchor link for: advanced-features">🔗</a></h2>
+<h3 id="xray-views">XRay Views<a class="zola-anchor" href="#xray-views" aria-label="Anchor link for: xray-views">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Visualize resource dependencies</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:xray</span><span style="color: light-dark(#40A02B, #A6DA95);"> pod</span><span style="color: light-dark(#40A02B, #A6DA95);"> my-namespace⏎</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">       #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Pod dependencies</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:xray</span><span style="color: light-dark(#40A02B, #A6DA95);"> svc⏎</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">                    #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Service dependencies  </span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:xray</span><span style="color: light-dark(#40A02B, #A6DA95);"> deploy⏎</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">                 #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Deployment dependencies</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:xray</span><span style="color: light-dark(#40A02B, #A6DA95);"> sts⏎</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">                    #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> StatefulSet dependencies</span></span></code></pre><h3 id="pulses-dashboard">Pulses Dashboard<a class="zola-anchor" href="#pulses-dashboard" aria-label="Anchor link for: pulses-dashboard">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Launch cluster overview dashboard</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:pulses⏎</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:pu⏎</span></span></code></pre><h3 id="log-management">Log Management<a class="zola-anchor" href="#log-management" aria-label="Anchor link for: log-management">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> View logs with different options</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">l</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">                             #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> View logs (from resource view)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">Ctrl+t</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">                        #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Toggle timestamp in logs</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">Ctrl+w</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">                        #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Toggle line wrap in logs</span></span></code></pre><h3 id="port-forwarding">Port Forwarding<a class="zola-anchor" href="#port-forwarding" aria-label="Anchor link for: port-forwarding">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Forward ports (from pod view)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">f</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">                             #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Start port forward</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Then specify: local_port:remote_port</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">8080:80</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">                       #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Forward local 8080 to pod port 80</span></span></code></pre><h3 id="shell-access">Shell Access<a class="zola-anchor" href="#shell-access" aria-label="Anchor link for: shell-access">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Shell into containers</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">s</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">                             #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Shell into container</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Select container if multiple containers in pod</span></span></code></pre><h2 id="environment-variables">Environment Variables<a class="zola-anchor" href="#environment-variables" aria-label="Anchor link for: environment-variables">🔗</a></h2>
+<h3 id="global-overrides">Global Overrides<a class="zola-anchor" href="#global-overrides" aria-label="Anchor link for: global-overrides">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Override default port forward address</span></span>
+<span class="giallo-l"><span style="color: light-dark(#8839EF, #C6A0F6);">export</span><span> K9S_DEFAULT_PF_ADDRESS</span><span style="color: light-dark(#179299, #8BD5CA);">=</span><span style="color: light-dark(#FE640B, #F5A97F);">127.0.0.1</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Override node shell feature globally</span></span>
+<span class="giallo-l"><span style="color: light-dark(#8839EF, #C6A0F6);">export</span><span> K9S_FEATURE_GATE_NODE_SHELL</span><span style="color: light-dark(#179299, #8BD5CA);">=</span><span>true</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Set custom config directory</span></span>
+<span class="giallo-l"><span style="color: light-dark(#8839EF, #C6A0F6);">export</span><span> K9S_CONFIG_DIR</span><span style="color: light-dark(#179299, #8BD5CA);">=</span><span>/</span><span>path</span><span>/</span><span>to</span><span>/</span><span>config</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Set XDG directories</span></span>
+<span class="giallo-l"><span style="color: light-dark(#8839EF, #C6A0F6);">export</span><span> XDG_CONFIG_HOME</span><span style="color: light-dark(#179299, #8BD5CA);">=</span><span>$</span><span>HOME</span><span>/.</span><span>config</span></span>
+<span class="giallo-l"><span style="color: light-dark(#8839EF, #C6A0F6);">export</span><span> XDG_DATA_HOME</span><span style="color: light-dark(#179299, #8BD5CA);">=</span><span>$</span><span>HOME</span><span>/.</span><span>local</span><span>/</span><span>share</span></span></code></pre><h2 id="practical-examples">Practical Examples<a class="zola-anchor" href="#practical-examples" aria-label="Anchor link for: practical-examples">🔗</a></h2>
+<h3 id="daily-workflow-examples">Daily Workflow Examples<a class="zola-anchor" href="#daily-workflow-examples" aria-label="Anchor link for: daily-workflow-examples">🔗</a></h3>
+<h4 id="1-quick-pod-debugging">1. Quick Pod Debugging<a class="zola-anchor" href="#1-quick-pod-debugging" aria-label="Anchor link for: 1-quick-pod-debugging">🔗</a></h4>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Launch K9s in pod view</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">k9s</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">c</span><span style="color: light-dark(#40A02B, #A6DA95);"> pod</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Filter to problematic pods</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">/error⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Describe a pod</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">d</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> View logs</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">l</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Shell into container</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">s</span></span></code></pre><h4 id="2-deployment-management">2. Deployment Management<a class="zola-anchor" href="#2-deployment-management" aria-label="Anchor link for: 2-deployment-management">🔗</a></h4>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> View deployments</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:deploy⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Filter by namespace</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:deploy</span><span style="color: light-dark(#40A02B, #A6DA95);"> my-app⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Scale deployment (edit and change replicas)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">e</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Restart deployment</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">r</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> View deployment logs</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">l</span></span></code></pre><h4 id="3-resource-monitoring">3. Resource Monitoring<a class="zola-anchor" href="#3-resource-monitoring" aria-label="Anchor link for: 3-resource-monitoring">🔗</a></h4>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Launch pulses for cluster overview</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:pulses⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Check resource usage</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:top</span><span style="color: light-dark(#40A02B, #A6DA95);"> node⏎</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:top</span><span style="color: light-dark(#40A02B, #A6DA95);"> pod⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Filter high CPU usage</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">/-l</span><span style="color: light-dark(#40A02B, #A6DA95);"> cp</span><span>u</span><span style="color: light-dark(#179299, #8BD5CA);">&gt;</span><span style="color: light-dark(#40A02B, #A6DA95);">80⏎</span></span></code></pre><h4 id="4-multi-context-management">4. Multi-Context Management<a class="zola-anchor" href="#4-multi-context-management" aria-label="Anchor link for: 4-multi-context-management">🔗</a></h4>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Switch contexts</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:ctx⏎</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Select context from list</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> View contexts with direct switch</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:ctx</span><span style="color: light-dark(#40A02B, #A6DA95);"> production⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Launch in specific context</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">k9s</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">-context</span><span style="color: light-dark(#40A02B, #A6DA95);"> staging</span></span></code></pre><h3 id="troubleshooting-workflows">Troubleshooting Workflows<a class="zola-anchor" href="#troubleshooting-workflows" aria-label="Anchor link for: troubleshooting-workflows">🔗</a></h3>
+<h4 id="1-find-failing-pods">1. Find Failing Pods<a class="zola-anchor" href="#1-find-failing-pods" aria-label="Anchor link for: 1-find-failing-pods">🔗</a></h4>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Filter by status</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">/Error⏎</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">/CrashLoop⏎</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">/Pending⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Or use labels to find specific app pods</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">/-l</span><span style="color: light-dark(#40A02B, #A6DA95);"> app=myapp⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Describe to see events</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">d</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Check logs for errors</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">l</span></span></code></pre><h4 id="2-resource-dependencies">2. Resource Dependencies<a class="zola-anchor" href="#2-resource-dependencies" aria-label="Anchor link for: 2-resource-dependencies">🔗</a></h4>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Use XRay to see dependencies</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:xray</span><span style="color: light-dark(#40A02B, #A6DA95);"> pod</span><span style="color: light-dark(#40A02B, #A6DA95);"> my-namespace⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Navigate through related resources</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Follow ingress -&gt; service -&gt; deployment -&gt; pod chain</span></span></code></pre><h4 id="3-network-debugging">3. Network Debugging<a class="zola-anchor" href="#3-network-debugging" aria-label="Anchor link for: 3-network-debugging">🔗</a></h4>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> View services</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:svc⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Check endpoints</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:ep⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> View ingresses</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">:ing⏎</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Port forward for testing</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">f</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Test: curl localhost:8080</span></span></code></pre><h2 id="tips-best-practices">Tips &amp; Best Practices<a class="zola-anchor" href="#tips-best-practices" aria-label="Anchor link for: tips-best-practices">🔗</a></h2>
+<h3 id="performance-tips">Performance Tips<a class="zola-anchor" href="#performance-tips" aria-label="Anchor link for: performance-tips">🔗</a></h3>
+<ul>
+<li>Use <code>liveViewAutoRefresh: false</code> for large clusters</li>
+<li>Adjust <code>refreshRate</code> based on cluster size</li>
+<li>Use filters to reduce displayed resources</li>
+<li>Enable <code>disablePodCounting</code> for very large clusters</li>
+</ul>
+<h3 id="security-tips">Security Tips<a class="zola-anchor" href="#security-tips" aria-label="Anchor link for: security-tips">🔗</a></h3>
+<ul>
+<li>Use <code>readOnly: true</code> for production environments</li>
+<li>Set context-specific readonly configs</li>
+<li>Use RBAC to limit K9s permissions</li>
+<li>Regularly audit your cluster access</li>
+</ul>
+<h3 id="customization-tips">Customization Tips<a class="zola-anchor" href="#customization-tips" aria-label="Anchor link for: customization-tips">🔗</a></h3>
+<ul>
+<li>Create aliases for frequently used commands</li>
+<li>Set up hotkeys for common workflows</li>
+<li>Use custom skins for different environments</li>
+<li>Configure context-specific settings</li>
+</ul>
+<h3 id="efficiency-tips">Efficiency Tips<a class="zola-anchor" href="#efficiency-tips" aria-label="Anchor link for: efficiency-tips">🔗</a></h3>
+<ul>
+<li>Learn regex patterns for complex filtering</li>
+<li>Use label selectors for precise filtering</li>
+<li>Master XRay views for dependency tracking</li>
+<li>Customize column views for important metrics</li>
+</ul>
+<h2 id="common-issues-solutions">Common Issues &amp; Solutions<a class="zola-anchor" href="#common-issues-solutions" aria-label="Anchor link for: common-issues-solutions">🔗</a></h2>
+<h3 id="terminal-issues">Terminal Issues<a class="zola-anchor" href="#terminal-issues" aria-label="Anchor link for: terminal-issues">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Fix color issues</span></span>
+<span class="giallo-l"><span style="color: light-dark(#8839EF, #C6A0F6);">export</span><span> TERM</span><span style="color: light-dark(#179299, #8BD5CA);">=</span><span>xterm-256color</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Fix editor issues</span></span>
+<span class="giallo-l"><span style="color: light-dark(#8839EF, #C6A0F6);">export</span><span> KUBE_EDITOR</span><span style="color: light-dark(#179299, #8BD5CA);">=</span><span>vim</span></span></code></pre><h3 id="permission-issues">Permission Issues<a class="zola-anchor" href="#permission-issues" aria-label="Anchor link for: permission-issues">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Check K9s permissions</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">k9s</span><span style="color: light-dark(#40A02B, #A6DA95);"> info</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Verify kubectl access</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">kubectl</span><span style="color: light-dark(#40A02B, #A6DA95);"> auth</span><span style="color: light-dark(#40A02B, #A6DA95);"> can-i</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">-list</span></span></code></pre><h3 id="configuration-issues">Configuration Issues<a class="zola-anchor" href="#configuration-issues" aria-label="Anchor link for: configuration-issues">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Check config location</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">k9s</span><span style="color: light-dark(#40A02B, #A6DA95);"> info</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Reset configuration</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">rm</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">rf</span><span style="color: light-dark(#40A02B, #A6DA95);"> ~/.config/k9s</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">rm</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">rf</span><span style="color: light-dark(#40A02B, #A6DA95);"> ~/.local/share/k9s</span></span></code></pre><h2 id="resources">Resources<a class="zola-anchor" href="#resources" aria-label="Anchor link for: resources">🔗</a></h2>
+<ul>
+<li><strong>Official Website</strong>: https://k9scli.io/</li>
+<li><strong>GitHub Repository</strong>: https://github.com/derailed/k9s</li>
+<li><strong>Community Slack</strong>: <a rel="noopener noreferrer external" target="_blank" href="https://k9sers.slack.com/">K9ers Slack</a></li>
+<li><strong>Documentation</strong>: https://k9scli.io/topics/</li>
+<li><strong>Video Tutorials</strong>: https://k9scli.io/topics/video/</li>
+</ul>
+<hr />
+<p><em>K9s makes Kubernetes cluster management intuitive and efficient through its terminal-based interface. Master these commands and configurations to significantly improve your Kubernetes workflow.</em></p>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/git/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">Git</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/kubectl/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">Kubectl</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+          </article>
+          
+  
+    <aside class="toc">
+      <nav class="toc__nav" aria-label="On this page">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#cli-arguments">CLI Arguments</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#basic-commands">Basic Commands</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#essential-key-bindings">Essential Key Bindings</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#navigation-help">Navigation &amp; Help</a></li>
+                  
+                    <li class="toc__subitem"><a href="#resource-navigation">Resource Navigation</a></li>
+                  
+                    <li class="toc__subitem"><a href="#namespace-context-operations">Namespace &amp; Context Operations</a></li>
+                  
+                    <li class="toc__subitem"><a href="#filtering-search">Filtering &amp; Search</a></li>
+                  
+                    <li class="toc__subitem"><a href="#label-based-filtering">Label-based Filtering</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#resource-management">Resource Management</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#common-resource-actions">Common Resource Actions</a></li>
+                  
+                    <li class="toc__subitem"><a href="#resource-lifecycle">Resource Lifecycle</a></li>
+                  
+                    <li class="toc__subitem"><a href="#advanced-views">Advanced Views</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#configuration">Configuration</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#main-config-file">Main Config File</a></li>
+                  
+                    <li class="toc__subitem"><a href="#context-specific-configuration">Context-Specific Configuration</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#aliases">Aliases</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#creating-custom-aliases">Creating Custom Aliases</a></li>
+                  
+                    <li class="toc__subitem"><a href="#using-aliases">Using Aliases</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#hotkeys">HotKeys</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#creating-custom-hotkeys">Creating Custom HotKeys</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#advanced-features">Advanced Features</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#xray-views">XRay Views</a></li>
+                  
+                    <li class="toc__subitem"><a href="#pulses-dashboard">Pulses Dashboard</a></li>
+                  
+                    <li class="toc__subitem"><a href="#log-management">Log Management</a></li>
+                  
+                    <li class="toc__subitem"><a href="#port-forwarding">Port Forwarding</a></li>
+                  
+                    <li class="toc__subitem"><a href="#shell-access">Shell Access</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#environment-variables">Environment Variables</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#global-overrides">Global Overrides</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#practical-examples">Practical Examples</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#daily-workflow-examples">Daily Workflow Examples</a></li>
+                  
+                    <li class="toc__subitem"><a href="#troubleshooting-workflows">Troubleshooting Workflows</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#tips-best-practices">Tips &amp; Best Practices</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#performance-tips">Performance Tips</a></li>
+                  
+                    <li class="toc__subitem"><a href="#security-tips">Security Tips</a></li>
+                  
+                    <li class="toc__subitem"><a href="#customization-tips">Customization Tips</a></li>
+                  
+                    <li class="toc__subitem"><a href="#efficiency-tips">Efficiency Tips</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#common-issues-solutions">Common Issues &amp; Solutions</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#terminal-issues">Terminal Issues</a></li>
+                  
+                    <li class="toc__subitem"><a href="#permission-issues">Permission Issues</a></li>
+                  
+                    <li class="toc__subitem"><a href="#configuration-issues">Configuration Issues</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#resources">Resources</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+        </div>
+      </main>
+      
+
+      <!-- Bottom Telemetry Status Bar -->
+      <footer class="deck-statusbar">
+        <div class="deck-statusbar__left">
+          <span class="status-online"><span class="status-online__dot" aria-hidden="true"></span>READY</span>
+          <span class="status-sep">·</span>
+          <span>k9s.md · 3 min read · 517 words</span>
+        </div>
+        <div class="deck-statusbar__right">
+          <span>UTF-8 · ZOLA</span>
+          
+            <span class="status-sep">·</span>
+            <a href="https://github.com/upcreid/upcreid.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+          
+          <span class="status-sep">·</span>
+          <a href="https://upcreid.github.io/atom.xml">Atom</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Centered Command Palette Overlay -->
+  <div class="search-modal" data-search-panel
+       data-search-sources="/search_index.en.json"
+       data-search-empty="No results" hidden>
+    <div class="search-modal__backdrop" data-search-close></div>
+    <div class="search-modal__dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-modal__bar">
+        <span class="search-modal__prompt" aria-hidden="true">&gt;_</span>
+        <input class="search-modal__input" type="search" data-search-input
+               placeholder="Jump to cheat sheet, command, blog post, or role…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <kbd class="kbd" data-search-close title="Close">ESC</kbd>
+      </div>
+      <div class="search-modal__meta">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <span class="search-modal__hints"><kbd class="kbd">↑↓</kbd> select · <kbd class="kbd">↵</kbd> open</span>
+      </div>
+      <ul class="search-panel__results" id="search-results" data-search-results></ul>
+    </div>
+  </div>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

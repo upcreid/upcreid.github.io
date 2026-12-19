@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+  <rect width="1200" height="640" fill="#181310"/>
+  <g fill="none" stroke="#e7e2da" stroke-opacity="0.24" stroke-width="2">
+    <rect x="80" y="44" width="1040" height="552" rx="10"/>
+    <rect x="456" y="44" width="288" height="278" fill="#fb923c" fill-opacity="0.06"/>
+    <circle cx="600" cy="322" r="88"/>
+    <path d="M 168,44 L 168,200 A 432,350 0 0,0 1032,200 L 1032,44"/>
+    <circle cx="600" cy="88" r="12" stroke="#fb923c" stroke-width="3.5"/>
+  </g>
+
+  <!-- Sideline Triangle Highlight -->
+  <polygon points="1038,118 965,332 768,200" fill="#fb923c" fill-opacity="0.18" stroke="#fb923c" stroke-width="3"/>
+  <!-- Weak-side Two-Man Game -->
+  <line x1="456" y1="322" x2="215" y2="332" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 6"/>
+  <!-- Entry & Corner Cut -->
+  <path d="M 620,505 Q 815,435 965,332" fill="none" stroke="#fdba74" stroke-width="3.5" stroke-dasharray="9 7"/>
+  <path d="M 620,505 C 790,480 940,360 1038,118" fill="none" stroke="#fb923c" stroke-width="3.5"/>
+
+  <!-- Players -->
+  <g font-family="system-ui, sans-serif" font-weight="800" font-size="18" text-anchor="middle">
+    <g transform="translate(1038,118)"><circle r="24" fill="#c2410c" stroke="#fed7aa" stroke-width="3"/><text y="6" fill="#fff">1</text></g>
+    <g transform="translate(965,332)"><circle r="24" fill="#c2410c" stroke="#fed7aa" stroke-width="3"/><text y="6" fill="#fff">2</text></g>
+    <g transform="translate(768,200)"><circle r="24" fill="#c2410c" stroke="#fed7aa" stroke-width="3"/><text y="6" fill="#fff">5</text></g>
+    <g transform="translate(456,322)"><circle r="24" fill="#0369a1" stroke="#bae6fd" stroke-width="3"/><text y="6" fill="#fff">4</text></g>
+    <g transform="translate(215,332)"><circle r="24" fill="#0369a1" stroke="#bae6fd" stroke-width="3"/><text y="6" fill="#fff">3</text></g>
+  </g>
+
+  <!-- Labels -->
+  <g font-family="system-ui, sans-serif" font-weight="700" font-size="15" text-anchor="middle">
+    <text x="922" y="218" fill="#fed7aa">SIDELINE TRIANGLE</text>
+    <text x="922" y="238" fill="#fdba74" font-size="13">Spacing 4,5 – 5,5 m</text>
+    <text x="336" y="294" fill="#bae6fd">TWO-MAN GAME</text>
+    <text x="336" y="314" fill="#7dd3fc" font-size="13">(Pinch Post / Blind Pig)</text>
+  </g>
+</svg>

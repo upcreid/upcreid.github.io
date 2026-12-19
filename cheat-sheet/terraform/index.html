@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  
+  <title>Terraform · /void !</title>
+  
+  <meta name="description" content="Personal documentation - Guides, cheat sheets and technical resources">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/terraform/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#0b0f14" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      var theme = stored || 'dark';
+      document.documentElement.dataset.theme = theme;
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = theme === 'dark' ? '#0b0f14' : '#f4f6f9';
+      }
+      try {
+        if (localStorage.getItem('railCollapsed') === '1') {
+          document.documentElement.dataset.rail = 'collapsed';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  
+</head>
+<body class="deck-body "
+      data-copy="Copy"
+      data-copy-raw="Copy Raw"
+      data-copied="Copied"
+      data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="deck-shell">
+    <!-- Backdrop for mobile drawer -->
+    <div class="deck-backdrop" data-rail-backdrop hidden></div>
+
+    <!-- Persistent Spatial Filesystem Explorer Rail -->
+    <aside class="deck-rail" id="deck-rail" aria-label="Menu">
+      <div class="deck-rail__head">
+        <a class="brand" href="/">
+          <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="26" height="26">
+          <span class="brand__text">
+            <span class="brand__name">/void !</span>
+            <span class="brand__tag">upcreid · SRE</span>
+          </span>
+        </a>
+        <span class="rail-led" title="System online" aria-hidden="true"></span>
+      </div>
+
+      <div class="deck-rail__filter">
+        <input class="tree-filter" type="search" data-tree-filter
+               placeholder="Filter nodes…"
+               aria-label="Filter nodes…" autocomplete="off">
+      </div>
+
+      <nav class="fs-tree" data-fs-tree aria-label="Workspace tree">
+        <div class="fs-tree__root-label">~/void</div>
+
+        <a class="fs-node fs-node--root"
+           href="/" >
+          <span class="fs-node__bullet" aria-hidden="true">◆</span>
+          <span class="fs-node__name">overview.md</span>
+        </a>
+
+        <!-- cheat-sheet/ -->
+        
+        
+        <details class="fs-folder" data-folder="cheat-sheet" open>
+          <summary class="fs-folder__sum">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">cheat-sheet/</span>
+            <span class="fs-folder__count">23</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index"
+                 href="https://upcreid.github.io/cheat-sheet/">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            
+              
+              <li data-tree-item="python build python-build">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/python-build/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/python.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Python Build</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="fastapi fastapi">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/fastapi/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/fastapi.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">FastAPI</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="go (golang) golang">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/golang/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/go.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Go (Golang)</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="hugo hugo">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/hugo/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/hugo.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Hugo</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="c# &amp; .net csharp-dotnet">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/dotnet.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">C# &amp; .NET</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="docker docker">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/docker/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/docker.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Docker</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="kubectl kubectl">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/kubectl/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/kubernetes.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Kubectl</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="k9s k9s">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/k9s/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/kubernetes.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">K9s</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="git git">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/git/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/git.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Git</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="grafana grafana">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/grafana/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/grafana.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Grafana</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="prometheus prometheus">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/prometheus/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/prometheus.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Prometheus</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="linux file system linux-filesystem">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/linux-filesystem/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/linux.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Linux File System</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="shell shell">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/shell/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/shell.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Shell</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="curl curl">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/curl/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/curl.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">curl</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="netcat netcat">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/netcat/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/netcat.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">netcat</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="ansible ansible">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/ansible/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/ansible.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Ansible</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="slidev slidev">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/slidev/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/slidev.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Slidev</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="sql sql">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/sql/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/database.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">SQL</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="tmux tmux">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/tmux/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/tmux.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Tmux</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="vagrant vagrant">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/vagrant/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/vagrant.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Vagrant</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="terraform terraform">
+                <a class="fs-node is-active" href="https://upcreid.github.io/cheat-sheet/terraform/"
+                   aria-current="page">
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/terraform.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Terraform</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="vim vim">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/vim/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/vim.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Vim</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="macos file system macos-filesystem">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/macos-filesystem/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/apple.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Macos File System</span>
+                </a>
+              </li>
+            
+          </ul>
+        </details>
+
+        <!-- blog/ -->
+        
+        <details class="fs-folder" data-folder="blog" >
+          <summary class="fs-folder__sum">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">blog/</span>
+            <span class="fs-folder__count">11</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index"
+                 href="https://upcreid.github.io/blog/">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            
+              
+              <li data-tree-item="gemini 4 neon: google showed up late, and it is rock solid gemini-4-neon">
+                <a class="fs-node" href="https://upcreid.github.io/blog/gemini-4-neon/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">Gemini 4 Neon: Google showed up late, and it is rock solid</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="t3 code: one control surface for all your coding agents t3-code-agent-control-surface">
+                <a class="fs-node" href="https://upcreid.github.io/blog/t3-code-agent-control-surface/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">T3 Code: one control surface for all your coding agents</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="thinkrail: jetbrains builds a real ide around the pi coding agent thinkrail-agentic-ide">
+                <a class="fs-node" href="https://upcreid.github.io/blog/thinkrail-agentic-ide/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">ThinkRail: JetBrains builds a real IDE around the pi coding agent</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="deepseek flash 4.1: the open source model putting pressure on the american players deepseek-flash-4-1">
+                <a class="fs-node" href="https://upcreid.github.io/blog/deepseek-flash-4-1/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">DeepSeek Flash 4.1: the open source model putting pressure on the American players</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="from « code monkey » to systemic orchestrator: how the developer job is changing code-monkey-to-systemic-orchestrator">
+                <a class="fs-node" href="https://upcreid.github.io/blog/code-monkey-to-systemic-orchestrator/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">From « Code Monkey » to Systemic Orchestrator: how the developer job is changing</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="alacritty: my everyday terminal ⚡ alacritty-terminal">
+                <a class="fs-node" href="https://upcreid.github.io/blog/alacritty-terminal/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">Alacritty: my everyday terminal ⚡</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="herdr: the terminal multiplexer built for ai agents 🤖 herdr-terminal-multiplexer">
+                <a class="fs-node" href="https://upcreid.github.io/blog/herdr-terminal-multiplexer/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">Herdr: the terminal multiplexer built for AI agents 🤖</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="rust app in terminal 🖥️ rust-application-in-the-terminal">
+                <a class="fs-node" href="https://upcreid.github.io/blog/rust-application-in-the-terminal/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">Rust app in terminal 🖥️</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="🚧 gitlab and github pages handling the same code 🤓 gitlab-and-github-push-the-same-time">
+                <a class="fs-node" href="https://upcreid.github.io/blog/gitlab-and-github-push-the-same-time/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">🚧 Gitlab and Github pages handling the same code 🤓</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="themove 🛴 the-move">
+                <a class="fs-node" href="https://upcreid.github.io/blog/the-move/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">TheMove 🛴</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="git two accounts alias git-two-accounts-alias">
+                <a class="fs-node" href="https://upcreid.github.io/blog/git-two-accounts-alias/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">Git two accounts alias</span>
+                </a>
+              </li>
+            
+          </ul>
+        </details>
+
+        <!-- who/ -->
+        
+        <details class="fs-folder" data-folder="who" >
+          <summary class="fs-folder__sum">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">who/</span>
+            <span class="fs-folder__count">9</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index"
+                 href="https://upcreid.github.io/who/">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            
+              
+              <li data-tree-item="criteo — sre criteo-sre">
+                <a class="fs-node" href="https://upcreid.github.io/who/criteo-sre/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/target.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Criteo — SRE</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="criteo — escalation engineer criteo">
+                <a class="fs-node" href="https://upcreid.github.io/who/criteo/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/target.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Criteo — Escalation Engineer</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="veolia — treasury suite veolia-2017">
+                <a class="fs-node" href="https://upcreid.github.io/who/veolia-2017/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/water.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Veolia — Treasury suite</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="caisse des dépôts caisse-des-depots">
+                <a class="fs-node" href="https://upcreid.github.io/who/caisse-des-depots/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/bank.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Caisse des dépôts</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="veolia — next treasury project veolia-2013">
+                <a class="fs-node" href="https://upcreid.github.io/who/veolia-2013/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/water.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Veolia — Next treasury project</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="accor / edenred accor">
+                <a class="fs-node" href="https://upcreid.github.io/who/accor/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/hotel.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Accor / Edenred</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="opéra national de paris opera-national-de-paris">
+                <a class="fs-node" href="https://upcreid.github.io/who/opera-national-de-paris/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/lyre.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Opéra National de Paris</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="bosch bosch">
+                <a class="fs-node" href="https://upcreid.github.io/who/bosch/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/bosch.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Bosch</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="towercast towercast">
+                <a class="fs-node" href="https://upcreid.github.io/who/towercast/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/antenna.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Towercast</span>
+                </a>
+              </li>
+            
+          </ul>
+        </details>
+
+        <!-- games/ -->
+        
+        <details class="fs-folder" data-folder="games" >
+          <summary class="fs-folder__sum">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">games/</span>
+            <span class="fs-folder__count">1</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index"
+                 href="https://upcreid.github.io/games/">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            
+              
+              
+              <li data-tree-item="starcraft 2">
+                <a class="fs-node" href="https://upcreid.github.io/games/starcraft2/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/starcraft.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">StarCraft 2/</span>
+                </a>
+              </li>
+              
+                
+                <li data-tree-item="parameters starcraft 2">
+                  <a class="fs-node fs-node--nested" href="https://upcreid.github.io/games/starcraft2/params/"
+                     >
+                    <span class="fs-node__bullet" aria-hidden="true">└</span>
+                    <span class="fs-node__name">Parameters</span>
+                  </a>
+                </li>
+              
+            
+          </ul>
+        </details>
+
+        <!-- cours/ (chiffré AES-256-GCM : aucun titre exposé en clair) -->
+        
+        <details class="fs-folder" data-folder="cours" >
+          <summary class="fs-folder__sum">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">cours/ 🔒</span>
+            <span class="fs-folder__count">9</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index"
+                 href="https://upcreid.github.io/cours/">
+                <span class="fs-node__bullet" aria-hidden="true">🔒</span>
+                <span class="fs-node__name">vault.enc</span>
+              </a>
+            </li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="deck-rail__foot">
+        <span>53 nodes</span>
+        <span class="deck-rail__links">
+          
+            <a href="https://github.com/upcreid/upcreid.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+          
+          <a href="https://upcreid.github.io/atom.xml">RSS</a>
+        </span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="deck-stage">
+      <!-- Sticky Top Command & Path Bar -->
+      <header class="deck-topbar">
+        <div class="deck-topbar__left">
+          <button class="icon-button" type="button" data-rail-toggle
+                  aria-label="Toggle explorer" aria-controls="deck-rail">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v12h5V6H4zm7 0v12h9V6h-9z"/>
+            </svg>
+          </button>
+
+          <nav class="deck-path" aria-label="Breadcrumb">
+            <a class="deck-path__root" href="/">~/void</a>
+            
+              
+                
+                
+              
+                
+                
+                  <span class="deck-path__sep">/</span>
+                  <a class="deck-path__seg" href="https://upcreid.github.io/cheat-sheet/">cheat-sheet</a>
+                
+              
+              <span class="deck-path__sep">/</span>
+              <span class="deck-path__leaf">terraform.md</span>
+            
+          </nav>
+        </div>
+
+        <div class="deck-topbar__right">
+          <button class="cmd-trigger" type="button" data-search-toggle
+                  aria-label="Search" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/>
+            </svg>
+            <span class="cmd-trigger__label">Search…</span>
+            <span class="cmd-trigger__keys"><kbd class="kbd">/</kbd><kbd class="kbd">⌘K</kbd></span>
+          </button>
+
+          <button class="icon-button" type="button" data-theme-toggle
+                  aria-label="Change theme"
+                  title="Change theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Canvas -->
+      
+      <main id="main" class="main">
+        
+        <div class="layout layout--with-toc">
+          <article class="content">
+            
+  
+
+  <header class="doc-header">
+    <div class="doc-header__title-row">
+      
+        <span class="doc-header__icon" style="--icon: url('https://upcreid.github.io/icons/terraform.svg')" aria-hidden="true"></span>
+      
+      <h1>Terraform</h1>
+    </div>
+
+    
+
+    <div class="doc-telemetry" aria-label="Document telemetry">
+      <div class="doc-telemetry__cell">
+        <span class="doc-telemetry__key">PATH</span>
+        <span class="doc-telemetry__val">~/cheat-sheet/terraform/</span>
+      </div>
+      
+        <div class="doc-telemetry__cell">
+          <span class="doc-telemetry__key">SNIPPETS</span>
+          <span class="doc-telemetry__val doc-telemetry__val--signal">21 snippets</span>
+        </div>
+      
+      <div class="doc-telemetry__cell">
+        <span class="doc-telemetry__key">READ</span>
+        <span class="doc-telemetry__val">2 min read · 430 words</span>
+      </div>
+      
+      
+      
+    </div>
+  </header>
+
+  
+    <details class="toc-inline">
+      <summary class="toc-inline__sum">On this page (18)</summary>
+      <ul class="toc-inline__list">
+        
+          <li>
+            <a href="#gear-cli-basics">⚙️ CLI Basics</a>
+            
+          </li>
+        
+          <li>
+            <a href="#file-layout-recommended">�️ File layout (recommended)</a>
+            
+          </li>
+        
+          <li>
+            <a href="#hcl-basics">� HCL Basics</a>
+            
+              <ul>
+                
+                  <li><a href="#providers">Providers</a></li>
+                
+                  <li><a href="#resources">Resources</a></li>
+                
+                  <li><a href="#data-sources">Data sources</a></li>
+                
+                  <li><a href="#variables">Variables</a></li>
+                
+                  <li><a href="#outputs">Outputs</a></li>
+                
+              </ul>
+            
+          </li>
+        
+          <li>
+            <a href="#expressions-interpolation-functions">� Expressions, Interpolation &amp; Functions</a>
+            
+          </li>
+        
+          <li>
+            <a href="#count-for-each-dynamic-blocks">� Count, For_each, Dynamic Blocks</a>
+            
+              <ul>
+                
+                  <li><a href="#count">count</a></li>
+                
+                  <li><a href="#for-each">for_each</a></li>
+                
+                  <li><a href="#dynamic-blocks">Dynamic blocks</a></li>
+                
+              </ul>
+            
+          </li>
+        
+          <li>
+            <a href="#state-backends">� State &amp; Backends</a>
+            
+              <ul>
+                
+                  <li><a href="#local-state-default">Local state (default)</a></li>
+                
+                  <li><a href="#remote-backends-recommended-for-teams">Remote backends (recommended for teams)</a></li>
+                
+              </ul>
+            
+          </li>
+        
+          <li>
+            <a href="#workspaces">� Workspaces</a>
+            
+          </li>
+        
+          <li>
+            <a href="#modules">� Modules</a>
+            
+          </li>
+        
+          <li>
+            <a href="#provisioners-last-resort">� Provisioners (last resort)</a>
+            
+          </li>
+        
+          <li>
+            <a href="#importing-existing-resources">� Importing existing resources</a>
+            
+          </li>
+        
+          <li>
+            <a href="#warning-lifecycle-meta-arguments">⚠️ Lifecycle meta-arguments</a>
+            
+          </li>
+        
+          <li>
+            <a href="#locks-concurrency">� Locks &amp; Concurrency</a>
+            
+          </li>
+        
+          <li>
+            <a href="#debugging-logs">� Debugging &amp; Logs</a>
+            
+          </li>
+        
+          <li>
+            <a href="#secrets-sensitive-data">� Secrets &amp; Sensitive Data</a>
+            
+          </li>
+        
+          <li>
+            <a href="#white-check-mark-best-practices">✅ Best practices</a>
+            
+          </li>
+        
+          <li>
+            <a href="#ci-cd-tips">� CI/CD Tips</a>
+            
+          </li>
+        
+          <li>
+            <a href="#useful-commands-summary">� Useful Commands Summary</a>
+            
+          </li>
+        
+          <li>
+            <a href="#further-resources">� Further resources</a>
+            
+          </li>
+        
+      </ul>
+    </details>
+  
+
+  
+
+  <div class="prose" lang="en">
+    <blockquote>
+<p><strong>Filename suggestion:</strong> <code>TERRAFORM_CHEATSHEET.md</code><br />
+Quick reference for HashiCorp Terraform (HCL &amp; CLI). Covers commands, configuration patterns, state, modules, and best practices.</p>
+</blockquote>
+<hr />
+<h2 id="gear-cli-basics">⚙️ CLI Basics<a class="zola-anchor" href="#gear-cli-basics" aria-label="Anchor link for: gear-cli-basics">🔗</a></h2>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> init</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">        #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Initialize working directory (providers, backend)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> validate</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">    #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Validate configuration</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> fmt</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">         #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Reformat files to canonical HCL style</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> plan</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">        #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Show execution plan</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> apply</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">       #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Apply changes (use -auto-approve to skip prompt)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> destroy</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">     #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Destroy managed infrastructure</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> fmt</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">recursive</span></span></code></pre>
+<p>Common flags:</p>
+<ul>
+<li><code>-var 'name=value'</code> pass variable on CLI</li>
+<li><code>-var-file="filename.tfvars"</code> pass variables file</li>
+<li><code>-target=resource</code> focus plan/apply to specific resource (use rarely)</li>
+<li><code>-out=tfplan</code> save plan to file</li>
+<li><code>-lock=false</code> disable state locking (careful)</li>
+</ul>
+<hr />
+<h2 id="file-layout-recommended">�️ File layout (recommended)<a class="zola-anchor" href="#file-layout-recommended" aria-label="Anchor link for: file-layout-recommended">🔗</a></h2>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="plain"><span class="giallo-l"><span>.</span></span>
+<span class="giallo-l"><span>├── main.tf          # resources &amp; provider configuration</span></span>
+<span class="giallo-l"><span>├── variables.tf     # variable declarations</span></span>
+<span class="giallo-l"><span>├── outputs.tf       # outputs</span></span>
+<span class="giallo-l"><span>├── providers.tf     # provider blocks (optional split)</span></span>
+<span class="giallo-l"><span>├── versions.tf      # required Terraform and provider versions</span></span>
+<span class="giallo-l"><span>├── terraform.tfvars # default variable values (gitignored for secrets)</span></span>
+<span class="giallo-l"><span>└── modules/         # local modules</span></span></code></pre>
+<hr />
+<h2 id="hcl-basics">� HCL Basics<a class="zola-anchor" href="#hcl-basics" aria-label="Anchor link for: hcl-basics">🔗</a></h2>
+<h3 id="providers">Providers<a class="zola-anchor" href="#providers" aria-label="Anchor link for: providers">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="hcl"><span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">terraform</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>  required_version</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">&gt;= 1.0.0</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">  required_providers</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>    aws</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>      source</span><span style="color: light-dark(#179299, #8BD5CA);">  =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">hashicorp/aws</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>      version</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">~&gt; 4.0</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">    }</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">  }</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">provider</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;aws&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>  region</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span> var</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>region</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">}</span></span></code></pre><h3 id="resources">Resources<a class="zola-anchor" href="#resources" aria-label="Anchor link for: resources">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="hcl"><span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">resource</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;aws_instance&quot;</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;web&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>  ami</span><span style="color: light-dark(#179299, #8BD5CA);">           =</span><span> var</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>ami</span></span>
+<span class="giallo-l"><span>  instance_type</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">t3.micro</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>    Name</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">web-</span><span style="color: light-dark(#8839EF, #C6A0F6);">${</span><span>var</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>env</span><span style="color: light-dark(#8839EF, #C6A0F6);">}</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">  }</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">}</span></span></code></pre><h3 id="data-sources">Data sources<a class="zola-anchor" href="#data-sources" aria-label="Anchor link for: data-sources">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="hcl"><span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">data</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;aws_ami&quot;</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;ubuntu&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>  most_recent</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#D20F39, #ED8796);"> true</span></span>
+<span class="giallo-l"><span>  owners</span><span style="color: light-dark(#179299, #8BD5CA);">      =</span><span style="color: light-dark(#7C7F93, #939AB7);"> [</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">099720109477</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);">]</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> Canonical</span></span>
+<span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">  filter</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>    name</span><span style="color: light-dark(#179299, #8BD5CA);">   =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">name</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>    values</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#7C7F93, #939AB7);"> [</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">ubuntu/images/*ubuntu-focal-20.04-amd64-server-*</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);">]</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">  }</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">}</span></span></code></pre><h3 id="variables">Variables<a class="zola-anchor" href="#variables" aria-label="Anchor link for: variables">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="hcl"><span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">variable</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;region&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>  description</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">AWS region</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>  type</span><span style="color: light-dark(#179299, #8BD5CA);">        =</span><span style="color: light-dark(#8839EF, #C6A0F6);"> string</span></span>
+<span class="giallo-l"><span>  default</span><span style="color: light-dark(#179299, #8BD5CA);">     =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">eu-west-1</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">variable</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;allowed_ips&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>  type</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#8839EF, #C6A0F6);"> list</span><span style="color: light-dark(#7C7F93, #939AB7);">(</span><span style="color: light-dark(#8839EF, #C6A0F6);">string</span><span style="color: light-dark(#7C7F93, #939AB7);">)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">}</span></span></code></pre>
+<p>Pass via <code>terraform.tfvars</code> or CLI:</p>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="hcl"><span class="giallo-l"><span>region</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">eu-west-1</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span></code></pre><h3 id="outputs">Outputs<a class="zola-anchor" href="#outputs" aria-label="Anchor link for: outputs">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="hcl"><span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">output</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;instance_ip&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>  description</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">Public IP of web</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>  value</span><span style="color: light-dark(#179299, #8BD5CA);">       =</span><span> aws_instance</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>web</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>public_ip</span></span>
+<span class="giallo-l"><span>  sensitive</span><span style="color: light-dark(#179299, #8BD5CA);">   =</span><span style="color: light-dark(#D20F39, #ED8796);"> false</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">}</span></span></code></pre>
+<hr />
+<h2 id="expressions-interpolation-functions">� Expressions, Interpolation &amp; Functions<a class="zola-anchor" href="#expressions-interpolation-functions" aria-label="Anchor link for: expressions-interpolation-functions">🔗</a></h2>
+<ul>
+<li>String interpolation: <code>${var.name}</code> (HCL2 supports direct expressions: <code>var.name</code>)</li>
+<li>Conditionals: <code>count = var.create ? 1 : 0</code></li>
+<li>For expressions:<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="hcl"><span class="giallo-l"><span>tags</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span><span style="color: light-dark(#8839EF, #C6A0F6);"> for</span><span> k</span><span style="color: light-dark(#7C7F93, #939AB7);">,</span><span>v</span><span style="color: light-dark(#8839EF, #C6A0F6);"> in</span><span> local</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>base_tags</span><span style="color: light-dark(#179299, #8BD5CA);"> :</span><span> k</span><span style="color: light-dark(#8839EF, #C6A0F6);"> =&gt;</span><span> v</span><span style="color: light-dark(#7C7F93, #939AB7);"> }</span></span>
+<span class="giallo-l"><span>subnet_ids</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#7C7F93, #939AB7);"> [</span><span style="color: light-dark(#8839EF, #C6A0F6);">for</span><span> s</span><span style="color: light-dark(#8839EF, #C6A0F6);"> in</span><span> aws_subnet</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>all</span><span style="color: light-dark(#179299, #8BD5CA);"> :</span><span> s</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>id</span><span style="color: light-dark(#7C7F93, #939AB7);">]</span></span></code></pre></li>
+<li>Common functions: <code>lookup()</code>, <code>concat()</code>, <code>join()</code>, <code>split()</code>, <code>element()</code>, <code>length()</code>, <code>replace()</code>, <code>file()</code>, <code>filebase64()</code>, <code>terraform.workspace</code></li>
+</ul>
+<hr />
+<h2 id="count-for-each-dynamic-blocks">� Count, For_each, Dynamic Blocks<a class="zola-anchor" href="#count-for-each-dynamic-blocks" aria-label="Anchor link for: count-for-each-dynamic-blocks">🔗</a></h2>
+<h3 id="count"><code>count</code><a class="zola-anchor" href="#count" aria-label="Anchor link for: count">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="hcl"><span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">resource</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;aws_instance&quot;</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;app&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>  count</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span> var</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>instance_count</span></span>
+<span class="giallo-l"><span>  ami</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span> var</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>ami</span></span>
+<span class="giallo-l"><span>  instance_type</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">t3.micro</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>  tags</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span><span> Name</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">app-</span><span style="color: light-dark(#8839EF, #C6A0F6);">${</span><span>count</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>index</span><span style="color: light-dark(#8839EF, #C6A0F6);">}</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> }</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">}</span></span></code></pre><h3 id="for-each"><code>for_each</code><a class="zola-anchor" href="#for-each" aria-label="Anchor link for: for-each">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="hcl"><span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">resource</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;aws_s3_bucket&quot;</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;b&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>  for_each</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#D20F39, #ED8796);font-style: italic;"> toset</span><span style="color: light-dark(#7C7F93, #939AB7);">(</span><span>var</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>bucket_names</span><span style="color: light-dark(#7C7F93, #939AB7);">)</span></span>
+<span class="giallo-l"><span>  bucket</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span> each</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>value</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">}</span></span></code></pre><h3 id="dynamic-blocks">Dynamic blocks<a class="zola-anchor" href="#dynamic-blocks" aria-label="Anchor link for: dynamic-blocks">🔗</a></h3>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="hcl"><span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">resource</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;aws_security_group&quot;</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;sg&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> ...</span></span>
+<span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">  dynamic</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;ingress&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>    for_each</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span> var</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>ingress_rules</span></span>
+<span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">    content</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>      from_port</span><span style="color: light-dark(#179299, #8BD5CA);">   =</span><span> ingress</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>value</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>from</span></span>
+<span class="giallo-l"><span>      to_port</span><span style="color: light-dark(#179299, #8BD5CA);">     =</span><span> ingress</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>value</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>to</span></span>
+<span class="giallo-l"><span>      protocol</span><span style="color: light-dark(#179299, #8BD5CA);">    =</span><span> ingress</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>value</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>protocol</span></span>
+<span class="giallo-l"><span>      cidr_blocks</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span> ingress</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>value</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>cidr_blocks</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">    }</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">  }</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">}</span></span></code></pre>
+<hr />
+<h2 id="state-backends">� State &amp; Backends<a class="zola-anchor" href="#state-backends" aria-label="Anchor link for: state-backends">🔗</a></h2>
+<h3 id="local-state-default">Local state (default)<a class="zola-anchor" href="#local-state-default" aria-label="Anchor link for: local-state-default">🔗</a></h3>
+<p>State stored in <code>terraform.tfstate</code> (don’t commit to VCS).</p>
+<h3 id="remote-backends-recommended-for-teams">Remote backends (recommended for teams)<a class="zola-anchor" href="#remote-backends-recommended-for-teams" aria-label="Anchor link for: remote-backends-recommended-for-teams">🔗</a></h3>
+<p>Examples: S3 (AWS) with DynamoDB lock, Terraform Cloud, Azure Blob, GCS.</p>
+<p>Example S3 backend with locking:</p>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="hcl"><span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">terraform</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">  backend</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;s3&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>    bucket</span><span style="color: light-dark(#179299, #8BD5CA);">         =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">my-terraform-state</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>    key</span><span style="color: light-dark(#179299, #8BD5CA);">            =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">prod/terraform.tfstate</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>    region</span><span style="color: light-dark(#179299, #8BD5CA);">         =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">eu-west-1</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>    dynamodb_table</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">terraform-locks</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>    encrypt</span><span style="color: light-dark(#179299, #8BD5CA);">        =</span><span style="color: light-dark(#D20F39, #ED8796);"> true</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">  }</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">}</span></span></code></pre>
+<p>Commands for remote state:</p>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> init</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">            #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> configure backend</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> state</span><span style="color: light-dark(#40A02B, #A6DA95);"> list</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">      #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> list resources in state</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> state</span><span style="color: light-dark(#40A02B, #A6DA95);"> show</span><span style="color: light-dark(#40A02B, #A6DA95);"> aws_instance.web</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> state</span><span style="color: light-dark(#40A02B, #A6DA95);"> pull</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">      #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> fetch remote state</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> state</span><span style="color: light-dark(#40A02B, #A6DA95);"> push</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">      #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> push state (use carefully)</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> refresh</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">         #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> update state with real-world resources</span></span></code></pre>
+<hr />
+<h2 id="workspaces">� Workspaces<a class="zola-anchor" href="#workspaces" aria-label="Anchor link for: workspaces">🔗</a></h2>
+<ul>
+<li><code>terraform workspace list</code></li>
+<li><code>terraform workspace new dev</code></li>
+<li><code>terraform workspace select prod</code></li>
+<li><code>terraform.workspace</code> gives current workspace in expressions</li>
+</ul>
+<p>Workspaces are namespace for state — use with caution; not a substitute for separate environments when resources differ.</p>
+<hr />
+<h2 id="modules">� Modules<a class="zola-anchor" href="#modules" aria-label="Anchor link for: modules">🔗</a></h2>
+<p>Create reusable modules under <code>modules/</code> or use registry modules.</p>
+<p>Call a module:</p>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="hcl"><span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">module</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;vpc&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>  source</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">terraform-aws-modules/vpc/aws</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>  version</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">&gt;= 3.0</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>  name</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">my-vpc</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>  cidr</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">10.0.0.0/16</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>  azs</span><span style="color: light-dark(#179299, #8BD5CA);">  =</span><span style="color: light-dark(#7C7F93, #939AB7);"> [</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">eu-west-1a</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);">,</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">eu-west-1b</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);">]</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">}</span></span></code></pre>
+<p>Local module:</p>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="hcl"><span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">module</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;app&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>  source</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">./modules/app</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>  env</span><span style="color: light-dark(#179299, #8BD5CA);">    =</span><span> var</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>env</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">}</span></span></code></pre>
+<p>Best practices:</p>
+<ul>
+<li>Keep modules small and focused.</li>
+<li>Version registry modules via <code>version</code>.</li>
+<li>Use inputs/outputs; avoid hard-coded ARNs.</li>
+</ul>
+<hr />
+<h2 id="provisioners-last-resort">� Provisioners (last resort)<a class="zola-anchor" href="#provisioners-last-resort" aria-label="Anchor link for: provisioners-last-resort">🔗</a></h2>
+<p>Use <code>remote-exec</code> or <code>local-exec</code> only when necessary (immutable infra preferred).</p>
+<p>Example:</p>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="hcl"><span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">resource</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;aws_instance&quot;</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;app&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> ...</span></span>
+<span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">  provisioner</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;remote-exec&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>    inline</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#7C7F93, #939AB7);"> [</span></span>
+<span class="giallo-l"><span style="color: light-dark(#40A02B, #A6DA95);">      &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">sudo apt update</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);">,</span></span>
+<span class="giallo-l"><span style="color: light-dark(#40A02B, #A6DA95);">      &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">sudo apt install -y nginx</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">    ]</span></span>
+<span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">    connection</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>      type</span><span style="color: light-dark(#179299, #8BD5CA);">        =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">ssh</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>      user</span><span style="color: light-dark(#179299, #8BD5CA);">        =</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">ubuntu</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span></span>
+<span class="giallo-l"><span>      private_key</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#D20F39, #ED8796);font-style: italic;"> file</span><span style="color: light-dark(#7C7F93, #939AB7);">(</span><span>var</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>private_key_path</span><span style="color: light-dark(#7C7F93, #939AB7);">)</span></span>
+<span class="giallo-l"><span>      host</span><span style="color: light-dark(#179299, #8BD5CA);">        =</span><span> self</span><span style="color: light-dark(#179299, #8BD5CA);">.</span><span>public_ip</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">    }</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">  }</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">}</span></span></code></pre>
+<hr />
+<h2 id="importing-existing-resources">� Importing existing resources<a class="zola-anchor" href="#importing-existing-resources" aria-label="Anchor link for: importing-existing-resources">🔗</a></h2>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> import</span><span style="color: light-dark(#40A02B, #A6DA95);"> aws_instance.web</span><span style="color: light-dark(#40A02B, #A6DA95);"> i-0123456789abcdef0</span></span></code></pre>
+<p>Then add the corresponding resource block to config and run <code>terraform plan</code> to align.</p>
+<hr />
+<h2 id="warning-lifecycle-meta-arguments">⚠️ Lifecycle meta-arguments<a class="zola-anchor" href="#warning-lifecycle-meta-arguments" aria-label="Anchor link for: warning-lifecycle-meta-arguments">🔗</a></h2>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="hcl"><span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">resource</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;aws_instance&quot;</span><span style="color: light-dark(#179299, #8BD5CA);"> &quot;db&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> ...</span></span>
+<span class="giallo-l"><span style="color: light-dark(#DF8E1D, #EED49F);font-style: italic;">  lifecycle</span><span style="color: light-dark(#7C7F93, #939AB7);"> {</span></span>
+<span class="giallo-l"><span>    prevent_destroy</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#D20F39, #ED8796);"> true</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">        #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> protect resource from destroy</span></span>
+<span class="giallo-l"><span>    create_before_destroy</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#D20F39, #ED8796);"> true</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">  #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> replace without downtime</span></span>
+<span class="giallo-l"><span>    ignore_changes</span><span style="color: light-dark(#179299, #8BD5CA);"> =</span><span style="color: light-dark(#7C7F93, #939AB7);"> [</span><span style="color: light-dark(#40A02B, #A6DA95);"> &quot;</span><span style="color: light-dark(#40A02B, #A6DA95);">tags</span><span style="color: light-dark(#40A02B, #A6DA95);">&quot;</span><span style="color: light-dark(#7C7F93, #939AB7);"> ]</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">   #</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> ignore specific attribute changes</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">  }</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);">}</span></span></code></pre>
+<hr />
+<h2 id="locks-concurrency">� Locks &amp; Concurrency<a class="zola-anchor" href="#locks-concurrency" aria-label="Anchor link for: locks-concurrency">🔗</a></h2>
+<ul>
+<li>Use backend with locking (DynamoDB for S3, Terraform Cloud, etc.).</li>
+<li><code>terraform force-unlock LOCK_ID</code> to recover from stale locks.</li>
+</ul>
+<hr />
+<h2 id="debugging-logs">� Debugging &amp; Logs<a class="zola-anchor" href="#debugging-logs" aria-label="Anchor link for: debugging-logs">🔗</a></h2>
+<ul>
+<li><code>TF_LOG=TRACE terraform apply</code> (very verbose)</li>
+<li><code>TF_LOG=DEBUG</code> or <code>INFO</code> for less noise</li>
+<li><code>TF_CLI_ARGS_plan="-out=tfplan"</code> to persist plans</li>
+</ul>
+<hr />
+<h2 id="secrets-sensitive-data">� Secrets &amp; Sensitive Data<a class="zola-anchor" href="#secrets-sensitive-data" aria-label="Anchor link for: secrets-sensitive-data">🔗</a></h2>
+<ul>
+<li>Mark outputs/variables as <code>sensitive = true</code>.</li>
+<li>Avoid storing secrets in <code>terraform.tfstate</code> (state can contain secrets).</li>
+<li>Use secret stores: AWS Secrets Manager, Vault (HashiCorp Vault provider), SSM Parameter Store.</li>
+<li>Use environment variables for provider creds (<code>AWS_PROFILE</code>, <code>GOOGLE_APPLICATION_CREDENTIALS</code>, etc.).</li>
+</ul>
+<hr />
+<h2 id="white-check-mark-best-practices">✅ Best practices<a class="zola-anchor" href="#white-check-mark-best-practices" aria-label="Anchor link for: white-check-mark-best-practices">🔗</a></h2>
+<ul>
+<li>Keep <code>terraform.tfstate</code> in secure remote backend (not in Git).</li>
+<li>Use <code>terraform fmt</code> and <code>validate</code> in CI.</li>
+<li>Pin provider versions in <code>required_providers</code>.</li>
+<li>Break infra into small modules.</li>
+<li>Prefer immutable infra patterns (replace rather than mutate).</li>
+<li>Use <code>create_before_destroy</code> for critical resources needing replacement.</li>
+<li>Review plans (<code>terraform plan</code>) before <code>apply</code> in CI/CD.</li>
+</ul>
+<hr />
+<h2 id="ci-cd-tips">� CI/CD Tips<a class="zola-anchor" href="#ci-cd-tips" aria-label="Anchor link for: ci-cd-tips">🔗</a></h2>
+<ul>
+<li>In CI, run:</li>
+</ul>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> init</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">input=false</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> plan</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">input=false</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">out=tfplan</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> show</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">no-color</span><span style="color: light-dark(#40A02B, #A6DA95);"> tfplan</span><span style="color: light-dark(#179299, #8BD5CA);"> &gt;</span><span style="color: light-dark(#40A02B, #A6DA95);"> tfplan.txt</span></span>
+<span class="giallo-l"><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;">#</span><span style="color: light-dark(#7C7F93, #939AB7);font-style: italic;"> human review or automated checks</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> apply</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">input=false</span><span style="color: light-dark(#40A02B, #A6DA95);"> tfplan</span></span></code></pre>
+<ul>
+<li>Consider Terraform Cloud or Atlantis for PR-driven workflows.</li>
+</ul>
+<hr />
+<h2 id="useful-commands-summary">� Useful Commands Summary<a class="zola-anchor" href="#useful-commands-summary" aria-label="Anchor link for: useful-commands-summary">🔗</a></h2>
+<pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> init</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> fmt</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">recursive</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> validate</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> plan</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">out=tfplan</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> apply</span><span style="color: light-dark(#40A02B, #A6DA95);"> tfplan</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> apply</span><span style="color: light-dark(#40A02B, #A6DA95);"> -</span><span style="color: light-dark(#40A02B, #A6DA95);">auto-approve</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> destroy</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> import</span><span style="color: light-dark(#179299, #8BD5CA);"> &lt;</span><span style="color: light-dark(#40A02B, #A6DA95);">type.nam</span><span>e</span><span style="color: light-dark(#179299, #8BD5CA);">&gt;</span><span style="color: light-dark(#179299, #8BD5CA);"> &lt;</span><span style="color: light-dark(#40A02B, #A6DA95);">i</span><span>d</span><span style="color: light-dark(#179299, #8BD5CA);">&gt;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> state</span><span style="color: light-dark(#40A02B, #A6DA95);"> list</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> state</span><span style="color: light-dark(#40A02B, #A6DA95);"> show</span><span style="color: light-dark(#179299, #8BD5CA);"> &lt;</span><span style="color: light-dark(#40A02B, #A6DA95);">addres</span><span>s</span><span style="color: light-dark(#179299, #8BD5CA);">&gt;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> workspace</span><span style="color: light-dark(#40A02B, #A6DA95);"> list</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> workspace</span><span style="color: light-dark(#40A02B, #A6DA95);"> new</span><span style="color: light-dark(#179299, #8BD5CA);"> &lt;</span><span style="color: light-dark(#40A02B, #A6DA95);">nam</span><span>e</span><span style="color: light-dark(#179299, #8BD5CA);">&gt;</span></span>
+<span class="giallo-l"><span style="color: light-dark(#1E66F5, #8AADF4);font-style: italic;">terraform</span><span style="color: light-dark(#40A02B, #A6DA95);"> providers</span></span></code></pre>
+<hr />
+<h2 id="further-resources">� Further resources<a class="zola-anchor" href="#further-resources" aria-label="Anchor link for: further-resources">🔗</a></h2>
+<ul>
+<li>Official docs: https://developer.hashicorp.com/terraform</li>
+<li>Terraform Registry: https://registry.terraform.io</li>
+<li>Style guides &amp; community modules on the registry</li>
+</ul>
+<hr />
+<p><em>End of Terraform cheat sheet.</em></p>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/vim/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">Vim</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/vagrant/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">Vagrant</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+          </article>
+          
+  
+    <aside class="toc">
+      <nav class="toc__nav" aria-label="On this page">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#gear-cli-basics">⚙️ CLI Basics</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#file-layout-recommended">�️ File layout (recommended)</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#hcl-basics">� HCL Basics</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#providers">Providers</a></li>
+                  
+                    <li class="toc__subitem"><a href="#resources">Resources</a></li>
+                  
+                    <li class="toc__subitem"><a href="#data-sources">Data sources</a></li>
+                  
+                    <li class="toc__subitem"><a href="#variables">Variables</a></li>
+                  
+                    <li class="toc__subitem"><a href="#outputs">Outputs</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#expressions-interpolation-functions">� Expressions, Interpolation &amp; Functions</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#count-for-each-dynamic-blocks">� Count, For_each, Dynamic Blocks</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#count">count</a></li>
+                  
+                    <li class="toc__subitem"><a href="#for-each">for_each</a></li>
+                  
+                    <li class="toc__subitem"><a href="#dynamic-blocks">Dynamic blocks</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#state-backends">� State &amp; Backends</a>
+              
+                <ul class="toc__sublist">
+                  
+                    <li class="toc__subitem"><a href="#local-state-default">Local state (default)</a></li>
+                  
+                    <li class="toc__subitem"><a href="#remote-backends-recommended-for-teams">Remote backends (recommended for teams)</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#workspaces">� Workspaces</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#modules">� Modules</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#provisioners-last-resort">� Provisioners (last resort)</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#importing-existing-resources">� Importing existing resources</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#warning-lifecycle-meta-arguments">⚠️ Lifecycle meta-arguments</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#locks-concurrency">� Locks &amp; Concurrency</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#debugging-logs">� Debugging &amp; Logs</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#secrets-sensitive-data">� Secrets &amp; Sensitive Data</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#white-check-mark-best-practices">✅ Best practices</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#ci-cd-tips">� CI/CD Tips</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#useful-commands-summary">� Useful Commands Summary</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#further-resources">� Further resources</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+        </div>
+      </main>
+      
+
+      <!-- Bottom Telemetry Status Bar -->
+      <footer class="deck-statusbar">
+        <div class="deck-statusbar__left">
+          <span class="status-online"><span class="status-online__dot" aria-hidden="true"></span>READY</span>
+          <span class="status-sep">·</span>
+          <span>terraform.md · 2 min read · 430 words</span>
+        </div>
+        <div class="deck-statusbar__right">
+          <span>UTF-8 · ZOLA</span>
+          
+            <span class="status-sep">·</span>
+            <a href="https://github.com/upcreid/upcreid.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+          
+          <span class="status-sep">·</span>
+          <a href="https://upcreid.github.io/atom.xml">Atom</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Centered Command Palette Overlay -->
+  <div class="search-modal" data-search-panel
+       data-search-sources="/search_index.en.json"
+       data-search-empty="No results" hidden>
+    <div class="search-modal__backdrop" data-search-close></div>
+    <div class="search-modal__dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-modal__bar">
+        <span class="search-modal__prompt" aria-hidden="true">&gt;_</span>
+        <input class="search-modal__input" type="search" data-search-input
+               placeholder="Jump to cheat sheet, command, blog post, or role…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <kbd class="kbd" data-search-close title="Close">ESC</kbd>
+      </div>
+      <div class="search-modal__meta">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <span class="search-modal__hints"><kbd class="kbd">↑↓</kbd> select · <kbd class="kbd">↵</kbd> open</span>
+      </div>
+      <ul class="search-panel__results" id="search-results" data-search-results></ul>
+    </div>
+  </div>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  
+  <title>SQL · /void !</title>
+  
+  <meta name="description" content="Personal documentation - Guides, cheat sheets and technical resources">
+
+  
+    <link rel="canonical" href="https://upcreid.github.io/cheat-sheet/sql/">
+  
+  <link rel="icon" href="https://upcreid.github.io/images/logo.png">
+  <meta name="theme-color" content="#0b0f14" data-theme-color>
+  <link rel="stylesheet" href="https://upcreid.github.io/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="/void !" href="https://upcreid.github.io/atom.xml">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      var theme = stored || 'dark';
+      document.documentElement.dataset.theme = theme;
+      var themeColor = document.querySelector('[data-theme-color]');
+      if (themeColor) {
+        themeColor.content = theme === 'dark' ? '#0b0f14' : '#f4f6f9';
+      }
+      try {
+        if (localStorage.getItem('railCollapsed') === '1') {
+          document.documentElement.dataset.rail = 'collapsed';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  
+</head>
+<body class="deck-body "
+      data-copy="Copy"
+      data-copy-raw="Copy Raw"
+      data-copied="Copied"
+      data-copy-failed="Failed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <div class="deck-shell">
+    <!-- Backdrop for mobile drawer -->
+    <div class="deck-backdrop" data-rail-backdrop hidden></div>
+
+    <!-- Persistent Spatial Filesystem Explorer Rail -->
+    <aside class="deck-rail" id="deck-rail" aria-label="Menu">
+      <div class="deck-rail__head">
+        <a class="brand" href="/">
+          <img class="brand__logo" src="https://upcreid.github.io/images/logo.png" alt="" width="26" height="26">
+          <span class="brand__text">
+            <span class="brand__name">/void !</span>
+            <span class="brand__tag">upcreid · SRE</span>
+          </span>
+        </a>
+        <span class="rail-led" title="System online" aria-hidden="true"></span>
+      </div>
+
+      <div class="deck-rail__filter">
+        <input class="tree-filter" type="search" data-tree-filter
+               placeholder="Filter nodes…"
+               aria-label="Filter nodes…" autocomplete="off">
+      </div>
+
+      <nav class="fs-tree" data-fs-tree aria-label="Workspace tree">
+        <div class="fs-tree__root-label">~/void</div>
+
+        <a class="fs-node fs-node--root"
+           href="/" >
+          <span class="fs-node__bullet" aria-hidden="true">◆</span>
+          <span class="fs-node__name">overview.md</span>
+        </a>
+
+        <!-- cheat-sheet/ -->
+        
+        
+        <details class="fs-folder" data-folder="cheat-sheet" open>
+          <summary class="fs-folder__sum">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">cheat-sheet/</span>
+            <span class="fs-folder__count">23</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index"
+                 href="https://upcreid.github.io/cheat-sheet/">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            
+              
+              <li data-tree-item="python build python-build">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/python-build/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/python.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Python Build</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="fastapi fastapi">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/fastapi/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/fastapi.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">FastAPI</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="go (golang) golang">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/golang/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/go.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Go (Golang)</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="hugo hugo">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/hugo/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/hugo.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Hugo</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="c# &amp; .net csharp-dotnet">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/csharp-dotnet/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/dotnet.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">C# &amp; .NET</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="docker docker">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/docker/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/docker.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Docker</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="kubectl kubectl">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/kubectl/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/kubernetes.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Kubectl</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="k9s k9s">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/k9s/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/kubernetes.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">K9s</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="git git">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/git/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/git.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Git</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="grafana grafana">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/grafana/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/grafana.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Grafana</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="prometheus prometheus">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/prometheus/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/prometheus.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Prometheus</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="linux file system linux-filesystem">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/linux-filesystem/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/linux.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Linux File System</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="shell shell">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/shell/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/shell.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Shell</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="curl curl">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/curl/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/curl.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">curl</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="netcat netcat">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/netcat/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/netcat.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">netcat</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="ansible ansible">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/ansible/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/ansible.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Ansible</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="slidev slidev">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/slidev/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/slidev.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Slidev</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="sql sql">
+                <a class="fs-node is-active" href="https://upcreid.github.io/cheat-sheet/sql/"
+                   aria-current="page">
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/database.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">SQL</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="tmux tmux">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/tmux/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/tmux.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Tmux</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="vagrant vagrant">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/vagrant/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/vagrant.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Vagrant</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="terraform terraform">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/terraform/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/terraform.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Terraform</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="vim vim">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/vim/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/vim.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Vim</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="macos file system macos-filesystem">
+                <a class="fs-node" href="https://upcreid.github.io/cheat-sheet/macos-filesystem/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/apple.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Macos File System</span>
+                </a>
+              </li>
+            
+          </ul>
+        </details>
+
+        <!-- blog/ -->
+        
+        <details class="fs-folder" data-folder="blog" >
+          <summary class="fs-folder__sum">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">blog/</span>
+            <span class="fs-folder__count">11</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index"
+                 href="https://upcreid.github.io/blog/">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            
+              
+              <li data-tree-item="gemini 4 neon: google showed up late, and it is rock solid gemini-4-neon">
+                <a class="fs-node" href="https://upcreid.github.io/blog/gemini-4-neon/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">Gemini 4 Neon: Google showed up late, and it is rock solid</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="t3 code: one control surface for all your coding agents t3-code-agent-control-surface">
+                <a class="fs-node" href="https://upcreid.github.io/blog/t3-code-agent-control-surface/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">T3 Code: one control surface for all your coding agents</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="thinkrail: jetbrains builds a real ide around the pi coding agent thinkrail-agentic-ide">
+                <a class="fs-node" href="https://upcreid.github.io/blog/thinkrail-agentic-ide/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">ThinkRail: JetBrains builds a real IDE around the pi coding agent</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="deepseek flash 4.1: the open source model putting pressure on the american players deepseek-flash-4-1">
+                <a class="fs-node" href="https://upcreid.github.io/blog/deepseek-flash-4-1/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">DeepSeek Flash 4.1: the open source model putting pressure on the American players</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="from « code monkey » to systemic orchestrator: how the developer job is changing code-monkey-to-systemic-orchestrator">
+                <a class="fs-node" href="https://upcreid.github.io/blog/code-monkey-to-systemic-orchestrator/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">From « Code Monkey » to Systemic Orchestrator: how the developer job is changing</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="alacritty: my everyday terminal ⚡ alacritty-terminal">
+                <a class="fs-node" href="https://upcreid.github.io/blog/alacritty-terminal/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">Alacritty: my everyday terminal ⚡</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="herdr: the terminal multiplexer built for ai agents 🤖 herdr-terminal-multiplexer">
+                <a class="fs-node" href="https://upcreid.github.io/blog/herdr-terminal-multiplexer/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">Herdr: the terminal multiplexer built for AI agents 🤖</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="rust app in terminal 🖥️ rust-application-in-the-terminal">
+                <a class="fs-node" href="https://upcreid.github.io/blog/rust-application-in-the-terminal/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">Rust app in terminal 🖥️</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="🚧 gitlab and github pages handling the same code 🤓 gitlab-and-github-push-the-same-time">
+                <a class="fs-node" href="https://upcreid.github.io/blog/gitlab-and-github-push-the-same-time/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">🚧 Gitlab and Github pages handling the same code 🤓</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="themove 🛴 the-move">
+                <a class="fs-node" href="https://upcreid.github.io/blog/the-move/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">TheMove 🛴</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="git two accounts alias git-two-accounts-alias">
+                <a class="fs-node" href="https://upcreid.github.io/blog/git-two-accounts-alias/"
+                   >
+                  <span class="fs-node__bullet" aria-hidden="true">▪</span>
+                  <span class="fs-node__name">Git two accounts alias</span>
+                </a>
+              </li>
+            
+          </ul>
+        </details>
+
+        <!-- who/ -->
+        
+        <details class="fs-folder" data-folder="who" >
+          <summary class="fs-folder__sum">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">who/</span>
+            <span class="fs-folder__count">9</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index"
+                 href="https://upcreid.github.io/who/">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            
+              
+              <li data-tree-item="criteo — sre criteo-sre">
+                <a class="fs-node" href="https://upcreid.github.io/who/criteo-sre/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/target.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Criteo — SRE</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="criteo — escalation engineer criteo">
+                <a class="fs-node" href="https://upcreid.github.io/who/criteo/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/target.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Criteo — Escalation Engineer</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="veolia — treasury suite veolia-2017">
+                <a class="fs-node" href="https://upcreid.github.io/who/veolia-2017/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/water.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Veolia — Treasury suite</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="caisse des dépôts caisse-des-depots">
+                <a class="fs-node" href="https://upcreid.github.io/who/caisse-des-depots/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/bank.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Caisse des dépôts</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="veolia — next treasury project veolia-2013">
+                <a class="fs-node" href="https://upcreid.github.io/who/veolia-2013/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/water.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Veolia — Next treasury project</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="accor / edenred accor">
+                <a class="fs-node" href="https://upcreid.github.io/who/accor/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/hotel.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Accor / Edenred</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="opéra national de paris opera-national-de-paris">
+                <a class="fs-node" href="https://upcreid.github.io/who/opera-national-de-paris/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/lyre.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Opéra National de Paris</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="bosch bosch">
+                <a class="fs-node" href="https://upcreid.github.io/who/bosch/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/bosch.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Bosch</span>
+                </a>
+              </li>
+            
+              
+              <li data-tree-item="towercast towercast">
+                <a class="fs-node" href="https://upcreid.github.io/who/towercast/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/antenna.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">Towercast</span>
+                </a>
+              </li>
+            
+          </ul>
+        </details>
+
+        <!-- games/ -->
+        
+        <details class="fs-folder" data-folder="games" >
+          <summary class="fs-folder__sum">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">games/</span>
+            <span class="fs-folder__count">1</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index"
+                 href="https://upcreid.github.io/games/">
+                <span class="fs-node__bullet" aria-hidden="true">≡</span>
+                <span class="fs-node__name">_index.md</span>
+              </a>
+            </li>
+            
+              
+              
+              <li data-tree-item="starcraft 2">
+                <a class="fs-node" href="https://upcreid.github.io/games/starcraft2/"
+                   >
+                  
+                    <span class="fs-node__icon" style="--icon: url('https://upcreid.github.io/icons/starcraft.svg')" aria-hidden="true"></span>
+                  
+                  <span class="fs-node__name">StarCraft 2/</span>
+                </a>
+              </li>
+              
+                
+                <li data-tree-item="parameters starcraft 2">
+                  <a class="fs-node fs-node--nested" href="https://upcreid.github.io/games/starcraft2/params/"
+                     >
+                    <span class="fs-node__bullet" aria-hidden="true">└</span>
+                    <span class="fs-node__name">Parameters</span>
+                  </a>
+                </li>
+              
+            
+          </ul>
+        </details>
+
+        <!-- cours/ (chiffré AES-256-GCM : aucun titre exposé en clair) -->
+        
+        <details class="fs-folder" data-folder="cours" >
+          <summary class="fs-folder__sum">
+            <span class="fs-folder__caret" aria-hidden="true">▸</span>
+            <span class="fs-folder__name">cours/ 🔒</span>
+            <span class="fs-folder__count">9</span>
+          </summary>
+          <ul class="fs-list">
+            <li class="fs-list__index">
+              <a class="fs-node fs-node--index"
+                 href="https://upcreid.github.io/cours/">
+                <span class="fs-node__bullet" aria-hidden="true">🔒</span>
+                <span class="fs-node__name">vault.enc</span>
+              </a>
+            </li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="deck-rail__foot">
+        <span>53 nodes</span>
+        <span class="deck-rail__links">
+          
+            <a href="https://github.com/upcreid/upcreid.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+          
+          <a href="https://upcreid.github.io/atom.xml">RSS</a>
+        </span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="deck-stage">
+      <!-- Sticky Top Command & Path Bar -->
+      <header class="deck-topbar">
+        <div class="deck-topbar__left">
+          <button class="icon-button" type="button" data-rail-toggle
+                  aria-label="Toggle explorer" aria-controls="deck-rail">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="currentColor" d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v12h5V6H4zm7 0v12h9V6h-9z"/>
+            </svg>
+          </button>
+
+          <nav class="deck-path" aria-label="Breadcrumb">
+            <a class="deck-path__root" href="/">~/void</a>
+            
+              
+                
+                
+              
+                
+                
+                  <span class="deck-path__sep">/</span>
+                  <a class="deck-path__seg" href="https://upcreid.github.io/cheat-sheet/">cheat-sheet</a>
+                
+              
+              <span class="deck-path__sep">/</span>
+              <span class="deck-path__leaf">sql.md</span>
+            
+          </nav>
+        </div>
+
+        <div class="deck-topbar__right">
+          <button class="cmd-trigger" type="button" data-search-toggle
+                  aria-label="Search" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.5 6.5 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2A4.5 4.5 0 0 0 5 9.5 4.5 4.5 0 0 0 9.5 14 4.5 4.5 0 0 0 14 9.5 4.5 4.5 0 0 0 9.5 5Z"/>
+            </svg>
+            <span class="cmd-trigger__label">Search…</span>
+            <span class="cmd-trigger__keys"><kbd class="kbd">/</kbd><kbd class="kbd">⌘K</kbd></span>
+          </button>
+
+          <button class="icon-button" type="button" data-theme-toggle
+                  aria-label="Change theme"
+                  title="Change theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3.55 19.09 2.46 18l1.79-1.8 1.1 1.1zM12 23a1 1 0 0 1-1-1v-3a1 1 0 0 1 2 0v3a1 1 0 0 1-1 1m7.45-3.91-1.1-1.1 1.8-1.79 1.09 1.09zM20 13h3v-2h-3zm-8-2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 6a2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2M1 13v-2h3v2zm3.55-8.09L2.46 6l1.79 1.8 1.1-1.1zM12 1a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0V2a1 1 0 0 1 1-1m7.45 6.91-1.1-1.1 1.8-1.79 1.09 1.09z"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Canvas -->
+      
+      <main id="main" class="main">
+        
+        <div class="layout layout--with-toc">
+          <article class="content">
+            
+  
+
+  <header class="doc-header">
+    <div class="doc-header__title-row">
+      
+        <span class="doc-header__icon" style="--icon: url('https://upcreid.github.io/icons/database.svg')" aria-hidden="true"></span>
+      
+      <h1>SQL</h1>
+    </div>
+
+    
+
+    <div class="doc-telemetry" aria-label="Document telemetry">
+      <div class="doc-telemetry__cell">
+        <span class="doc-telemetry__key">PATH</span>
+        <span class="doc-telemetry__val">~/cheat-sheet/sql/</span>
+      </div>
+      
+        <div class="doc-telemetry__cell">
+          <span class="doc-telemetry__key">SNIPPETS</span>
+          <span class="doc-telemetry__val doc-telemetry__val--signal">1 snippets</span>
+        </div>
+      
+      <div class="doc-telemetry__cell">
+        <span class="doc-telemetry__key">READ</span>
+        <span class="doc-telemetry__val">1 min read · 22 words</span>
+      </div>
+      
+      
+      
+    </div>
+  </header>
+
+  
+    <details class="toc-inline">
+      <summary class="toc-inline__sum">On this page (2)</summary>
+      <ul class="toc-inline__list">
+        
+          <li>
+            <a href="#mcd-designer">MCD Designer:</a>
+            
+          </li>
+        
+          <li>
+            <a href="#sqlzoo-if-you-re-stuck">sqlZoo, if you’re stuck !!!:</a>
+            
+          </li>
+        
+      </ul>
+    </details>
+  
+
+  
+
+  <div class="prose" lang="en">
+    <pre class="giallo" style="color: light-dark(#4C4F69, #CAD3F5); background-color: light-dark(#EFF1F5, #24273A);" ><code data-lang="sql"><span class="giallo-l"><span style="color: light-dark(#8839EF, #C6A0F6);">select</span><span style="color: light-dark(#179299, #8BD5CA);"> *</span><span style="color: light-dark(#8839EF, #C6A0F6);"> from</span><span style="color: light-dark(#8839EF, #C6A0F6);"> table</span><span style="color: light-dark(#8839EF, #C6A0F6);"> where</span><span> u </span><span style="color: light-dark(#179299, #8BD5CA);">&gt;</span><span style="color: light-dark(#FE640B, #F5A97F);"> 1</span><span>;</span></span></code></pre><h2 id="mcd-designer">MCD Designer:<a class="zola-anchor" href="#mcd-designer" aria-label="Anchor link for: mcd-designer">🔗</a></h2>
+<p><a rel="noopener noreferrer external" target="_blank" href="http://ondras.zarovi.cz/sql/demo/">http://ondras.zarovi.cz/sql/demo/</a></p>
+<h2 id="sqlzoo-if-you-re-stuck">sqlZoo, if you’re stuck !!!:<a class="zola-anchor" href="#sqlzoo-if-you-re-stuck" aria-label="Anchor link for: sqlzoo-if-you-re-stuck">🔗</a></h2>
+<p><a rel="noopener noreferrer external" target="_blank" href="http://sqlzoo.net/wiki/SQL_Tutorial">http://sqlzoo.net/wiki/SQL_Tutorial</a></p>
+
+  </div>
+
+  
+
+  
+    <nav class="siblings" aria-label="Pagination">
+      
+        <a class="siblings__link siblings__link--prev" href="https://upcreid.github.io/cheat-sheet/tmux/">
+          <span class="siblings__label">← Previous</span>
+          <span class="siblings__title">Tmux</span>
+        </a>
+      
+      
+        <a class="siblings__link siblings__link--next" href="https://upcreid.github.io/cheat-sheet/slidev/">
+          <span class="siblings__label">Next →</span>
+          <span class="siblings__title">Slidev</span>
+        </a>
+      
+    </nav>
+  
+
+  
+
+          </article>
+          
+  
+    <aside class="toc">
+      <nav class="toc__nav" aria-label="On this page">
+        <p class="toc__title">On this page</p>
+        <ul class="toc__list">
+          
+            <li class="toc__item">
+              <a href="#mcd-designer">MCD Designer:</a>
+              
+            </li>
+          
+            <li class="toc__item">
+              <a href="#sqlzoo-if-you-re-stuck">sqlZoo, if you’re stuck !!!:</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </aside>
+  
+
+        </div>
+      </main>
+      
+
+      <!-- Bottom Telemetry Status Bar -->
+      <footer class="deck-statusbar">
+        <div class="deck-statusbar__left">
+          <span class="status-online"><span class="status-online__dot" aria-hidden="true"></span>READY</span>
+          <span class="status-sep">·</span>
+          <span>sql.md · 1 min read · 22 words</span>
+        </div>
+        <div class="deck-statusbar__right">
+          <span>UTF-8 · ZOLA</span>
+          
+            <span class="status-sep">·</span>
+            <a href="https://github.com/upcreid/upcreid.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+          
+          <span class="status-sep">·</span>
+          <a href="https://upcreid.github.io/atom.xml">Atom</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Centered Command Palette Overlay -->
+  <div class="search-modal" data-search-panel
+       data-search-sources="/search_index.en.json"
+       data-search-empty="No results" hidden>
+    <div class="search-modal__backdrop" data-search-close></div>
+    <div class="search-modal__dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-modal__bar">
+        <span class="search-modal__prompt" aria-hidden="true">&gt;_</span>
+        <input class="search-modal__input" type="search" data-search-input
+               placeholder="Jump to cheat sheet, command, blog post, or role…" autocomplete="off"
+               aria-label="Search"
+               aria-controls="search-results" aria-describedby="search-status">
+        <kbd class="kbd" data-search-close title="Close">ESC</kbd>
+      </div>
+      <div class="search-modal__meta">
+        <p class="search-status" id="search-status" data-search-status
+           data-search-results-label="result(s)" aria-live="polite"></p>
+        <span class="search-modal__hints"><kbd class="kbd">↑↓</kbd> select · <kbd class="kbd">↵</kbd> open</span>
+      </div>
+      <ul class="search-panel__results" id="search-results" data-search-results></ul>
+    </div>
+  </div>
+
+  <script src="https://upcreid.github.io/js/main.js" defer></script>
+  <script src="https://upcreid.github.io/js/search.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

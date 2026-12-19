@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-label="Pyramide de préparation entretiens Staff SRE : System Design, Coding pragmatique et Storytelling STAR">
+  <rect width="960" height="480" rx="16" fill="#0f172a"/>
+  <text x="36" y="46" fill="#f8fafc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="700">Entretiens Senior / Staff SRE : les 3 axes évalués</text>
+  <text x="36" y="70" fill="#94a3b8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13">Transformer 10 ans d'expérience critique en signaux immédiatement lisibles par un comité de recrutement</text>
+
+  <!-- Card 1 -->
+  <rect x="36" y="102" width="280" height="340" rx="14" fill="#131f36" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="56" y="124" width="118" height="26" rx="13" fill="#0ea5e9" fill-opacity="0.2"/>
+  <text x="115" y="142" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">AXE 1 · 45%</text>
+  <text x="56" y="182" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="700">System Design Infra</text>
+  <text x="56" y="216" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• SLO, Error Budget, RTO / RPO</text>
+  <text x="56" y="244" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Multi-région &amp; failover DNS</text>
+  <text x="56" y="272" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Backpressure &amp; Load Shedding</text>
+  <text x="56" y="300" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Ordres de grandeur &amp; FinOps</text>
+  <rect x="56" y="344" width="240" height="74" rx="8" fill="#0b1220" stroke="#334155"/>
+  <text x="70" y="368" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">SIGNAL STAFF</text>
+  <text x="70" y="388" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Tu expliques les compromis</text>
+  <text x="70" y="405" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">(coût / latence / simplicité).</text>
+
+  <!-- Card 2 -->
+  <rect x="340" y="102" width="280" height="340" rx="14" fill="#131f36" stroke="#34d399" stroke-width="1.5"/>
+  <rect x="360" y="124" width="118" height="26" rx="13" fill="#10b981" fill-opacity="0.2"/>
+  <text x="419" y="142" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">AXE 2 · 25%</text>
+  <text x="360" y="182" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="700">Coding SRE Pratique</text>
+  <text x="360" y="216" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Python ou Go idiomatique</text>
+  <text x="360" y="244" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Parsing de logs / streaming</text>
+  <text x="360" y="272" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Retry, jitter, circuit breaker</text>
+  <text x="360" y="300" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Worker pools &amp; timeouts</text>
+  <rect x="360" y="344" width="240" height="74" rx="8" fill="#0b1220" stroke="#334155"/>
+  <text x="374" y="368" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">SIGNAL STAFF</text>
+  <text x="374" y="388" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Gestion propre des erreurs,</text>
+  <text x="374" y="405" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">mémoire bornée et tests.</text>
+
+  <!-- Card 3 -->
+  <rect x="644" y="102" width="280" height="340" rx="14" fill="#131f36" stroke="#f472b6" stroke-width="1.5"/>
+  <rect x="664" y="124" width="118" height="26" rx="13" fill="#ec4899" fill-opacity="0.2"/>
+  <text x="723" y="142" text-anchor="middle" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">AXE 3 · 30%</text>
+  <text x="664" y="182" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="700">Leadership &amp; STAR</text>
+  <text x="664" y="216" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Gestion d'incidents Sev-1</text>
+  <text x="664" y="244" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Post-mortems blameless</text>
+  <text x="664" y="272" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Influence sans autorité</text>
+  <text x="664" y="300" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Zéro jargon interne Criteo</text>
+  <rect x="664" y="344" width="240" height="74" rx="8" fill="#0b1220" stroke="#334155"/>
+  <text x="678" y="368" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">SIGNAL STAFF</text>
+  <text x="678" y="388" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Impact chiffré sur le business</text>
+  <text x="678" y="405" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">et montée en compétence d'équipe.</text>
+</svg>

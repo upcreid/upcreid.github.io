@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cours protégé · /void !</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/interactive-kit.css" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("web_to_course::rust-complet");
+        var saved = raw ? JSON.parse(raw).theme : null;
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Menu du cours">
+      <div class="sidebar__header">
+        <a href="#home" class="sidebar__brand" id="brand-link">
+          <span class="sidebar__eyebrow">Cours Interactif · Rust</span>
+          <span class="sidebar__title" id="sidebar-course-title">Chargement…</span>
+        </a>
+        <div class="sidebar__meta">
+          <span class="duration-badge" id="sidebar-total-duration"></span>
+          <span class="sidebar__progress-label" id="sidebar-progress-text">0 / 0 validés</span>
+        </div>
+        <div class="progress-bar" aria-label="Progression globale">
+          <div class="progress-bar__fill" id="sidebar-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" id="sidebar-nav" aria-label="Chapitres et sous-chapitres"></nav>
+
+      <div class="sidebar__footer">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Changer de thème">
+          <span id="theme-toggle-icon" aria-hidden="true">☾</span>
+          <span id="theme-toggle-label">Mode sombre</span>
+        </button>
+        <button type="button" class="icon-btn icon-btn--ghost" id="reset-progress" title="Réinitialiser votre progression">
+          Réinitialiser
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <nav class="breadcrumb" id="breadcrumb" aria-label="Fil d'Ariane"></nav>
+
+        <button type="button" class="topbar__theme-btn" id="topbar-theme-toggle" aria-label="Basculer entre le mode clair et le mode sombre">
+          <span id="topbar-theme-icon" aria-hidden="true">☾</span>
+          <span class="topbar__theme-label" id="topbar-theme-label">Mode sombre</span>
+        </button>
+      </header>
+
+      <div class="content-layout">
+        <main id="main-content" class="main-content" tabindex="-1"></main>
+        <aside id="local-toc" class="local-toc" aria-label="Sommaire du sous-chapitre" hidden></aside>
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+  
+  
+  
+  <script src="js/course-unlock.js"></script>
+</body>
+</html>
