@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#070B11">
+  <title>…</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #06090F;
+      --mist-light: #D2E0ED;
+      --mist-muted: rgba(186, 206, 226, 0.58);
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-deep);
+      color: var(--mist-light);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    canvas#stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse at 50% 48%,
+        transparent 28%,
+        rgba(5, 8, 14, 0.52) 76%,
+        rgba(3, 5, 10, 0.90) 100%
+      );
+    }
+
+    .reveal-layer {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(24px, env(safe-area-inset-top))
+        max(24px, env(safe-area-inset-right))
+        max(28px, env(safe-area-inset-bottom))
+        max(24px, env(safe-area-inset-left));
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .intro-text {
+      position: absolute;
+      max-width: 680px;
+      padding: 0 24px;
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 7.6vw, 48px);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0.02em;
+      line-height: 1.28;
+      text-align: center;
+      color: #DCE7F3;
+      text-shadow:
+        0 0 28px rgba(132, 172, 210, 0.34),
+        0 2px 18px rgba(4, 7, 12, 0.92);
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(10px);
+      transition:
+        opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro-text.visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    .reveal-text {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 8.5vw, 56px);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      text-align: center;
+      color: #E6EFF8;
+      text-shadow:
+        0 0 32px rgba(132, 172, 210, 0.38),
+        0 2px 18px rgba(4, 7, 12, 0.92);
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(12px);
+      transition:
+        opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 2.2s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-text.visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    body {
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    body.playing {
+      cursor: default;
+    }
+
+    .tap-hint {
+      position: fixed;
+      bottom: max(30px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mist-muted);
+      pointer-events: none;
+      opacity: 0.85;
+      transition: opacity 0.6s ease;
+      animation: hintBreath 2.6s ease-in-out infinite;
+    }
+
+    .tap-hint.hidden {
+      opacity: 0;
+      animation: none;
+    }
+
+    @keyframes hintBreath {
+      0%, 100% { opacity: 0.38; }
+      50% { opacity: 0.88; }
+    }
+
+    .audio-btn {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      right: max(18px, env(safe-area-inset-right));
+      z-index: 4;
+      appearance: none;
+      background: rgba(12, 19, 30, 0.45);
+      border: 1px solid rgba(186, 206, 226, 0.16);
+      color: var(--mist-muted);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .audio-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .audio-btn:hover,
+    .audio-btn:active {
+      color: #E6EFF8;
+      border-color: rgba(186, 206, 226, 0.42);
+    }
+
+    .replay-btn {
+      position: fixed;
+      bottom: max(26px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      appearance: none;
+      background: rgba(12, 19, 30, 0.48);
+      border: 1px solid rgba(186, 206, 226, 0.20);
+      color: var(--mist-muted);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 9px 18px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.2s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .replay-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .replay-btn:hover,
+    .replay-btn:active {
+      color: #E6EFF8;
+      border-color: rgba(186, 206, 226, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <button type="button" class="audio-btn" id="audioBtn" aria-label="Couper ou activer le son">Son · On</button>
+
+  <main class="reveal-layer" aria-live="polite">
+    <p class="intro-text" id="introText"></p>
+    <h1 class="reveal-text" id="revealText">Réserve ton 2 avril, 20h00</h1>
+  </main>
+
+  <p class="tap-hint" id="tapHint">Tape sur l'écran</p>
+  <button type="button" class="replay-btn" id="replayBtn">↺ Revoir</button>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('stage');
+      const ctx = canvas.getContext('2d');
+      const introText = document.getElementById('introText');
+      const revealText = document.getElementById('revealText');
+      const tapHint = document.getElementById('tapHint');
+      const replayBtn = document.getElementById('replayBtn');
+      const audioBtn = document.getElementById('audioBtn');
+
+      // Tap-to-advance intro lines before the dancer enters
+      const INTRO_LINES = [
+        'Tomber\u00a0?',
+        'T.O.M.B.E.R',
+        'Chuter.',
+        "S'écrouler.",
+        'Sais-tu vraiment pourquoi on tombe\u00a0?',
+        'Aude\u00a0?',
+        'Alors\u00a0?',
+        'Pour…',
+        'Pour apprendre à se relever.'
+      ];
+      const SCENE_TRIGGER_STEP = INTRO_LINES.length + 1; // tap 10 launches the dancer scene
+      // Progressive tempo (ms per beat) accelerating cleanly from 90 BPM to 125 BPM
+      const STEP_BEAT_MS = [667, 667, 638, 606, 583, 556, 536, 517, 496, 480, 480];
+      let tapStep = 0;
+
+      // Dancer timeline (relative to sceneStartTime, in seconds): ------__------
+      const T_WALK1_END = 2.15;
+      const T_FALL_END = 3.20;
+      const T_BOUNCE_BOT = 3.50;
+      const T_REBOUND_END = 4.60;
+      const T_TOTAL = 6.65;
+      const REVEAL_OFFSET = 6.20;
+      const REPLAY_OFFSET = 8.40;
+
+      // Stage horizontal landmarks (fraction of screen width): ------__------
+      const LEFT_EDGE = 0.36;
+      const PIT_CENTER = 0.50;
+      const RIGHT_EDGE = 0.64;
+
+      let W = 0;
+      let H = 0;
+      const pageStart = performance.now();
+      let sceneStart = null;
+      let revealed = false;
+      let replayShown = false;
+
+      // ---- Procedural 8-Bar Dark Percussive Deep-Electro Track (E Phrygian/Minor, 85 -> 120 BPM) ----
+      const music = {
+        ctx: null,
+        master: null,
+        bassFilter: null,
+        started: false,
+        muted: false,
+        timer: null,
+        stepIdx: 0,
+        beatMs: STEP_BEAT_MS[1],
+        // 8-bar (32-beat) dark cinematic E-Phrygian / E-minor progression
+        bars: [
+          { bass: 41.20, chord: [164.81, 196.00, 246.94], mel: [329.63, null, 349.23, null] },   // Em
+          { bass: 43.65, chord: [164.81, 174.61, 246.94], mel: [349.23, null, 329.63, 293.66] }, // Fmaj7/E (dark Phrygian)
+          { bass: 41.20, chord: [164.81, 196.00, 246.94], mel: [null, 293.66, 329.63, null] },   // Em
+          { bass: 65.41, chord: [130.81, 164.81, 246.94], mel: [392.00, null, 349.23, 329.63] }, // Cmaj7
+          { bass: 55.00, chord: [110.00, 164.81, 196.00], mel: [329.63, 293.66, null, 246.94] }, // Am7
+          { bass: 43.65, chord: [130.81, 174.61, 220.00], mel: [261.63, null, 293.66, 329.63] }, // Fmaj7
+          { bass: 61.74, chord: [123.47, 155.56, 220.00], mel: [311.13, null, 293.66, 246.94] }, // B7 (dark tension)
+          { bass: 41.20, chord: [164.81, 196.00, 246.94], mel: [246.94, null, 329.63, null] }    // Em
+        ]
+      };
+
+      function updateMusicEnergy(step) {
+        const idx = Math.min(step, STEP_BEAT_MS.length - 1);
+        music.beatMs = STEP_BEAT_MS[idx];
+        if (!music.ctx) return;
+        const now = music.ctx.currentTime;
+        const progress = Math.min(1, step / SCENE_TRIGGER_STEP);
+        // Only open filter smoothly — never modulate delayTime so taps never cause pitch distortion
+        if (music.bassFilter) {
+          music.bassFilter.frequency.setTargetAtTime(160 + progress * 190, now, 0.25);
+        }
+      }
+
+      function startMusic() {
+        if (music.started) {
+          if (music.ctx && music.ctx.state === 'suspended') music.ctx.resume();
+          return;
+        }
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ac = new AC();
+          music.ctx = ac;
+          music.started = true;
+
+          // Limiter/compressor so drums + deep bass stay clean and punchy with zero clipping
+          const comp = ac.createDynamicsCompressor();
+          comp.threshold.value = -14;
+          comp.knee.value = 18;
+          comp.ratio.value = 4;
+          comp.attack.value = 0.004;
+          comp.release.value = 0.16;
+
+          const master = ac.createGain();
+          master.gain.setValueAtTime(0.0001, ac.currentTime);
+          master.gain.exponentialRampToValueAtTime(0.42, ac.currentTime + 1.4);
+          comp.connect(master);
+          master.connect(ac.destination);
+          music.master = master;
+
+          // Fixed-time dark hall echo (constant delayTime = zero pitch warping on tap)
+          const delay = ac.createDelay(1.0);
+          delay.delayTime.value = 0.375;
+          const fb = ac.createGain();
+          fb.gain.value = 0.38;
+          const delayFilter = ac.createBiquadFilter();
+          delayFilter.type = 'lowpass';
+          delayFilter.frequency.value = 980;
+          delay.connect(delayFilter);
+          delayFilter.connect(fb);
+          fb.connect(delay);
+          delayFilter.connect(comp);
+
+          // Dark resonant lowpass for deep bass
+          const bassFilter = ac.createBiquadFilter();
+          bassFilter.type = 'lowpass';
+          bassFilter.frequency.value = 160;
+          bassFilter.Q.value = 2.2;
+          bassFilter.connect(comp);
+          music.bassFilter = bassFilter;
+
+          // Reusable noise buffer for snare, hats, and cinematic percussion
+          const noiseBuf = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.35), ac.sampleRate);
+          const nData = noiseBuf.getChannelData(0);
+          for (let i = 0; i < nData.length; i++) nData[i] = Math.random() * 2 - 1;
+
+          function playDarkBass(freq, time, dur, level) {
+            const sub = ac.createOscillator();
+            const grit1 = ac.createOscillator();
+            const grit2 = ac.createOscillator();
+            const g = ac.createGain();
+            const gritG = ac.createGain();
+            sub.type = 'sine';
+            grit1.type = 'sawtooth';
+            grit2.type = 'sawtooth';
+            sub.frequency.setValueAtTime(freq, time);
+            grit1.frequency.setValueAtTime(freq * 2, time);
+            grit2.frequency.setValueAtTime(freq * 2 * 1.008, time);
+            gritG.gain.value = 0.22;
+            g.gain.setValueAtTime(0.0001, time);
+            g.gain.linearRampToValueAtTime(level, time + 0.014);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+            sub.connect(g);
+            grit1.connect(gritG);
+            grit2.connect(gritG);
+            gritG.connect(g);
+            g.connect(bassFilter);
+            sub.start(time);
+            grit1.start(time);
+            grit2.start(time);
+            sub.stop(time + dur + 0.03);
+            grit1.stop(time + dur + 0.03);
+            grit2.stop(time + dur + 0.03);
+          }
+
+          function playEpicBrass(notes, time, dur, intensity) {
+            // Sweeping dark cinematic brass / synth-horn swell
+            const bf = ac.createBiquadFilter();
+            bf.type = 'lowpass';
+            bf.Q.value = 1.6;
+            bf.frequency.setValueAtTime(220, time);
+            bf.frequency.exponentialRampToValueAtTime(520 + intensity * 680, time + dur * 0.55);
+            bf.frequency.exponentialRampToValueAtTime(240, time + dur);
+            const bg = ac.createGain();
+            bg.gain.setValueAtTime(0.0001, time);
+            bg.gain.linearRampToValueAtTime(0.045 + intensity * 0.045, time + dur * 0.35);
+            bg.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+            bf.connect(bg);
+            bg.connect(delay);
+            bg.connect(comp);
+            notes.forEach((f) => {
+              [0.996, 1.004].forEach((det) => {
+                const o = ac.createOscillator();
+                o.type = 'sawtooth';
+                o.frequency.setValueAtTime(f * det, time);
+                o.connect(bf);
+                o.start(time);
+                o.stop(time + dur + 0.06);
+              });
+            });
+          }
+
+          function playTaiko(time, level) {
+            // Deep cinematic war-drum / taiko boom
+            const o = ac.createOscillator();
+            const g = ac.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(92, time);
+            o.frequency.exponentialRampToValueAtTime(32, time + 0.34);
+            g.gain.setValueAtTime(0.001, time);
+            g.gain.linearRampToValueAtTime(level, time + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.001, time + 0.55);
+            o.connect(g);
+            g.connect(delay);
+            g.connect(comp);
+            o.start(time);
+            o.stop(time + 0.58);
+
+            // Skin impact transient
+            const src = ac.createBufferSource();
+            src.buffer = noiseBuf;
+            const lp = ac.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.value = 420;
+            const ng = ac.createGain();
+            ng.gain.setValueAtTime(0.0001, time);
+            ng.gain.linearRampToValueAtTime(level * 0.55, time + 0.006);
+            ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
+            src.connect(lp);
+            lp.connect(ng);
+            ng.connect(delay);
+            ng.connect(comp);
+            src.start(time);
+            src.stop(time + 0.16);
+          }
+
+          function playOstinato(freq, time, dur, level) {
+            // Driving dark cinematic string/synth 8th-note pulse
+            const o = ac.createOscillator();
+            const f = ac.createBiquadFilter();
+            const g = ac.createGain();
+            o.type = 'sawtooth';
+            o.frequency.setValueAtTime(freq, time);
+            f.type = 'lowpass';
+            f.frequency.setValueAtTime(860, time);
+            f.frequency.exponentialRampToValueAtTime(320, time + dur);
+            g.gain.setValueAtTime(0.0001, time);
+            g.gain.linearRampToValueAtTime(level, time + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+            o.connect(f);
+            f.connect(g);
+            g.connect(delay);
+            g.connect(comp);
+            o.start(time);
+            o.stop(time + dur + 0.02);
+          }
+
+          function playKick(time, punch) {
+            const o = ac.createOscillator();
+            const g = ac.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(125, time);
+            o.frequency.exponentialRampToValueAtTime(34, time + 0.14);
+            g.gain.setValueAtTime(0.001, time);
+            g.gain.linearRampToValueAtTime(punch, time + 0.005);
+            g.gain.exponentialRampToValueAtTime(0.001, time + 0.30);
+            o.connect(g);
+            g.connect(comp);
+            o.start(time);
+            o.stop(time + 0.32);
+          }
+
+          function playSnare(time, level) {
+            // Big dark cinematic snare with hall tail
+            const src = ac.createBufferSource();
+            src.buffer = noiseBuf;
+            const bp = ac.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.value = 1350;
+            bp.Q.value = 0.9;
+            const ng = ac.createGain();
+            ng.gain.setValueAtTime(0.0001, time);
+            ng.gain.linearRampToValueAtTime(level, time + 0.004);
+            ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.24);
+            src.connect(bp);
+            bp.connect(ng);
+            ng.connect(delay);
+            ng.connect(comp);
+            src.start(time);
+            src.stop(time + 0.26);
+
+            const body = ac.createOscillator();
+            const bg = ac.createGain();
+            body.type = 'triangle';
+            body.frequency.setValueAtTime(210, time);
+            body.frequency.exponentialRampToValueAtTime(100, time + 0.08);
+            bg.gain.setValueAtTime(0.0001, time);
+            bg.gain.linearRampToValueAtTime(level * 0.85, time + 0.004);
+            bg.gain.exponentialRampToValueAtTime(0.0001, time + 0.11);
+            body.connect(bg);
+            bg.connect(comp);
+            body.start(time);
+            body.stop(time + 0.12);
+          }
+
+          function playHat(time, dur, level) {
+            const src = ac.createBufferSource();
+            src.buffer = noiseBuf;
+            const hp = ac.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.value = 7200;
+            const g = ac.createGain();
+            g.gain.setValueAtTime(0.0001, time);
+            g.gain.linearRampToValueAtTime(level, time + 0.002);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+            src.connect(hp);
+            hp.connect(g);
+            g.connect(comp);
+            src.start(time);
+            src.stop(time + dur + 0.02);
+          }
+
+          function playTom(freq, time, level) {
+            const o = ac.createOscillator();
+            const g = ac.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq * 1.5, time);
+            o.frequency.exponentialRampToValueAtTime(freq, time + 0.14);
+            g.gain.setValueAtTime(0.0001, time);
+            g.gain.linearRampToValueAtTime(level, time + 0.005);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + 0.28);
+            o.connect(g);
+            g.connect(delay);
+            g.connect(comp);
+            o.start(time);
+            o.stop(time + 0.30);
+          }
+
+          function playDarkNote(freq, time, dur) {
+            // Epic octaved lead melody
+            [1, 0.5].forEach((mult, idx) => {
+              const o = ac.createOscillator();
+              const f = ac.createBiquadFilter();
+              const g = ac.createGain();
+              o.type = idx === 0 ? 'triangle' : 'sawtooth';
+              o.frequency.setValueAtTime(freq * mult, time);
+              f.type = 'lowpass';
+              f.frequency.setValueAtTime(1100, time);
+              f.frequency.exponentialRampToValueAtTime(300, time + dur);
+              g.gain.setValueAtTime(0.0001, time);
+              g.gain.linearRampToValueAtTime(idx === 0 ? 0.08 : 0.035, time + 0.018);
+              g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+              o.connect(f);
+              f.connect(g);
+              g.connect(delay);
+              g.connect(comp);
+              o.start(time);
+              o.stop(time + dur + 0.05);
+            });
+          }
+
+          function scheduleNextBeat() {
+            if (!music.ctx) return;
+            if (music.ctx.state === 'running') {
+              const now = ac.currentTime;
+              const beatDur = music.beatMs / 1000;
+              const step = music.stepIdx++;
+              const barIdx = Math.floor(step / 4) % music.bars.length;
+              const beatInBar = step % 4;
+              const bar = music.bars[barIdx];
+              const intensity = Math.min(1, tapStep / SCENE_TRIGGER_STEP);
+
+              // Massive dark brass swell + taiko war-drum boom on bar downbeats
+              if (beatInBar === 0) {
+                playEpicBrass(bar.chord, now, beatDur * 3.9, intensity);
+                playTaiko(now, 0.28 + intensity * 0.16);
+              }
+
+              // Deep brooding bass groove
+              if (beatInBar === 0) {
+                playDarkBass(bar.bass, now, beatDur * 1.45, 0.42);
+              } else if (beatInBar === 2) {
+                playDarkBass(bar.bass, now, beatDur * 0.95, 0.32);
+              } else if (beatInBar === 3 && tapStep >= 3) {
+                playDarkBass(bar.bass * 1.5, now + beatDur * 0.5, beatDur * 0.45, 0.26);
+              }
+
+              // Driving epic string/synth 8th-note ostinato (builds tension from tap 4+)
+              if (tapStep >= 4) {
+                const ostNote = bar.chord[beatInBar % bar.chord.length];
+                const ostLevel = 0.022 + intensity * 0.028;
+                playOstinato(ostNote, now, beatDur * 0.42, ostLevel);
+                playOstinato(ostNote * 2, now + beatDur * 0.5, beatDur * 0.38, ostLevel * 0.72);
+              }
+
+              // Drum kit: Kick on 1 & 3 (and 4-on-the-floor from tap 6)
+              if (beatInBar === 0 || beatInBar === 2 || tapStep >= 6) {
+                playKick(now, beatInBar === 0 ? 0.38 : 0.30);
+              }
+              if (tapStep >= 4 && beatInBar === 1) {
+                playKick(now + beatDur * 0.5, 0.24);
+              }
+
+              // Big dark snare on beats 2 & 4 (enters at tap 3)
+              if (tapStep >= 3 && (beatInBar === 1 || beatInBar === 3)) {
+                playSnare(now, 0.18 + intensity * 0.05);
+              }
+
+              // Crisp driving hi-hats from tap 4
+              if (tapStep >= 4) {
+                playHat(now, 0.045, 0.032);
+                playHat(now + beatDur * 0.5, beatInBar === 3 ? 0.13 : 0.05, beatInBar === 3 ? 0.045 : 0.025);
+              }
+
+              // Dramatic cinematic tom fills
+              if (tapStep >= 2 && beatInBar === 2) {
+                playTom(110, now + beatDur * 0.5, 0.16);
+              }
+              if (tapStep >= 5 && beatInBar === 3 && barIdx % 2 === 1) {
+                playTom(125, now, 0.15);
+                playTom(98, now + beatDur * 0.33, 0.17);
+                playTom(74, now + beatDur * 0.66, 0.20);
+              }
+
+              // Haunting octaved Phrygian melody
+              const melNote = bar.mel[beatInBar];
+              if (melNote) {
+                playDarkNote(melNote, now, beatDur * 1.55);
+              }
+            }
+            music.timer = setTimeout(scheduleNextBeat, music.beatMs);
+          }
+
+          music.playImpact = () => {
+            if (!music.ctx || music.muted) return;
+            playTaiko(ac.currentTime, 0.48);
+          };
+
+          scheduleNextBeat();
+          audioBtn.classList.add('visible');
+        } catch (_) {
+          // Audio gracefully skipped if blocked
+        }
+      }
+
+      // Epic sub-impact & filter bloom when the dancer hits the trampoline and rebounds
+      function pulseMusicOnBounce() {
+        if (!music.ctx || !music.bassFilter || music.muted) return;
+        const now = music.ctx.currentTime;
+        if (music.playImpact) music.playImpact();
+        music.bassFilter.frequency.cancelScheduledValues(now);
+        music.bassFilter.frequency.setValueAtTime(music.bassFilter.frequency.value, now);
+        music.bassFilter.frequency.exponentialRampToValueAtTime(520, now + 0.22);
+        music.bassFilter.frequency.exponentialRampToValueAtTime(280, now + 1.5);
+      }
+
+      audioBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!music.ctx || !music.master) return;
+        music.muted = !music.muted;
+        const now = music.ctx.currentTime;
+        music.master.gain.cancelScheduledValues(now);
+        music.master.gain.setTargetAtTime(music.muted ? 0.0001 : 0.38, now, 0.12);
+        audioBtn.textContent = music.muted ? 'Son · Off' : 'Son · On';
+      });
+
+      // Soft pre-rendered blue-grey smoke puff
+      const puffCanvas = document.createElement('canvas');
+      puffCanvas.width = 256;
+      puffCanvas.height = 256;
+      const pctx = puffCanvas.getContext('2d');
+      const pGrad = pctx.createRadialGradient(128, 128, 6, 128, 128, 128);
+      pGrad.addColorStop(0, 'rgba(154, 184, 212, 0.25)');
+      pGrad.addColorStop(0.40, 'rgba(98, 128, 158, 0.13)');
+      pGrad.addColorStop(0.74, 'rgba(48, 68, 92, 0.05)');
+      pGrad.addColorStop(1, 'rgba(16, 26, 40, 0)');
+      pctx.fillStyle = pGrad;
+      pctx.fillRect(0, 0, 256, 256);
+
+      const backSmoke = [];
+      const frontSmoke = [];
+      const bouncePuffs = [];
+
+      function initSmoke() {
+        backSmoke.length = 0;
+        frontSmoke.length = 0;
+        for (let i = 0; i < 16; i++) {
+          backSmoke.push({
+            x: Math.random(),
+            y: 0.26 + Math.random() * 0.56,
+            r: 0.22 + Math.random() * 0.26,
+            vx: (Math.random() * 0.016 + 0.007) * (i % 2 === 0 ? 1 : -0.7),
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.36 + Math.random() * 0.34
+          });
+        }
+        for (let i = 0; i < 14; i++) {
+          frontSmoke.push({
+            x: Math.random(),
+            y: 0.34 + Math.random() * 0.52,
+            r: 0.18 + Math.random() * 0.24,
+            vx: (Math.random() * 0.024 + 0.010) * (i % 3 === 0 ? -1 : 1),
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.28 + Math.random() * 0.36
+          });
+        }
+      }
+
+      const motes = Array.from({ length: 28 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.7 + Math.random() * 1.4,
+        vy: -0.006 - Math.random() * 0.009,
+        vx: (Math.random() - 0.5) * 0.007,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      initSmoke();
+
+      function smoothstep(a, b, x) {
+        const u = Math.max(0, Math.min(1, (x - a) / (b - a)));
+        return u * u * (3 - 2 * u);
+      }
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      // Draw volumetric blue-grey stage lights
+      function drawLights(t) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+
+        const beams = [
+          {
+            topX: W * (0.26 + Math.sin(t * 0.35) * 0.04),
+            botX: W * (0.38 + Math.sin(t * 0.30 + 0.6) * 0.05),
+            topW: W * 0.13,
+            botW: W * 0.42,
+            intensity: 0.15 + 0.05 * Math.sin(t * 0.7)
+          },
+          {
+            topX: W * 0.50,
+            botX: W * 0.50,
+            topW: W * 0.18,
+            botW: W * 0.52,
+            intensity: 0.18 + 0.06 * Math.sin(t * 0.55 + 1.1)
+          },
+          {
+            topX: W * (0.74 + Math.cos(t * 0.28) * 0.04),
+            botX: W * (0.62 + Math.cos(t * 0.32) * 0.05),
+            topW: W * 0.13,
+            botW: W * 0.42,
+            intensity: 0.14 + 0.05 * Math.cos(t * 0.65)
+          }
+        ];
+
+        for (const b of beams) {
+          const g = ctx.createLinearGradient(b.topX, -H * 0.05, b.botX, H * 0.90);
+          g.addColorStop(0, `rgba(176, 208, 238, ${b.intensity * 1.15})`);
+          g.addColorStop(0.48, `rgba(116, 152, 186, ${b.intensity * 0.62})`);
+          g.addColorStop(1, 'rgba(38, 58, 82, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.moveTo(b.topX - b.topW * 0.5, -H * 0.05);
+          ctx.lineTo(b.topX + b.topW * 0.5, -H * 0.05);
+          ctx.lineTo(b.botX + b.botW * 0.5, H * 0.92);
+          ctx.lineTo(b.botX - b.botW * 0.5, H * 0.92);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Draw the architectural ------__------ stage with subtle blue-grey rim lighting
+      function drawStagePath(deckY, pitY, trampFlex, stageAlpha) {
+        if (stageAlpha <= 0.005) return;
+        const xL = W * LEFT_EDGE;
+        const xR = W * RIGHT_EDGE;
+        const xMid = W * PIT_CENTER;
+        const pitBottom = pitY + trampFlex;
+
+        ctx.save();
+        ctx.globalAlpha = stageAlpha;
+
+        // Dark architectural platform body below the ------__------ profile
+        const wallGrad = ctx.createLinearGradient(0, deckY, 0, H);
+        wallGrad.addColorStop(0, 'rgba(13, 21, 32, 0.94)');
+        wallGrad.addColorStop(0.5, 'rgba(8, 13, 21, 0.97)');
+        wallGrad.addColorStop(1, '#05080D');
+
+        ctx.fillStyle = wallGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, deckY);
+        ctx.lineTo(xL, deckY);
+        ctx.lineTo(xL, pitY);
+        ctx.quadraticCurveTo(xMid, pitBottom + trampFlex * 0.6, xR, pitY);
+        ctx.lineTo(xR, deckY);
+        ctx.lineTo(W, deckY);
+        ctx.lineTo(W, H);
+        ctx.lineTo(0, H);
+        ctx.closePath();
+        ctx.fill();
+
+        // Subtle mist glow inside the recessed pit (__)
+        const pitGlow = ctx.createRadialGradient(xMid, pitY - 6, 8, xMid, pitY, (xR - xL) * 0.85);
+        pitGlow.addColorStop(0, 'rgba(138, 174, 210, 0.22)');
+        pitGlow.addColorStop(0.6, 'rgba(78, 110, 144, 0.08)');
+        pitGlow.addColorStop(1, 'rgba(10, 16, 24, 0)');
+        ctx.fillStyle = pitGlow;
+        ctx.fillRect(xL - 30, deckY - 10, (xR - xL) + 60, (pitY - deckY) + 40);
+
+        // Crisp glowing rim line tracing ------__------
+        const rimGrad = ctx.createLinearGradient(0, 0, W, 0);
+        rimGrad.addColorStop(0, 'rgba(132, 164, 196, 0.08)');
+        rimGrad.addColorStop(0.28, 'rgba(164, 196, 226, 0.42)');
+        rimGrad.addColorStop(0.50, 'rgba(196, 222, 246, 0.52)');
+        rimGrad.addColorStop(0.72, 'rgba(164, 196, 226, 0.42)');
+        rimGrad.addColorStop(1, 'rgba(132, 164, 196, 0.08)');
+
+        ctx.strokeStyle = rimGrad;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(0, deckY);
+        ctx.lineTo(xL, deckY);
+        ctx.lineTo(xL, pitY);
+        ctx.quadraticCurveTo(xMid, pitBottom + trampFlex * 0.6, xR, pitY);
+        ctx.lineTo(xR, deckY);
+        ctx.lineTo(W, deckY);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawSmokeLayer(list, dt, t, globalScale) {
+        const base = Math.min(W, H);
+        for (const p of list) {
+          p.x += p.vx * dt;
+          if (p.x > 1.35) p.x = -0.35;
+          if (p.x < -0.35) p.x = 1.35;
+
+          const px = p.x * W;
+          const py = (p.y + Math.sin(t * 0.42 + p.phase) * 0.022) * H;
+          const rad = p.r * base * 1.45;
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha * globalScale;
+          ctx.drawImage(puffCanvas, px - rad, py - rad * 0.72, rad * 2, rad * 1.44);
+          ctx.restore();
+        }
+      }
+
+      function spawnBounceMist(x, y) {
+        for (let i = 0; i < 6; i++) {
+          const dir = (i - 2.5) * 0.35;
+          bouncePuffs.push({
+            x,
+            y,
+            vx: dir * 65 + (Math.random() - 0.5) * 20,
+            vy: -12 - Math.random() * 24,
+            r: 22 + Math.random() * 26,
+            life: 0,
+            maxLife: 1.1 + Math.random() * 0.5
+          });
+        }
+      }
+
+      function drawBounceMist(dt) {
+        for (let i = bouncePuffs.length - 1; i >= 0; i--) {
+          const b = bouncePuffs[i];
+          b.life += dt;
+          if (b.life >= b.maxLife) {
+            bouncePuffs.splice(i, 1);
+            continue;
+          }
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          b.vx *= 0.96;
+          b.r += 24 * dt;
+          const u = b.life / b.maxLife;
+          const a = Math.sin(u * Math.PI) * 0.55;
+          ctx.save();
+          ctx.globalAlpha = a;
+          ctx.drawImage(puffCanvas, b.x - b.r, b.y - b.r * 0.65, b.r * 2, b.r * 1.3);
+          ctx.restore();
+        }
+      }
+
+      // Draw a tapered, softly shaded garment/limb segment
+      function drawTaperedSegment(x1, y1, x2, y2, w1, w2, fill, rimColor) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len;
+        const ny = dx / len;
+        const ang = Math.atan2(ny, nx);
+
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        ctx.moveTo(x1 + nx * w1, y1 + ny * w1);
+        ctx.lineTo(x2 + nx * w2, y2 + ny * w2);
+        ctx.arc(x2, y2, w2, ang, ang + Math.PI, false);
+        ctx.lineTo(x1 - nx * w1, y1 - ny * w1);
+        ctx.arc(x1, y1, w1, ang + Math.PI, ang + Math.PI * 2, false);
+        ctx.closePath();
+        ctx.fill();
+
+        if (rimColor) {
+          ctx.strokeStyle = rimColor;
+          ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          ctx.moveTo(x1 + nx * (w1 * 0.88), y1 + ny * (w1 * 0.88));
+          ctx.lineTo(x2 + nx * (w2 * 0.88), y2 + ny * (w2 * 0.88));
+          ctx.stroke();
+        }
+      }
+
+      // Compute fluid dancer kinematics along ------__------
+      let spawnedForCycle = false;
+
+      function computeDancerState(t, deckY, pitY, scale) {
+        const pitDepth = pitY - deckY;
+        const strideFreq = 5.4; // smooth calm dancer walking cadence
+        const standingComOffset = scale * 0.50; // pelvis/belly height above feet when standing
+        const bellyContactOffset = scale * 0.08; // half-thickness of torso when flat on stomach
+
+        let x = W * 0.05;
+        let comY = deckY - standingComOffset;
+        let bodyPitch = 0; // 0 = upright, +PI/2 = flat on stomach (head right, belly down)
+        let crouch = 0;
+        let torsoLean = 0.06;
+        let headTilt = 0.02;
+        let hipL = 0, kneeL = 0, hipR = 0, kneeR = 0;
+        let shL = 0, elbL = 0, shR = 0, elbR = 0;
+        let coatBillow = 0;
+        let trampFlex = 0;
+        let onDeck = false;
+
+        if (t < T_WALK1_END) {
+          // PHASE 1: Calm fluid walk along left platform (------)
+          onDeck = true;
+          const u = t / T_WALK1_END;
+          x = lerp(W * 0.04, W * LEFT_EDGE, u);
+          const ph = t * strideFreq;
+          const s = Math.sin(ph);
+          const c = Math.cos(ph);
+
+          comY = deckY - standingComOffset - Math.abs(s) * 3.5;
+          torsoLean = 0.07 + 0.02 * Math.sin(ph * 2);
+          headTilt = 0.02;
+
+          hipL = s * 0.44;
+          kneeL = Math.max(0, -c) * 0.56 + 0.06;
+          hipR = -s * 0.44;
+          kneeR = Math.max(0, c) * 0.56 + 0.06;
+
+          shL = -s * 0.36;
+          elbL = -0.22 - Math.max(0, s) * 0.18;
+          shR = s * 0.36;
+          elbR = -0.22 - Math.max(0, -s) * 0.18;
+          coatBillow = 0.08 + Math.abs(s) * 0.06;
+        } else if (t < T_FALL_END) {
+          // PHASE 2: Steps off the ledge & tilts forward into a fluid belly-down fall
+          const u = (t - T_WALK1_END) / (T_FALL_END - T_WALK1_END);
+          const easeDrop = u * u; // gravity acceleration
+          const rotEase = smoothstep(0.05, 0.92, u);
+
+          x = lerp(W * LEFT_EDGE, W * PIT_CENTER, u);
+          const startComY = deckY - standingComOffset;
+          const endComY = pitY - bellyContactOffset;
+          comY = lerp(startComY, endComY, easeDrop);
+
+          // Rotates gracefully forward (+90deg) onto his stomach
+          bodyPitch = lerp(0, Math.PI * 0.48, rotEase);
+          torsoLean = lerp(0.07, -0.06, rotEase); // slight dancer arch
+          headTilt = lerp(0.02, -0.22, rotEase); // chin slightly lifted as he glides belly-down
+
+          // Arms sweep gently out/back like a dancer in freefall
+          shL = lerp(0.25, -0.75, rotEase);
+          elbL = lerp(-0.22, -0.35, rotEase);
+          shR = lerp(-0.25, -0.45, rotEase);
+          elbR = lerp(-0.22, -0.45, rotEase);
+
+          // Legs extend smoothly trailing behind him
+          hipL = lerp(0.32, -0.14, rotEase);
+          kneeL = lerp(0.18, 0.24, rotEase);
+          hipR = lerp(-0.22, -0.26, rotEase);
+          kneeR = lerp(0.18, 0.32, rotEase);
+
+          coatBillow = 0.14 + u * 0.95;
+        } else if (t < T_BOUNCE_BOT) {
+          // PHASE 3: Soft elastic trampoline absorption flat on his stomach
+          const u = (t - T_FALL_END) / (T_BOUNCE_BOT - T_FALL_END);
+          const dip = Math.sin(u * Math.PI);
+
+          if (!spawnedForCycle) {
+            spawnedForCycle = true;
+            spawnBounceMist(W * PIT_CENTER, pitY);
+            pulseMusicOnBounce();
+          }
+
+          x = W * PIT_CENTER + u * W * 0.018;
+          trampFlex = dip * 22;
+          comY = pitY + trampFlex - bellyContactOffset;
+
+          // Flat on stomach, gentle elastic arch on rebound
+          bodyPitch = lerp(Math.PI * 0.48, Math.PI * 0.44, u);
+          torsoLean = -0.08 - dip * 0.06;
+          headTilt = -0.24;
+
+          shL = -0.68 + dip * 0.25;
+          elbL = -0.35;
+          shR = -0.42 + dip * 0.20;
+          elbR = -0.42;
+
+          hipL = -0.16 - dip * 0.10;
+          kneeL = 0.28 + dip * 0.22;
+          hipR = -0.24 - dip * 0.08;
+          kneeR = 0.34 + dip * 0.18;
+
+          coatBillow = 0.85 * (1 - u * 0.35);
+        } else if (t < T_REBOUND_END) {
+          // PHASE 4: Springs off his stomach back up into the air & rights himself seamlessly onto the right platform
+          const u = (t - T_BOUNCE_BOT) / (T_REBOUND_END - T_BOUNCE_BOT);
+          const rise = 1 - Math.pow(1 - u, 2.05);
+          const apexLift = Math.sin(u * Math.PI) * (pitDepth * 0.22);
+
+          x = lerp(W * (PIT_CENTER + 0.018), W * RIGHT_EDGE, u);
+          const startComY = pitY - bellyContactOffset;
+          const endComY = deckY - standingComOffset;
+          comY = lerp(startComY, endComY, rise) - apexLift;
+
+          // Smoothly rotates back upright from stomach (+80deg -> 0deg)
+          const upright = smoothstep(0.05, 0.86, u);
+          const settle = smoothstep(0.62, 1.0, u);
+          const soar = Math.sin(u * Math.PI);
+
+          bodyPitch = lerp(Math.PI * 0.44, 0, upright);
+          torsoLean = lerp(-0.10 * soar, 0.07, settle);
+          headTilt = lerp(-0.16 * soar, 0.02, settle);
+
+          hipL = lerp(-0.22 * soar, 0.38, settle);
+          kneeL = lerp(0.45 * soar, 0.12, settle);
+          hipR = lerp(0.18 * soar, -0.38, settle);
+          kneeR = lerp(0.32 * soar, 0.28, settle);
+
+          shL = lerp(-0.92 * soar, -0.30, settle);
+          elbL = lerp(-0.35 * soar, -0.22, settle);
+          shR = lerp(-0.55 * soar, 0.30, settle);
+          elbR = lerp(-0.40 * soar, -0.22, settle);
+
+          coatBillow = lerp(0.85 * soar, 0.10, settle);
+        } else {
+          // PHASE 5: Keeps walking seamlessly on right platform as if nothing happened
+          onDeck = true;
+          const wt = t - T_REBOUND_END;
+          const u = Math.min(1.2, wt / (T_TOTAL - T_REBOUND_END));
+          x = lerp(W * RIGHT_EDGE, W * 0.96, u);
+
+          const ph = wt * strideFreq + 1.05;
+          const s = Math.sin(ph);
+          const c = Math.cos(ph);
+
+          comY = deckY - standingComOffset - Math.abs(s) * 3.5;
+          torsoLean = 0.07 + 0.02 * Math.sin(ph * 2);
+          headTilt = 0.02;
+
+          hipL = s * 0.44;
+          kneeL = Math.max(0, -c) * 0.56 + 0.06;
+          hipR = -s * 0.44;
+          kneeR = Math.max(0, c) * 0.56 + 0.06;
+
+          shL = -s * 0.36;
+          elbL = -0.22 - Math.max(0, s) * 0.18;
+          shR = s * 0.36;
+          elbR = -0.22 - Math.max(0, -s) * 0.18;
+          coatBillow = 0.08 + Math.abs(s) * 0.06;
+        }
+
+        return {
+          x, comY, bodyPitch, crouch, torsoLean, headTilt,
+          hipL, kneeL, hipR, kneeR, shL, elbL, shR, elbR,
+          coatBillow, trampFlex, onDeck
+        };
+      }
+
+      // Illustrated graphic dancer (tailored coat, shirt collar, sculpted head & hair, rim lighting)
+      function drawDancer(st, deckY, scale, alpha) {
+        if (alpha <= 0.005) return;
+
+        const thigh = scale * 0.25;
+        const shin = scale * 0.25;
+        const torsoH = scale * 0.31;
+        const upperArm = scale * 0.17;
+        const foreArm = scale * 0.16;
+        const headR = scale * 0.068;
+
+        // Soft stage floor contact shadow when on left/right platforms
+        if (st.onDeck) {
+          ctx.save();
+          ctx.globalAlpha = alpha * 0.36;
+          ctx.fillStyle = 'rgba(2, 5, 10, 0.9)';
+          ctx.beginPath();
+          ctx.ellipse(st.x, deckY + 2, scale * 0.16, scale * 0.026, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Draw dancer in local coordinates centered at pelvis/belly (0, 0) rotated by bodyPitch
+        const pelvisX = 0;
+        const pelvisY = st.crouch * scale;
+        const shoulderX = pelvisX + Math.sin(st.torsoLean) * torsoH;
+        const shoulderY = pelvisY - Math.cos(st.torsoLean) * torsoH;
+        const neckX = shoulderX + Math.sin(st.torsoLean * 0.7) * (headR * 0.85);
+        const neckY = shoulderY - Math.cos(st.torsoLean * 0.7) * (headR * 0.85);
+        const headX = neckX + Math.sin(st.headTilt) * (headR * 0.95);
+        const headY = neckY - Math.cos(st.headTilt) * (headR * 0.95);
+
+        function leg(hipA, kneeA) {
+          const kx = pelvisX + Math.sin(hipA) * thigh;
+          const ky = pelvisY + Math.cos(hipA) * thigh;
+          const fx = kx + Math.sin(hipA - kneeA) * shin;
+          const fy = ky + Math.cos(hipA - kneeA) * shin;
+          const footAng = hipA - kneeA + 0.12;
+          const toeX = fx + Math.cos(footAng) * (scale * 0.065);
+          const toeY = fy - Math.sin(footAng) * (scale * 0.025) + scale * 0.012;
+          return { kx, ky, fx, fy, toeX, toeY };
+        }
+
+        function arm(shA, elbA) {
+          const ex = shoulderX + Math.sin(shA) * upperArm;
+          const ey = shoulderY + Math.cos(shA) * upperArm;
+          const hx = ex + Math.sin(shA - elbA) * foreArm;
+          const hy = ey + Math.cos(shA - elbA) * foreArm;
+          return { ex, ey, hx, hy };
+        }
+
+        const legB = leg(st.hipR, st.kneeR);
+        const legF = leg(st.hipL, st.kneeL);
+        const armB = arm(st.shR, st.elbR);
+        const armF = arm(st.shL, st.elbL);
+
+        // Palette for illustrated graphic man under cool blue-grey theatrical lighting
+        const coatBack = '#121C2A';
+        const coatMain = '#1C2B3D';
+        const coatLight = '#283D54';
+        const trouserBack = '#0F1824';
+        const trouserFront = '#182536';
+        const skinLit = '#C4D4E4';
+        const skinShade = '#8CA2B8';
+        const shirtCollar = '#DCE8F4';
+        const hairDark = '#0B111A';
+        const rim = 'rgba(182, 214, 244, 0.52)';
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(st.x, st.comY);
+        ctx.rotate(st.bodyPitch);
+
+        // 1. Back arm & hand
+        drawTaperedSegment(shoulderX, shoulderY + scale * 0.02, armB.ex, armB.ey, scale * 0.032, scale * 0.025, coatBack, null);
+        drawTaperedSegment(armB.ex, armB.ey, armB.hx, armB.hy, scale * 0.024, scale * 0.017, coatBack, null);
+        ctx.fillStyle = skinShade;
+        ctx.beginPath();
+        ctx.arc(armB.hx, armB.hy, scale * 0.018, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Back leg & shoe
+        drawTaperedSegment(pelvisX, pelvisY, legB.kx, legB.ky, scale * 0.048, scale * 0.034, trouserBack, null);
+        drawTaperedSegment(legB.kx, legB.ky, legB.fx, legB.fy, scale * 0.032, scale * 0.020, trouserBack, null);
+        drawTaperedSegment(legB.fx, legB.fy, legB.toeX, legB.toeY, scale * 0.019, scale * 0.013, '#0A1018', null);
+
+        // 3. Flowing tailored coat tail behind hips (billows gracefully in the fall/rebound)
+        const billowX = -scale * (0.10 + st.coatBillow * 0.24);
+        const billowY = scale * (0.20 - st.coatBillow * 0.08);
+        ctx.fillStyle = coatMain;
+        ctx.beginPath();
+        ctx.moveTo(shoulderX - scale * 0.04, shoulderY + scale * 0.02);
+        ctx.quadraticCurveTo(
+          pelvisX - scale * 0.08 + billowX * 0.4,
+          pelvisY + scale * 0.06,
+          pelvisX + billowX,
+          pelvisY + billowY
+        );
+        ctx.lineTo(pelvisX + scale * 0.03, pelvisY + scale * 0.14);
+        ctx.lineTo(pelvisX + scale * 0.05, pelvisY);
+        ctx.closePath();
+        ctx.fill();
+
+        // 4. Front leg & shoe (with subtle blue-grey front light rim)
+        drawTaperedSegment(pelvisX, pelvisY, legF.kx, legF.ky, scale * 0.050, scale * 0.035, trouserFront, 'rgba(155, 190, 224, 0.28)');
+        drawTaperedSegment(legF.kx, legF.ky, legF.fx, legF.fy, scale * 0.033, scale * 0.021, trouserFront, 'rgba(155, 190, 224, 0.25)');
+        drawTaperedSegment(legF.fx, legF.fy, legF.toeX, legF.toeY, scale * 0.020, scale * 0.014, '#0D1520', 'rgba(170, 204, 236, 0.25)');
+
+        // 5. Tailored jacket torso with soft light gradient
+        const torsoGrad = ctx.createLinearGradient(
+          shoulderX - scale * 0.08, shoulderY,
+          shoulderX + scale * 0.09, pelvisY
+        );
+        torsoGrad.addColorStop(0, coatLight);
+        torsoGrad.addColorStop(0.55, coatMain);
+        torsoGrad.addColorStop(1, coatBack);
+        drawTaperedSegment(pelvisX, pelvisY, shoulderX, shoulderY, scale * 0.060, scale * 0.080, torsoGrad, rim);
+
+        // Crisp light shirt collar / V-neckline
+        ctx.fillStyle = shirtCollar;
+        ctx.beginPath();
+        ctx.moveTo(shoulderX + scale * 0.01, shoulderY - scale * 0.01);
+        ctx.lineTo(shoulderX + scale * 0.052, shoulderY + scale * 0.025);
+        ctx.lineTo(shoulderX + scale * 0.022, shoulderY + scale * 0.095);
+        ctx.lineTo(shoulderX - scale * 0.01, shoulderY + scale * 0.035);
+        ctx.closePath();
+        ctx.fill();
+
+        // 6. Neck, sculpted profile head & hair
+        drawTaperedSegment(shoulderX + scale * 0.005, shoulderY, neckX, neckY, scale * 0.025, scale * 0.022, skinShade, null);
+
+        // Face / head lit by cool blue-grey stage light
+        const faceGrad = ctx.createRadialGradient(
+          headX + headR * 0.35, headY - headR * 0.2, headR * 0.1,
+          headX, headY, headR * 1.1
+        );
+        faceGrad.addColorStop(0, skinLit);
+        faceGrad.addColorStop(0.7, skinShade);
+        faceGrad.addColorStop(1, '#4C627A');
+
+        ctx.fillStyle = faceGrad;
+        ctx.beginPath();
+        ctx.ellipse(headX, headY, headR * 0.94, headR * 1.06, st.headTilt, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Sculpted dark hair sweeping slightly back
+        ctx.fillStyle = hairDark;
+        ctx.beginPath();
+        ctx.arc(headX - headR * 0.14, headY - headR * 0.18, headR * 0.98, Math.PI * 0.72, Math.PI * 1.98);
+        ctx.quadraticCurveTo(headX + headR * 0.25, headY - headR * 0.45, headX - headR * 0.45, headY + headR * 0.38);
+        ctx.closePath();
+        ctx.fill();
+
+        // Delicate bright rim along forehead & crown
+        ctx.strokeStyle = 'rgba(216, 234, 250, 0.65)';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.arc(headX, headY, headR * 0.98, -Math.PI * 0.68, -Math.PI * 0.06);
+        ctx.stroke();
+
+        // 7. Front arm & hand (fluid sleeve with rim highlight)
+        drawTaperedSegment(shoulderX, shoulderY + scale * 0.02, armF.ex, armF.ey, scale * 0.034, scale * 0.026, coatLight, rim);
+        drawTaperedSegment(armF.ex, armF.ey, armF.hx, armF.hy, scale * 0.025, scale * 0.018, coatMain, 'rgba(176, 208, 240, 0.38)');
+        ctx.fillStyle = skinLit;
+        ctx.beginPath();
+        ctx.arc(armF.hx, armF.hy, scale * 0.019, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawMotes(dt, t) {
+        ctx.save();
+        for (const m of motes) {
+          m.x += m.vx * dt;
+          m.y += m.vy * dt;
+          if (m.y < -0.05) { m.y = 1.05; m.x = Math.random(); }
+          if (m.x < -0.05) m.x = 1.05;
+          if (m.x > 1.05) m.x = -0.05;
+
+          const a = 0.12 + 0.16 * Math.sin(t * 1.3 + m.phase);
+          ctx.fillStyle = `rgba(188, 214, 240, ${a})`;
+          ctx.beginPath();
+          ctx.arc(m.x * W, m.y * H, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function advanceIntro() {
+        if (tapStep >= SCENE_TRIGGER_STEP) return;
+        startMusic();
+        tapStep += 1;
+        updateMusicEnergy(tapStep);
+
+        if (navigator.vibrate) navigator.vibrate(10);
+
+        if (tapStep <= INTRO_LINES.length) {
+          const line = INTRO_LINES[tapStep - 1];
+          introText.classList.remove('visible');
+          setTimeout(() => {
+            if (tapStep <= INTRO_LINES.length) {
+              introText.textContent = line;
+              introText.classList.add('visible');
+            }
+          }, tapStep === 1 ? 30 : 220);
+          tapHint.textContent = tapStep < INTRO_LINES.length ? 'Tape pour continuer' : 'Tape pour voir';
+        } else {
+          // Final tap: dissolve intro text & start the dancer scene
+          introText.classList.remove('visible');
+          tapHint.classList.add('hidden');
+          document.body.classList.add('playing');
+          sceneStart = performance.now();
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('#replayBtn') || e.target.closest('#audioBtn')) return;
+        if (tapStep < SCENE_TRIGGER_STEP) advanceIntro();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.code === 'Space' || e.code === 'Enter') && tapStep < SCENE_TRIGGER_STEP) {
+          e.preventDefault();
+          advanceIntro();
+        }
+      });
+
+      function replay(e) {
+        if (e) e.stopPropagation();
+        tapStep = 0;
+        updateMusicEnergy(0);
+        sceneStart = null;
+        revealed = false;
+        replayShown = false;
+        spawnedForCycle = false;
+        bouncePuffs.length = 0;
+        document.body.classList.remove('playing');
+        introText.classList.remove('visible');
+        introText.textContent = '';
+        revealText.classList.remove('visible');
+        replayBtn.classList.remove('visible');
+        tapHint.textContent = "Tape sur l'écran";
+        tapHint.classList.remove('hidden');
+      }
+
+      replayBtn.addEventListener('click', replay);
+
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        const elapsed = (now - pageStart) / 1000;
+        const sceneTime = sceneStart !== null ? (now - sceneStart) / 1000 : -1;
+
+        // Blue-grey dark stage backdrop
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#05080E');
+        bg.addColorStop(0.55, '#0B131E');
+        bg.addColorStop(1, '#060A11');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const deckY = H * 0.50;
+        const pitY = H * 0.82;
+        const dancerScale = Math.min(H * 0.21, W * 0.28);
+
+        drawLights(elapsed);
+        drawSmokeLayer(backSmoke, dt, elapsed, 0.95);
+
+        // Architectural ------__------ stage softly emerges when scene begins
+        const stageAlpha = sceneTime >= 0 ? smoothstep(0.0, 0.9, sceneTime) : 0;
+        const st = computeDancerState(Math.max(0, Math.min(sceneTime, T_TOTAL + 0.5)), deckY, pitY, dancerScale);
+        drawStagePath(deckY, pitY, sceneTime >= 0 ? st.trampFlex : 0, stageAlpha);
+
+        // Mysterious mist visibility: emerges from fog on left, glows through belly-fall & rebound, dissolves into fog on right
+        let dancerAlpha = 0;
+        if (sceneTime >= 0 && sceneTime < T_TOTAL) {
+          const enterFade = smoothstep(0.05, 0.95, sceneTime);
+          const exitFade = 1 - smoothstep(T_TOTAL - 1.0, T_TOTAL, sceneTime);
+          const veil = 0.72 + 0.28 * Math.sin(sceneTime * 2.1 - 0.6);
+          const spotlightBoost = smoothstep(T_WALK1_END - 0.3, T_WALK1_END + 0.3, sceneTime) *
+                                 (1 - smoothstep(T_REBOUND_END, T_REBOUND_END + 0.6, sceneTime));
+          dancerAlpha = enterFade * exitFade * Math.min(1, veil + spotlightBoost * 0.35);
+        }
+
+        drawDancer(st, deckY, dancerScale, dancerAlpha);
+        drawBounceMist(dt);
+        drawSmokeLayer(frontSmoke, dt, elapsed, 0.95);
+        drawMotes(dt, elapsed);
+
+        if (sceneTime >= 0 && !revealed && sceneTime >= REVEAL_OFFSET) {
+          revealed = true;
+          revealText.classList.add('visible');
+        }
+        if (sceneTime >= 0 && !replayShown && sceneTime >= REPLAY_OFFSET) {
+          replayShown = true;
+          replayBtn.classList.add('visible');
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
