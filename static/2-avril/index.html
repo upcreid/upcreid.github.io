@@ -344,6 +344,7 @@
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return;
           const ac = new AC();
+          if (ac.state === 'suspended') ac.resume();
           music.ctx = ac;
           music.started = true;
 

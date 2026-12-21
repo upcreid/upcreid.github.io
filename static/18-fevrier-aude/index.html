@@ -432,6 +432,34 @@
       text-align: center;
     }
 
+    .audio-btn {
+      display: none;
+      appearance: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .audio-btn.visible {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .audio-btn:hover,
+    .audio-btn:active {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
     .replay-btn {
       display: none;
       appearance: none;
@@ -471,6 +499,7 @@
     <header class="topbar">
       <span class="channel-tag">CH 01 · MIC</span>
       <div class="topbar-right">
+        <button type="button" class="audio-btn" id="audioBtn" aria-label="Couper ou activer le son">Son · On</button>
         <div class="status-pill" id="statusPill" aria-live="polite">
           <span class="status-dot"></span>
           <span id="statusText">STANDBY</span>
@@ -662,8 +691,411 @@
       const tapCount = document.getElementById('tapCount');
       const hintText = document.getElementById('hintText');
       const replayBtn = document.getElementById('replayBtn');
+      const audioBtn = document.getElementById('audioBtn');
       const segs = Array.from(document.querySelectorAll('.gain-seg'));
       const lineEls = Array.from(document.querySelectorAll('.line'));
+
+      // ---- Procedural Punk Band Engine (crescendo volume tied to console gain 1..18) ----
+      const punk = {
+        ctx: null,
+        fader: null,
+        consoleFilter: null,
+        started: false,
+        muted: false,
+        timer: null,
+        eighthIdx: 0,
+        // Classic energetic 8-bar punk progression in A (root Hz for bass & power chords)
+        // A5 -> F#5 -> D5 -> E5 -> A5 -> C5 -> D5 -> E5
+        chords: [110.00, 92.50, 73.42, 82.41, 110.00, 130.81, 146.83, 164.81],
+        // Catchy high-energy punk lead guitar riff over the 8 bars (8 eighths per bar, null = rest)
+        leadRiff: [
+          [440.00, null, 554.37, 440.00, 493.88, null, 440.00, null], // A5
+          [369.99, null, 440.00, 493.88, 554.37, null, 493.88, null], // F#5
+          [587.33, null, 554.37, 493.88, 440.00, null, 493.88, null], // D5
+          [659.25, 659.25, null, 587.33, 554.37, null, 493.88, null], // E5
+          [440.00, null, 554.37, 659.25, 587.33, null, 554.37, null], // A5
+          [523.25, null, 587.33, 659.25, 587.33, null, 523.25, null], // C5
+          [587.33, null, 659.25, 739.99, 659.25, null, 587.33, null], // D5
+          [659.25, null, 739.99, 783.99, 880.00, null, 659.25, null]  // E5 -> climb!
+        ]
+      };
+
+      function makeDistortionCurve(amount) {
+        const samples = 256;
+        const curve = new Float32Array(samples);
+        for (let i = 0; i < samples; i++) {
+          const x = (i * 2) / samples - 1;
+          curve[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
+        }
+        return curve;
+      }
+
+      function updatePunkCrescendo(currentStep) {
+        if (!punk.ctx || !punk.fader || !punk.consoleFilter) return;
+        const now = punk.ctx.currentTime;
+        if (punk.muted || currentStep === 0) {
+          punk.fader.gain.setTargetAtTime(0.0001, now, 0.12);
+          punk.consoleFilter.frequency.setTargetAtTime(480, now, 0.15);
+          return;
+        }
+        // Smooth perceptual volume crescendo from backstage whisper (0.025) to full stage (0.42)
+        const p = currentStep / MAX_STEP;
+        const vol = 0.025 + Math.pow(p, 1.55) * 0.395;
+        // Console filter opens from muffled backstage door (520 Hz) to crisp live stage (9500 Hz)
+        const cutoff = 520 * Math.pow(18.5, p);
+        punk.fader.gain.setTargetAtTime(vol, now, 0.14);
+        punk.consoleFilter.frequency.setTargetAtTime(cutoff, now, 0.16);
+      }
+
+      function startPunkMusic() {
+        if (punk.started) {
+          if (punk.ctx && punk.ctx.state === 'suspended') punk.ctx.resume();
+          return;
+        }
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ac = new AC();
+          if (ac.state === 'suspended') ac.resume();
+          punk.ctx = ac;
+          punk.started = true;
+
+          // Tight punchy bus compressor
+          const comp = ac.createDynamicsCompressor();
+          comp.threshold.value = -12;
+          comp.knee.value = 14;
+          comp.ratio.value = 5;
+          comp.attack.value = 0.003;
+          comp.release.value = 0.12;
+
+          // Console fader (controls crescendo volume) + console tone filter
+          const consoleFilter = ac.createBiquadFilter();
+          consoleFilter.type = 'lowpass';
+          consoleFilter.frequency.value = 520;
+          consoleFilter.Q.value = 0.8;
+          punk.consoleFilter = consoleFilter;
+
+          const fader = ac.createGain();
+          fader.gain.value = 0.0001;
+          punk.fader = fader;
+
+          comp.connect(consoleFilter);
+          consoleFilter.connect(fader);
+          fader.connect(ac.destination);
+
+          // Shared guitar amp chain (warm overdrive + 4x12 cabinet filter)
+          const drive = ac.createWaveShaper();
+          drive.curve = makeDistortionCurve(34);
+          drive.oversample = '2x';
+          const cabLow = ac.createBiquadFilter();
+          cabLow.type = 'highpass';
+          cabLow.frequency.value = 130;
+          const cabHigh = ac.createBiquadFilter();
+          cabHigh.type = 'lowpass';
+          cabHigh.frequency.value = 3100;
+          const gtrBus = ac.createGain();
+          gtrBus.gain.value = 0.24;
+          drive.connect(cabLow);
+          cabLow.connect(cabHigh);
+          cabHigh.connect(gtrBus);
+          gtrBus.connect(comp);
+
+          // Noise buffer for punk snare, hi-hats & crash cymbal
+          const noiseBuf = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.45), ac.sampleRate);
+          const nData = noiseBuf.getChannelData(0);
+          for (let i = 0; i < nData.length; i++) nData[i] = Math.random() * 2 - 1;
+
+          function playPowerChord(rootHz, time, dur, accent) {
+            // Root + 5th + Octave downstroke punk power chord
+            const freqs = [rootHz, rootHz * 1.498, rootHz * 2];
+            const env = ac.createGain();
+            env.gain.setValueAtTime(0.0001, time);
+            env.gain.linearRampToValueAtTime(accent ? 0.55 : 0.38, time + 0.006);
+            env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+            env.connect(drive);
+
+            freqs.forEach((f, idx) => {
+              const o = ac.createOscillator();
+              o.type = 'sawtooth';
+              o.frequency.setValueAtTime(f * (idx === 1 ? 1.003 : 1), time);
+              o.connect(env);
+              o.start(time);
+              o.stop(time + dur + 0.02);
+            });
+          }
+
+          function playPunkBass(rootHz, time, dur) {
+            // Punchy picked punk bass (octave below guitar power chord)
+            const freq = rootHz > 105 ? rootHz * 0.5 : rootHz;
+            const o = ac.createOscillator();
+            const f = ac.createBiquadFilter();
+            const g = ac.createGain();
+            o.type = 'sawtooth';
+            o.frequency.setValueAtTime(freq, time);
+            f.type = 'lowpass';
+            f.frequency.setValueAtTime(620, time);
+            f.frequency.exponentialRampToValueAtTime(220, time + dur);
+            g.gain.setValueAtTime(0.0001, time);
+            g.gain.linearRampToValueAtTime(0.32, time + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+            o.connect(f);
+            f.connect(g);
+            g.connect(comp);
+            o.start(time);
+            o.stop(time + dur + 0.02);
+          }
+
+          function playPunkKick(time) {
+            const o = ac.createOscillator();
+            const g = ac.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(145, time);
+            o.frequency.exponentialRampToValueAtTime(42, time + 0.09);
+            g.gain.setValueAtTime(0.001, time);
+            g.gain.linearRampToValueAtTime(0.42, time + 0.004);
+            g.gain.exponentialRampToValueAtTime(0.001, time + 0.16);
+            o.connect(g);
+            g.connect(comp);
+            o.start(time);
+            o.stop(time + 0.18);
+          }
+
+          function playPunkSnare(time) {
+            const src = ac.createBufferSource();
+            src.buffer = noiseBuf;
+            const bp = ac.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.value = 1850;
+            bp.Q.value = 0.85;
+            const ng = ac.createGain();
+            ng.gain.setValueAtTime(0.0001, time);
+            ng.gain.linearRampToValueAtTime(0.28, time + 0.003);
+            ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
+            src.connect(bp);
+            bp.connect(ng);
+            ng.connect(comp);
+            src.start(time);
+            src.stop(time + 0.16);
+
+            const body = ac.createOscillator();
+            const bg = ac.createGain();
+            body.type = 'triangle';
+            body.frequency.setValueAtTime(230, time);
+            body.frequency.exponentialRampToValueAtTime(120, time + 0.06);
+            bg.gain.setValueAtTime(0.0001, time);
+            bg.gain.linearRampToValueAtTime(0.24, time + 0.003);
+            bg.gain.exponentialRampToValueAtTime(0.0001, time + 0.08);
+            body.connect(bg);
+            bg.connect(comp);
+            body.start(time);
+            body.stop(time + 0.09);
+          }
+
+          function playCymbal(time, dur, level) {
+            const src = ac.createBufferSource();
+            src.buffer = noiseBuf;
+            const hp = ac.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.value = 6200;
+            const g = ac.createGain();
+            g.gain.setValueAtTime(0.0001, time);
+            g.gain.linearRampToValueAtTime(level, time + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+            src.connect(hp);
+            hp.connect(g);
+            g.connect(comp);
+            src.start(time);
+            src.stop(time + dur + 0.02);
+          }
+
+          // Lead guitar amp channel (brighter mid-boosted crunch so the lead cuts through)
+          const leadDrive = ac.createWaveShaper();
+          leadDrive.curve = makeDistortionCurve(42);
+          leadDrive.oversample = '2x';
+          const leadTone = ac.createBiquadFilter();
+          leadTone.type = 'bandpass';
+          leadTone.frequency.value = 1450;
+          leadTone.Q.value = 0.75;
+          const leadBus = ac.createGain();
+          leadBus.gain.value = 0.16;
+          leadDrive.connect(leadTone);
+          leadTone.connect(leadBus);
+          leadBus.connect(comp);
+
+          function playLeadGuitar(freq, time, dur) {
+            const o1 = ac.createOscillator();
+            const o2 = ac.createOscillator();
+            const env = ac.createGain();
+            o1.type = 'sawtooth';
+            o2.type = 'square';
+            o1.frequency.setValueAtTime(freq, time);
+            o2.frequency.setValueAtTime(freq * 1.004, time);
+            // Subtle punk string-bend attack
+            o1.frequency.setValueAtTime(freq * 0.985, time);
+            o1.frequency.exponentialRampToValueAtTime(freq, time + 0.025);
+            env.gain.setValueAtTime(0.0001, time);
+            env.gain.linearRampToValueAtTime(0.45, time + 0.008);
+            env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+            o1.connect(env);
+            o2.connect(env);
+            env.connect(leadDrive);
+            o1.start(time);
+            o2.start(time);
+            o1.stop(time + dur + 0.02);
+            o2.stop(time + dur + 0.02);
+          }
+
+          function playPunkTom(freq, time) {
+            // Punchy drum-tom body + crisp drumstick attack so it cuts right through the guitars
+            const o = ac.createOscillator();
+            const g = ac.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq * 1.75, time);
+            o.frequency.exponentialRampToValueAtTime(freq, time + 0.085);
+            g.gain.setValueAtTime(0.0001, time);
+            g.gain.linearRampToValueAtTime(0.58, time + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + 0.22);
+            o.connect(g);
+            g.connect(comp);
+            o.start(time);
+            o.stop(time + 0.24);
+
+            // Stick transient click
+            const src = ac.createBufferSource();
+            src.buffer = noiseBuf;
+            const bp = ac.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.value = 3200;
+            bp.Q.value = 1.5;
+            const ng = ac.createGain();
+            ng.gain.setValueAtTime(0.0001, time);
+            ng.gain.linearRampToValueAtTime(0.28, time + 0.002);
+            ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.025);
+            src.connect(bp);
+            bp.connect(ng);
+            ng.connect(comp);
+            src.start(time);
+            src.stop(time + 0.03);
+          }
+
+          function playCowbell(time) {
+            // Classic punk/rock metallic cowbell cutting right through the mix
+            const bp = ac.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.value = 1100;
+            bp.Q.value = 2.2;
+            const g = ac.createGain();
+            g.gain.setValueAtTime(0.0001, time);
+            g.gain.linearRampToValueAtTime(0.32, time + 0.002);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
+            bp.connect(g);
+            g.connect(comp);
+            [560, 845].forEach((f) => {
+              const o = ac.createOscillator();
+              o.type = 'square';
+              o.frequency.setValueAtTime(f, time);
+              o.connect(bp);
+              o.start(time);
+              o.stop(time + 0.16);
+            });
+          }
+
+          function playClapPerc(time) {
+            // Loud live crowd clap layered on snare beats in the final 5 taps
+            [0, 0.011, 0.022].forEach((offset, idx) => {
+              const src = ac.createBufferSource();
+              src.buffer = noiseBuf;
+              const bp = ac.createBiquadFilter();
+              bp.type = 'bandpass';
+              bp.frequency.value = 2100;
+              bp.Q.value = 1.1;
+              const g = ac.createGain();
+              g.gain.setValueAtTime(0.0001, time + offset);
+              g.gain.linearRampToValueAtTime(idx === 2 ? 0.42 : 0.28, time + offset + 0.003);
+              g.gain.exponentialRampToValueAtTime(0.0001, time + offset + (idx === 2 ? 0.14 : 0.03));
+              src.connect(bp);
+              bp.connect(g);
+              g.connect(comp);
+              src.start(time + offset);
+              src.stop(time + offset + 0.16);
+            });
+          }
+
+          // ~168 BPM punk eighth notes (178 ms per 8th note, 8 eighths per bar)
+          const EIGHTH_MS = 178;
+          function tickEighth() {
+            if (!punk.ctx || punk.ctx.state !== 'running') return;
+            const now = ac.currentTime;
+            const dur = EIGHTH_MS / 1000;
+            const idx = punk.eighthIdx++;
+            const barIdx = Math.floor(idx / 8) % punk.chords.length;
+            const pos = idx % 8; // 0..7 eighths in bar
+            const root = punk.chords[barIdx];
+
+            // Driving downstroke punk guitar + bass on every 8th note
+            playPowerChord(root, now, dur * 0.92, pos === 0 || pos === 4);
+            playPunkBass(root, now, dur * 0.88);
+
+            // Punk lead guitar melody cutting over the rhythm riff
+            const leadNote = punk.leadRiff[barIdx][pos];
+            if (leadNote) {
+              playLeadGuitar(leadNote, now, dur * 1.35);
+            }
+
+            // Classic fast punk drum beat:
+            // Kick on 1 (0), 2-and (3), 3 (4)
+            if (pos === 0 || pos === 3 || pos === 4) {
+              playPunkKick(now);
+            }
+            // Snappy punk snare on 2 (2) and 4 (6)
+            if (pos === 2 || pos === 6) {
+              playPunkSnare(now);
+            }
+            // Crash on bar 1 & bar 5, driving hi-hat on all other 8ths
+            if (pos === 0 && (barIdx === 0 || barIdx === 4)) {
+              playCymbal(now, 0.42, 0.12);
+            } else {
+              playCymbal(now, 0.05, pos % 2 === 0 ? 0.055 : 0.038);
+            }
+
+            // Extra energetic percussion ONLY during the last 5 taps (steps 14..18)
+            if (step >= MAX_STEP - 4) {
+              // Driving punk cowbell on every quarter beat (unmistakable lift!)
+              if (pos % 2 === 0) {
+                playCowbell(now);
+              }
+              // Loud crowd clap on snare beats (2 & 4)
+              if (pos === 2 || pos === 6) {
+                playClapPerc(now);
+              }
+              // Punchy floor-tom hits on off-beats + full 4-hit descending tom roll every 2nd bar
+              if (barIdx % 2 === 0 && (pos === 5 || pos === 7)) {
+                playPunkTom(pos === 5 ? 120 : 95, now);
+              } else if (barIdx % 2 === 1 && pos >= 4) {
+                const tomFreqs = [185, 150, 120, 92];
+                playPunkTom(tomFreqs[pos - 4], now);
+              }
+              // Big crash cymbal on every bar downbeat
+              if (pos === 0) {
+                playCymbal(now, 0.44, 0.22);
+              }
+            }
+          }
+
+          tickEighth();
+          punk.timer = setInterval(tickEighth, EIGHTH_MS);
+          audioBtn.classList.add('visible');
+        } catch (_) {
+          // Audio is purely optional
+        }
+      }
+
+      audioBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        punk.muted = !punk.muted;
+        audioBtn.textContent = punk.muted ? 'Son · Off' : 'Son · On';
+        updatePunkCrescendo(step);
+      });
 
       // Subtle procedural mic tap sound (no external assets)
       function playMicTap(currentStep) {
@@ -689,21 +1121,6 @@
             gain.connect(audioCtx.destination);
             osc.start(now);
             osc.stop(now + 0.1);
-          } else {
-            // Clean warm studio "on air" double tone
-            [440, 659.25].forEach((freq, idx) => {
-              const o = audioCtx.createOscillator();
-              const g = audioCtx.createGain();
-              o.type = 'triangle';
-              o.frequency.setValueAtTime(freq, now + idx * 0.06);
-              g.gain.setValueAtTime(0.001, now + idx * 0.06);
-              g.gain.linearRampToValueAtTime(0.07, now + idx * 0.06 + 0.015);
-              g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.28);
-              o.connect(g);
-              g.connect(audioCtx.destination);
-              o.start(now + idx * 0.06);
-              o.stop(now + idx * 0.06 + 0.3);
-            });
           }
         } catch (_) {
           // Audio is purely optional
@@ -771,6 +1188,8 @@
           navigator.vibrate(step === MAX_STEP ? [18, 40, 24] : 12);
         }
 
+        startPunkMusic();
+        updatePunkCrescendo(step);
         playMicTap(step);
         renderState(true);
       }
@@ -779,12 +1198,13 @@
         if (e) e.stopPropagation();
         step = 0;
         spike = 0.25;
+        updatePunkCrescendo(0);
         renderState(false);
       }
 
       // Tap anywhere on the screen to advance while in soundcheck
       document.addEventListener('click', (e) => {
-        if (e.target.closest('#replayBtn')) return;
+        if (e.target.closest('#replayBtn') || e.target.closest('#audioBtn')) return;
         if (step < MAX_STEP) {
           advance();
         }
