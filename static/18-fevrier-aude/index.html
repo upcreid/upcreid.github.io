@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0E0F11">
+  <title>CH 01 · Soundcheck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0E0F11;
+      --surface: #15171A;
+      --surface-elevated: #1B1E23;
+      --border: rgba(242, 240, 235, 0.09);
+      --border-strong: rgba(242, 240, 235, 0.18);
+      --text: #F2F0EB;
+      --text-muted: #8B8F97;
+      --text-dim: #555961;
+      --accent: #FF5428;
+      --accent-soft: rgba(255, 84, 40, 0.14);
+      --accent-glow: rgba(255, 84, 40, 0.45);
+      --amber: #F5A623;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(20px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 84, 40, 0.06), transparent 55%);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body.on-air {
+      cursor: default;
+      background-image:
+        radial-gradient(circle at 50% 15%, rgba(255, 84, 40, 0.13), transparent 60%);
+    }
+
+    .console {
+      width: 100%;
+      max-width: 440px;
+      min-height: calc(100dvh - 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .channel-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      transition: border-color 0.35s ease, color 0.35s ease, background 0.35s ease;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .status-pill.checking {
+      border-color: rgba(245, 166, 35, 0.35);
+      color: var(--amber);
+    }
+
+    .status-pill.checking .status-dot {
+      background: var(--amber);
+      box-shadow: 0 0 8px rgba(245, 166, 35, 0.65);
+    }
+
+    .status-pill.live {
+      border-color: rgba(255, 84, 40, 0.55);
+      background: var(--accent-soft);
+      color: #FF7B59;
+    }
+
+    .status-pill.live .status-dot {
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+      animation: ledPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes ledPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Meter Module */
+    .meter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 16px 14px;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    body.on-air .meter-card {
+      border-color: rgba(255, 84, 40, 0.32);
+      box-shadow: 0 0 32px rgba(255, 84, 40, 0.08);
+    }
+
+    .meter-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .db-value {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      transition: color 0.3s ease;
+    }
+
+    body.on-air .db-value {
+      color: #FF7B59;
+    }
+
+    .wave-wrap {
+      width: 100%;
+      height: 68px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    canvas#wave {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .gain-steps {
+      display: grid;
+      grid-template-columns: repeat(18, 1fr);
+      gap: 3px;
+      margin-top: 12px;
+    }
+
+    .gain-seg {
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(242, 240, 235, 0.09);
+      transition: background 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .gain-seg.active {
+      background: var(--text);
+    }
+
+    .gain-seg.active.warm {
+      background: var(--amber);
+    }
+
+    .gain-seg.active.hot {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    /* Message Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 2px;
+      gap: 14px;
+    }
+
+    .standby-cue {
+      text-align: center;
+      padding: 20px 12px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .standby-cue.hidden {
+      display: none;
+    }
+
+    .standby-quote {
+      font-size: clamp(22px, 6vw, 26px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 10px;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .standby-quote.swap {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .standby-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .lines {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .line {
+      opacity: 0;
+      transform: translateY(14px);
+      max-height: 0;
+      overflow: hidden;
+      transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        max-height 0.5s ease;
+    }
+
+    .line.visible {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 200px;
+    }
+
+    .line-text {
+      font-size: clamp(22px, 6vw, 27px);
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .line-text.secondary {
+      color: rgba(242, 240, 235, 0.88);
+    }
+
+    .line-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Final Date Reveal */
+    .final-card {
+      margin-top: 6px;
+      padding: 18px 18px 18px 20px;
+      border-radius: 14px;
+      background: var(--surface-elevated);
+      border: 1px solid rgba(255, 84, 40, 0.42);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--accent);
+    }
+
+    .final-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FF7B59;
+      margin-bottom: 6px;
+    }
+
+    .final-text {
+      font-size: clamp(22px, 6.2vw, 26px);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .final-emoji {
+      font-size: 36px;
+      line-height: 1.2;
+      letter-spacing: 0.16em;
+      text-align: center;
+      padding-top: 6px;
+    }
+
+    /* Bottom Controls */
+    .controls {
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tap-btn {
+      width: 100%;
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .tap-btn:active,
+    .tap-btn.pressed {
+      transform: scale(0.98);
+      border-color: var(--accent);
+      background: rgba(255, 84, 40, 0.12);
+    }
+
+    .tap-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mic-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(255, 84, 40, 0.55);
+      animation: ringPulse 2s ease-out infinite;
+    }
+
+    @keyframes ringPulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 84, 40, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(255, 84, 40, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 84, 40, 0); }
+    }
+
+    .tap-count {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hint-text {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      min-height: 16px;
+      text-align: center;
+    }
+
+    .replay-btn {
+      display: none;
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .replay-btn:hover,
+    .replay-btn:active {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    body.on-air .tap-btn,
+    body.on-air .hint-text {
+      display: none;
+    }
+
+    body.on-air .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="console" id="console">
+    <header class="topbar">
+      <span class="channel-tag">CH 01 · MIC</span>
+      <div class="topbar-right">
+        <div class="status-pill" id="statusPill" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="statusText">STANDBY</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="meter-card" aria-label="Niveau du micro">
+      <div class="meter-header">
+        <span>GAIN · INPUT</span>
+        <span class="db-value" id="dbValue">-∞ dB</span>
+      </div>
+      <div class="wave-wrap">
+        <canvas id="wave"></canvas>
+      </div>
+      <div class="gain-steps" aria-hidden="true">
+        <div class="gain-seg" data-seg="1"></div>
+        <div class="gain-seg" data-seg="2"></div>
+        <div class="gain-seg" data-seg="3"></div>
+        <div class="gain-seg" data-seg="4"></div>
+        <div class="gain-seg" data-seg="5"></div>
+        <div class="gain-seg" data-seg="6"></div>
+        <div class="gain-seg" data-seg="7"></div>
+        <div class="gain-seg" data-seg="8"></div>
+        <div class="gain-seg" data-seg="9"></div>
+        <div class="gain-seg" data-seg="10"></div>
+        <div class="gain-seg" data-seg="11"></div>
+        <div class="gain-seg" data-seg="12"></div>
+        <div class="gain-seg warm" data-seg="13"></div>
+        <div class="gain-seg warm" data-seg="14"></div>
+        <div class="gain-seg warm" data-seg="15"></div>
+        <div class="gain-seg hot" data-seg="16"></div>
+        <div class="gain-seg hot" data-seg="17"></div>
+        <div class="gain-seg hot" data-seg="18"></div>
+      </div>
+    </section>
+
+    <section class="stage" aria-live="polite">
+      <div class="standby-cue" id="standbyCue">
+        <p class="standby-quote" id="standbyQuote">« Un, deux… »</p>
+        <p class="standby-sub" id="standbySub">Tape sur l'écran pour ouvrir le micro.</p>
+      </div>
+
+      <div class="lines" id="lines">
+        <div class="line" data-step="16">
+          <div class="final-card">
+            <div class="final-label">● Date</div>
+            <p class="final-text">Bloque ton 18 février à 19h00.</p>
+          </div>
+        </div>
+
+        <div class="line" data-step="17">
+          <div class="line-meta">● Lieu</div>
+          <p class="line-text">On retourne au Palace&nbsp;!</p>
+        </div>
+
+        <div class="line" data-step="18">
+          <p class="final-emoji" aria-label="Micro, bière et bisous">🎤 🍺 😘</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <button type="button" class="tap-btn" id="tapBtn">
+        <span class="tap-btn-left">
+          <span class="mic-dot"></span>
+          <span id="tapLabel">Tap · Tester le micro</span>
+        </span>
+        <span class="tap-count" id="tapCount">0 / 18</span>
+      </button>
+      <p class="hint-text" id="hintText">Appuie n'importe où sur l'écran</p>
+      <button type="button" class="replay-btn" id="replayBtn">↺ Rejouer</button>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const MAX_STEP = 18;
+      const REVEAL_START = 16;
+
+      const DB_LABELS = [
+        '-∞ dB',
+        '-48 dB',
+        '-45 dB',
+        '-42 dB',
+        '-39 dB',
+        '-36 dB',
+        '-33 dB',
+        '-30 dB',
+        '-27 dB',
+        '-24 dB',
+        '-21 dB',
+        '-18 dB',
+        '-15 dB',
+        '-12 dB',
+        '-9 dB',
+        '-6 dB',
+        '-4 dB',
+        '-2 dB',
+        '0 dB'
+      ];
+
+      const BASE_LEVELS = [
+        0.05, 0.10, 0.14, 0.18, 0.22, 0.26, 0.30, 0.35, 0.40,
+        0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90
+      ];
+
+      const WARMUP_QUOTES = [
+        "« Un, deux… »",
+        "Allô ?",
+        "Aude ?",
+        "Madame Sabin ?",
+        "Bonsoir.",
+        "Est-ce que tu m'entends bien ?",
+        "J'espère que tu vas bien.",
+        "Moi ça va, merci de demander.",
+        "Si je te dis…",
+        "Kevin ?",
+        "Tu penses à quoi ?",
+        "Et si je rajoute Robin ?",
+        "Tu l'as ?",
+        "Si tu l'as, c'est cool !",
+        "Sinon, c'est pas grave…",
+        "Alors maintenant !"
+      ];
+
+      const WARMUP_SUBS = [
+        "Tape sur l'écran pour ouvrir le micro.",
+        "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""
+      ];
+
+      const HINTS = [
+        "Appuie n'importe où sur l'écran",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Encore un peu…",
+        "Encore…",
+        "Dernier tap…",
+        ""
+      ];
+
+      const BTN_LABELS = [
+        "Tap · Tester le micro",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Ouvrir le micro",
+        "ON AIR"
+      ];
+
+      let step = 0;
+      let spike = 0;
+      let audioCtx = null;
+
+      const body = document.body;
+      const statusPill = document.getElementById('statusPill');
+      const statusText = document.getElementById('statusText');
+      const dbValue = document.getElementById('dbValue');
+      const standbyCue = document.getElementById('standbyCue');
+      const standbyQuote = document.getElementById('standbyQuote');
+      const standbySub = document.getElementById('standbySub');
+      const tapBtn = document.getElementById('tapBtn');
+      const tapLabel = document.getElementById('tapLabel');
+      const tapCount = document.getElementById('tapCount');
+      const hintText = document.getElementById('hintText');
+      const replayBtn = document.getElementById('replayBtn');
+      const segs = Array.from(document.querySelectorAll('.gain-seg'));
+      const lineEls = Array.from(document.querySelectorAll('.line'));
+
+      // Subtle procedural mic tap sound (no external assets)
+      function playMicTap(currentStep) {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          if (currentStep < MAX_STEP) {
+            // Soft warm dynamic-mic tap thump, subtly rising with gain
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(100 + currentStep * 5, now);
+            osc.frequency.exponentialRampToValueAtTime(46, now + 0.085);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.08 + currentStep * 0.005, now + 0.008);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          } else {
+            // Clean warm studio "on air" double tone
+            [440, 659.25].forEach((freq, idx) => {
+              const o = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              o.type = 'triangle';
+              o.frequency.setValueAtTime(freq, now + idx * 0.06);
+              g.gain.setValueAtTime(0.001, now + idx * 0.06);
+              g.gain.linearRampToValueAtTime(0.07, now + idx * 0.06 + 0.015);
+              g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.28);
+              o.connect(g);
+              g.connect(audioCtx.destination);
+              o.start(now + idx * 0.06);
+              o.stop(now + idx * 0.06 + 0.3);
+            });
+          }
+        } catch (_) {
+          // Audio is purely optional
+        }
+      }
+
+      function renderState(animated) {
+        dbValue.textContent = DB_LABELS[step];
+        tapCount.textContent = step + ' / ' + MAX_STEP;
+        tapLabel.textContent = BTN_LABELS[step];
+        hintText.textContent = HINTS[step];
+
+        const inWarmup = step < REVEAL_START;
+        standbyCue.classList.toggle('hidden', !inWarmup);
+
+        if (inWarmup) {
+          if (animated) {
+            standbyQuote.classList.add('swap');
+            setTimeout(() => {
+              if (step < REVEAL_START) {
+                standbyQuote.textContent = WARMUP_QUOTES[step];
+                standbySub.textContent = WARMUP_SUBS[step];
+                standbyQuote.classList.remove('swap');
+              }
+            }, 110);
+          } else {
+            standbyQuote.textContent = WARMUP_QUOTES[step];
+            standbySub.textContent = WARMUP_SUBS[step];
+            standbyQuote.classList.remove('swap');
+          }
+        }
+
+        segs.forEach((seg, i) => {
+          seg.classList.toggle('active', i < step);
+        });
+
+        lineEls.forEach((el) => {
+          const required = Number(el.dataset.step);
+          el.classList.toggle('visible', step >= required);
+        });
+
+        statusPill.classList.remove('checking', 'live');
+        body.classList.toggle('on-air', step >= MAX_STEP);
+
+        if (step === 0) {
+          statusText.textContent = 'STANDBY';
+        } else if (step < MAX_STEP) {
+          statusPill.classList.add('checking');
+          statusText.textContent = 'SOUNDCHECK';
+        } else {
+          statusPill.classList.add('live');
+          statusText.textContent = 'ON AIR';
+        }
+      }
+
+      function advance() {
+        if (step >= MAX_STEP) return;
+        step += 1;
+        spike = 1.0;
+
+        tapBtn.classList.add('pressed');
+        setTimeout(() => tapBtn.classList.remove('pressed'), 130);
+
+        if (navigator.vibrate) {
+          navigator.vibrate(step === MAX_STEP ? [18, 40, 24] : 12);
+        }
+
+        playMicTap(step);
+        renderState(true);
+      }
+
+      function reset(e) {
+        if (e) e.stopPropagation();
+        step = 0;
+        spike = 0.25;
+        renderState(false);
+      }
+
+      // Tap anywhere on the screen to advance while in soundcheck
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('#replayBtn')) return;
+        if (step < MAX_STEP) {
+          advance();
+        }
+      });
+
+      replayBtn.addEventListener('click', reset);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'Enter') {
+          if (step < MAX_STEP) {
+            e.preventDefault();
+            advance();
+          }
+        }
+      });
+
+      // HiDPI Studio Bar Waveform
+      const canvas = document.getElementById('wave');
+      const ctx = canvas.getContext('2d');
+      const BAR_COUNT = 34;
+      const phases = Array.from({ length: BAR_COUNT }, (_, i) => i * 0.42);
+      const speeds = Array.from({ length: BAR_COUNT }, (_, i) => 1.4 + (i % 5) * 0.35);
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      let lastTime = performance.now();
+      function draw(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        const t = now / 1000;
+
+        spike = Math.max(0, spike - dt * 2.4);
+
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        const midY = h / 2;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle center baseline
+        ctx.fillStyle = 'rgba(242, 240, 235, 0.07)';
+        ctx.fillRect(0, midY - 0.5, w, 1);
+
+        const gap = 4;
+        const barW = Math.max(2, (w - gap * (BAR_COUNT - 1)) / BAR_COUNT);
+        const base = BASE_LEVELS[step];
+        const energy = Math.min(1, base + spike * 0.55);
+
+        for (let i = 0; i < BAR_COUNT; i++) {
+          const x = i * (barW + gap);
+          // Bell-curve envelope so center bars feel like a live voice pickup
+          const normPos = (i / (BAR_COUNT - 1)) * 2 - 1;
+          const envelope = Math.exp(-1.7 * normPos * normPos);
+          const wave =
+            0.55 +
+            0.28 * Math.sin(t * speeds[i] * 2.4 + phases[i]) +
+            0.17 * Math.cos(t * 4.1 - i * 0.65);
+
+          const amp = Math.max(0.06, energy * (0.28 + 0.72 * envelope) * wave);
+          const barH = Math.max(3, amp * (h - 6));
+          const y = midY - barH / 2;
+
+          if (step >= MAX_STEP) {
+            ctx.fillStyle = amp > 0.58 ? '#FF5428' : 'rgba(242, 240, 235, 0.85)';
+          } else if (spike > 0.15 && amp > 0.5) {
+            ctx.fillStyle = '#FF5428';
+          } else if (step > 0) {
+            ctx.fillStyle = 'rgba(242, 240, 235, 0.78)';
+          } else {
+            ctx.fillStyle = 'rgba(242, 240, 235, 0.25)';
+          }
+
+          const radius = Math.min(barW / 2, 2);
+          ctx.beginPath();
+          ctx.roundRect(x, y, barW, barH, radius);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      renderState(false);
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>
