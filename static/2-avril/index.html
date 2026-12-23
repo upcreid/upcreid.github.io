@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="theme-color" content="#070B11">
+  <meta name="theme-color" content="#06090F">
   <title>…</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,11 +47,12 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
+      z-index: 1;
       background: radial-gradient(
         ellipse at 50% 48%,
-        transparent 28%,
-        rgba(5, 8, 14, 0.52) 76%,
-        rgba(3, 5, 10, 0.90) 100%
+        transparent 30%,
+        rgba(5, 8, 14, 0.46) 74%,
+        rgba(3, 5, 10, 0.88) 100%
       );
     }
 
@@ -252,1199 +253,1584 @@
   <p class="tap-hint" id="tapHint">Tape sur l'écran</p>
   <button type="button" class="replay-btn" id="replayBtn">↺ Revoir</button>
 
-  <script>
-    (function () {
-      const canvas = document.getElementById('stage');
-      const ctx = canvas.getContext('2d');
-      const introText = document.getElementById('introText');
-      const revealText = document.getElementById('revealText');
-      const tapHint = document.getElementById('tapHint');
-      const replayBtn = document.getElementById('replayBtn');
-      const audioBtn = document.getElementById('audioBtn');
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
-      // Tap-to-advance intro lines before the dancer enters
-      const INTRO_LINES = [
-        'Tomber\u00a0?',
-        'T.O.M.B.E.R',
-        'Chuter.',
-        "S'écrouler.",
-        'Sais-tu vraiment pourquoi on tombe\u00a0?',
-        'Aude\u00a0?',
-        'Alors\u00a0?',
-        'Pour…',
-        'Pour apprendre à se relever.'
-      ];
-      const SCENE_TRIGGER_STEP = INTRO_LINES.length + 1; // tap 10 launches the dancer scene
-      // Progressive tempo (ms per beat) accelerating cleanly from 90 BPM to 125 BPM
-      const STEP_BEAT_MS = [667, 667, 638, 606, 583, 556, 536, 517, 496, 480, 480];
-      let tapStep = 0;
+    const canvas = document.getElementById('stage');
+    const introText = document.getElementById('introText');
+    const revealText = document.getElementById('revealText');
+    const tapHint = document.getElementById('tapHint');
+    const replayBtn = document.getElementById('replayBtn');
+    const audioBtn = document.getElementById('audioBtn');
 
-      // Dancer timeline (relative to sceneStartTime, in seconds): ------__------
-      const T_WALK1_END = 2.15;
-      const T_FALL_END = 3.20;
-      const T_BOUNCE_BOT = 3.50;
-      const T_REBOUND_END = 4.60;
-      const T_TOTAL = 6.65;
-      const REVEAL_OFFSET = 6.20;
-      const REPLAY_OFFSET = 8.40;
+    // Tap-to-advance intro lines before the dancer enters
+    const INTRO_LINES = [
+      'Tomber\u00a0?',
+      'T.O.M.B.E.R',
+      'Chuter.',
+      "S'écrouler.",
+      'Sais-tu vraiment pourquoi on tombe\u00a0?',
+      'Aude\u00a0?',
+      'Alors\u00a0?',
+      'Pour…',
+      'Pour apprendre à se relever.'
+    ];
+    const SCENE_TRIGGER_STEP = INTRO_LINES.length + 1; // tap 10 launches the dancer scene
+    // Progressive tempo (ms per beat) accelerating clearly from 85 BPM to ~170 BPM
+    const STEP_BEAT_MS = [706, 680, 632, 583, 536, 492, 455, 423, 395, 375, 355];
+    let tapStep = 0;
 
-      // Stage horizontal landmarks (fraction of screen width): ------__------
-      const LEFT_EDGE = 0.36;
-      const PIT_CENTER = 0.50;
-      const RIGHT_EDGE = 0.64;
+    // Dancer timeline (seconds relative to sceneStart): ------__------
+    const T_WALK1_END = 2.20;
+    const T_FALL_END = 3.25;
+    const T_BOUNCE_BOT = 3.56;
+    const T_REBOUND_END = 4.68;
+    const T_TOTAL = 6.85;
+    const REVEAL_OFFSET = 6.25;
+    const REPLAY_OFFSET = 8.40;
 
-      let W = 0;
-      let H = 0;
-      const pageStart = performance.now();
-      let sceneStart = null;
-      let revealed = false;
-      let replayShown = false;
+    // 3D Stage landmarks
+    const DECK_Y = 0.0;
+    const PIT_Y = -2.45;
+    const PIT_HALF_W = 2.05;
+    const STAGE_DEPTH = 3.6;
+    const START_X = -5.85;
+    const END_X = 5.85;
 
-      // ---- Procedural 8-Bar Dark Percussive Deep-Electro Track (E Phrygian/Minor, 85 -> 120 BPM) ----
-      const music = {
-        ctx: null,
-        master: null,
-        bassFilter: null,
-        started: false,
-        muted: false,
-        timer: null,
-        stepIdx: 0,
-        beatMs: STEP_BEAT_MS[1],
-        // 8-bar (32-beat) dark cinematic E-Phrygian / E-minor progression
-        bars: [
-          { bass: 41.20, chord: [164.81, 196.00, 246.94], mel: [329.63, null, 349.23, null] },   // Em
-          { bass: 43.65, chord: [164.81, 174.61, 246.94], mel: [349.23, null, 329.63, 293.66] }, // Fmaj7/E (dark Phrygian)
-          { bass: 41.20, chord: [164.81, 196.00, 246.94], mel: [null, 293.66, 329.63, null] },   // Em
-          { bass: 65.41, chord: [130.81, 164.81, 246.94], mel: [392.00, null, 349.23, 329.63] }, // Cmaj7
-          { bass: 55.00, chord: [110.00, 164.81, 196.00], mel: [329.63, 293.66, null, 246.94] }, // Am7
-          { bass: 43.65, chord: [130.81, 174.61, 220.00], mel: [261.63, null, 293.66, 329.63] }, // Fmaj7
-          { bass: 61.74, chord: [123.47, 155.56, 220.00], mel: [311.13, null, 293.66, 246.94] }, // B7 (dark tension)
-          { bass: 41.20, chord: [164.81, 196.00, 246.94], mel: [246.94, null, 329.63, null] }    // Em
-        ]
-      };
+    const pageStart = performance.now();
+    let sceneStart = null;
+    let revealed = false;
+    let replayShown = false;
+    let spawnedForCycle = false;
 
-      function updateMusicEnergy(step) {
-        const idx = Math.min(step, STEP_BEAT_MS.length - 1);
-        music.beatMs = STEP_BEAT_MS[idx];
-        if (!music.ctx) return;
-        const now = music.ctx.currentTime;
-        const progress = Math.min(1, step / SCENE_TRIGGER_STEP);
-        // Only open filter smoothly — never modulate delayTime so taps never cause pitch distortion
-        if (music.bassFilter) {
-          music.bassFilter.frequency.setTargetAtTime(160 + progress * 190, now, 0.25);
-        }
+    // =========================================================================
+    // 1. PROCEDURAL WEB AUDIO ENGINE (8-bar dark cinematic E-Phrygian)
+    // =========================================================================
+    const music = {
+      ctx: null,
+      master: null,
+      bassFilter: null,
+      started: false,
+      muted: false,
+      timer: null,
+      stepIdx: 0,
+      beatMs: STEP_BEAT_MS[1],
+      bars: [
+        { bass: 41.20, chord: [164.81, 196.00, 246.94], mel: [329.63, null, 349.23, null] },
+        { bass: 43.65, chord: [164.81, 174.61, 246.94], mel: [349.23, null, 329.63, 293.66] },
+        { bass: 41.20, chord: [164.81, 196.00, 246.94], mel: [null, 293.66, 329.63, null] },
+        { bass: 65.41, chord: [130.81, 164.81, 246.94], mel: [392.00, null, 349.23, 329.63] },
+        { bass: 55.00, chord: [110.00, 164.81, 196.00], mel: [329.63, 293.66, null, 246.94] },
+        { bass: 43.65, chord: [130.81, 174.61, 220.00], mel: [261.63, null, 293.66, 329.63] },
+        { bass: 61.74, chord: [123.47, 155.56, 220.00], mel: [311.13, null, 293.66, 246.94] },
+        { bass: 41.20, chord: [164.81, 196.00, 246.94], mel: [246.94, null, 329.63, null] }
+      ]
+    };
+
+    function updateMusicEnergy(step) {
+      const idx = Math.min(step, STEP_BEAT_MS.length - 1);
+      music.beatMs = STEP_BEAT_MS[idx];
+      if (!music.ctx) return;
+      const now = music.ctx.currentTime;
+      const progress = Math.min(1, step / SCENE_TRIGGER_STEP);
+      if (music.bassFilter) {
+        music.bassFilter.frequency.setTargetAtTime(160 + progress * 320, now, 0.22);
       }
+    }
 
-      function startMusic() {
-        if (music.started) {
-          if (music.ctx && music.ctx.state === 'suspended') music.ctx.resume();
-          return;
+    function startMusic() {
+      if (music.started) {
+        if (music.ctx && music.ctx.state === 'suspended') music.ctx.resume();
+        return;
+      }
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ac = new AC();
+        if (ac.state === 'suspended') ac.resume();
+        music.ctx = ac;
+        music.started = true;
+
+        const comp = ac.createDynamicsCompressor();
+        comp.threshold.value = -14;
+        comp.knee.value = 18;
+        comp.ratio.value = 4;
+        comp.attack.value = 0.004;
+        comp.release.value = 0.16;
+
+        const master = ac.createGain();
+        master.gain.setValueAtTime(0.0001, ac.currentTime);
+        master.gain.exponentialRampToValueAtTime(0.42, ac.currentTime + 1.4);
+        comp.connect(master);
+        master.connect(ac.destination);
+        music.master = master;
+
+        const delay = ac.createDelay(1.0);
+        delay.delayTime.value = 0.375;
+        const fb = ac.createGain();
+        fb.gain.value = 0.38;
+        const delayFilter = ac.createBiquadFilter();
+        delayFilter.type = 'lowpass';
+        delayFilter.frequency.value = 980;
+        delay.connect(delayFilter);
+        delayFilter.connect(fb);
+        fb.connect(delay);
+        delayFilter.connect(comp);
+
+        const bassFilter = ac.createBiquadFilter();
+        bassFilter.type = 'lowpass';
+        bassFilter.frequency.value = 160;
+        bassFilter.Q.value = 2.2;
+        bassFilter.connect(comp);
+        music.bassFilter = bassFilter;
+
+        const noiseBuf = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.35), ac.sampleRate);
+        const nData = noiseBuf.getChannelData(0);
+        for (let i = 0; i < nData.length; i++) nData[i] = Math.random() * 2 - 1;
+
+        function playDarkBass(freq, time, dur, level) {
+          const sub = ac.createOscillator();
+          const grit1 = ac.createOscillator();
+          const grit2 = ac.createOscillator();
+          const g = ac.createGain();
+          const gritG = ac.createGain();
+          sub.type = 'sine';
+          grit1.type = 'sawtooth';
+          grit2.type = 'sawtooth';
+          sub.frequency.setValueAtTime(freq, time);
+          grit1.frequency.setValueAtTime(freq * 2, time);
+          grit2.frequency.setValueAtTime(freq * 2 * 1.008, time);
+          gritG.gain.value = 0.22;
+          g.gain.setValueAtTime(0.0001, time);
+          g.gain.linearRampToValueAtTime(level, time + 0.014);
+          g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+          sub.connect(g);
+          grit1.connect(gritG);
+          grit2.connect(gritG);
+          gritG.connect(g);
+          g.connect(bassFilter);
+          sub.start(time);
+          grit1.start(time);
+          grit2.start(time);
+          sub.stop(time + dur + 0.03);
+          grit1.stop(time + dur + 0.03);
+          grit2.stop(time + dur + 0.03);
         }
-        try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          const ac = new AC();
-          if (ac.state === 'suspended') ac.resume();
-          music.ctx = ac;
-          music.started = true;
 
-          // Limiter/compressor so drums + deep bass stay clean and punchy with zero clipping
-          const comp = ac.createDynamicsCompressor();
-          comp.threshold.value = -14;
-          comp.knee.value = 18;
-          comp.ratio.value = 4;
-          comp.attack.value = 0.004;
-          comp.release.value = 0.16;
-
-          const master = ac.createGain();
-          master.gain.setValueAtTime(0.0001, ac.currentTime);
-          master.gain.exponentialRampToValueAtTime(0.42, ac.currentTime + 1.4);
-          comp.connect(master);
-          master.connect(ac.destination);
-          music.master = master;
-
-          // Fixed-time dark hall echo (constant delayTime = zero pitch warping on tap)
-          const delay = ac.createDelay(1.0);
-          delay.delayTime.value = 0.375;
-          const fb = ac.createGain();
-          fb.gain.value = 0.38;
-          const delayFilter = ac.createBiquadFilter();
-          delayFilter.type = 'lowpass';
-          delayFilter.frequency.value = 980;
-          delay.connect(delayFilter);
-          delayFilter.connect(fb);
-          fb.connect(delay);
-          delayFilter.connect(comp);
-
-          // Dark resonant lowpass for deep bass
-          const bassFilter = ac.createBiquadFilter();
-          bassFilter.type = 'lowpass';
-          bassFilter.frequency.value = 160;
-          bassFilter.Q.value = 2.2;
-          bassFilter.connect(comp);
-          music.bassFilter = bassFilter;
-
-          // Reusable noise buffer for snare, hats, and cinematic percussion
-          const noiseBuf = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.35), ac.sampleRate);
-          const nData = noiseBuf.getChannelData(0);
-          for (let i = 0; i < nData.length; i++) nData[i] = Math.random() * 2 - 1;
-
-          function playDarkBass(freq, time, dur, level) {
-            const sub = ac.createOscillator();
-            const grit1 = ac.createOscillator();
-            const grit2 = ac.createOscillator();
-            const g = ac.createGain();
-            const gritG = ac.createGain();
-            sub.type = 'sine';
-            grit1.type = 'sawtooth';
-            grit2.type = 'sawtooth';
-            sub.frequency.setValueAtTime(freq, time);
-            grit1.frequency.setValueAtTime(freq * 2, time);
-            grit2.frequency.setValueAtTime(freq * 2 * 1.008, time);
-            gritG.gain.value = 0.22;
-            g.gain.setValueAtTime(0.0001, time);
-            g.gain.linearRampToValueAtTime(level, time + 0.014);
-            g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-            sub.connect(g);
-            grit1.connect(gritG);
-            grit2.connect(gritG);
-            gritG.connect(g);
-            g.connect(bassFilter);
-            sub.start(time);
-            grit1.start(time);
-            grit2.start(time);
-            sub.stop(time + dur + 0.03);
-            grit1.stop(time + dur + 0.03);
-            grit2.stop(time + dur + 0.03);
-          }
-
-          function playEpicBrass(notes, time, dur, intensity) {
-            // Sweeping dark cinematic brass / synth-horn swell
-            const bf = ac.createBiquadFilter();
-            bf.type = 'lowpass';
-            bf.Q.value = 1.6;
-            bf.frequency.setValueAtTime(220, time);
-            bf.frequency.exponentialRampToValueAtTime(520 + intensity * 680, time + dur * 0.55);
-            bf.frequency.exponentialRampToValueAtTime(240, time + dur);
-            const bg = ac.createGain();
-            bg.gain.setValueAtTime(0.0001, time);
-            bg.gain.linearRampToValueAtTime(0.045 + intensity * 0.045, time + dur * 0.35);
-            bg.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-            bf.connect(bg);
-            bg.connect(delay);
-            bg.connect(comp);
-            notes.forEach((f) => {
-              [0.996, 1.004].forEach((det) => {
-                const o = ac.createOscillator();
-                o.type = 'sawtooth';
-                o.frequency.setValueAtTime(f * det, time);
-                o.connect(bf);
-                o.start(time);
-                o.stop(time + dur + 0.06);
-              });
+        function playEpicBrass(notes, time, dur, intensity) {
+          const bf = ac.createBiquadFilter();
+          bf.type = 'lowpass';
+          bf.Q.value = 1.6;
+          bf.frequency.setValueAtTime(220, time);
+          bf.frequency.exponentialRampToValueAtTime(520 + intensity * 680, time + dur * 0.55);
+          bf.frequency.exponentialRampToValueAtTime(240, time + dur);
+          const bg = ac.createGain();
+          bg.gain.setValueAtTime(0.0001, time);
+          bg.gain.linearRampToValueAtTime(0.045 + intensity * 0.045, time + dur * 0.35);
+          bg.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+          bf.connect(bg);
+          bg.connect(delay);
+          bg.connect(comp);
+          notes.forEach((f) => {
+            [0.996, 1.004].forEach((det) => {
+              const o = ac.createOscillator();
+              o.type = 'sawtooth';
+              o.frequency.setValueAtTime(f * det, time);
+              o.connect(bf);
+              o.start(time);
+              o.stop(time + dur + 0.06);
             });
-          }
+          });
+        }
 
-          function playTaiko(time, level) {
-            // Deep cinematic war-drum / taiko boom
-            const o = ac.createOscillator();
-            const g = ac.createGain();
-            o.type = 'sine';
-            o.frequency.setValueAtTime(92, time);
-            o.frequency.exponentialRampToValueAtTime(32, time + 0.34);
-            g.gain.setValueAtTime(0.001, time);
-            g.gain.linearRampToValueAtTime(level, time + 0.01);
-            g.gain.exponentialRampToValueAtTime(0.001, time + 0.55);
-            o.connect(g);
-            g.connect(delay);
-            g.connect(comp);
-            o.start(time);
-            o.stop(time + 0.58);
+        function playTaiko(time, level) {
+          const o = ac.createOscillator();
+          const g = ac.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(92, time);
+          o.frequency.exponentialRampToValueAtTime(32, time + 0.34);
+          g.gain.setValueAtTime(0.001, time);
+          g.gain.linearRampToValueAtTime(level, time + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.001, time + 0.55);
+          o.connect(g);
+          g.connect(delay);
+          g.connect(comp);
+          o.start(time);
+          o.stop(time + 0.58);
 
-            // Skin impact transient
-            const src = ac.createBufferSource();
-            src.buffer = noiseBuf;
-            const lp = ac.createBiquadFilter();
-            lp.type = 'lowpass';
-            lp.frequency.value = 420;
-            const ng = ac.createGain();
-            ng.gain.setValueAtTime(0.0001, time);
-            ng.gain.linearRampToValueAtTime(level * 0.55, time + 0.006);
-            ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
-            src.connect(lp);
-            lp.connect(ng);
-            ng.connect(delay);
-            ng.connect(comp);
-            src.start(time);
-            src.stop(time + 0.16);
-          }
+          const src = ac.createBufferSource();
+          src.buffer = noiseBuf;
+          const lp = ac.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.value = 420;
+          const ng = ac.createGain();
+          ng.gain.setValueAtTime(0.0001, time);
+          ng.gain.linearRampToValueAtTime(level * 0.55, time + 0.006);
+          ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
+          src.connect(lp);
+          lp.connect(ng);
+          ng.connect(delay);
+          ng.connect(comp);
+          src.start(time);
+          src.stop(time + 0.16);
+        }
 
-          function playOstinato(freq, time, dur, level) {
-            // Driving dark cinematic string/synth 8th-note pulse
+        function playOstinato(freq, time, dur, level) {
+          const o = ac.createOscillator();
+          const f = ac.createBiquadFilter();
+          const g = ac.createGain();
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(freq, time);
+          f.type = 'lowpass';
+          f.frequency.setValueAtTime(860, time);
+          f.frequency.exponentialRampToValueAtTime(320, time + dur);
+          g.gain.setValueAtTime(0.0001, time);
+          g.gain.linearRampToValueAtTime(level, time + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+          o.connect(f);
+          f.connect(g);
+          g.connect(delay);
+          g.connect(comp);
+          o.start(time);
+          o.stop(time + dur + 0.02);
+        }
+
+        function playKick(time, punch) {
+          const o = ac.createOscillator();
+          const g = ac.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(125, time);
+          o.frequency.exponentialRampToValueAtTime(34, time + 0.14);
+          g.gain.setValueAtTime(0.001, time);
+          g.gain.linearRampToValueAtTime(punch, time + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.001, time + 0.30);
+          o.connect(g);
+          g.connect(comp);
+          o.start(time);
+          o.stop(time + 0.32);
+        }
+
+        function playSnare(time, level) {
+          const src = ac.createBufferSource();
+          src.buffer = noiseBuf;
+          const bp = ac.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 1350;
+          bp.Q.value = 0.9;
+          const ng = ac.createGain();
+          ng.gain.setValueAtTime(0.0001, time);
+          ng.gain.linearRampToValueAtTime(level, time + 0.004);
+          ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.24);
+          src.connect(bp);
+          bp.connect(ng);
+          ng.connect(delay);
+          ng.connect(comp);
+          src.start(time);
+          src.stop(time + 0.26);
+
+          const body = ac.createOscillator();
+          const bg = ac.createGain();
+          body.type = 'triangle';
+          body.frequency.setValueAtTime(210, time);
+          body.frequency.exponentialRampToValueAtTime(100, time + 0.08);
+          bg.gain.setValueAtTime(0.0001, time);
+          bg.gain.linearRampToValueAtTime(level * 0.85, time + 0.004);
+          bg.gain.exponentialRampToValueAtTime(0.0001, time + 0.11);
+          body.connect(bg);
+          bg.connect(comp);
+          body.start(time);
+          body.stop(time + 0.12);
+        }
+
+        function playHat(time, dur, level) {
+          const src = ac.createBufferSource();
+          src.buffer = noiseBuf;
+          const hp = ac.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.value = 7200;
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.0001, time);
+          g.gain.linearRampToValueAtTime(level, time + 0.002);
+          g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+          src.connect(hp);
+          hp.connect(g);
+          g.connect(comp);
+          src.start(time);
+          src.stop(time + dur + 0.02);
+        }
+
+        function playTom(freq, time, level) {
+          const o = ac.createOscillator();
+          const g = ac.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(freq * 1.5, time);
+          o.frequency.exponentialRampToValueAtTime(freq, time + 0.14);
+          g.gain.setValueAtTime(0.0001, time);
+          g.gain.linearRampToValueAtTime(level, time + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.0001, time + 0.28);
+          o.connect(g);
+          g.connect(delay);
+          g.connect(comp);
+          o.start(time);
+          o.stop(time + 0.30);
+        }
+
+        function playDarkNote(freq, time, dur) {
+          [1, 0.5].forEach((mult, idx) => {
             const o = ac.createOscillator();
             const f = ac.createBiquadFilter();
             const g = ac.createGain();
-            o.type = 'sawtooth';
-            o.frequency.setValueAtTime(freq, time);
+            o.type = idx === 0 ? 'triangle' : 'sawtooth';
+            o.frequency.setValueAtTime(freq * mult, time);
             f.type = 'lowpass';
-            f.frequency.setValueAtTime(860, time);
-            f.frequency.exponentialRampToValueAtTime(320, time + dur);
+            f.frequency.setValueAtTime(1100, time);
+            f.frequency.exponentialRampToValueAtTime(300, time + dur);
             g.gain.setValueAtTime(0.0001, time);
-            g.gain.linearRampToValueAtTime(level, time + 0.008);
+            g.gain.linearRampToValueAtTime(idx === 0 ? 0.08 : 0.035, time + 0.018);
             g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
             o.connect(f);
             f.connect(g);
             g.connect(delay);
             g.connect(comp);
             o.start(time);
-            o.stop(time + dur + 0.02);
-          }
+            o.stop(time + dur + 0.05);
+          });
+        }
 
-          function playKick(time, punch) {
-            const o = ac.createOscillator();
-            const g = ac.createGain();
-            o.type = 'sine';
-            o.frequency.setValueAtTime(125, time);
-            o.frequency.exponentialRampToValueAtTime(34, time + 0.14);
-            g.gain.setValueAtTime(0.001, time);
-            g.gain.linearRampToValueAtTime(punch, time + 0.005);
-            g.gain.exponentialRampToValueAtTime(0.001, time + 0.30);
-            o.connect(g);
-            g.connect(comp);
-            o.start(time);
-            o.stop(time + 0.32);
-          }
+        function scheduleNextBeat() {
+          if (!music.ctx) return;
+          if (music.ctx.state === 'running') {
+            const now = ac.currentTime;
+            const beatDur = music.beatMs / 1000;
+            const step = music.stepIdx++;
+            const barIdx = Math.floor(step / 4) % music.bars.length;
+            const beatInBar = step % 4;
+            const bar = music.bars[barIdx];
+            const intensity = Math.min(1, tapStep / SCENE_TRIGGER_STEP);
 
-          function playSnare(time, level) {
-            // Big dark cinematic snare with hall tail
-            const src = ac.createBufferSource();
-            src.buffer = noiseBuf;
-            const bp = ac.createBiquadFilter();
-            bp.type = 'bandpass';
-            bp.frequency.value = 1350;
-            bp.Q.value = 0.9;
-            const ng = ac.createGain();
-            ng.gain.setValueAtTime(0.0001, time);
-            ng.gain.linearRampToValueAtTime(level, time + 0.004);
-            ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.24);
-            src.connect(bp);
-            bp.connect(ng);
-            ng.connect(delay);
-            ng.connect(comp);
-            src.start(time);
-            src.stop(time + 0.26);
-
-            const body = ac.createOscillator();
-            const bg = ac.createGain();
-            body.type = 'triangle';
-            body.frequency.setValueAtTime(210, time);
-            body.frequency.exponentialRampToValueAtTime(100, time + 0.08);
-            bg.gain.setValueAtTime(0.0001, time);
-            bg.gain.linearRampToValueAtTime(level * 0.85, time + 0.004);
-            bg.gain.exponentialRampToValueAtTime(0.0001, time + 0.11);
-            body.connect(bg);
-            bg.connect(comp);
-            body.start(time);
-            body.stop(time + 0.12);
-          }
-
-          function playHat(time, dur, level) {
-            const src = ac.createBufferSource();
-            src.buffer = noiseBuf;
-            const hp = ac.createBiquadFilter();
-            hp.type = 'highpass';
-            hp.frequency.value = 7200;
-            const g = ac.createGain();
-            g.gain.setValueAtTime(0.0001, time);
-            g.gain.linearRampToValueAtTime(level, time + 0.002);
-            g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-            src.connect(hp);
-            hp.connect(g);
-            g.connect(comp);
-            src.start(time);
-            src.stop(time + dur + 0.02);
-          }
-
-          function playTom(freq, time, level) {
-            const o = ac.createOscillator();
-            const g = ac.createGain();
-            o.type = 'sine';
-            o.frequency.setValueAtTime(freq * 1.5, time);
-            o.frequency.exponentialRampToValueAtTime(freq, time + 0.14);
-            g.gain.setValueAtTime(0.0001, time);
-            g.gain.linearRampToValueAtTime(level, time + 0.005);
-            g.gain.exponentialRampToValueAtTime(0.0001, time + 0.28);
-            o.connect(g);
-            g.connect(delay);
-            g.connect(comp);
-            o.start(time);
-            o.stop(time + 0.30);
-          }
-
-          function playDarkNote(freq, time, dur) {
-            // Epic octaved lead melody
-            [1, 0.5].forEach((mult, idx) => {
-              const o = ac.createOscillator();
-              const f = ac.createBiquadFilter();
-              const g = ac.createGain();
-              o.type = idx === 0 ? 'triangle' : 'sawtooth';
-              o.frequency.setValueAtTime(freq * mult, time);
-              f.type = 'lowpass';
-              f.frequency.setValueAtTime(1100, time);
-              f.frequency.exponentialRampToValueAtTime(300, time + dur);
-              g.gain.setValueAtTime(0.0001, time);
-              g.gain.linearRampToValueAtTime(idx === 0 ? 0.08 : 0.035, time + 0.018);
-              g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-              o.connect(f);
-              f.connect(g);
-              g.connect(delay);
-              g.connect(comp);
-              o.start(time);
-              o.stop(time + dur + 0.05);
-            });
-          }
-
-          function scheduleNextBeat() {
-            if (!music.ctx) return;
-            if (music.ctx.state === 'running') {
-              const now = ac.currentTime;
-              const beatDur = music.beatMs / 1000;
-              const step = music.stepIdx++;
-              const barIdx = Math.floor(step / 4) % music.bars.length;
-              const beatInBar = step % 4;
-              const bar = music.bars[barIdx];
-              const intensity = Math.min(1, tapStep / SCENE_TRIGGER_STEP);
-
-              // Massive dark brass swell + taiko war-drum boom on bar downbeats
-              if (beatInBar === 0) {
-                playEpicBrass(bar.chord, now, beatDur * 3.9, intensity);
-                playTaiko(now, 0.28 + intensity * 0.16);
-              }
-
-              // Deep brooding bass groove
-              if (beatInBar === 0) {
-                playDarkBass(bar.bass, now, beatDur * 1.45, 0.42);
-              } else if (beatInBar === 2) {
-                playDarkBass(bar.bass, now, beatDur * 0.95, 0.32);
-              } else if (beatInBar === 3 && tapStep >= 3) {
-                playDarkBass(bar.bass * 1.5, now + beatDur * 0.5, beatDur * 0.45, 0.26);
-              }
-
-              // Driving epic string/synth 8th-note ostinato (builds tension from tap 4+)
-              if (tapStep >= 4) {
-                const ostNote = bar.chord[beatInBar % bar.chord.length];
-                const ostLevel = 0.022 + intensity * 0.028;
-                playOstinato(ostNote, now, beatDur * 0.42, ostLevel);
-                playOstinato(ostNote * 2, now + beatDur * 0.5, beatDur * 0.38, ostLevel * 0.72);
-              }
-
-              // Drum kit: Kick on 1 & 3 (and 4-on-the-floor from tap 6)
-              if (beatInBar === 0 || beatInBar === 2 || tapStep >= 6) {
-                playKick(now, beatInBar === 0 ? 0.38 : 0.30);
-              }
-              if (tapStep >= 4 && beatInBar === 1) {
-                playKick(now + beatDur * 0.5, 0.24);
-              }
-
-              // Big dark snare on beats 2 & 4 (enters at tap 3)
-              if (tapStep >= 3 && (beatInBar === 1 || beatInBar === 3)) {
-                playSnare(now, 0.18 + intensity * 0.05);
-              }
-
-              // Crisp driving hi-hats from tap 4
-              if (tapStep >= 4) {
-                playHat(now, 0.045, 0.032);
-                playHat(now + beatDur * 0.5, beatInBar === 3 ? 0.13 : 0.05, beatInBar === 3 ? 0.045 : 0.025);
-              }
-
-              // Dramatic cinematic tom fills
-              if (tapStep >= 2 && beatInBar === 2) {
-                playTom(110, now + beatDur * 0.5, 0.16);
-              }
-              if (tapStep >= 5 && beatInBar === 3 && barIdx % 2 === 1) {
-                playTom(125, now, 0.15);
-                playTom(98, now + beatDur * 0.33, 0.17);
-                playTom(74, now + beatDur * 0.66, 0.20);
-              }
-
-              // Haunting octaved Phrygian melody
-              const melNote = bar.mel[beatInBar];
-              if (melNote) {
-                playDarkNote(melNote, now, beatDur * 1.55);
-              }
+            if (beatInBar === 0) {
+              playEpicBrass(bar.chord, now, beatDur * 3.9, intensity);
+              playTaiko(now, 0.28 + intensity * 0.16);
             }
-            music.timer = setTimeout(scheduleNextBeat, music.beatMs);
+            if (beatInBar === 0) {
+              playDarkBass(bar.bass, now, beatDur * 1.45, 0.42);
+            } else if (beatInBar === 2) {
+              playDarkBass(bar.bass, now, beatDur * 0.95, 0.32);
+            } else if (beatInBar === 3 && tapStep >= 3) {
+              playDarkBass(bar.bass * 1.5, now + beatDur * 0.5, beatDur * 0.45, 0.26);
+            }
+            if (tapStep >= 4) {
+              const ostNote = bar.chord[beatInBar % bar.chord.length];
+              const ostLevel = 0.022 + intensity * 0.028;
+              playOstinato(ostNote, now, beatDur * 0.42, ostLevel);
+              playOstinato(ostNote * 2, now + beatDur * 0.5, beatDur * 0.38, ostLevel * 0.72);
+            }
+            if (beatInBar === 0 || beatInBar === 2 || tapStep >= 6) {
+              playKick(now, beatInBar === 0 ? 0.38 : 0.30);
+            }
+            if (tapStep >= 4 && beatInBar === 1) {
+              playKick(now + beatDur * 0.5, 0.24);
+            }
+            if (tapStep >= 3 && (beatInBar === 1 || beatInBar === 3)) {
+              playSnare(now, 0.18 + intensity * 0.05);
+            }
+            if (tapStep >= 4) {
+              playHat(now, 0.045, 0.032);
+              playHat(now + beatDur * 0.5, beatInBar === 3 ? 0.13 : 0.05, beatInBar === 3 ? 0.045 : 0.025);
+            }
+            if (tapStep >= 7) {
+              playHat(now + beatDur * 0.25, 0.03, 0.022);
+              playHat(now + beatDur * 0.75, 0.03, 0.024);
+            }
+            if (tapStep >= 2 && beatInBar === 2) {
+              playTom(110, now + beatDur * 0.5, 0.16);
+            }
+            if (tapStep >= 5 && beatInBar === 3 && barIdx % 2 === 1) {
+              playTom(125, now, 0.15);
+              playTom(98, now + beatDur * 0.33, 0.17);
+              playTom(74, now + beatDur * 0.66, 0.20);
+            }
+            const melNote = bar.mel[beatInBar];
+            if (melNote) {
+              playDarkNote(melNote, now, beatDur * 1.55);
+            }
           }
-
-          music.playImpact = () => {
-            if (!music.ctx || music.muted) return;
-            playTaiko(ac.currentTime, 0.48);
-          };
-
-          scheduleNextBeat();
-          audioBtn.classList.add('visible');
-        } catch (_) {
-          // Audio gracefully skipped if blocked
-        }
-      }
-
-      // Epic sub-impact & filter bloom when the dancer hits the trampoline and rebounds
-      function pulseMusicOnBounce() {
-        if (!music.ctx || !music.bassFilter || music.muted) return;
-        const now = music.ctx.currentTime;
-        if (music.playImpact) music.playImpact();
-        music.bassFilter.frequency.cancelScheduledValues(now);
-        music.bassFilter.frequency.setValueAtTime(music.bassFilter.frequency.value, now);
-        music.bassFilter.frequency.exponentialRampToValueAtTime(520, now + 0.22);
-        music.bassFilter.frequency.exponentialRampToValueAtTime(280, now + 1.5);
-      }
-
-      audioBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (!music.ctx || !music.master) return;
-        music.muted = !music.muted;
-        const now = music.ctx.currentTime;
-        music.master.gain.cancelScheduledValues(now);
-        music.master.gain.setTargetAtTime(music.muted ? 0.0001 : 0.38, now, 0.12);
-        audioBtn.textContent = music.muted ? 'Son · Off' : 'Son · On';
-      });
-
-      // Soft pre-rendered blue-grey smoke puff
-      const puffCanvas = document.createElement('canvas');
-      puffCanvas.width = 256;
-      puffCanvas.height = 256;
-      const pctx = puffCanvas.getContext('2d');
-      const pGrad = pctx.createRadialGradient(128, 128, 6, 128, 128, 128);
-      pGrad.addColorStop(0, 'rgba(154, 184, 212, 0.25)');
-      pGrad.addColorStop(0.40, 'rgba(98, 128, 158, 0.13)');
-      pGrad.addColorStop(0.74, 'rgba(48, 68, 92, 0.05)');
-      pGrad.addColorStop(1, 'rgba(16, 26, 40, 0)');
-      pctx.fillStyle = pGrad;
-      pctx.fillRect(0, 0, 256, 256);
-
-      const backSmoke = [];
-      const frontSmoke = [];
-      const bouncePuffs = [];
-
-      function initSmoke() {
-        backSmoke.length = 0;
-        frontSmoke.length = 0;
-        for (let i = 0; i < 16; i++) {
-          backSmoke.push({
-            x: Math.random(),
-            y: 0.26 + Math.random() * 0.56,
-            r: 0.22 + Math.random() * 0.26,
-            vx: (Math.random() * 0.016 + 0.007) * (i % 2 === 0 ? 1 : -0.7),
-            phase: Math.random() * Math.PI * 2,
-            alpha: 0.36 + Math.random() * 0.34
-          });
-        }
-        for (let i = 0; i < 14; i++) {
-          frontSmoke.push({
-            x: Math.random(),
-            y: 0.34 + Math.random() * 0.52,
-            r: 0.18 + Math.random() * 0.24,
-            vx: (Math.random() * 0.024 + 0.010) * (i % 3 === 0 ? -1 : 1),
-            phase: Math.random() * Math.PI * 2,
-            alpha: 0.28 + Math.random() * 0.36
-          });
-        }
-      }
-
-      const motes = Array.from({ length: 28 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: 0.7 + Math.random() * 1.4,
-        vy: -0.006 - Math.random() * 0.009,
-        vx: (Math.random() - 0.5) * 0.007,
-        phase: Math.random() * Math.PI * 2
-      }));
-
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        W = window.innerWidth;
-        H = window.innerHeight;
-        canvas.width = Math.floor(W * dpr);
-        canvas.height = Math.floor(H * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      window.addEventListener('resize', resize);
-      resize();
-      initSmoke();
-
-      function smoothstep(a, b, x) {
-        const u = Math.max(0, Math.min(1, (x - a) / (b - a)));
-        return u * u * (3 - 2 * u);
-      }
-
-      function lerp(a, b, t) {
-        return a + (b - a) * t;
-      }
-
-      // Draw volumetric blue-grey stage lights
-      function drawLights(t) {
-        ctx.save();
-        ctx.globalCompositeOperation = 'screen';
-
-        const beams = [
-          {
-            topX: W * (0.26 + Math.sin(t * 0.35) * 0.04),
-            botX: W * (0.38 + Math.sin(t * 0.30 + 0.6) * 0.05),
-            topW: W * 0.13,
-            botW: W * 0.42,
-            intensity: 0.15 + 0.05 * Math.sin(t * 0.7)
-          },
-          {
-            topX: W * 0.50,
-            botX: W * 0.50,
-            topW: W * 0.18,
-            botW: W * 0.52,
-            intensity: 0.18 + 0.06 * Math.sin(t * 0.55 + 1.1)
-          },
-          {
-            topX: W * (0.74 + Math.cos(t * 0.28) * 0.04),
-            botX: W * (0.62 + Math.cos(t * 0.32) * 0.05),
-            topW: W * 0.13,
-            botW: W * 0.42,
-            intensity: 0.14 + 0.05 * Math.cos(t * 0.65)
-          }
-        ];
-
-        for (const b of beams) {
-          const g = ctx.createLinearGradient(b.topX, -H * 0.05, b.botX, H * 0.90);
-          g.addColorStop(0, `rgba(176, 208, 238, ${b.intensity * 1.15})`);
-          g.addColorStop(0.48, `rgba(116, 152, 186, ${b.intensity * 0.62})`);
-          g.addColorStop(1, 'rgba(38, 58, 82, 0)');
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.moveTo(b.topX - b.topW * 0.5, -H * 0.05);
-          ctx.lineTo(b.topX + b.topW * 0.5, -H * 0.05);
-          ctx.lineTo(b.botX + b.botW * 0.5, H * 0.92);
-          ctx.lineTo(b.botX - b.botW * 0.5, H * 0.92);
-          ctx.closePath();
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-
-      // Draw the architectural ------__------ stage with subtle blue-grey rim lighting
-      function drawStagePath(deckY, pitY, trampFlex, stageAlpha) {
-        if (stageAlpha <= 0.005) return;
-        const xL = W * LEFT_EDGE;
-        const xR = W * RIGHT_EDGE;
-        const xMid = W * PIT_CENTER;
-        const pitBottom = pitY + trampFlex;
-
-        ctx.save();
-        ctx.globalAlpha = stageAlpha;
-
-        // Dark architectural platform body below the ------__------ profile
-        const wallGrad = ctx.createLinearGradient(0, deckY, 0, H);
-        wallGrad.addColorStop(0, 'rgba(13, 21, 32, 0.94)');
-        wallGrad.addColorStop(0.5, 'rgba(8, 13, 21, 0.97)');
-        wallGrad.addColorStop(1, '#05080D');
-
-        ctx.fillStyle = wallGrad;
-        ctx.beginPath();
-        ctx.moveTo(0, deckY);
-        ctx.lineTo(xL, deckY);
-        ctx.lineTo(xL, pitY);
-        ctx.quadraticCurveTo(xMid, pitBottom + trampFlex * 0.6, xR, pitY);
-        ctx.lineTo(xR, deckY);
-        ctx.lineTo(W, deckY);
-        ctx.lineTo(W, H);
-        ctx.lineTo(0, H);
-        ctx.closePath();
-        ctx.fill();
-
-        // Subtle mist glow inside the recessed pit (__)
-        const pitGlow = ctx.createRadialGradient(xMid, pitY - 6, 8, xMid, pitY, (xR - xL) * 0.85);
-        pitGlow.addColorStop(0, 'rgba(138, 174, 210, 0.22)');
-        pitGlow.addColorStop(0.6, 'rgba(78, 110, 144, 0.08)');
-        pitGlow.addColorStop(1, 'rgba(10, 16, 24, 0)');
-        ctx.fillStyle = pitGlow;
-        ctx.fillRect(xL - 30, deckY - 10, (xR - xL) + 60, (pitY - deckY) + 40);
-
-        // Crisp glowing rim line tracing ------__------
-        const rimGrad = ctx.createLinearGradient(0, 0, W, 0);
-        rimGrad.addColorStop(0, 'rgba(132, 164, 196, 0.08)');
-        rimGrad.addColorStop(0.28, 'rgba(164, 196, 226, 0.42)');
-        rimGrad.addColorStop(0.50, 'rgba(196, 222, 246, 0.52)');
-        rimGrad.addColorStop(0.72, 'rgba(164, 196, 226, 0.42)');
-        rimGrad.addColorStop(1, 'rgba(132, 164, 196, 0.08)');
-
-        ctx.strokeStyle = rimGrad;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(0, deckY);
-        ctx.lineTo(xL, deckY);
-        ctx.lineTo(xL, pitY);
-        ctx.quadraticCurveTo(xMid, pitBottom + trampFlex * 0.6, xR, pitY);
-        ctx.lineTo(xR, deckY);
-        ctx.lineTo(W, deckY);
-        ctx.stroke();
-
-        ctx.restore();
-      }
-
-      function drawSmokeLayer(list, dt, t, globalScale) {
-        const base = Math.min(W, H);
-        for (const p of list) {
-          p.x += p.vx * dt;
-          if (p.x > 1.35) p.x = -0.35;
-          if (p.x < -0.35) p.x = 1.35;
-
-          const px = p.x * W;
-          const py = (p.y + Math.sin(t * 0.42 + p.phase) * 0.022) * H;
-          const rad = p.r * base * 1.45;
-
-          ctx.save();
-          ctx.globalAlpha = p.alpha * globalScale;
-          ctx.drawImage(puffCanvas, px - rad, py - rad * 0.72, rad * 2, rad * 1.44);
-          ctx.restore();
-        }
-      }
-
-      function spawnBounceMist(x, y) {
-        for (let i = 0; i < 6; i++) {
-          const dir = (i - 2.5) * 0.35;
-          bouncePuffs.push({
-            x,
-            y,
-            vx: dir * 65 + (Math.random() - 0.5) * 20,
-            vy: -12 - Math.random() * 24,
-            r: 22 + Math.random() * 26,
-            life: 0,
-            maxLife: 1.1 + Math.random() * 0.5
-          });
-        }
-      }
-
-      function drawBounceMist(dt) {
-        for (let i = bouncePuffs.length - 1; i >= 0; i--) {
-          const b = bouncePuffs[i];
-          b.life += dt;
-          if (b.life >= b.maxLife) {
-            bouncePuffs.splice(i, 1);
-            continue;
-          }
-          b.x += b.vx * dt;
-          b.y += b.vy * dt;
-          b.vx *= 0.96;
-          b.r += 24 * dt;
-          const u = b.life / b.maxLife;
-          const a = Math.sin(u * Math.PI) * 0.55;
-          ctx.save();
-          ctx.globalAlpha = a;
-          ctx.drawImage(puffCanvas, b.x - b.r, b.y - b.r * 0.65, b.r * 2, b.r * 1.3);
-          ctx.restore();
-        }
-      }
-
-      // Draw a tapered, softly shaded garment/limb segment
-      function drawTaperedSegment(x1, y1, x2, y2, w1, w2, fill, rimColor) {
-        const dx = x2 - x1;
-        const dy = y2 - y1;
-        const len = Math.hypot(dx, dy) || 1;
-        const nx = -dy / len;
-        const ny = dx / len;
-        const ang = Math.atan2(ny, nx);
-
-        ctx.fillStyle = fill;
-        ctx.beginPath();
-        ctx.moveTo(x1 + nx * w1, y1 + ny * w1);
-        ctx.lineTo(x2 + nx * w2, y2 + ny * w2);
-        ctx.arc(x2, y2, w2, ang, ang + Math.PI, false);
-        ctx.lineTo(x1 - nx * w1, y1 - ny * w1);
-        ctx.arc(x1, y1, w1, ang + Math.PI, ang + Math.PI * 2, false);
-        ctx.closePath();
-        ctx.fill();
-
-        if (rimColor) {
-          ctx.strokeStyle = rimColor;
-          ctx.lineWidth = 1.15;
-          ctx.beginPath();
-          ctx.moveTo(x1 + nx * (w1 * 0.88), y1 + ny * (w1 * 0.88));
-          ctx.lineTo(x2 + nx * (w2 * 0.88), y2 + ny * (w2 * 0.88));
-          ctx.stroke();
-        }
-      }
-
-      // Compute fluid dancer kinematics along ------__------
-      let spawnedForCycle = false;
-
-      function computeDancerState(t, deckY, pitY, scale) {
-        const pitDepth = pitY - deckY;
-        const strideFreq = 5.4; // smooth calm dancer walking cadence
-        const standingComOffset = scale * 0.50; // pelvis/belly height above feet when standing
-        const bellyContactOffset = scale * 0.08; // half-thickness of torso when flat on stomach
-
-        let x = W * 0.05;
-        let comY = deckY - standingComOffset;
-        let bodyPitch = 0; // 0 = upright, +PI/2 = flat on stomach (head right, belly down)
-        let crouch = 0;
-        let torsoLean = 0.06;
-        let headTilt = 0.02;
-        let hipL = 0, kneeL = 0, hipR = 0, kneeR = 0;
-        let shL = 0, elbL = 0, shR = 0, elbR = 0;
-        let coatBillow = 0;
-        let trampFlex = 0;
-        let onDeck = false;
-
-        if (t < T_WALK1_END) {
-          // PHASE 1: Calm fluid walk along left platform (------)
-          onDeck = true;
-          const u = t / T_WALK1_END;
-          x = lerp(W * 0.04, W * LEFT_EDGE, u);
-          const ph = t * strideFreq;
-          const s = Math.sin(ph);
-          const c = Math.cos(ph);
-
-          comY = deckY - standingComOffset - Math.abs(s) * 3.5;
-          torsoLean = 0.07 + 0.02 * Math.sin(ph * 2);
-          headTilt = 0.02;
-
-          hipL = s * 0.44;
-          kneeL = Math.max(0, -c) * 0.56 + 0.06;
-          hipR = -s * 0.44;
-          kneeR = Math.max(0, c) * 0.56 + 0.06;
-
-          shL = -s * 0.36;
-          elbL = -0.22 - Math.max(0, s) * 0.18;
-          shR = s * 0.36;
-          elbR = -0.22 - Math.max(0, -s) * 0.18;
-          coatBillow = 0.08 + Math.abs(s) * 0.06;
-        } else if (t < T_FALL_END) {
-          // PHASE 2: Steps off the ledge & tilts forward into a fluid belly-down fall
-          const u = (t - T_WALK1_END) / (T_FALL_END - T_WALK1_END);
-          const easeDrop = u * u; // gravity acceleration
-          const rotEase = smoothstep(0.05, 0.92, u);
-
-          x = lerp(W * LEFT_EDGE, W * PIT_CENTER, u);
-          const startComY = deckY - standingComOffset;
-          const endComY = pitY - bellyContactOffset;
-          comY = lerp(startComY, endComY, easeDrop);
-
-          // Rotates gracefully forward (+90deg) onto his stomach
-          bodyPitch = lerp(0, Math.PI * 0.48, rotEase);
-          torsoLean = lerp(0.07, -0.06, rotEase); // slight dancer arch
-          headTilt = lerp(0.02, -0.22, rotEase); // chin slightly lifted as he glides belly-down
-
-          // Arms sweep gently out/back like a dancer in freefall
-          shL = lerp(0.25, -0.75, rotEase);
-          elbL = lerp(-0.22, -0.35, rotEase);
-          shR = lerp(-0.25, -0.45, rotEase);
-          elbR = lerp(-0.22, -0.45, rotEase);
-
-          // Legs extend smoothly trailing behind him
-          hipL = lerp(0.32, -0.14, rotEase);
-          kneeL = lerp(0.18, 0.24, rotEase);
-          hipR = lerp(-0.22, -0.26, rotEase);
-          kneeR = lerp(0.18, 0.32, rotEase);
-
-          coatBillow = 0.14 + u * 0.95;
-        } else if (t < T_BOUNCE_BOT) {
-          // PHASE 3: Soft elastic trampoline absorption flat on his stomach
-          const u = (t - T_FALL_END) / (T_BOUNCE_BOT - T_FALL_END);
-          const dip = Math.sin(u * Math.PI);
-
-          if (!spawnedForCycle) {
-            spawnedForCycle = true;
-            spawnBounceMist(W * PIT_CENTER, pitY);
-            pulseMusicOnBounce();
-          }
-
-          x = W * PIT_CENTER + u * W * 0.018;
-          trampFlex = dip * 22;
-          comY = pitY + trampFlex - bellyContactOffset;
-
-          // Flat on stomach, gentle elastic arch on rebound
-          bodyPitch = lerp(Math.PI * 0.48, Math.PI * 0.44, u);
-          torsoLean = -0.08 - dip * 0.06;
-          headTilt = -0.24;
-
-          shL = -0.68 + dip * 0.25;
-          elbL = -0.35;
-          shR = -0.42 + dip * 0.20;
-          elbR = -0.42;
-
-          hipL = -0.16 - dip * 0.10;
-          kneeL = 0.28 + dip * 0.22;
-          hipR = -0.24 - dip * 0.08;
-          kneeR = 0.34 + dip * 0.18;
-
-          coatBillow = 0.85 * (1 - u * 0.35);
-        } else if (t < T_REBOUND_END) {
-          // PHASE 4: Springs off his stomach back up into the air & rights himself seamlessly onto the right platform
-          const u = (t - T_BOUNCE_BOT) / (T_REBOUND_END - T_BOUNCE_BOT);
-          const rise = 1 - Math.pow(1 - u, 2.05);
-          const apexLift = Math.sin(u * Math.PI) * (pitDepth * 0.22);
-
-          x = lerp(W * (PIT_CENTER + 0.018), W * RIGHT_EDGE, u);
-          const startComY = pitY - bellyContactOffset;
-          const endComY = deckY - standingComOffset;
-          comY = lerp(startComY, endComY, rise) - apexLift;
-
-          // Smoothly rotates back upright from stomach (+80deg -> 0deg)
-          const upright = smoothstep(0.05, 0.86, u);
-          const settle = smoothstep(0.62, 1.0, u);
-          const soar = Math.sin(u * Math.PI);
-
-          bodyPitch = lerp(Math.PI * 0.44, 0, upright);
-          torsoLean = lerp(-0.10 * soar, 0.07, settle);
-          headTilt = lerp(-0.16 * soar, 0.02, settle);
-
-          hipL = lerp(-0.22 * soar, 0.38, settle);
-          kneeL = lerp(0.45 * soar, 0.12, settle);
-          hipR = lerp(0.18 * soar, -0.38, settle);
-          kneeR = lerp(0.32 * soar, 0.28, settle);
-
-          shL = lerp(-0.92 * soar, -0.30, settle);
-          elbL = lerp(-0.35 * soar, -0.22, settle);
-          shR = lerp(-0.55 * soar, 0.30, settle);
-          elbR = lerp(-0.40 * soar, -0.22, settle);
-
-          coatBillow = lerp(0.85 * soar, 0.10, settle);
-        } else {
-          // PHASE 5: Keeps walking seamlessly on right platform as if nothing happened
-          onDeck = true;
-          const wt = t - T_REBOUND_END;
-          const u = Math.min(1.2, wt / (T_TOTAL - T_REBOUND_END));
-          x = lerp(W * RIGHT_EDGE, W * 0.96, u);
-
-          const ph = wt * strideFreq + 1.05;
-          const s = Math.sin(ph);
-          const c = Math.cos(ph);
-
-          comY = deckY - standingComOffset - Math.abs(s) * 3.5;
-          torsoLean = 0.07 + 0.02 * Math.sin(ph * 2);
-          headTilt = 0.02;
-
-          hipL = s * 0.44;
-          kneeL = Math.max(0, -c) * 0.56 + 0.06;
-          hipR = -s * 0.44;
-          kneeR = Math.max(0, c) * 0.56 + 0.06;
-
-          shL = -s * 0.36;
-          elbL = -0.22 - Math.max(0, s) * 0.18;
-          shR = s * 0.36;
-          elbR = -0.22 - Math.max(0, -s) * 0.18;
-          coatBillow = 0.08 + Math.abs(s) * 0.06;
+          music.timer = setTimeout(scheduleNextBeat, music.beatMs);
         }
 
-        return {
-          x, comY, bodyPitch, crouch, torsoLean, headTilt,
-          hipL, kneeL, hipR, kneeR, shL, elbL, shR, elbR,
-          coatBillow, trampFlex, onDeck
+        music.playImpact = () => {
+          if (!music.ctx || music.muted) return;
+          playTaiko(ac.currentTime, 0.48);
         };
+
+        scheduleNextBeat();
+        audioBtn.classList.add('visible');
+      } catch (_) {
+        // Audio gracefully skipped if blocked
       }
+    }
 
-      // Illustrated graphic dancer (tailored coat, shirt collar, sculpted head & hair, rim lighting)
-      function drawDancer(st, deckY, scale, alpha) {
-        if (alpha <= 0.005) return;
+    function pulseMusicOnBounce() {
+      if (!music.ctx || !music.bassFilter || music.muted) return;
+      const now = music.ctx.currentTime;
+      if (music.playImpact) music.playImpact();
+      music.bassFilter.frequency.cancelScheduledValues(now);
+      music.bassFilter.frequency.setValueAtTime(music.bassFilter.frequency.value, now);
+      music.bassFilter.frequency.exponentialRampToValueAtTime(520, now + 0.22);
+      music.bassFilter.frequency.exponentialRampToValueAtTime(280, now + 1.5);
+    }
 
-        const thigh = scale * 0.25;
-        const shin = scale * 0.25;
-        const torsoH = scale * 0.31;
-        const upperArm = scale * 0.17;
-        const foreArm = scale * 0.16;
-        const headR = scale * 0.068;
+    audioBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!music.ctx || !music.master) return;
+      music.muted = !music.muted;
+      const now = music.ctx.currentTime;
+      music.master.gain.cancelScheduledValues(now);
+      music.master.gain.setTargetAtTime(music.muted ? 0.0001 : 0.38, now, 0.12);
+      audioBtn.textContent = music.muted ? 'Son · Off' : 'Son · On';
+    });
 
-        // Soft stage floor contact shadow when on left/right platforms
-        if (st.onDeck) {
-          ctx.save();
-          ctx.globalAlpha = alpha * 0.36;
-          ctx.fillStyle = 'rgba(2, 5, 10, 0.9)';
-          ctx.beginPath();
-          ctx.ellipse(st.x, deckY + 2, scale * 0.16, scale * 0.026, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
+    // =========================================================================
+    // 2. THREE.JS SCENE, RENDERER & CAMERA
+    // =========================================================================
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-        // Draw dancer in local coordinates centered at pelvis/belly (0, 0) rotated by bodyPitch
-        const pelvisX = 0;
-        const pelvisY = st.crouch * scale;
-        const shoulderX = pelvisX + Math.sin(st.torsoLean) * torsoH;
-        const shoulderY = pelvisY - Math.cos(st.torsoLean) * torsoH;
-        const neckX = shoulderX + Math.sin(st.torsoLean * 0.7) * (headR * 0.85);
-        const neckY = shoulderY - Math.cos(st.torsoLean * 0.7) * (headR * 0.85);
-        const headX = neckX + Math.sin(st.headTilt) * (headR * 0.95);
-        const headY = neckY - Math.cos(st.headTilt) * (headR * 0.95);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x05080f);
+    scene.fog = new THREE.FogExp2(0x060a12, 0.036);
 
-        function leg(hipA, kneeA) {
-          const kx = pelvisX + Math.sin(hipA) * thigh;
-          const ky = pelvisY + Math.cos(hipA) * thigh;
-          const fx = kx + Math.sin(hipA - kneeA) * shin;
-          const fy = ky + Math.cos(hipA - kneeA) * shin;
-          const footAng = hipA - kneeA + 0.12;
-          const toeX = fx + Math.cos(footAng) * (scale * 0.065);
-          const toeY = fy - Math.sin(footAng) * (scale * 0.025) + scale * 0.012;
-          return { kx, ky, fx, fy, toeX, toeY };
-        }
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 80);
+    let baseCamZ = 12.2;
+    let isPortrait = false;
 
-        function arm(shA, elbA) {
-          const ex = shoulderX + Math.sin(shA) * upperArm;
-          const ey = shoulderY + Math.cos(shA) * upperArm;
-          const hx = ex + Math.sin(shA - elbA) * foreArm;
-          const hy = ey + Math.cos(shA - elbA) * foreArm;
-          return { ex, ey, hx, hy };
-        }
+    function updateCameraSizing() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const aspect = w / Math.max(h, 1);
+      isPortrait = aspect < 0.85;
+      camera.aspect = aspect;
+      camera.fov = isPortrait ? 42 : 35;
+      camera.updateProjectionMatrix();
 
-        const legB = leg(st.hipR, st.kneeR);
-        const legF = leg(st.hipL, st.kneeL);
-        const armB = arm(st.shR, st.elbR);
-        const armF = arm(st.shL, st.elbL);
+      const vFov = THREE.MathUtils.degToRad(camera.fov);
+      const distForH = 7.2 / (2 * Math.tan(vFov / 2));
+      const distForW = (isPortrait ? 7.6 : 11.4) / (2 * Math.tan(vFov / 2) * aspect);
+      baseCamZ = Math.max(distForH, distForW);
 
-        // Palette for illustrated graphic man under cool blue-grey theatrical lighting
-        const coatBack = '#121C2A';
-        const coatMain = '#1C2B3D';
-        const coatLight = '#283D54';
-        const trouserBack = '#0F1824';
-        const trouserFront = '#182536';
-        const skinLit = '#C4D4E4';
-        const skinShade = '#8CA2B8';
-        const shirtCollar = '#DCE8F4';
-        const hairDark = '#0B111A';
-        const rim = 'rgba(182, 214, 244, 0.52)';
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h, false);
+    }
 
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.translate(st.x, st.comY);
-        ctx.rotate(st.bodyPitch);
+    window.addEventListener('resize', updateCameraSizing);
+    updateCameraSizing();
 
-        // 1. Back arm & hand
-        drawTaperedSegment(shoulderX, shoulderY + scale * 0.02, armB.ex, armB.ey, scale * 0.032, scale * 0.025, coatBack, null);
-        drawTaperedSegment(armB.ex, armB.ey, armB.hx, armB.hy, scale * 0.024, scale * 0.017, coatBack, null);
-        ctx.fillStyle = skinShade;
-        ctx.beginPath();
-        ctx.arc(armB.hx, armB.hy, scale * 0.018, 0, Math.PI * 2);
-        ctx.fill();
+    // =========================================================================
+    // 3. PROCEDURAL TEXTURES (Soft smoke puff & architectural slate grain)
+    // =========================================================================
+    function createSmokeTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(128, 128, 8, 128, 128, 128);
+      grad.addColorStop(0.0, 'rgba(176, 206, 234, 0.55)');
+      grad.addColorStop(0.38, 'rgba(112, 146, 180, 0.24)');
+      grad.addColorStop(0.72, 'rgba(54, 78, 106, 0.07)');
+      grad.addColorStop(1.0, 'rgba(16, 26, 40, 0.0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 256, 256);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
 
-        // 2. Back leg & shoe
-        drawTaperedSegment(pelvisX, pelvisY, legB.kx, legB.ky, scale * 0.048, scale * 0.034, trouserBack, null);
-        drawTaperedSegment(legB.kx, legB.ky, legB.fx, legB.fy, scale * 0.032, scale * 0.020, trouserBack, null);
-        drawTaperedSegment(legB.fx, legB.fy, legB.toeX, legB.toeY, scale * 0.019, scale * 0.013, '#0A1018', null);
-
-        // 3. Flowing tailored coat tail behind hips (billows gracefully in the fall/rebound)
-        const billowX = -scale * (0.10 + st.coatBillow * 0.24);
-        const billowY = scale * (0.20 - st.coatBillow * 0.08);
-        ctx.fillStyle = coatMain;
-        ctx.beginPath();
-        ctx.moveTo(shoulderX - scale * 0.04, shoulderY + scale * 0.02);
-        ctx.quadraticCurveTo(
-          pelvisX - scale * 0.08 + billowX * 0.4,
-          pelvisY + scale * 0.06,
-          pelvisX + billowX,
-          pelvisY + billowY
-        );
-        ctx.lineTo(pelvisX + scale * 0.03, pelvisY + scale * 0.14);
-        ctx.lineTo(pelvisX + scale * 0.05, pelvisY);
-        ctx.closePath();
-        ctx.fill();
-
-        // 4. Front leg & shoe (with subtle blue-grey front light rim)
-        drawTaperedSegment(pelvisX, pelvisY, legF.kx, legF.ky, scale * 0.050, scale * 0.035, trouserFront, 'rgba(155, 190, 224, 0.28)');
-        drawTaperedSegment(legF.kx, legF.ky, legF.fx, legF.fy, scale * 0.033, scale * 0.021, trouserFront, 'rgba(155, 190, 224, 0.25)');
-        drawTaperedSegment(legF.fx, legF.fy, legF.toeX, legF.toeY, scale * 0.020, scale * 0.014, '#0D1520', 'rgba(170, 204, 236, 0.25)');
-
-        // 5. Tailored jacket torso with soft light gradient
-        const torsoGrad = ctx.createLinearGradient(
-          shoulderX - scale * 0.08, shoulderY,
-          shoulderX + scale * 0.09, pelvisY
-        );
-        torsoGrad.addColorStop(0, coatLight);
-        torsoGrad.addColorStop(0.55, coatMain);
-        torsoGrad.addColorStop(1, coatBack);
-        drawTaperedSegment(pelvisX, pelvisY, shoulderX, shoulderY, scale * 0.060, scale * 0.080, torsoGrad, rim);
-
-        // Crisp light shirt collar / V-neckline
-        ctx.fillStyle = shirtCollar;
-        ctx.beginPath();
-        ctx.moveTo(shoulderX + scale * 0.01, shoulderY - scale * 0.01);
-        ctx.lineTo(shoulderX + scale * 0.052, shoulderY + scale * 0.025);
-        ctx.lineTo(shoulderX + scale * 0.022, shoulderY + scale * 0.095);
-        ctx.lineTo(shoulderX - scale * 0.01, shoulderY + scale * 0.035);
-        ctx.closePath();
-        ctx.fill();
-
-        // 6. Neck, sculpted profile head & hair
-        drawTaperedSegment(shoulderX + scale * 0.005, shoulderY, neckX, neckY, scale * 0.025, scale * 0.022, skinShade, null);
-
-        // Face / head lit by cool blue-grey stage light
-        const faceGrad = ctx.createRadialGradient(
-          headX + headR * 0.35, headY - headR * 0.2, headR * 0.1,
-          headX, headY, headR * 1.1
-        );
-        faceGrad.addColorStop(0, skinLit);
-        faceGrad.addColorStop(0.7, skinShade);
-        faceGrad.addColorStop(1, '#4C627A');
-
-        ctx.fillStyle = faceGrad;
-        ctx.beginPath();
-        ctx.ellipse(headX, headY, headR * 0.94, headR * 1.06, st.headTilt, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Sculpted dark hair sweeping slightly back
-        ctx.fillStyle = hairDark;
-        ctx.beginPath();
-        ctx.arc(headX - headR * 0.14, headY - headR * 0.18, headR * 0.98, Math.PI * 0.72, Math.PI * 1.98);
-        ctx.quadraticCurveTo(headX + headR * 0.25, headY - headR * 0.45, headX - headR * 0.45, headY + headR * 0.38);
-        ctx.closePath();
-        ctx.fill();
-
-        // Delicate bright rim along forehead & crown
-        ctx.strokeStyle = 'rgba(216, 234, 250, 0.65)';
-        ctx.lineWidth = 1.25;
-        ctx.beginPath();
-        ctx.arc(headX, headY, headR * 0.98, -Math.PI * 0.68, -Math.PI * 0.06);
-        ctx.stroke();
-
-        // 7. Front arm & hand (fluid sleeve with rim highlight)
-        drawTaperedSegment(shoulderX, shoulderY + scale * 0.02, armF.ex, armF.ey, scale * 0.034, scale * 0.026, coatLight, rim);
-        drawTaperedSegment(armF.ex, armF.ey, armF.hx, armF.hy, scale * 0.025, scale * 0.018, coatMain, 'rgba(176, 208, 240, 0.38)');
-        ctx.fillStyle = skinLit;
-        ctx.beginPath();
-        ctx.arc(armF.hx, armF.hy, scale * 0.019, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.restore();
+    function createStageNoiseTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const g = c.getContext('2d');
+      g.fillStyle = '#808080';
+      g.fillRect(0, 0, 256, 256);
+      const img = g.getImageData(0, 0, 256, 256);
+      const d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const v = 112 + Math.floor(Math.random() * 32);
+        d[i] = v;
+        d[i + 1] = v;
+        d[i + 2] = v;
+        d[i + 3] = 255;
       }
+      g.putImageData(img, 0, 0);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 2);
+      return tex;
+    }
 
-      function drawMotes(dt, t) {
-        ctx.save();
-        for (const m of motes) {
-          m.x += m.vx * dt;
-          m.y += m.vy * dt;
-          if (m.y < -0.05) { m.y = 1.05; m.x = Math.random(); }
-          if (m.x < -0.05) m.x = 1.05;
-          if (m.x > 1.05) m.x = -0.05;
+    const smokeTexture = createSmokeTexture();
+    const stageRoughnessMap = createStageNoiseTexture();
 
-          const a = 0.12 + 0.16 * Math.sin(t * 1.3 + m.phase);
-          ctx.fillStyle = `rgba(188, 214, 240, ${a})`;
-          ctx.beginPath();
-          ctx.arc(m.x * W, m.y * H, m.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
+    // =========================================================================
+    // 4. THEATRICAL LIGHTING & VOLUMETRIC GOD-RAY CONES
+    // =========================================================================
+    const hemiLight = new THREE.HemisphereLight(0x88b4dc, 0x0b1220, 0.48);
+    scene.add(hemiLight);
+
+    // Subtle cool theatrical rim light from back-top
+    const rimDirLight = new THREE.DirectionalLight(0xc2dff8, 1.35);
+    rimDirLight.position.set(1.5, 8.5, -5.5);
+    scene.add(rimDirLight);
+
+    // Subtle cool front fill so sculpted character details remain readable
+    const frontFillLight = new THREE.DirectionalLight(0x6e98c0, 0.45);
+    frontFillLight.position.set(-2.0, 2.5, 8.0);
+    scene.add(frontFillLight);
+
+    // Hero Center Spotlight over the pit
+    const centerSpot = new THREE.SpotLight(0xc8e4ff, 48, 26, Math.PI * 0.24, 0.65, 1.45);
+    centerSpot.position.set(0, 8.6, 1.8);
+    centerSpot.target.position.set(0, -1.6, 0);
+    centerSpot.castShadow = true;
+    centerSpot.shadow.mapSize.set(1024, 1024);
+    centerSpot.shadow.camera.near = 2.5;
+    centerSpot.shadow.camera.far = 18;
+    centerSpot.shadow.bias = -0.0005;
+    scene.add(centerSpot, centerSpot.target);
+
+    // Left & Right platform spotlights
+    const leftSpot = new THREE.SpotLight(0x9ec4e8, 22, 22, Math.PI * 0.26, 0.72, 1.5);
+    leftSpot.position.set(-4.2, 8.0, 2.0);
+    leftSpot.target.position.set(-3.6, 0, 0);
+    leftSpot.castShadow = true;
+    leftSpot.shadow.mapSize.set(512, 512);
+    leftSpot.shadow.bias = -0.0005;
+    scene.add(leftSpot, leftSpot.target);
+
+    const rightSpot = new THREE.SpotLight(0x9ec4e8, 22, 22, Math.PI * 0.26, 0.72, 1.5);
+    rightSpot.position.set(4.2, 8.0, 2.0);
+    rightSpot.target.position.set(3.6, 0, 0);
+    rightSpot.castShadow = true;
+    rightSpot.shadow.mapSize.set(512, 512);
+    rightSpot.shadow.bias = -0.0005;
+    scene.add(rightSpot, rightSpot.target);
+
+    // Soft uplight glowing gently inside the recessed pit
+    const pitGlowLight = new THREE.PointLight(0x88bae8, 0.0, 7.5, 1.6);
+    pitGlowLight.position.set(0, PIT_Y + 0.55, 0.6);
+    scene.add(pitGlowLight);
+
+    // Custom Volumetric Light Beam Shader (soft Fresnel + vertical attenuation)
+    function createBeamMaterial(baseOpacity) {
+      return new THREE.ShaderMaterial({
+        uniforms: {
+          uColor: { value: new THREE.Color(0x9ec8f0) },
+          uOpacity: { value: baseOpacity },
+          uTime: { value: 0 }
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          varying vec3 vNormalView;
+          varying vec3 vViewDir;
+          void main() {
+            vUv = uv;
+            vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+            vNormalView = normalize(normalMatrix * normal);
+            vViewDir = normalize(-mvPos.xyz);
+            gl_Position = projectionMatrix * mvPos;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uColor;
+          uniform float uOpacity;
+          uniform float uTime;
+          varying vec2 vUv;
+          varying vec3 vNormalView;
+          varying vec3 vViewDir;
+          void main() {
+            // Soft silhouette fade at cone edges
+            float edge = pow(abs(dot(normalize(vNormalView), normalize(vViewDir))), 1.75);
+            // Smooth vertical attenuation (brighter near top, dissolves gently at bottom)
+            float topFade = smoothstep(1.0, 0.86, vUv.y);
+            float botFade = smoothstep(0.0, 0.72, vUv.y);
+            float shimmer = 0.88 + 0.12 * sin(vUv.y * 8.0 - uTime * 0.9 + vUv.x * 6.28);
+            float alpha = edge * topFade * botFade * uOpacity * shimmer;
+            gl_FragColor = vec4(uColor, alpha);
+          }
+        `,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide
+      });
+    }
+
+    const beams = [];
+    const beamConfigs = [
+      { x: -3.5, y: 2.2, z: -0.6, rTop: 0.48, rBot: 2.65, h: 12.2, rotZ: -0.14, op: 0.085, phase: 0.0 },
+      { x: 0.0,  y: 2.5, z: -0.4, rTop: 0.62, rBot: 3.35, h: 13.0, rotZ:  0.00, op: 0.115, phase: 1.2 },
+      { x: 3.5,  y: 2.2, z: -0.6, rTop: 0.48, rBot: 2.65, h: 12.2, rotZ:  0.14, op: 0.080, phase: 2.4 }
+    ];
+
+    for (const cfg of beamConfigs) {
+      const geo = new THREE.CylinderGeometry(cfg.rTop, cfg.rBot, cfg.h, 32, 1, true);
+      const mat = createBeamMaterial(cfg.op);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(cfg.x, cfg.y, cfg.z);
+      mesh.rotation.z = cfg.rotZ;
+      scene.add(mesh);
+      beams.push({ mesh, mat, cfg });
+    }
+
+    // =========================================================================
+    // 5. ARCHITECTURAL 3D STAGE (------__------) & DEFORMABLE TRAMPOLINE
+    // =========================================================================
+    const stageGroup = new THREE.Group();
+    scene.add(stageGroup);
+
+    const platformMat = new THREE.MeshStandardMaterial({
+      color: 0x0e1724,
+      roughness: 0.72,
+      metalness: 0.18,
+      roughnessMap: stageRoughnessMap
+    });
+
+    const pitWallMat = new THREE.MeshStandardMaterial({
+      color: 0x0a111c,
+      roughness: 0.82,
+      metalness: 0.12
+    });
+
+    const deckWidth = 14.0;
+    const deckHeight = 6.2;
+
+    // Left elevated platform
+    const leftDeck = new THREE.Mesh(
+      new THREE.BoxGeometry(deckWidth, deckHeight, STAGE_DEPTH),
+      platformMat
+    );
+    leftDeck.position.set(-PIT_HALF_W - deckWidth / 2, DECK_Y - deckHeight / 2, 0);
+    leftDeck.receiveShadow = true;
+    stageGroup.add(leftDeck);
+
+    // Right elevated platform
+    const rightDeck = new THREE.Mesh(
+      new THREE.BoxGeometry(deckWidth, deckHeight, STAGE_DEPTH),
+      platformMat
+    );
+    rightDeck.position.set(PIT_HALF_W + deckWidth / 2, DECK_Y - deckHeight / 2, 0);
+    rightDeck.receiveShadow = true;
+    stageGroup.add(rightDeck);
+
+    // Recessed pit back wall & lower structural base
+    const pitBackWall = new THREE.Mesh(
+      new THREE.BoxGeometry(PIT_HALF_W * 2 + 0.2, 4.4, 0.35),
+      pitWallMat
+    );
+    pitBackWall.position.set(0, DECK_Y - 2.2, -STAGE_DEPTH / 2 + 0.15);
+    pitBackWall.receiveShadow = true;
+    stageGroup.add(pitBackWall);
+
+    const pitBase = new THREE.Mesh(
+      new THREE.BoxGeometry(PIT_HALF_W * 2 + 0.4, 3.6, STAGE_DEPTH),
+      pitWallMat
+    );
+    pitBase.position.set(0, PIT_Y - 1.95, 0);
+    stageGroup.add(pitBase);
+
+    // Crisp luminous architectural rim lines tracing ------__------
+    const rimLineMat = new THREE.MeshBasicMaterial({
+      color: 0x9cc4e8,
+      transparent: true,
+      opacity: 0.0
+    });
+
+    function addRimBar(w, h, d, x, y, z) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), rimLineMat);
+      m.position.set(x, y, z);
+      stageGroup.add(m);
+      return m;
+    }
+
+    const frontZ = STAGE_DEPTH / 2 + 0.01;
+    // Left deck front lip
+    addRimBar(12.0, 0.032, 0.032, -PIT_HALF_W - 6.0, DECK_Y, frontZ);
+    // Right deck front lip
+    addRimBar(12.0, 0.032, 0.032, PIT_HALF_W + 6.0, DECK_Y, frontZ);
+    // Pit vertical edge lips
+    addRimBar(0.032, Math.abs(PIT_Y - DECK_Y), 0.032, -PIT_HALF_W, (DECK_Y + PIT_Y) / 2, frontZ);
+    addRimBar(0.032, Math.abs(PIT_Y - DECK_Y), 0.032, PIT_HALF_W, (DECK_Y + PIT_Y) / 2, frontZ);
+    // Top cross-edges at the pit drop-offs (so you feel the 3D ledge depth!)
+    addRimBar(0.04, 0.032, STAGE_DEPTH, -PIT_HALF_W, DECK_Y + 0.005, 0);
+    addRimBar(0.04, 0.032, STAGE_DEPTH, PIT_HALF_W, DECK_Y + 0.005, 0);
+
+    // Deformable 3D Trampoline Bed inside the pit (__)
+    const trampW = PIT_HALF_W * 2;
+    const trampD = STAGE_DEPTH * 0.88;
+    const trampGeo = new THREE.PlaneGeometry(trampW, trampD, 32, 16);
+    trampGeo.rotateX(-Math.PI / 2);
+    const trampBaseY = new Float32Array(trampGeo.attributes.position.count);
+    for (let i = 0; i < trampBaseY.length; i++) {
+      trampBaseY[i] = trampGeo.attributes.position.getY(i);
+    }
+
+    const trampMat = new THREE.MeshStandardMaterial({
+      color: 0x162436,
+      roughness: 0.62,
+      metalness: 0.25,
+      emissive: 0x12263e,
+      emissiveIntensity: 0.35
+    });
+    const trampMesh = new THREE.Mesh(trampGeo, trampMat);
+    trampMesh.position.set(0, PIT_Y, 0);
+    trampMesh.receiveShadow = true;
+    stageGroup.add(trampMesh);
+
+    // Glowing front tension edge of the trampoline (deforms with the bed!)
+    const trampEdgePoints = 33;
+    const trampEdgeGeo = new THREE.BufferGeometry();
+    const trampEdgePos = new Float32Array(trampEdgePoints * 3);
+    trampEdgeGeo.setAttribute('position', new THREE.BufferAttribute(trampEdgePos, 3));
+    const trampEdgeMat = new THREE.LineBasicMaterial({
+      color: 0xbce0ff,
+      transparent: true,
+      opacity: 0.0
+    });
+    const trampEdgeLine = new THREE.Line(trampEdgeGeo, trampEdgeMat);
+    trampEdgeLine.position.set(0, PIT_Y + 0.015, trampD / 2 + 0.01);
+    stageGroup.add(trampEdgeLine);
+
+    function deformTrampoline(flexAmount, impactX) {
+      const pos = trampGeo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const vx = pos.getX(i);
+        const vz = pos.getZ(i);
+        // Zero displacement at left/right pit walls & front/back frame
+        const nx = Math.max(0, 1 - Math.pow(vx / (trampW * 0.5), 2));
+        const nz = Math.max(0, 1 - Math.pow(vz / (trampD * 0.5), 2));
+        const distX = (vx - impactX) / (trampW * 0.42);
+        const bell = Math.exp(-distX * distX * 1.4);
+        const depression = -flexAmount * nx * (0.45 + 0.55 * nz) * (0.45 + 0.55 * bell);
+        pos.setY(i, trampBaseY[i] + depression);
       }
+      pos.needsUpdate = true;
+      trampGeo.computeVertexNormals();
 
-      function advanceIntro() {
-        if (tapStep >= SCENE_TRIGGER_STEP) return;
-        startMusic();
-        tapStep += 1;
-        updateMusicEnergy(tapStep);
-
-        if (navigator.vibrate) navigator.vibrate(10);
-
-        if (tapStep <= INTRO_LINES.length) {
-          const line = INTRO_LINES[tapStep - 1];
-          introText.classList.remove('visible');
-          setTimeout(() => {
-            if (tapStep <= INTRO_LINES.length) {
-              introText.textContent = line;
-              introText.classList.add('visible');
-            }
-          }, tapStep === 1 ? 30 : 220);
-          tapHint.textContent = tapStep < INTRO_LINES.length ? 'Tape pour continuer' : 'Tape pour voir';
-        } else {
-          // Final tap: dissolve intro text & start the dancer scene
-          introText.classList.remove('visible');
-          tapHint.classList.add('hidden');
-          document.body.classList.add('playing');
-          sceneStart = performance.now();
-        }
+      // Update glowing front trampoline edge curve
+      const ePos = trampEdgeGeo.attributes.position;
+      for (let i = 0; i < trampEdgePoints; i++) {
+        const u = i / (trampEdgePoints - 1);
+        const vx = (u - 0.5) * trampW;
+        const nx = Math.max(0, 1 - Math.pow(vx / (trampW * 0.5), 2));
+        const distX = (vx - impactX) / (trampW * 0.42);
+        const bell = Math.exp(-distX * distX * 1.4);
+        const dy = -flexAmount * nx * 0.85 * (0.45 + 0.55 * bell);
+        ePos.setXYZ(i, vx, dy, 0);
       }
+      ePos.needsUpdate = true;
+    }
+    deformTrampoline(0, 0);
 
-      document.addEventListener('click', (e) => {
-        if (e.target.closest('#replayBtn') || e.target.closest('#audioBtn')) return;
-        if (tapStep < SCENE_TRIGGER_STEP) advanceIntro();
+    // Expanding 3D shockwave ring on bounce impact
+    const shockRingGeo = new THREE.RingGeometry(0.18, 0.28, 48);
+    shockRingGeo.rotateX(-Math.PI / 2);
+    const shockRingMat = new THREE.MeshBasicMaterial({
+      color: 0xc2e2ff,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide
+    });
+    const shockRing = new THREE.Mesh(shockRingGeo, shockRingMat);
+    shockRing.position.set(0, PIT_Y + 0.05, 0);
+    scene.add(shockRing);
+    let shockAge = -1;
+
+    // =========================================================================
+    // 6. SCULPTED 3D ARTICULATED DANCER (Yoann Bourgeois-inspired silhouette)
+    // =========================================================================
+    function createDancerRig() {
+      const root = new THREE.Group();
+
+      const coatMat = new THREE.MeshStandardMaterial({
+        color: 0x1d2e42,
+        roughness: 0.58,
+        metalness: 0.14
+      });
+      const coatDarkMat = new THREE.MeshStandardMaterial({
+        color: 0x132030,
+        roughness: 0.65,
+        metalness: 0.12
+      });
+      const trouserMat = new THREE.MeshStandardMaterial({
+        color: 0x142030,
+        roughness: 0.66,
+        metalness: 0.10
+      });
+      const shoeMat = new THREE.MeshStandardMaterial({
+        color: 0x0b111b,
+        roughness: 0.35,
+        metalness: 0.30
+      });
+      const shirtMat = new THREE.MeshStandardMaterial({
+        color: 0xdbe8f5,
+        roughness: 0.5,
+        metalness: 0.05,
+        emissive: 0x26384d,
+        emissiveIntensity: 0.25
+      });
+      const skinMat = new THREE.MeshStandardMaterial({
+        color: 0xc5d5e5,
+        roughness: 0.55,
+        metalness: 0.05
+      });
+      const hairMat = new THREE.MeshStandardMaterial({
+        color: 0x0b121c,
+        roughness: 0.45,
+        metalness: 0.22
       });
 
-      document.addEventListener('keydown', (e) => {
-        if ((e.code === 'Space' || e.code === 'Enter') && tapStep < SCENE_TRIGGER_STEP) {
-          e.preventDefault();
-          advanceIntro();
-        }
-      });
+      function castOn(mesh) {
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        return mesh;
+      }
 
-      function replay(e) {
-        if (e) e.stopPropagation();
-        tapStep = 0;
-        updateMusicEnergy(0);
-        sceneStart = null;
-        revealed = false;
-        replayShown = false;
-        spawnedForCycle = false;
-        bouncePuffs.length = 0;
-        document.body.classList.remove('playing');
+      // Pelvis / Center of Mass (local origin 0,0,0)
+      const pelvis = castOn(new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.115, 0.09, 8, 14),
+        trouserMat
+      ));
+      pelvis.scale.set(0.95, 1.0, 1.28);
+      root.add(pelvis);
+
+      // Torso pivot
+      const torsoGroup = new THREE.Group();
+      torsoGroup.position.set(0, 0.06, 0);
+      root.add(torsoGroup);
+
+      // Tailored jacket torso (tapered athletic chest -> slim waist)
+      const torsoMesh = castOn(new THREE.Mesh(
+        new THREE.CylinderGeometry(0.145, 0.11, 0.50, 16),
+        coatMat
+      ));
+      torsoMesh.position.set(0, 0.25, 0);
+      torsoMesh.scale.set(0.86, 1.0, 1.38);
+      torsoGroup.add(torsoMesh);
+
+      // Broad sculpted shoulders cap
+      const shouldersMesh = castOn(new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.105, 0.26, 8, 14),
+        coatMat
+      ));
+      shouldersMesh.rotation.x = Math.PI / 2;
+      shouldersMesh.position.set(0, 0.47, 0);
+      shouldersMesh.scale.set(1.0, 1.0, 0.85);
+      torsoGroup.add(shouldersMesh);
+
+      // Crisp pale shirt collar & V-neckline facing forward (+X)
+      const shirtFront = new THREE.Mesh(
+        new THREE.ConeGeometry(0.075, 0.20, 12),
+        shirtMat
+      );
+      shirtFront.rotation.z = Math.PI;
+      shirtFront.position.set(0.088, 0.41, 0);
+      shirtFront.scale.set(0.45, 1.0, 0.85);
+      torsoGroup.add(shirtFront);
+
+      const collarRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.068, 0.018, 8, 16),
+        shirtMat
+      );
+      collarRing.rotation.x = Math.PI / 2;
+      collarRing.position.set(0.01, 0.515, 0);
+      torsoGroup.add(collarRing);
+
+      // Flowing tailored coat tails (hinged at waist so they billow gracefully in freefall!)
+      const coatTailGroup = new THREE.Group();
+      coatTailGroup.position.set(-0.075, 0.06, 0);
+      torsoGroup.add(coatTailGroup);
+
+      const coatTailGeo = new THREE.CylinderGeometry(0.12, 0.19, 0.40, 14, 1, true, Math.PI * 0.58, Math.PI * 0.84);
+      const coatTailMat = new THREE.MeshStandardMaterial({
+        color: 0x1a2a3d,
+        roughness: 0.62,
+        metalness: 0.12,
+        side: THREE.DoubleSide
+      });
+      const coatTail = castOn(new THREE.Mesh(coatTailGeo, coatTailMat));
+      coatTail.position.set(0.06, -0.20, 0);
+      coatTail.scale.set(0.95, 1.0, 1.25);
+      coatTailGroup.add(coatTail);
+
+      // Neck & Sculpted Head
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0.01, 0.53, 0);
+      torsoGroup.add(headGroup);
+
+      const neck = castOn(new THREE.Mesh(
+        new THREE.CylinderGeometry(0.046, 0.054, 0.11, 12),
+        skinMat
+      ));
+      neck.position.set(0, 0.045, 0);
+      headGroup.add(neck);
+
+      const cranium = castOn(new THREE.Mesh(
+        new THREE.SphereGeometry(0.112, 18, 16),
+        skinMat
+      ));
+      cranium.position.set(0.012, 0.175, 0);
+      cranium.scale.set(1.04, 1.14, 0.92);
+      headGroup.add(cranium);
+
+      // Subtle sculpted nose/chin profile facing +X
+      const nose = castOn(new THREE.Mesh(
+        new THREE.ConeGeometry(0.022, 0.05, 8),
+        skinMat
+      ));
+      nose.rotation.z = -Math.PI / 2 + 0.18;
+      nose.position.set(0.125, 0.165, 0);
+      headGroup.add(nose);
+
+      // Sculpted dark swept hair cap
+      const hairCap = castOn(new THREE.Mesh(
+        new THREE.SphereGeometry(0.118, 16, 14, 0, Math.PI * 2, 0, Math.PI * 0.62),
+        hairMat
+      ));
+      hairCap.position.set(-0.008, 0.192, 0);
+      hairCap.rotation.z = 0.28;
+      hairCap.scale.set(1.08, 1.08, 0.96);
+      headGroup.add(hairCap);
+
+      // Helper to build articulated leg (zOffset: +0.095 front/left, -0.095 back/right)
+      function buildLeg(zOffset, isFront) {
+        const hip = new THREE.Group();
+        hip.position.set(0, -0.02, zOffset);
+        root.add(hip);
+
+        const mat = isFront ? trouserMat : coatDarkMat;
+        const thigh = castOn(new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.068, 0.34, 8, 12),
+          mat
+        ));
+        thigh.position.set(0, -0.22, 0);
+        hip.add(thigh);
+
+        const knee = new THREE.Group();
+        knee.position.set(0, -0.44, 0);
+        hip.add(knee);
+
+        const shin = castOn(new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.050, 0.34, 8, 12),
+          mat
+        ));
+        shin.position.set(0, -0.22, 0);
+        knee.add(shin);
+
+        const ankle = new THREE.Group();
+        ankle.position.set(0, -0.44, 0);
+        knee.add(ankle);
+
+        const shoe = castOn(new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.038, 0.12, 6, 10),
+          shoeMat
+        ));
+        shoe.rotation.z = Math.PI / 2;
+        shoe.position.set(0.055, -0.028, 0);
+        ankle.add(shoe);
+
+        return { hip, knee, ankle };
+      }
+
+      // Helper to build articulated arm (zOffset: +0.215 front/left, -0.215 back/right)
+      function buildArm(zOffset, isFront) {
+        const shoulder = new THREE.Group();
+        shoulder.position.set(0, 0.47, zOffset);
+        torsoGroup.add(shoulder);
+
+        const mat = isFront ? coatMat : coatDarkMat;
+        const upperArm = castOn(new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.048, 0.25, 8, 12),
+          mat
+        ));
+        upperArm.position.set(0, -0.15, 0);
+        shoulder.add(upperArm);
+
+        const elbow = new THREE.Group();
+        elbow.position.set(0, -0.31, 0);
+        shoulder.add(elbow);
+
+        const foreArm = castOn(new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.038, 0.23, 8, 12),
+          mat
+        ));
+        foreArm.position.set(0, -0.14, 0);
+        elbow.add(foreArm);
+
+        const cuff = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.032, 0.032, 0.03, 10),
+          shirtMat
+        );
+        cuff.position.set(0, -0.275, 0);
+        elbow.add(cuff);
+
+        const hand = castOn(new THREE.Mesh(
+          new THREE.SphereGeometry(0.036, 10, 10),
+          skinMat
+        ));
+        hand.scale.set(1.1, 1.25, 0.72);
+        hand.position.set(0, -0.315, 0);
+        elbow.add(hand);
+
+        return { shoulder, elbow };
+      }
+
+      const legL = buildLeg(0.095, true);
+      const legR = buildLeg(-0.095, false);
+      const armL = buildArm(0.215, true);
+      const armR = buildArm(-0.215, false);
+
+      return {
+        root,
+        torsoGroup,
+        coatTailGroup,
+        headGroup,
+        legL,
+        legR,
+        armL,
+        armR
+      };
+    }
+
+    const dancer = createDancerRig();
+    dancer.root.visible = false;
+    scene.add(dancer.root);
+
+    // =========================================================================
+    // 7. 3D ATMOSPHERIC SMOKE PLANES, BOUNCE MIST BURST & FLOATING MOTES
+    // =========================================================================
+    const smokePlanes = [];
+    const smokeGeo = new THREE.PlaneGeometry(1, 1);
+
+    function createSmokeLayer(count, zMin, zMax, yMin, yMax, scaleMin, scaleMax, speedSign) {
+      for (let i = 0; i < count; i++) {
+        const mat = new THREE.MeshBasicMaterial({
+          map: smokeTexture,
+          transparent: true,
+          opacity: 0.14 + Math.random() * 0.16,
+          depthWrite: false,
+          blending: THREE.NormalBlending
+        });
+        const mesh = new THREE.Mesh(smokeGeo, mat);
+        const s = scaleMin + Math.random() * (scaleMax - scaleMin);
+        mesh.scale.set(s * 1.45, s, 1);
+        mesh.position.set(
+          (Math.random() - 0.5) * 18,
+          yMin + Math.random() * (yMax - yMin),
+          zMin + Math.random() * (zMax - zMin)
+        );
+        scene.add(mesh);
+        smokePlanes.push({
+          mesh,
+          baseY: mesh.position.y,
+          vx: (0.18 + Math.random() * 0.34) * (i % 2 === 0 ? speedSign : -speedSign * 0.7),
+          phase: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.06
+        });
+      }
+    }
+
+    // Back mist behind stage + mid-pit mist + foreground veil mist
+    createSmokeLayer(12, -5.5, -2.1, -2.5, 3.2, 4.2, 7.2, 1);
+    createSmokeLayer(10, 2.0, 4.2, -2.8, 2.2, 3.4, 5.8, -1);
+
+    // Bounce mist burst particles spawned on trampoline impact
+    const bouncePuffs = [];
+    function spawnBounceMist3D() {
+      shockAge = 0;
+      for (let i = 0; i < 14; i++) {
+        const angle = (i / 14) * Math.PI * 2 + Math.random() * 0.3;
+        const speed = 1.2 + Math.random() * 1.8;
+        const mat = new THREE.MeshBasicMaterial({
+          map: smokeTexture,
+          transparent: true,
+          opacity: 0.0,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        });
+        const mesh = new THREE.Mesh(smokeGeo, mat);
+        const size = 0.85 + Math.random() * 0.9;
+        mesh.scale.set(size * 1.25, size * 0.95, 1);
+        mesh.position.set(
+          (Math.random() - 0.5) * 0.6,
+          PIT_Y + 0.1,
+          (Math.random() - 0.5) * 0.5
+        );
+        scene.add(mesh);
+        bouncePuffs.push({
+          mesh,
+          mat,
+          vx: Math.cos(angle) * speed * 1.35,
+          vy: 0.55 + Math.random() * 1.25,
+          vz: Math.sin(angle) * speed * 0.6,
+          life: 0,
+          maxLife: 1.25 + Math.random() * 0.65,
+          baseSize: size
+        });
+      }
+    }
+
+    // 3D Floating Dust Motes shimmering in the spotlights
+    const MOTE_COUNT = 90;
+    const motePositions = new Float32Array(MOTE_COUNT * 3);
+    const moteSeeds = [];
+    for (let i = 0; i < MOTE_COUNT; i++) {
+      motePositions[i * 3] = (Math.random() - 0.5) * 15;
+      motePositions[i * 3 + 1] = -3.0 + Math.random() * 7.5;
+      motePositions[i * 3 + 2] = -2.5 + Math.random() * 6.5;
+      moteSeeds.push({
+        vy: 0.06 + Math.random() * 0.12,
+        vx: (Math.random() - 0.5) * 0.09,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+    const moteGeo = new THREE.BufferGeometry();
+    moteGeo.setAttribute('position', new THREE.BufferAttribute(motePositions, 3));
+    const moteMat = new THREE.PointsMaterial({
+      color: 0xcbe3fa,
+      size: 0.055,
+      map: smokeTexture,
+      transparent: true,
+      opacity: 0.52,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const motePoints = new THREE.Points(moteGeo, moteMat);
+    scene.add(motePoints);
+
+    // =========================================================================
+    // 8. DANCER KINEMATICS (3D Yoann Bourgeois Fall & Elastic Rebound)
+    // =========================================================================
+    function smoothstep(a, b, x) {
+      const u = Math.max(0, Math.min(1, (x - a) / (b - a)));
+      return u * u * (3 - 2 * u);
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function updateDancerKinematics(t) {
+      const standingComY = DECK_Y + 0.94;
+      const bellyContactY = PIT_Y + 0.16;
+      const pitDepth = DECK_Y - PIT_Y;
+      const strideFreq = 5.6;
+
+      let x = START_X;
+      let comY = standingComY;
+      let bodyPitch = 0; // 0 = upright, -PI/2 = flat on stomach (head +X, belly -Y)
+      let bodyYaw = 0;   // subtle 3D organic twist
+      let torsoLean = -0.07;
+      let headTilt = 0.02;
+      let hipL = 0, kneeL = 0, hipR = 0, kneeR = 0;
+      let shL = 0, elbL = 0, shR = 0, elbR = 0;
+      let armSpread = 0.06; // subtle Z-axis abduction (arms opening slightly in freefall)
+      let coatBillow = 0.08;
+      let trampFlex = 0;
+
+      if (t < T_WALK1_END) {
+        // PHASE 1: Calm poised walk along the left platform (------)
+        const u = t / T_WALK1_END;
+        x = lerp(START_X, -PIT_HALF_W, u);
+        const ph = t * strideFreq;
+        const s = Math.sin(ph);
+        const c = Math.cos(ph);
+
+        comY = standingComY + Math.abs(s) * 0.045;
+        torsoLean = -0.07 - 0.02 * Math.sin(ph * 2);
+        bodyYaw = s * 0.07;
+        headTilt = 0.02;
+
+        hipL = s * 0.46;
+        kneeL = -(Math.max(0, -c) * 0.62 + 0.06);
+        hipR = -s * 0.46;
+        kneeR = -(Math.max(0, c) * 0.62 + 0.06);
+
+        shL = -s * 0.38;
+        elbL = 0.22 + Math.max(0, s) * 0.20;
+        shR = s * 0.38;
+        elbR = 0.22 + Math.max(0, -s) * 0.20;
+        coatBillow = 0.08 + Math.abs(s) * 0.08;
+      } else if (t < T_FALL_END) {
+        // PHASE 2: Steps off the ledge & pitches gracefully into a belly-down freefall
+        const u = (t - T_WALK1_END) / (T_FALL_END - T_WALK1_END);
+        const easeDrop = u * u;
+        const rotEase = smoothstep(0.04, 0.92, u);
+
+        x = lerp(-PIT_HALF_W, 0.0, u);
+        comY = lerp(standingComY, bellyContactY, easeDrop);
+
+        bodyPitch = lerp(0, -Math.PI * 0.48, rotEase);
+        torsoLean = lerp(-0.07, 0.08, rotEase); // slight graceful dancer arch
+        headTilt = lerp(0.02, 0.26, rotEase);   // chin lifted gazing forward
+        bodyYaw = Math.sin(u * Math.PI) * 0.08;
+
+        shL = lerp(0.25, -0.82, rotEase);
+        elbL = lerp(0.22, 0.38, rotEase);
+        shR = lerp(-0.25, -0.52, rotEase);
+        elbR = lerp(0.22, 0.45, rotEase);
+        armSpread = lerp(0.06, 0.36, rotEase);
+
+        hipL = lerp(0.32, -0.14, rotEase);
+        kneeL = lerp(-0.18, -0.26, rotEase);
+        hipR = lerp(-0.22, -0.28, rotEase);
+        kneeR = lerp(-0.18, -0.34, rotEase);
+
+        coatBillow = 0.16 + u * 1.15;
+      } else if (t < T_BOUNCE_BOT) {
+        // PHASE 3: Soft elastic trampoline absorption flat on his stomach
+        const u = (t - T_FALL_END) / (T_BOUNCE_BOT - T_FALL_END);
+        const dip = Math.sin(u * Math.PI);
+
+        if (!spawnedForCycle) {
+          spawnedForCycle = true;
+          spawnBounceMist3D();
+          pulseMusicOnBounce();
+        }
+
+        x = u * 0.14;
+        trampFlex = dip * 0.62;
+        comY = bellyContactY - trampFlex;
+
+        bodyPitch = lerp(-Math.PI * 0.48, -Math.PI * 0.43, u);
+        torsoLean = 0.10 + dip * 0.09;
+        headTilt = 0.28;
+
+        shL = -0.75 + dip * 0.28;
+        elbL = 0.36;
+        shR = -0.48 + dip * 0.22;
+        elbR = 0.42;
+        armSpread = 0.38 + dip * 0.12;
+
+        hipL = -0.16 - dip * 0.12;
+        kneeL = -0.28 - dip * 0.24;
+        hipR = -0.24 - dip * 0.08;
+        kneeR = -0.34 - dip * 0.20;
+
+        coatBillow = 0.95 * (1 - u * 0.35);
+      } else if (t < T_REBOUND_END) {
+        // PHASE 4: Springs elastically back up & rights himself seamlessly onto right platform
+        const u = (t - T_BOUNCE_BOT) / (T_REBOUND_END - T_BOUNCE_BOT);
+        const rise = 1 - Math.pow(1 - u, 2.05);
+        const apexLift = Math.sin(u * Math.PI) * (pitDepth * 0.22);
+
+        // Residual damped spring oscillation on the trampoline after launch!
+        const dtAfter = t - T_BOUNCE_BOT;
+        trampFlex = Math.sin(dtAfter * 19.0) * Math.exp(-dtAfter * 4.2) * 0.20;
+
+        x = lerp(0.14, PIT_HALF_W, u);
+        comY = lerp(bellyContactY, standingComY, rise) + apexLift;
+
+        const upright = smoothstep(0.05, 0.86, u);
+        const settle = smoothstep(0.62, 1.0, u);
+        const soar = Math.sin(u * Math.PI);
+
+        bodyPitch = lerp(-Math.PI * 0.43, 0, upright);
+        torsoLean = lerp(0.12 * soar, -0.07, settle);
+        headTilt = lerp(0.18 * soar, 0.02, settle);
+        bodyYaw = -Math.sin(u * Math.PI) * 0.08;
+
+        hipL = lerp(-0.22 * soar, 0.38, settle);
+        kneeL = lerp(-0.52 * soar, -0.14, settle);
+        hipR = lerp(0.20 * soar, -0.38, settle);
+        kneeR = lerp(-0.34 * soar, -0.28, settle);
+
+        shL = lerp(-0.95 * soar, -0.30, settle);
+        elbL = lerp(0.35 * soar, 0.22, settle);
+        shR = lerp(-0.55 * soar, 0.30, settle);
+        elbR = lerp(0.40 * soar, 0.22, settle);
+        armSpread = lerp(0.36 * soar, 0.06, settle);
+
+        coatBillow = lerp(0.95 * soar, 0.10, settle);
+      } else {
+        // PHASE 5: Keeps walking seamlessly on right platform as if nothing happened
+        const wt = t - T_REBOUND_END;
+        const u = Math.min(1.15, wt / (T_TOTAL - T_REBOUND_END));
+        x = lerp(PIT_HALF_W, END_X, u);
+
+        const dtAfter = t - T_BOUNCE_BOT;
+        trampFlex = Math.sin(dtAfter * 19.0) * Math.exp(-dtAfter * 4.2) * 0.20;
+
+        const ph = wt * strideFreq + 1.05;
+        const s = Math.sin(ph);
+        const c = Math.cos(ph);
+
+        comY = standingComY + Math.abs(s) * 0.045;
+        torsoLean = -0.07 - 0.02 * Math.sin(ph * 2);
+        bodyYaw = s * 0.07;
+        headTilt = 0.02;
+
+        hipL = s * 0.46;
+        kneeL = -(Math.max(0, -c) * 0.62 + 0.06);
+        hipR = -s * 0.46;
+        kneeR = -(Math.max(0, c) * 0.62 + 0.06);
+
+        shL = -s * 0.38;
+        elbL = 0.22 + Math.max(0, s) * 0.20;
+        shR = s * 0.38;
+        elbR = 0.22 + Math.max(0, -s) * 0.20;
+        coatBillow = 0.08 + Math.abs(s) * 0.08;
+      }
+
+      // Apply pose to 3D rig
+      dancer.root.position.set(x, comY, 0);
+      dancer.root.rotation.set(0, bodyYaw, bodyPitch);
+      dancer.torsoGroup.rotation.z = torsoLean;
+      dancer.headGroup.rotation.z = headTilt;
+      dancer.coatTailGroup.rotation.z = -coatBillow * 0.55;
+
+      dancer.legL.hip.rotation.z = hipL;
+      dancer.legL.knee.rotation.z = kneeL;
+      dancer.legR.hip.rotation.z = hipR;
+      dancer.legR.knee.rotation.z = kneeR;
+
+      dancer.armL.shoulder.rotation.set(-armSpread, 0, shL);
+      dancer.armL.elbow.rotation.z = elbL;
+      dancer.armR.shoulder.rotation.set(armSpread, 0, shR);
+      dancer.armR.elbow.rotation.z = elbR;
+
+      return { x, comY, trampFlex };
+    }
+
+    // =========================================================================
+    // 9. INTERACTION & TAP-TO-ADVANCE FLOW
+    // =========================================================================
+    function advanceIntro() {
+      if (tapStep >= SCENE_TRIGGER_STEP) return;
+      startMusic();
+      tapStep += 1;
+      updateMusicEnergy(tapStep);
+
+      if (navigator.vibrate) navigator.vibrate(10);
+
+      if (tapStep <= INTRO_LINES.length) {
+        const line = INTRO_LINES[tapStep - 1];
         introText.classList.remove('visible');
-        introText.textContent = '';
-        revealText.classList.remove('visible');
-        replayBtn.classList.remove('visible');
-        tapHint.textContent = "Tape sur l'écran";
-        tapHint.classList.remove('hidden');
+        setTimeout(() => {
+          if (tapStep <= INTRO_LINES.length) {
+            introText.textContent = line;
+            introText.classList.add('visible');
+          }
+        }, tapStep === 1 ? 30 : 220);
+        tapHint.textContent = tapStep < INTRO_LINES.length ? 'Tape pour continuer' : 'Tape pour voir';
+      } else {
+        introText.classList.remove('visible');
+        tapHint.classList.add('hidden');
+        document.body.classList.add('playing');
+        sceneStart = performance.now();
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#replayBtn') || e.target.closest('#audioBtn')) return;
+      if (tapStep < SCENE_TRIGGER_STEP) advanceIntro();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.code === 'Space' || e.code === 'Enter') && tapStep < SCENE_TRIGGER_STEP) {
+        e.preventDefault();
+        advanceIntro();
+      }
+    });
+
+    function replay(e) {
+      if (e) e.stopPropagation();
+      tapStep = 0;
+      updateMusicEnergy(0);
+      sceneStart = null;
+      revealed = false;
+      replayShown = false;
+      spawnedForCycle = false;
+      shockAge = -1;
+      shockRingMat.opacity = 0;
+      dancer.root.visible = false;
+      deformTrampoline(0, 0);
+
+      for (const p of bouncePuffs) {
+        scene.remove(p.mesh);
+        p.mat.dispose();
+      }
+      bouncePuffs.length = 0;
+
+      document.body.classList.remove('playing');
+      introText.classList.remove('visible');
+      introText.textContent = '';
+      revealText.classList.remove('visible');
+      replayBtn.classList.remove('visible');
+      tapHint.textContent = "Tape sur l'écran";
+      tapHint.classList.remove('hidden');
+    }
+
+    replayBtn.addEventListener('click', replay);
+
+    // =========================================================================
+    // 10. ANIMATION LOOP
+    // =========================================================================
+    let lastTime = performance.now();
+    const camLookTarget = new THREE.Vector3(0, -0.45, 0);
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      const elapsed = (now - pageStart) / 1000;
+      const sceneTime = sceneStart !== null ? (now - sceneStart) / 1000 : -1;
+
+      // Stage emerges smoothly when dancer scene starts
+      const stageAlpha = sceneTime >= 0 ? smoothstep(0.0, 1.0, sceneTime) : 0;
+      rimLineMat.opacity = stageAlpha * 0.42;
+      trampEdgeMat.opacity = stageAlpha * 0.65;
+
+      // Update volumetric spotlight cones
+      for (const b of beams) {
+        b.mat.uniforms.uTime.value = elapsed;
+        const sway = Math.sin(elapsed * 0.34 + b.cfg.phase) * 0.045;
+        b.mesh.rotation.z = b.cfg.rotZ + sway;
+        b.mat.uniforms.uOpacity.value = b.cfg.op * (0.72 + 0.28 * stageAlpha + 0.14 * Math.sin(elapsed * 0.7 + b.cfg.phase));
       }
 
-      replayBtn.addEventListener('click', replay);
-
-      let last = performance.now();
-      function frame(now) {
-        const dt = Math.min((now - last) / 1000, 0.05);
-        last = now;
-        const elapsed = (now - pageStart) / 1000;
-        const sceneTime = sceneStart !== null ? (now - sceneStart) / 1000 : -1;
-
-        // Blue-grey dark stage backdrop
-        const bg = ctx.createLinearGradient(0, 0, 0, H);
-        bg.addColorStop(0, '#05080E');
-        bg.addColorStop(0.55, '#0B131E');
-        bg.addColorStop(1, '#060A11');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, W, H);
-
-        const deckY = H * 0.50;
-        const pitY = H * 0.82;
-        const dancerScale = Math.min(H * 0.21, W * 0.28);
-
-        drawLights(elapsed);
-        drawSmokeLayer(backSmoke, dt, elapsed, 0.95);
-
-        // Architectural ------__------ stage softly emerges when scene begins
-        const stageAlpha = sceneTime >= 0 ? smoothstep(0.0, 0.9, sceneTime) : 0;
-        const st = computeDancerState(Math.max(0, Math.min(sceneTime, T_TOTAL + 0.5)), deckY, pitY, dancerScale);
-        drawStagePath(deckY, pitY, sceneTime >= 0 ? st.trampFlex : 0, stageAlpha);
-
-        // Mysterious mist visibility: emerges from fog on left, glows through belly-fall & rebound, dissolves into fog on right
-        let dancerAlpha = 0;
-        if (sceneTime >= 0 && sceneTime < T_TOTAL) {
-          const enterFade = smoothstep(0.05, 0.95, sceneTime);
-          const exitFade = 1 - smoothstep(T_TOTAL - 1.0, T_TOTAL, sceneTime);
-          const veil = 0.72 + 0.28 * Math.sin(sceneTime * 2.1 - 0.6);
-          const spotlightBoost = smoothstep(T_WALK1_END - 0.3, T_WALK1_END + 0.3, sceneTime) *
-                                 (1 - smoothstep(T_REBOUND_END, T_REBOUND_END + 0.6, sceneTime));
-          dancerAlpha = enterFade * exitFade * Math.min(1, veil + spotlightBoost * 0.35);
-        }
-
-        drawDancer(st, deckY, dancerScale, dancerAlpha);
-        drawBounceMist(dt);
-        drawSmokeLayer(frontSmoke, dt, elapsed, 0.95);
-        drawMotes(dt, elapsed);
-
-        if (sceneTime >= 0 && !revealed && sceneTime >= REVEAL_OFFSET) {
-          revealed = true;
-          revealText.classList.add('visible');
-        }
-        if (sceneTime >= 0 && !replayShown && sceneTime >= REPLAY_OFFSET) {
-          replayShown = true;
-          replayBtn.classList.add('visible');
-        }
-
-        requestAnimationFrame(frame);
+      // Dancer & trampoline update
+      let dancerX = 0;
+      let bouncePulse = 0;
+      if (sceneTime >= 0 && sceneTime <= T_TOTAL + 0.4) {
+        dancer.root.visible = true;
+        const st = updateDancerKinematics(Math.min(sceneTime, T_TOTAL + 0.4));
+        dancerX = st.x;
+        deformTrampoline(st.trampFlex, Math.max(-1.2, Math.min(1.2, st.x)));
+        bouncePulse = Math.max(0, st.trampFlex);
+      } else {
+        dancer.root.visible = false;
+        deformTrampoline(0, 0);
       }
 
-      requestAnimationFrame(frame);
-    })();
+      // Dynamic theatrical spotlight intensities
+      const spotlightHeroBoost =
+        sceneTime >= 0
+          ? smoothstep(T_WALK1_END - 0.3, T_WALK1_END + 0.4, sceneTime) *
+            (1 - smoothstep(T_REBOUND_END, T_REBOUND_END + 0.8, sceneTime))
+          : 0;
+      centerSpot.intensity = 22 + stageAlpha * 28 + spotlightHeroBoost * 24 + bouncePulse * 28;
+      leftSpot.intensity = 8 + stageAlpha * 18;
+      rightSpot.intensity = 8 + stageAlpha * 18;
+      pitGlowLight.intensity = stageAlpha * 3.8 + bouncePulse * 7.5;
+
+      // Subtle cinematic camera choreography
+      const targetCamX =
+        sceneTime >= 0 && sceneTime < T_TOTAL
+          ? dancerX * (isPortrait ? 0.34 : 0.14)
+          : Math.sin(elapsed * 0.22) * 0.35;
+      const zoomIn = spotlightHeroBoost * (isPortrait ? 1.0 : 1.35);
+      const impactDip = bouncePulse * 0.22;
+      const targetCamY = 0.72 + Math.sin(elapsed * 0.30) * 0.08 - impactDip;
+      const targetCamZ = baseCamZ - zoomIn;
+
+      camera.position.x = lerp(camera.position.x, targetCamX, Math.min(1, dt * 3.2));
+      camera.position.y = lerp(camera.position.y, targetCamY, Math.min(1, dt * 3.6));
+      camera.position.z = lerp(camera.position.z, targetCamZ, Math.min(1, dt * 2.8));
+
+      camLookTarget.x = lerp(camLookTarget.x, targetCamX * 0.55, Math.min(1, dt * 3.5));
+      camLookTarget.y = lerp(camLookTarget.y, -0.52 - spotlightHeroBoost * 0.38, Math.min(1, dt * 3.2));
+      camera.lookAt(camLookTarget);
+
+      // Update expanding bounce shockwave ring
+      if (shockAge >= 0) {
+        shockAge += dt;
+        const u = shockAge / 1.15;
+        if (u >= 1) {
+          shockAge = -1;
+          shockRingMat.opacity = 0;
+        } else {
+          const s = 1.0 + u * 8.5;
+          shockRing.scale.set(s, 1, s);
+          shockRingMat.opacity = (1 - u) * (1 - u) * 0.58;
+        }
+      }
+
+      // Update atmospheric smoke layers
+      for (const s of smokePlanes) {
+        s.mesh.position.x += s.vx * dt;
+        if (s.mesh.position.x > 10.5) s.mesh.position.x = -10.5;
+        if (s.mesh.position.x < -10.5) s.mesh.position.x = 10.5;
+        s.mesh.position.y = s.baseY + Math.sin(elapsed * 0.38 + s.phase) * 0.24;
+        s.mesh.rotation.z += s.rotSpeed * dt;
+      }
+
+      // Update bounce mist burst puffs
+      for (let i = bouncePuffs.length - 1; i >= 0; i--) {
+        const p = bouncePuffs[i];
+        p.life += dt;
+        if (p.life >= p.maxLife) {
+          scene.remove(p.mesh);
+          p.mat.dispose();
+          bouncePuffs.splice(i, 1);
+          continue;
+        }
+        p.mesh.position.x += p.vx * dt;
+        p.mesh.position.y += p.vy * dt;
+        p.mesh.position.z += p.vz * dt;
+        p.vx *= 0.96;
+        p.vy *= 0.97;
+        p.vz *= 0.96;
+        const u = p.life / p.maxLife;
+        const sc = p.baseSize * (1 + u * 1.45);
+        p.mesh.scale.set(sc * 1.25, sc * 0.95, 1);
+        p.mat.opacity = Math.sin(u * Math.PI) * 0.42;
+      }
+
+      // Update floating dust motes
+      const mPos = moteGeo.attributes.position;
+      for (let i = 0; i < MOTE_COUNT; i++) {
+        const seed = moteSeeds[i];
+        let mx = mPos.getX(i) + seed.vx * dt + Math.sin(elapsed * 0.6 + seed.phase) * 0.002;
+        let my = mPos.getY(i) + seed.vy * dt;
+        if (my > 4.6) {
+          my = -3.0;
+          mx = (Math.random() - 0.5) * 15;
+        }
+        if (mx > 8) mx = -8;
+        if (mx < -8) mx = 8;
+        mPos.setX(i, mx);
+        mPos.setY(i, my);
+      }
+      mPos.needsUpdate = true;
+
+      // Reveal final text & replay button
+      if (sceneTime >= 0 && !revealed && sceneTime >= REVEAL_OFFSET) {
+        revealed = true;
+        revealText.classList.add('visible');
+      }
+      if (sceneTime >= 0 && !replayShown && sceneTime >= REPLAY_OFFSET) {
+        replayShown = true;
+        replayBtn.classList.add('visible');
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    requestAnimationFrame(animate);
   </script>
 </body>
 </html>
