@@ -276,8 +276,8 @@
       'Pour apprendre à se relever.'
     ];
     const SCENE_TRIGGER_STEP = INTRO_LINES.length + 1; // tap 10 launches the dancer scene
-    // Progressive tempo (ms per beat) accelerating clearly from 85 BPM to ~170 BPM
-    const STEP_BEAT_MS = [706, 680, 632, 583, 536, 492, 455, 423, 395, 375, 355];
+    // Progressive tempo (ms per beat) accelerating smoothly from 85 BPM to 125 BPM (+4 BPM per step)
+    const STEP_BEAT_MS = [706, 674, 645, 619, 594, 571, 550, 531, 513, 496, 480];
     let tapStep = 0;
 
     // Dancer timeline (seconds relative to sceneStart): ------__------
