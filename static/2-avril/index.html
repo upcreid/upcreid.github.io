@@ -504,16 +504,16 @@
 
     // Dancer timeline (seconds relative to sceneStart): ------__------
     const T_WALK1_END = 2.05;
-    const T_FALL_END = 3.08;
-    const T_BOUNCE_BOT = 3.44;
-    const T_REBOUND_END = 5.08;
-    const T_TOTAL = 7.05;
-    const REVEAL_OFFSET = 6.20;
-    const REPLAY_OFFSET = 7.90;
+    const T_FALL_END = 3.22;
+    const T_BOUNCE_BOT = 3.62;
+    const T_REBOUND_END = 5.28;
+    const T_TOTAL = 7.25;
+    const REVEAL_OFFSET = 6.35;
+    const REPLAY_OFFSET = 8.05;
 
-    // 3D coordinates calibrated to align with stage-backdrop.png (9:16 perspective)
+    // 3D coordinates calibrated to align with stage-backdrop.png (deep bottomless pit)
     const DECK_Y = -0.74;
-    const PIT_Y = -1.36;
+    const PIT_Y = -2.65;
     const PIT_HALF_W = 1.04;
     const START_X = -2.42;
     const END_X = 2.42;
@@ -996,111 +996,51 @@
     frontFill.position.set(2.2, 1.8, 6.2);
     scene.add(frontFill);
 
-    // Golden pit uplight shining UP from the illuminated trampoline bed
-    const pitUplight = new THREE.PointLight(0xf6be6c, 4.5, 6.5, 1.5);
-    pitUplight.position.set(0, PIT_Y + 0.35, 0.45);
+    // Golden pit uplight rising subtly from the unseen depths of the abyss
+    const pitUplight = new THREE.PointLight(0xf6be6c, 2.2, 7.5, 1.45);
+    pitUplight.position.set(0, DECK_Y - 0.55, 0.35);
     scene.add(pitUplight);
 
     // =========================================================================
-    // 4. INVISIBLE DEPTH OCCLUDERS + SHADOW CATCHER + DEFORMABLE TRAMPOLINE GLOW
+    // 4. INVISIBLE DEPTH OCCLUDER, SIDE-DECK SHADOW CATCHERS & ABYSS GLOW
     // =========================================================================
-    // Front stage apron occluder: lets the dancer genuinely disappear behind the
-    // front timber lip of the photographic pit when plunging into the trampoline!
+    // Front stage apron occluder: aligns with the front timber pit lip so the
+    // dancer disappears completely down into the bottomless dark pit!
     const occluderMat = new THREE.MeshBasicMaterial({
       colorWrite: false,
       depthWrite: true
     });
-    const frontPitLip = new THREE.Mesh(new THREE.BoxGeometry(6.8, 3.2, 0.8), occluderMat);
-    frontPitLip.position.set(0, DECK_Y - 1.72, 0.82);
+    const frontPitLip = new THREE.Mesh(new THREE.BoxGeometry(7.2, 5.2, 0.9), occluderMat);
+    frontPitLip.position.set(0, DECK_Y - 2.76, 0.65);
     frontPitLip.renderOrder = -2;
     scene.add(frontPitLip);
 
-    // Shadow catcher aligned to the photographic deck & illuminated trampoline surface
-    const shadowCatchMat = new THREE.ShadowMaterial({ opacity: 0.42, color: 0x0b0704 });
-    const deckShadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 2.2), shadowCatchMat);
-    deckShadowPlane.rotation.x = -Math.PI / 2;
-    deckShadowPlane.position.set(0, DECK_Y + 0.002, 0);
-    deckShadowPlane.receiveShadow = true;
-    scene.add(deckShadowPlane);
+    // Shadow catchers ONLY on left & right solid timber decks (no floating shadow over empty abyss!)
+    const shadowCatchMat = new THREE.ShadowMaterial({ opacity: 0.44, color: 0x090603 });
+    const leftShadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.2), shadowCatchMat);
+    leftShadowPlane.rotation.x = -Math.PI / 2;
+    leftShadowPlane.position.set(-PIT_HALF_W - 1.30, DECK_Y + 0.002, 0);
+    leftShadowPlane.receiveShadow = true;
+    scene.add(leftShadowPlane);
 
-    // Deformable warm-golden trampoline tension shimmer inside the recessed pit
-    const trampW = PIT_HALF_W * 2.02;
-    const trampD = 1.25;
-    const trampGeo = new THREE.PlaneGeometry(trampW, trampD, 28, 12);
-    trampGeo.rotateX(-Math.PI / 2);
-    const trampBaseY = new Float32Array(trampGeo.attributes.position.count);
-    for (let i = 0; i < trampBaseY.length; i++) trampBaseY[i] = trampGeo.attributes.position.getY(i);
+    const rightShadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.2), shadowCatchMat);
+    rightShadowPlane.rotation.x = -Math.PI / 2;
+    rightShadowPlane.position.set(PIT_HALF_W + 1.30, DECK_Y + 0.002, 0);
+    rightShadowPlane.receiveShadow = true;
+    scene.add(rightShadowPlane);
 
-    const trampGlowMat = new THREE.MeshBasicMaterial({
-      color: 0xf4c77c,
+    // Soft radial golden mist glow rising subtly from the deep pit opening on bounce impact
+    const abyssGlowMat = new THREE.MeshBasicMaterial({
+      map: warmMistTex,
+      color: 0xd89c4c,
       transparent: true,
       opacity: 0.0,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     });
-    const trampMesh = new THREE.Mesh(trampGeo, trampGlowMat);
-    trampMesh.position.set(0, DECK_Y - 0.10, 0);
-    scene.add(trampMesh);
-
-    const trampEdgePoints = 33;
-    const trampEdgeGeo = new THREE.BufferGeometry();
-    const trampEdgePos = new Float32Array(trampEdgePoints * 3);
-    trampEdgeGeo.setAttribute('position', new THREE.BufferAttribute(trampEdgePos, 3));
-    const trampEdgeMat = new THREE.LineBasicMaterial({
-      color: 0xffe0a8,
-      transparent: true,
-      opacity: 0.0,
-      blending: THREE.AdditiveBlending
-    });
-    const trampEdgeLine = new THREE.Line(trampEdgeGeo, trampEdgeMat);
-    trampEdgeLine.position.set(0, DECK_Y - 0.09, trampD * 0.46);
-    scene.add(trampEdgeLine);
-
-    function deformTrampoline(flexAmount, impactX) {
-      const pos = trampGeo.attributes.position;
-      for (let i = 0; i < pos.count; i++) {
-        const vx = pos.getX(i);
-        const vz = pos.getZ(i);
-        const nx = Math.max(0, 1 - Math.pow(vx / (trampW * 0.5), 2));
-        const nz = Math.max(0, 1 - Math.pow(vz / (trampD * 0.5), 2));
-        const distX = (vx - impactX) / (trampW * 0.44);
-        const bell = Math.exp(-distX * distX * 1.4);
-        pos.setY(i, trampBaseY[i] - flexAmount * nx * (0.45 + 0.55 * nz) * (0.45 + 0.55 * bell));
-      }
-      pos.needsUpdate = true;
-
-      const ePos = trampEdgeGeo.attributes.position;
-      for (let i = 0; i < trampEdgePoints; i++) {
-        const u = i / (trampEdgePoints - 1);
-        const vx = (u - 0.5) * trampW;
-        const nx = Math.max(0, 1 - Math.pow(vx / (trampW * 0.5), 2));
-        const distX = (vx - impactX) / (trampW * 0.44);
-        const bell = Math.exp(-distX * distX * 1.4);
-        ePos.setXYZ(i, vx, -flexAmount * nx * 0.85 * (0.45 + 0.55 * bell), 0);
-      }
-      ePos.needsUpdate = true;
-
-      const mag = Math.min(1, Math.abs(flexAmount) * 2.2);
-      trampGlowMat.opacity = mag * 0.24;
-      trampEdgeMat.opacity = mag * 0.72;
-    }
-    deformTrampoline(0, 0);
-
-    // Expanding warm golden shockwave ring on trampoline impact
-    const shockRingGeo = new THREE.RingGeometry(0.14, 0.24, 48);
-    shockRingGeo.rotateX(-Math.PI / 2);
-    const shockRingMat = new THREE.MeshBasicMaterial({
-      color: 0xffd58e,
-      transparent: true,
-      opacity: 0,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      side: THREE.DoubleSide
-    });
-    const shockRing = new THREE.Mesh(shockRingGeo, shockRingMat);
-    shockRing.position.set(0, DECK_Y - 0.06, 0);
-    scene.add(shockRing);
-    let shockAge = -1;
+    const abyssGlowMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), abyssGlowMat);
+    abyssGlowMesh.position.set(0, DECK_Y + 0.14, -0.15);
+    scene.add(abyssGlowMesh);
 
     // =========================================================================
     // 5. SCULPTED 3D ARTICULATED DANCER (Warm Charcoal Wool Coat & Rim Light)
@@ -1491,13 +1431,12 @@
     createMistLayer(7, -1.8, -0.7, -0.5, 1.4, 2.2, 3.6, 0.12, 1);
     createMistLayer(5, 0.6, 1.6, -0.7, 0.9, 1.8, 3.0, 0.08, -1);
 
-    // Golden mist burst puffs spawned on trampoline impact
+    // Golden mist burst plumes erupting upward from the deep unseen pit
     const bouncePuffs = [];
     function spawnBounceMist3D() {
-      shockAge = 0;
-      for (let i = 0; i < 18; i++) {
-        const angle = (i / 18) * Math.PI * 2 + Math.random() * 0.3;
-        const speed = 0.65 + Math.random() * 1.15;
+      for (let i = 0; i < 16; i++) {
+        const angle = (i / 16) * Math.PI * 2 + Math.random() * 0.3;
+        const speed = 0.55 + Math.random() * 1.15;
         const mat = new THREE.MeshBasicMaterial({
           map: warmMistTex,
           transparent: true,
@@ -1506,22 +1445,22 @@
           blending: THREE.AdditiveBlending
         });
         const mesh = new THREE.Mesh(mistGeo, mat);
-        const size = 0.65 + Math.random() * 0.72;
+        const size = 0.72 + Math.random() * 0.85;
         mesh.scale.set(size * 1.25, size * 0.95, 1);
         mesh.position.set(
-          (Math.random() - 0.5) * 0.55,
-          DECK_Y - 0.06,
+          (Math.random() - 0.5) * 0.85,
+          DECK_Y - 0.28,
           (Math.random() - 0.5) * 0.45
         );
         scene.add(mesh);
         bouncePuffs.push({
           mesh,
           mat,
-          vx: Math.cos(angle) * speed * 1.2,
-          vy: 0.38 + Math.random() * 0.92,
-          vz: Math.sin(angle) * speed * 0.5,
+          vx: Math.cos(angle) * speed * 1.1,
+          vy: 0.65 + Math.random() * 1.35,
+          vz: Math.sin(angle) * speed * 0.45,
           life: 0,
-          maxLife: 1.25 + Math.random() * 0.7,
+          maxLife: 1.45 + Math.random() * 0.75,
           baseSize: size
         });
       }
@@ -1611,12 +1550,12 @@
         elbR = 0.22 + Math.max(0, -s) * 0.18;
         coatBillow = 0.10 + Math.abs(s) * 0.12;
       } else if (t < T_FALL_END) {
-        // PHASE 2: Steps off the timber ledge & pitches into belly-down freefall
+        // PHASE 2: Steps off the timber ledge & plunges deep out of sight into the dark pit
         const u = (t - T_WALK1_END) / (T_FALL_END - T_WALK1_END);
         const easeDrop = u * u;
-        const rotEase = smoothstep(0.05, 0.92, u);
+        const rotEase = smoothstep(0.05, 0.88, u);
 
-        x = lerp(-PIT_HALF_W, -0.02, u);
+        x = lerp(-PIT_HALF_W, -0.04, Math.pow(u, 0.85));
         comY = lerp(standingComY, bellyContactY, easeDrop);
 
         bodyPitch = lerp(0, -Math.PI * 0.47, rotEase);
@@ -1836,10 +1775,8 @@
       revealed = false;
       replayShown = false;
       spawnedForCycle = false;
-      shockAge = -1;
-      shockRingMat.opacity = 0;
       dancer.root.visible = false;
-      deformTrampoline(0, 0);
+      abyssGlowMat.opacity = 0;
 
       for (const p of bouncePuffs) {
         scene.remove(p.mesh);
@@ -1872,16 +1809,16 @@
       const sceneTime = sceneStart !== null ? (now - sceneStart) / 1000 : -1;
       const energy = Math.min(1, tapStep / SCENE_TRIGGER_STEP);
 
-      // Dancer & trampoline update
+      // Dancer & deep abyss rebound glow update
       let bouncePulse = 0;
       if (sceneTime >= 0 && sceneTime <= T_TOTAL + 0.35) {
         dancer.root.visible = true;
         const st = updateDancerKinematics(Math.min(sceneTime, T_TOTAL + 0.35));
-        deformTrampoline(st.trampFlex, Math.max(-0.8, Math.min(0.8, st.x)));
         bouncePulse = Math.max(0, st.trampFlex);
+        abyssGlowMat.opacity = bouncePulse * 0.28;
       } else {
         dancer.root.visible = false;
-        deformTrampoline(0, 0);
+        abyssGlowMat.opacity = 0;
       }
 
       // Dynamic warm-amber lighting intensity responding to buildup & impact
@@ -1890,25 +1827,11 @@
           ? smoothstep(T_WALK1_END - 0.2, T_WALK1_END + 0.5, sceneTime) *
             (1 - smoothstep(T_REBOUND_END, T_REBOUND_END + 0.9, sceneTime))
           : 0;
-      keySpot.intensity = 72 + energy * 24 + heroBoost * 34 + bouncePulse * 48;
-      pitUplight.intensity = 3.5 + energy * 2.5 + heroBoost * 3.8 + bouncePulse * 11.0;
+      keySpot.intensity = 72 + energy * 24 + heroBoost * 34 + bouncePulse * 32;
+      pitUplight.intensity = 2.2 + energy * 1.8 + heroBoost * 2.8 + bouncePulse * 6.5;
 
       const beamPulse = reducedMotion ? 0 : Math.sin(elapsed * 0.85) * 0.025;
-      stageBackdrop.style.filter = `brightness(${(0.94 + energy * 0.10 + bouncePulse * 0.22 + beamPulse).toFixed(3)}) contrast(${(1.0 + energy * 0.04).toFixed(3)})`;
-
-      // Expanding warm golden bounce shockwave ring
-      if (shockAge >= 0) {
-        shockAge += dt;
-        const u = shockAge / 1.15;
-        if (u >= 1) {
-          shockAge = -1;
-          shockRingMat.opacity = 0;
-        } else {
-          const s = 1.0 + u * 6.2;
-          shockRing.scale.set(s, 1, s);
-          shockRingMat.opacity = (1 - u) * (1 - u) * 0.55;
-        }
-      }
+      stageBackdrop.style.filter = `brightness(${(0.94 + energy * 0.10 + bouncePulse * 0.14 + beamPulse).toFixed(3)}) contrast(${(1.0 + energy * 0.04).toFixed(3)})`;
 
       // Atmospheric 3D golden mist layers
       if (!reducedMotion) {
@@ -1941,7 +1864,7 @@
         const u = p.life / p.maxLife;
         const sc = p.baseSize * (1 + u * 1.45);
         p.mesh.scale.set(sc * 1.25, sc * 0.95, 1);
-        p.mat.opacity = Math.sin(u * Math.PI) * 0.42;
+        p.mat.opacity = Math.sin(u * Math.PI) * 0.18;
       }
 
       // Floating warm amber dust motes
