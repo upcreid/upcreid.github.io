@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0E0F11">
+  <title>CH 01 · Soundcheck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0E0F11;
+      --surface: #15171A;
+      --surface-elevated: #1B1E23;
+      --border: rgba(242, 240, 235, 0.09);
+      --border-strong: rgba(242, 240, 235, 0.18);
+      --text: #F2F0EB;
+      --text-muted: #8B8F97;
+      --text-dim: #555961;
+      --accent: #FF5428;
+      --accent-soft: rgba(255, 84, 40, 0.14);
+      --accent-glow: rgba(255, 84, 40, 0.45);
+      --amber: #F5A623;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(20px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 84, 40, 0.06), transparent 55%);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body.on-air {
+      cursor: default;
+      background-image:
+        radial-gradient(circle at 50% 15%, rgba(255, 84, 40, 0.13), transparent 60%);
+    }
+
+    .console {
+      width: 100%;
+      max-width: 440px;
+      min-height: calc(100dvh - 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .channel-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      transition: border-color 0.35s ease, color 0.35s ease, background 0.35s ease;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .status-pill.checking {
+      border-color: rgba(245, 166, 35, 0.35);
+      color: var(--amber);
+    }
+
+    .status-pill.checking .status-dot {
+      background: var(--amber);
+      box-shadow: 0 0 8px rgba(245, 166, 35, 0.65);
+    }
+
+    .status-pill.live {
+      border-color: rgba(255, 84, 40, 0.55);
+      background: var(--accent-soft);
+      color: #FF7B59;
+    }
+
+    .status-pill.live .status-dot {
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+      animation: ledPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes ledPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Meter Module */
+    .meter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 16px 14px;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    body.on-air .meter-card {
+      border-color: rgba(255, 84, 40, 0.32);
+      box-shadow: 0 0 32px rgba(255, 84, 40, 0.08);
+    }
+
+    .meter-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .db-value {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      transition: color 0.3s ease;
+    }
+
+    body.on-air .db-value {
+      color: #FF7B59;
+    }
+
+    .wave-wrap {
+      width: 100%;
+      height: 68px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    canvas#wave {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .gain-steps {
+      display: grid;
+      grid-template-columns: repeat(18, 1fr);
+      gap: 3px;
+      margin-top: 12px;
+    }
+
+    .gain-seg {
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(242, 240, 235, 0.09);
+      transition: background 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .gain-seg.active {
+      background: var(--text);
+    }
+
+    .gain-seg.active.warm {
+      background: var(--amber);
+    }
+
+    .gain-seg.active.hot {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    /* Message Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 2px;
+      gap: 14px;
+    }
+
+    .standby-cue {
+      text-align: center;
+      padding: 20px 12px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .standby-cue.hidden {
+      display: none;
+    }
+
+    .standby-quote {
+      font-size: clamp(22px, 6vw, 26px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 10px;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .standby-quote.swap {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .standby-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .lines {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .line {
+      opacity: 0;
+      transform: translateY(14px);
+      max-height: 0;
+      overflow: hidden;
+      transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        max-height 0.5s ease;
+    }
+
+    .line.visible {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 200px;
+    }
+
+    .line-text {
+      font-size: clamp(22px, 6vw, 27px);
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .line-text.secondary {
+      color: rgba(242, 240, 235, 0.88);
+    }
+
+    .line-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Final Date Reveal */
+    .final-card {
+      margin-top: 6px;
+      padding: 18px 18px 18px 20px;
+      border-radius: 14px;
+      background: var(--surface-elevated);
+      border: 1px solid rgba(255, 84, 40, 0.42);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--accent);
+    }
+
+    .final-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FF7B59;
+      margin-bottom: 6px;
+    }
+
+    .final-text {
+      font-size: clamp(22px, 6.2vw, 26px);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .final-emoji {
+      font-size: 36px;
+      line-height: 1.2;
+      letter-spacing: 0.16em;
+      text-align: center;
+      padding-top: 6px;
+    }
+
+    /* Bottom Controls */
+    .controls {
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tap-btn {
+      width: 100%;
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .tap-btn:active,
+    .tap-btn.pressed {
+      transform: scale(0.98);
+      border-color: var(--accent);
+      background: rgba(255, 84, 40, 0.12);
+    }
+
+    .tap-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mic-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(255, 84, 40, 0.55);
+      animation: ringPulse 2s ease-out infinite;
+    }
+
+    @keyframes ringPulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 84, 40, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(255, 84, 40, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 84, 40, 0); }
+    }
+
+    .tap-count {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hint-text {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      min-height: 16px;
+      text-align: center;
+    }
+
+    .audio-btn {
+      display: none;
+      appearance: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .audio-btn.visible {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .audio-btn:hover,
+    .audio-btn:active {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .replay-btn {
+      display: none;
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .replay-btn:hover,
+    .replay-btn:active {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    body.on-air .tap-btn,
+    body.on-air .hint-text {
+      display: none;
+    }
+
+    body.on-air .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="console" id="console">
+    <header class="topbar">
+      <span class="channel-tag">CH 01 · MIC</span>
+      <div class="topbar-right">
+        <button type="button" class="audio-btn" id="audioBtn" aria-label="Couper ou activer le son">Son · On</button>
+        <div class="status-pill" id="statusPill" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="statusText">STANDBY</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="meter-card" aria-label="Niveau du micro">
+      <div class="meter-header">
+        <span>GAIN · INPUT</span>
+        <span class="db-value" id="dbValue">-∞ dB</span>
+      </div>
+      <div class="wave-wrap">
+        <canvas id="wave"></canvas>
+      </div>
+      <div class="gain-steps" aria-hidden="true">
+        <div class="gain-seg" data-seg="1"></div>
+        <div class="gain-seg" data-seg="2"></div>
+        <div class="gain-seg" data-seg="3"></div>
+        <div class="gain-seg" data-seg="4"></div>
+        <div class="gain-seg" data-seg="5"></div>
+        <div class="gain-seg" data-seg="6"></div>
+        <div class="gain-seg" data-seg="7"></div>
+        <div class="gain-seg" data-seg="8"></div>
+        <div class="gain-seg" data-seg="9"></div>
+        <div class="gain-seg" data-seg="10"></div>
+        <div class="gain-seg" data-seg="11"></div>
+        <div class="gain-seg" data-seg="12"></div>
+        <div class="gain-seg warm" data-seg="13"></div>
+        <div class="gain-seg warm" data-seg="14"></div>
+        <div class="gain-seg warm" data-seg="15"></div>
+        <div class="gain-seg hot" data-seg="16"></div>
+        <div class="gain-seg hot" data-seg="17"></div>
+        <div class="gain-seg hot" data-seg="18"></div>
+      </div>
+    </section>
+
+    <section class="stage" aria-live="polite">
+      <div class="standby-cue" id="standbyCue">
+        <p class="standby-quote" id="standbyQuote">« Un, deux… »</p>
+        <p class="standby-sub" id="standbySub">Tape sur l'écran pour ouvrir le micro.</p>
+      </div>
+
+      <div class="lines" id="lines">
+        <div class="line" data-step="16">
+          <div class="final-card">
+            <div class="final-label">● Date</div>
+            <p class="final-text">Bloque ton 18 février à 19h00.</p>
+          </div>
+        </div>
+
+        <div class="line" data-step="17">
+          <div class="line-meta">● Lieu</div>
+          <p class="line-text">On retourne au Palace&nbsp;!</p>
+        </div>
+
+        <div class="line" data-step="18">
+          <p class="final-emoji" aria-label="Micro, bière et bisous">🎤 🍺 😘</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <button type="button" class="tap-btn" id="tapBtn">
+        <span class="tap-btn-left">
+          <span class="mic-dot"></span>
+          <span id="tapLabel">Tap · Tester le micro</span>
+        </span>
+        <span class="tap-count" id="tapCount">0 / 18</span>
+      </button>
+      <p class="hint-text" id="hintText">Appuie n'importe où sur l'écran</p>
+      <button type="button" class="replay-btn" id="replayBtn">↺ Rejouer</button>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const MAX_STEP = 18;
+      const REVEAL_START = 16;
+
+      const DB_LABELS = [
+        '-∞ dB',
+        '-48 dB',
+        '-45 dB',
+        '-42 dB',
+        '-39 dB',
+        '-36 dB',
+        '-33 dB',
+        '-30 dB',
+        '-27 dB',
+        '-24 dB',
+        '-21 dB',
+        '-18 dB',
+        '-15 dB',
+        '-12 dB',
+        '-9 dB',
+        '-6 dB',
+        '-4 dB',
+        '-2 dB',
+        '0 dB'
+      ];
+
+      const BASE_LEVELS = [
+        0.05, 0.10, 0.14, 0.18, 0.22, 0.26, 0.30, 0.35, 0.40,
+        0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90
+      ];
+
+      const WARMUP_QUOTES = [
+        "« Un, deux… »",
+        "Allô ?",
+        "Aude ?",
+        "Madame Sabin ?",
+        "Bonsoir.",
+        "Est-ce que tu m'entends bien ?",
+        "J'espère que tu vas bien.",
+        "Moi ça va, merci de demander.",
+        "Si je te dis…",
+        "Kevin ?",
+        "Tu penses à quoi ?",
+        "Et si je rajoute Robin ?",
+        "Tu l'as ?",
+        "Si tu l'as, c'est cool !",
+        "Sinon, c'est pas grave…",
+        "Alors maintenant !"
+      ];
+
+      const WARMUP_SUBS = [
+        "Tape sur l'écran pour ouvrir le micro.",
+        "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""
+      ];
+
+      const HINTS = [
+        "Appuie n'importe où sur l'écran",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Continue…",
+        "Encore un peu…",
+        "Encore…",
+        "Dernier tap…",
+        ""
+      ];
+
+      const BTN_LABELS = [
+        "Tap · Tester le micro",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Suite",
+        "Tap · Ouvrir le micro",
+        "ON AIR"
+      ];
+
+      let step = 0;
+      let spike = 0;
+      let audioCtx = null;
+
+      const body = document.body;
+      const statusPill = document.getElementById('statusPill');
+      const statusText = document.getElementById('statusText');
+      const dbValue = document.getElementById('dbValue');
+      const standbyCue = document.getElementById('standbyCue');
+      const standbyQuote = document.getElementById('standbyQuote');
+      const standbySub = document.getElementById('standbySub');
+      const tapBtn = document.getElementById('tapBtn');
+      const tapLabel = document.getElementById('tapLabel');
+      const tapCount = document.getElementById('tapCount');
+      const hintText = document.getElementById('hintText');
+      const replayBtn = document.getElementById('replayBtn');
+      const audioBtn = document.getElementById('audioBtn');
+      const segs = Array.from(document.querySelectorAll('.gain-seg'));
+      const lineEls = Array.from(document.querySelectorAll('.line'));
+
+      // ---- Procedural Punk Band Engine (crescendo volume tied to console gain 1..18) ----
+      const punk = {
+        ctx: null,
+        fader: null,
+        consoleFilter: null,
+        started: false,
+        muted: false,
+        timer: null,
+        eighthIdx: 0,
+        // Classic energetic 8-bar punk progression in A (root Hz for bass & power chords)
+        // A5 -> F#5 -> D5 -> E5 -> A5 -> C5 -> D5 -> E5
+        chords: [110.00, 92.50, 73.42, 82.41, 110.00, 130.81, 146.83, 164.81],
+        // Catchy high-energy punk lead guitar riff over the 8 bars (8 eighths per bar, null = rest)
+        leadRiff: [
+          [440.00, null, 554.37, 440.00, 493.88, null, 440.00, null], // A5
+          [369.99, null, 440.00, 493.88, 554.37, null, 493.88, null], // F#5
+          [587.33, null, 554.37, 493.88, 440.00, null, 493.88, null], // D5
+          [659.25, 659.25, null, 587.33, 554.37, null, 493.88, null], // E5
+          [440.00, null, 554.37, 659.25, 587.33, null, 554.37, null], // A5
+          [523.25, null, 587.33, 659.25, 587.33, null, 523.25, null], // C5
+          [587.33, null, 659.25, 739.99, 659.25, null, 587.33, null], // D5
+          [659.25, null, 739.99, 783.99, 880.00, null, 659.25, null]  // E5 -> climb!
+        ]
+      };
+
+      function makeDistortionCurve(amount) {
+        const samples = 256;
+        const curve = new Float32Array(samples);
+        for (let i = 0; i < samples; i++) {
+          const x = (i * 2) / samples - 1;
+          curve[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
+        }
+        return curve;
+      }
+
+      function updatePunkCrescendo(currentStep) {
+        if (!punk.ctx || !punk.fader || !punk.consoleFilter) return;
+        const now = punk.ctx.currentTime;
+        if (punk.muted || currentStep === 0) {
+          punk.fader.gain.setTargetAtTime(0.0001, now, 0.12);
+          punk.consoleFilter.frequency.setTargetAtTime(480, now, 0.15);
+          return;
+        }
+        // Smooth perceptual volume crescendo from backstage whisper (0.025) to full stage (0.42)
+        const p = currentStep / MAX_STEP;
+        const vol = 0.025 + Math.pow(p, 1.55) * 0.395;
+        // Console filter opens from muffled backstage door (520 Hz) to crisp live stage (9500 Hz)
+        const cutoff = 520 * Math.pow(18.5, p);
+        punk.fader.gain.setTargetAtTime(vol, now, 0.14);
+        punk.consoleFilter.frequency.setTargetAtTime(cutoff, now, 0.16);
+      }
+
+      function startPunkMusic() {
+        if (punk.started) {
+          if (punk.ctx && punk.ctx.state === 'suspended') punk.ctx.resume();
+          return;
+        }
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ac = new AC();
+          if (ac.state === 'suspended') ac.resume();
+          punk.ctx = ac;
+          punk.started = true;
+
+          // Tight punchy bus compressor
+          const comp = ac.createDynamicsCompressor();
+          comp.threshold.value = -12;
+          comp.knee.value = 14;
+          comp.ratio.value = 5;
+          comp.attack.value = 0.003;
+          comp.release.value = 0.12;
+
+          // Console fader (controls crescendo volume) + console tone filter
+          const consoleFilter = ac.createBiquadFilter();
+          consoleFilter.type = 'lowpass';
+          consoleFilter.frequency.value = 520;
+          consoleFilter.Q.value = 0.8;
+          punk.consoleFilter = consoleFilter;
+
+          const fader = ac.createGain();
+          fader.gain.value = 0.0001;
+          punk.fader = fader;
+
+          comp.connect(consoleFilter);
+          consoleFilter.connect(fader);
+          fader.connect(ac.destination);
+
+          // Shared guitar amp chain (warm overdrive + 4x12 cabinet filter)
+          const drive = ac.createWaveShaper();
+          drive.curve = makeDistortionCurve(34);
+          drive.oversample = '2x';
+          const cabLow = ac.createBiquadFilter();
+          cabLow.type = 'highpass';
+          cabLow.frequency.value = 130;
+          const cabHigh = ac.createBiquadFilter();
+          cabHigh.type = 'lowpass';
+          cabHigh.frequency.value = 3100;
+          const gtrBus = ac.createGain();
+          gtrBus.gain.value = 0.24;
+          drive.connect(cabLow);
+          cabLow.connect(cabHigh);
+          cabHigh.connect(gtrBus);
+          gtrBus.connect(comp);
+
+          // Noise buffer for punk snare, hi-hats & crash cymbal
+          const noiseBuf = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.45), ac.sampleRate);
+          const nData = noiseBuf.getChannelData(0);
+          for (let i = 0; i < nData.length; i++) nData[i] = Math.random() * 2 - 1;
+
+          function playPowerChord(rootHz, time, dur, accent) {
+            // Root + 5th + Octave downstroke punk power chord
+            const freqs = [rootHz, rootHz * 1.498, rootHz * 2];
+            const env = ac.createGain();
+            env.gain.setValueAtTime(0.0001, time);
+            env.gain.linearRampToValueAtTime(accent ? 0.55 : 0.38, time + 0.006);
+            env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+            env.connect(drive);
+
+            freqs.forEach((f, idx) => {
+              const o = ac.createOscillator();
+              o.type = 'sawtooth';
+              o.frequency.setValueAtTime(f * (idx === 1 ? 1.003 : 1), time);
+              o.connect(env);
+              o.start(time);
+              o.stop(time + dur + 0.02);
+            });
+          }
+
+          function playPunkBass(rootHz, time, dur) {
+            // Punchy picked punk bass (octave below guitar power chord)
+            const freq = rootHz > 105 ? rootHz * 0.5 : rootHz;
+            const o = ac.createOscillator();
+            const f = ac.createBiquadFilter();
+            const g = ac.createGain();
+            o.type = 'sawtooth';
+            o.frequency.setValueAtTime(freq, time);
+            f.type = 'lowpass';
+            f.frequency.setValueAtTime(620, time);
+            f.frequency.exponentialRampToValueAtTime(220, time + dur);
+            g.gain.setValueAtTime(0.0001, time);
+            g.gain.linearRampToValueAtTime(0.32, time + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+            o.connect(f);
+            f.connect(g);
+            g.connect(comp);
+            o.start(time);
+            o.stop(time + dur + 0.02);
+          }
+
+          function playPunkKick(time) {
+            const o = ac.createOscillator();
+            const g = ac.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(145, time);
+            o.frequency.exponentialRampToValueAtTime(42, time + 0.09);
+            g.gain.setValueAtTime(0.001, time);
+            g.gain.linearRampToValueAtTime(0.42, time + 0.004);
+            g.gain.exponentialRampToValueAtTime(0.001, time + 0.16);
+            o.connect(g);
+            g.connect(comp);
+            o.start(time);
+            o.stop(time + 0.18);
+          }
+
+          function playPunkSnare(time) {
+            const src = ac.createBufferSource();
+            src.buffer = noiseBuf;
+            const bp = ac.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.value = 1850;
+            bp.Q.value = 0.85;
+            const ng = ac.createGain();
+            ng.gain.setValueAtTime(0.0001, time);
+            ng.gain.linearRampToValueAtTime(0.28, time + 0.003);
+            ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
+            src.connect(bp);
+            bp.connect(ng);
+            ng.connect(comp);
+            src.start(time);
+            src.stop(time + 0.16);
+
+            const body = ac.createOscillator();
+            const bg = ac.createGain();
+            body.type = 'triangle';
+            body.frequency.setValueAtTime(230, time);
+            body.frequency.exponentialRampToValueAtTime(120, time + 0.06);
+            bg.gain.setValueAtTime(0.0001, time);
+            bg.gain.linearRampToValueAtTime(0.24, time + 0.003);
+            bg.gain.exponentialRampToValueAtTime(0.0001, time + 0.08);
+            body.connect(bg);
+            bg.connect(comp);
+            body.start(time);
+            body.stop(time + 0.09);
+          }
+
+          function playCymbal(time, dur, level) {
+            const src = ac.createBufferSource();
+            src.buffer = noiseBuf;
+            const hp = ac.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.value = 6200;
+            const g = ac.createGain();
+            g.gain.setValueAtTime(0.0001, time);
+            g.gain.linearRampToValueAtTime(level, time + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+            src.connect(hp);
+            hp.connect(g);
+            g.connect(comp);
+            src.start(time);
+            src.stop(time + dur + 0.02);
+          }
+
+          // Lead guitar amp channel (brighter mid-boosted crunch so the lead cuts through)
+          const leadDrive = ac.createWaveShaper();
+          leadDrive.curve = makeDistortionCurve(42);
+          leadDrive.oversample = '2x';
+          const leadTone = ac.createBiquadFilter();
+          leadTone.type = 'bandpass';
+          leadTone.frequency.value = 1450;
+          leadTone.Q.value = 0.75;
+          const leadBus = ac.createGain();
+          leadBus.gain.value = 0.16;
+          leadDrive.connect(leadTone);
+          leadTone.connect(leadBus);
+          leadBus.connect(comp);
+
+          function playLeadGuitar(freq, time, dur) {
+            const o1 = ac.createOscillator();
+            const o2 = ac.createOscillator();
+            const env = ac.createGain();
+            o1.type = 'sawtooth';
+            o2.type = 'square';
+            o1.frequency.setValueAtTime(freq, time);
+            o2.frequency.setValueAtTime(freq * 1.004, time);
+            // Subtle punk string-bend attack
+            o1.frequency.setValueAtTime(freq * 0.985, time);
+            o1.frequency.exponentialRampToValueAtTime(freq, time + 0.025);
+            env.gain.setValueAtTime(0.0001, time);
+            env.gain.linearRampToValueAtTime(0.45, time + 0.008);
+            env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+            o1.connect(env);
+            o2.connect(env);
+            env.connect(leadDrive);
+            o1.start(time);
+            o2.start(time);
+            o1.stop(time + dur + 0.02);
+            o2.stop(time + dur + 0.02);
+          }
+
+          function playPunkTom(freq, time) {
+            // Punchy drum-tom body + crisp drumstick attack so it cuts right through the guitars
+            const o = ac.createOscillator();
+            const g = ac.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq * 1.75, time);
+            o.frequency.exponentialRampToValueAtTime(freq, time + 0.085);
+            g.gain.setValueAtTime(0.0001, time);
+            g.gain.linearRampToValueAtTime(0.58, time + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + 0.22);
+            o.connect(g);
+            g.connect(comp);
+            o.start(time);
+            o.stop(time + 0.24);
+
+            // Stick transient click
+            const src = ac.createBufferSource();
+            src.buffer = noiseBuf;
+            const bp = ac.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.value = 3200;
+            bp.Q.value = 1.5;
+            const ng = ac.createGain();
+            ng.gain.setValueAtTime(0.0001, time);
+            ng.gain.linearRampToValueAtTime(0.28, time + 0.002);
+            ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.025);
+            src.connect(bp);
+            bp.connect(ng);
+            ng.connect(comp);
+            src.start(time);
+            src.stop(time + 0.03);
+          }
+
+          function playCowbell(time) {
+            // Classic punk/rock metallic cowbell cutting right through the mix
+            const bp = ac.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.value = 1100;
+            bp.Q.value = 2.2;
+            const g = ac.createGain();
+            g.gain.setValueAtTime(0.0001, time);
+            g.gain.linearRampToValueAtTime(0.32, time + 0.002);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
+            bp.connect(g);
+            g.connect(comp);
+            [560, 845].forEach((f) => {
+              const o = ac.createOscillator();
+              o.type = 'square';
+              o.frequency.setValueAtTime(f, time);
+              o.connect(bp);
+              o.start(time);
+              o.stop(time + 0.16);
+            });
+          }
+
+          function playClapPerc(time) {
+            // Loud live crowd clap layered on snare beats in the final 5 taps
+            [0, 0.011, 0.022].forEach((offset, idx) => {
+              const src = ac.createBufferSource();
+              src.buffer = noiseBuf;
+              const bp = ac.createBiquadFilter();
+              bp.type = 'bandpass';
+              bp.frequency.value = 2100;
+              bp.Q.value = 1.1;
+              const g = ac.createGain();
+              g.gain.setValueAtTime(0.0001, time + offset);
+              g.gain.linearRampToValueAtTime(idx === 2 ? 0.42 : 0.28, time + offset + 0.003);
+              g.gain.exponentialRampToValueAtTime(0.0001, time + offset + (idx === 2 ? 0.14 : 0.03));
+              src.connect(bp);
+              bp.connect(g);
+              g.connect(comp);
+              src.start(time + offset);
+              src.stop(time + offset + 0.16);
+            });
+          }
+
+          // ~168 BPM punk eighth notes (178 ms per 8th note, 8 eighths per bar)
+          const EIGHTH_MS = 178;
+          function tickEighth() {
+            if (!punk.ctx || punk.ctx.state !== 'running') return;
+            const now = ac.currentTime;
+            const dur = EIGHTH_MS / 1000;
+            const idx = punk.eighthIdx++;
+            const barIdx = Math.floor(idx / 8) % punk.chords.length;
+            const pos = idx % 8; // 0..7 eighths in bar
+            const root = punk.chords[barIdx];
+
+            // Driving downstroke punk guitar + bass on every 8th note
+            playPowerChord(root, now, dur * 0.92, pos === 0 || pos === 4);
+            playPunkBass(root, now, dur * 0.88);
+
+            // Punk lead guitar melody cutting over the rhythm riff
+            const leadNote = punk.leadRiff[barIdx][pos];
+            if (leadNote) {
+              playLeadGuitar(leadNote, now, dur * 1.35);
+            }
+
+            // Classic fast punk drum beat:
+            // Kick on 1 (0), 2-and (3), 3 (4)
+            if (pos === 0 || pos === 3 || pos === 4) {
+              playPunkKick(now);
+            }
+            // Snappy punk snare on 2 (2) and 4 (6)
+            if (pos === 2 || pos === 6) {
+              playPunkSnare(now);
+            }
+            // Crash on bar 1 & bar 5, driving hi-hat on all other 8ths
+            if (pos === 0 && (barIdx === 0 || barIdx === 4)) {
+              playCymbal(now, 0.42, 0.12);
+            } else {
+              playCymbal(now, 0.05, pos % 2 === 0 ? 0.055 : 0.038);
+            }
+
+            // Extra energetic percussion ONLY during the last 5 taps (steps 14..18)
+            if (step >= MAX_STEP - 4) {
+              // Driving punk cowbell on every quarter beat (unmistakable lift!)
+              if (pos % 2 === 0) {
+                playCowbell(now);
+              }
+              // Loud crowd clap on snare beats (2 & 4)
+              if (pos === 2 || pos === 6) {
+                playClapPerc(now);
+              }
+              // Punchy floor-tom hits on off-beats + full 4-hit descending tom roll every 2nd bar
+              if (barIdx % 2 === 0 && (pos === 5 || pos === 7)) {
+                playPunkTom(pos === 5 ? 120 : 95, now);
+              } else if (barIdx % 2 === 1 && pos >= 4) {
+                const tomFreqs = [185, 150, 120, 92];
+                playPunkTom(tomFreqs[pos - 4], now);
+              }
+              // Big crash cymbal on every bar downbeat
+              if (pos === 0) {
+                playCymbal(now, 0.44, 0.22);
+              }
+            }
+          }
+
+          tickEighth();
+          punk.timer = setInterval(tickEighth, EIGHTH_MS);
+          audioBtn.classList.add('visible');
+        } catch (_) {
+          // Audio is purely optional
+        }
+      }
+
+      audioBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        punk.muted = !punk.muted;
+        audioBtn.textContent = punk.muted ? 'Son · Off' : 'Son · On';
+        updatePunkCrescendo(step);
+      });
+
+      // Subtle procedural mic tap sound (no external assets)
+      function playMicTap(currentStep) {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          if (currentStep < MAX_STEP) {
+            // Soft warm dynamic-mic tap thump, subtly rising with gain
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(100 + currentStep * 5, now);
+            osc.frequency.exponentialRampToValueAtTime(46, now + 0.085);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.08 + currentStep * 0.005, now + 0.008);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          }
+        } catch (_) {
+          // Audio is purely optional
+        }
+      }
+
+      function renderState(animated) {
+        dbValue.textContent = DB_LABELS[step];
+        tapCount.textContent = step + ' / ' + MAX_STEP;
+        tapLabel.textContent = BTN_LABELS[step];
+        hintText.textContent = HINTS[step];
+
+        const inWarmup = step < REVEAL_START;
+        standbyCue.classList.toggle('hidden', !inWarmup);
+
+        if (inWarmup) {
+          if (animated) {
+            standbyQuote.classList.add('swap');
+            setTimeout(() => {
+              if (step < REVEAL_START) {
+                standbyQuote.textContent = WARMUP_QUOTES[step];
+                standbySub.textContent = WARMUP_SUBS[step];
+                standbyQuote.classList.remove('swap');
+              }
+            }, 110);
+          } else {
+            standbyQuote.textContent = WARMUP_QUOTES[step];
+            standbySub.textContent = WARMUP_SUBS[step];
+            standbyQuote.classList.remove('swap');
+          }
+        }
+
+        segs.forEach((seg, i) => {
+          seg.classList.toggle('active', i < step);
+        });
+
+        lineEls.forEach((el) => {
+          const required = Number(el.dataset.step);
+          el.classList.toggle('visible', step >= required);
+        });
+
+        statusPill.classList.remove('checking', 'live');
+        body.classList.toggle('on-air', step >= MAX_STEP);
+
+        if (step === 0) {
+          statusText.textContent = 'STANDBY';
+        } else if (step < MAX_STEP) {
+          statusPill.classList.add('checking');
+          statusText.textContent = 'SOUNDCHECK';
+        } else {
+          statusPill.classList.add('live');
+          statusText.textContent = 'ON AIR';
+        }
+      }
+
+      function advance() {
+        if (step >= MAX_STEP) return;
+        step += 1;
+        spike = 1.0;
+
+        tapBtn.classList.add('pressed');
+        setTimeout(() => tapBtn.classList.remove('pressed'), 130);
+
+        if (navigator.vibrate) {
+          navigator.vibrate(step === MAX_STEP ? [18, 40, 24] : 12);
+        }
+
+        startPunkMusic();
+        updatePunkCrescendo(step);
+        playMicTap(step);
+        renderState(true);
+      }
+
+      function reset(e) {
+        if (e) e.stopPropagation();
+        step = 0;
+        spike = 0.25;
+        updatePunkCrescendo(0);
+        renderState(false);
+      }
+
+      // Tap anywhere on the screen to advance while in soundcheck
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('#replayBtn') || e.target.closest('#audioBtn')) return;
+        if (step < MAX_STEP) {
+          advance();
+        }
+      });
+
+      replayBtn.addEventListener('click', reset);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'Enter') {
+          if (step < MAX_STEP) {
+            e.preventDefault();
+            advance();
+          }
+        }
+      });
+
+      // HiDPI Studio Bar Waveform
+      const canvas = document.getElementById('wave');
+      const ctx = canvas.getContext('2d');
+      const BAR_COUNT = 34;
+      const phases = Array.from({ length: BAR_COUNT }, (_, i) => i * 0.42);
+      const speeds = Array.from({ length: BAR_COUNT }, (_, i) => 1.4 + (i % 5) * 0.35);
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      let lastTime = performance.now();
+      function draw(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        const t = now / 1000;
+
+        spike = Math.max(0, spike - dt * 2.4);
+
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        const midY = h / 2;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle center baseline
+        ctx.fillStyle = 'rgba(242, 240, 235, 0.07)';
+        ctx.fillRect(0, midY - 0.5, w, 1);
+
+        const gap = 4;
+        const barW = Math.max(2, (w - gap * (BAR_COUNT - 1)) / BAR_COUNT);
+        const base = BASE_LEVELS[step];
+        const energy = Math.min(1, base + spike * 0.55);
+
+        for (let i = 0; i < BAR_COUNT; i++) {
+          const x = i * (barW + gap);
+          // Bell-curve envelope so center bars feel like a live voice pickup
+          const normPos = (i / (BAR_COUNT - 1)) * 2 - 1;
+          const envelope = Math.exp(-1.7 * normPos * normPos);
+          const wave =
+            0.55 +
+            0.28 * Math.sin(t * speeds[i] * 2.4 + phases[i]) +
+            0.17 * Math.cos(t * 4.1 - i * 0.65);
+
+          const amp = Math.max(0.06, energy * (0.28 + 0.72 * envelope) * wave);
+          const barH = Math.max(3, amp * (h - 6));
+          const y = midY - barH / 2;
+
+          if (step >= MAX_STEP) {
+            ctx.fillStyle = amp > 0.58 ? '#FF5428' : 'rgba(242, 240, 235, 0.85)';
+          } else if (spike > 0.15 && amp > 0.5) {
+            ctx.fillStyle = '#FF5428';
+          } else if (step > 0) {
+            ctx.fillStyle = 'rgba(242, 240, 235, 0.78)';
+          } else {
+            ctx.fillStyle = 'rgba(242, 240, 235, 0.25)';
+          }
+
+          const radius = Math.min(barW / 2, 2);
+          ctx.beginPath();
+          ctx.roundRect(x, y, barW, barH, radius);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      renderState(false);
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-label="Architecture Infra IA/ML avec vLLM, PagedAttention, NVIDIA GPU Operator, MIG et KEDA">
+  <rect width="960" height="500" rx="16" fill="#0f172a"/>
+  <text x="36" y="46" fill="#f8fafc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="700">Infra IA / ML en production : vLLM, GPU Operator &amp; Autoscaling</text>
+  <text x="36" y="70" fill="#94a3b8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13">Ce que surveille un SRE IA : VRAM / KV Cache, TTFT, ITL et rentabilité des GPU</text>
+
+  <!-- Left: Inference Engine -->
+  <rect x="36" y="100" width="430" height="366" rx="12" fill="#131f36" stroke="#fbbf24" stroke-opacity="0.5"/>
+  <text x="56" y="130" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">MOTEUR D'INFÉRENCE · vLLM POD</text>
+
+  <rect x="56" y="148" width="390" height="72" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="74" y="174" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">1. Continuous Batching &amp; Prefill / Decode</text>
+  <text x="74" y="198" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Prefill = compute-bound (TTFT) · Decode = memory-bandwidth-bound (ITL)</text>
+
+  <rect x="56" y="236" width="390" height="104" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-opacity="0.5"/>
+  <text x="74" y="262" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">2. PagedAttention (Gestion VRAM en blocs)</text>
+  <text x="74" y="284" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Comme la mémoire virtuelle Linux : élimine la fragmentation du KV Cache</text>
+  <!-- KV Cache Blocks visualization -->
+  <rect x="74" y="300" width="42" height="24" rx="4" fill="#38bdf8"/>
+  <rect x="122" y="300" width="42" height="24" rx="4" fill="#38bdf8"/>
+  <rect x="170" y="300" width="42" height="24" rx="4" fill="#34d399"/>
+  <rect x="218" y="300" width="42" height="24" rx="4" fill="#fbbf24"/>
+  <rect x="266" y="300" width="42" height="24" rx="4" fill="#38bdf8"/>
+  <rect x="314" y="300" width="42" height="24" rx="4" fill="#34d399"/>
+  <rect x="362" y="300" width="66" height="24" rx="4" fill="#0f172a" stroke="#475569" stroke-dasharray="3 3"/>
+  <text x="395" y="316" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Libre</text>
+
+  <rect x="56" y="356" width="390" height="90" rx="8" fill="#064e3b" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="74" y="382" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">MÉTRIQUES PROMETHEUS (/metrics)</text>
+  <text x="74" y="404" fill="#ecfdf5" font-family="JetBrains Mono, monospace" font-size="11">• vllm:time_to_first_token_seconds (TTFT)</text>
+  <text x="74" y="422" fill="#ecfdf5" font-family="JetBrains Mono, monospace" font-size="11">• vllm:inter_token_latency_seconds (ITL)</text>
+  <text x="74" y="440" fill="#ecfdf5" font-family="JetBrains Mono, monospace" font-size="11">• vllm:kv_cache_usage_perc (&gt; 0.90 = alerte)</text>
+
+  <!-- Right: Hardware & Scaling -->
+  <rect x="494" y="100" width="430" height="366" rx="12" fill="#131f36" stroke="#818cf8" stroke-opacity="0.5"/>
+  <text x="514" y="130" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">KUBERNETES · NVIDIA GPU OPERATOR &amp; KEDA</text>
+
+  <rect x="514" y="148" width="390" height="102" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-opacity="0.6"/>
+  <text x="532" y="174" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Partitionnement GPU : MIG (Multi-Instance GPU)</text>
+  <text x="532" y="196" fill="#c7d2fe" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Découpe matérielle isolée d'un A100 / H100 (ex. 1g.10gb, 3g.40gb)</text>
+  <rect x="532" y="210" width="114" height="28" rx="5" fill="#4f46e5"/>
+  <text x="589" y="229" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="11">MIG 1g.10gb</text>
+  <rect x="654" y="210" width="114" height="28" rx="5" fill="#4f46e5"/>
+  <text x="711" y="229" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="11">MIG 2g.20gb</text>
+  <rect x="776" y="210" width="112" height="28" rx="5" fill="#4f46e5"/>
+  <text x="832" y="229" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="11">MIG 3g.40gb</text>
+
+  <rect x="514" y="266" width="390" height="84" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="532" y="292" fill="#38bdf8" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">DCGM Exporter (Observabilité Hardware)</text>
+  <text x="532" y="314" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">DCGM_FI_DEV_FB_USED · DCGM_FI_DEV_GPU_UTIL</text>
+  <text x="532" y="334" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Corrélation VRAM, température, throttling &amp; erreurs ECC</text>
+
+  <rect x="514" y="366" width="390" height="80" rx="8" fill="#7c2d12" stroke="#f59e0b" stroke-opacity="0.6"/>
+  <text x="532" y="392" fill="#fef3c7" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Autoscaling KEDA + Karpenter GPU</text>
+  <text x="532" y="414" fill="#fed7aa" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Scale sur vllm:num_requests_waiting (pas le CPU !)</text>
+  <text x="532" y="432" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Cache poids NVMe local pour réduire le cold start</text>
+</svg>

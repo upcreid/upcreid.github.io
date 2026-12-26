@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-label="Architecture AWS VPC Multi-AZ avec subnets publics, privés, NAT Gateway et VPC Endpoints">
+  <rect width="960" height="520" rx="16" fill="#0f172a"/>
+  <text x="36" y="46" fill="#f8fafc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="700">Architecture AWS VPC Multi-AZ — Le socle réseau cloud</text>
+  <text x="36" y="70" fill="#94a3b8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13">Séparation stricte public/privé, haute disponibilité Multi-AZ et maîtrise des coûts d'egress</text>
+
+  <!-- VPC Outer Box -->
+  <rect x="36" y="96" width="660" height="392" rx="14" fill="#131f36" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="54" y="122" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">VPC · 10.0.0.0/16 (eu-west-1)</text>
+
+  <!-- IGW -->
+  <rect x="290" y="106" width="150" height="36" rx="8" fill="#0284c7"/>
+  <text x="365" y="129" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Internet Gateway</text>
+
+  <!-- AZ-a -->
+  <rect x="56" y="160" width="296" height="308" rx="10" fill="#0b1220" stroke="#334155"/>
+  <text x="72" y="184" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Availability Zone A (eu-west-1a)</text>
+  <rect x="72" y="198" width="264" height="96" rx="8" fill="#172554" stroke="#60a5fa" stroke-opacity="0.5"/>
+  <text x="86" y="220" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">PUBLIC SUBNET · 10.0.1.0/24</text>
+  <rect x="86" y="234" width="112" height="44" rx="6" fill="#1e3a8a"/>
+  <text x="142" y="261" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">ALB / Ingress</text>
+  <rect x="210" y="234" width="112" height="44" rx="6" fill="#7c2d12" stroke="#fb923c"/>
+  <text x="266" y="255" text-anchor="middle" fill="#fed7aa" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">NAT Gateway</text>
+  <text x="266" y="270" text-anchor="middle" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="10">0.045 $/GB</text>
+
+  <rect x="72" y="312" width="264" height="140" rx="8" fill="#142923" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="86" y="334" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">PRIVATE SUBNET · 10.0.11.0/24</text>
+  <rect x="86" y="348" width="236" height="42" rx="6" fill="#064e3b"/>
+  <text x="204" y="374" text-anchor="middle" fill="#ecfdf5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Nœuds EKS / Workloads (IP privées)</text>
+  <rect x="86" y="400" width="236" height="38" rx="6" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.4"/>
+  <text x="204" y="424" text-anchor="middle" fill="#bae6fd" font-family="Plus Jakarta Sans, sans-serif" font-size="12">RDS Primary / Cache</text>
+
+  <!-- AZ-b -->
+  <rect x="376" y="160" width="296" height="308" rx="10" fill="#0b1220" stroke="#334155"/>
+  <text x="392" y="184" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Availability Zone B (eu-west-1b)</text>
+  <rect x="392" y="198" width="264" height="96" rx="8" fill="#172554" stroke="#60a5fa" stroke-opacity="0.5"/>
+  <text x="406" y="220" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">PUBLIC SUBNET · 10.0.2.0/24</text>
+  <rect x="406" y="234" width="112" height="44" rx="6" fill="#1e3a8a"/>
+  <text x="462" y="261" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">ALB / Ingress</text>
+  <rect x="530" y="234" width="112" height="44" rx="6" fill="#7c2d12" stroke="#fb923c"/>
+  <text x="586" y="255" text-anchor="middle" fill="#fed7aa" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">NAT Gateway</text>
+  <text x="586" y="270" text-anchor="middle" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="10">HA par AZ</text>
+
+  <rect x="392" y="312" width="264" height="140" rx="8" fill="#142923" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="406" y="334" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">PRIVATE SUBNET · 10.0.12.0/24</text>
+  <rect x="406" y="348" width="236" height="42" rx="6" fill="#064e3b"/>
+  <text x="524" y="374" text-anchor="middle" fill="#ecfdf5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Nœuds EKS / Workloads (IP privées)</text>
+  <rect x="406" y="400" width="236" height="38" rx="6" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.4"/>
+  <text x="524" y="424" text-anchor="middle" fill="#bae6fd" font-family="Plus Jakarta Sans, sans-serif" font-size="12">RDS Standby (Multi-AZ)</text>
+
+  <!-- Right side: AWS Managed Services + VPC Endpoints -->
+  <rect x="724" y="96" width="200" height="392" rx="14" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="742" y="126" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">SERVICES AWS MANAGÉS</text>
+
+  <rect x="742" y="148" width="164" height="70" rx="8" fill="#312e81"/>
+  <text x="824" y="176" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Amazon S3</text>
+  <text x="824" y="198" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="11">Gateway Endpoint = 0 $</text>
+
+  <rect x="742" y="236" width="164" height="70" rx="8" fill="#312e81"/>
+  <text x="824" y="264" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">ECR / STS / KMS</text>
+  <text x="824" y="286" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="11">PrivateLink (Interface)</text>
+
+  <rect x="742" y="324" width="164" height="70" rx="8" fill="#312e81"/>
+  <text x="824" y="352" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">IAM &amp; STS</text>
+  <text x="824" y="374" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="11">Tokens temporaires</text>
+
+  <rect x="742" y="410" width="164" height="58" rx="8" fill="#7c2d12" stroke="#f59e0b"/>
+  <text x="824" y="435" text-anchor="middle" fill="#fef3c7" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">AWS Budgets</text>
+  <text x="824" y="454" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="11">Alerte 20 $/mois</text>
+
+  <!-- Connector VPC -> Endpoints -->
+  <path d="M 672 369 L 740 183" stroke="#34d399" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M 672 369 L 740 271" stroke="#818cf8" stroke-width="2" stroke-dasharray="5 4"/>
+</svg>

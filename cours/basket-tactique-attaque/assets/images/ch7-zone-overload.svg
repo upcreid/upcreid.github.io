@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+  <rect width="1200" height="640" fill="#151413"/>
+  <g fill="none" stroke="#e7e2da" stroke-opacity="0.24" stroke-width="2">
+    <rect x="80" y="44" width="1040" height="552" rx="10"/>
+    <rect x="456" y="44" width="288" height="278" fill="#fb923c" fill-opacity="0.06"/>
+    <circle cx="600" cy="322" r="88"/>
+    <path d="M 168,44 L 168,200 A 432,350 0 0,0 1032,200 L 1032,44"/>
+    <circle cx="600" cy="88" r="12" stroke="#fb923c" stroke-width="3.5"/>
+  </g>
+
+  <!-- 2-3 Zone coverage ellipses -->
+  <g fill="#f87171" fill-opacity="0.10" stroke="#f87171" stroke-opacity="0.45" stroke-dasharray="6 5">
+    <ellipse cx="490" cy="340" rx="85" ry="62"/>
+    <ellipse cx="710" cy="340" rx="85" ry="62"/>
+    <ellipse cx="380" cy="155" rx="95" ry="68"/>
+    <ellipse cx="600" cy="145" rx="85" ry="68"/>
+    <ellipse cx="820" cy="155" rx="95" ry="68"/>
+  </g>
+
+  <!-- Overload triangle & passes -->
+  <polygon points="1030,120 960,335 765,128" fill="#4ade80" fill-opacity="0.14" stroke="#4ade80" stroke-width="2.5"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M 600,490 Q 795,430 960,335" stroke="#fb923c" stroke-width="3.5" stroke-dasharray="9 7"/>
+    <path d="M 960,335 L 600,318" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="8 6"/>
+    <path d="M 600,318 L 765,128" stroke="#4ade80" stroke-width="3.5" stroke-dasharray="8 6"/>
+    <path d="M 960,335 Q 570,220 180,310" stroke="#fbbf24" stroke-width="3.5" stroke-dasharray="10 8"/>
+  </g>
+
+  <!-- Zone 2-3 Defenders -->
+  <g font-family="system-ui, sans-serif" font-weight="700" font-size="15" text-anchor="middle">
+    <g transform="translate(490,340)"><circle r="18" fill="#2a1515" stroke="#f87171" stroke-width="2.2"/><text y="5" fill="#fca5a5">X1</text></g>
+    <g transform="translate(710,340)"><circle r="18" fill="#2a1515" stroke="#f87171" stroke-width="2.2"/><text y="5" fill="#fca5a5">X2</text></g>
+    <g transform="translate(380,155)"><circle r="18" fill="#2a1515" stroke="#f87171" stroke-width="2.2"/><text y="5" fill="#fca5a5">X3</text></g>
+    <g transform="translate(600,145)"><circle r="18" fill="#2a1515" stroke="#f87171" stroke-width="2.2"/><text y="5" fill="#fca5a5">X5</text></g>
+    <g transform="translate(820,155)"><circle r="18" fill="#2a1515" stroke="#f87171" stroke-width="2.2"/><text y="5" fill="#fca5a5">X4</text></g>
+  </g>
+
+  <!-- Offense 1-5 -->
+  <g font-family="system-ui, sans-serif" font-weight="800" font-size="18" text-anchor="middle">
+    <g transform="translate(600,490)"><circle r="23" fill="#c2410c" stroke="#fed7aa" stroke-width="2.8"/><text y="6" fill="#fff">1</text></g>
+    <g transform="translate(960,335)"><circle r="23" fill="#c2410c" stroke="#fed7aa" stroke-width="2.8"/><text y="6" fill="#fff">2</text></g>
+    <g transform="translate(600,318)"><circle r="23" fill="#0369a1" stroke="#bae6fd" stroke-width="2.8"/><text y="6" fill="#fff">4</text></g>
+    <g transform="translate(765,128)"><circle r="23" fill="#15803d" stroke="#bbf7d0" stroke-width="2.8"/><text y="6" fill="#fff">5</text></g>
+    <g transform="translate(180,310)"><circle r="23" fill="#b45309" stroke="#fde68a" stroke-width="2.8"/><text y="6" fill="#fff">3</text></g>
+  </g>
+
+  <g font-family="system-ui, sans-serif" font-weight="700" font-size="14">
+    <text x="530" y="286" fill="#bae6fd">Flash au Nail (4)</text>
+    <text x="795" y="102" fill="#86efac">Short Corner (5)</text>
+    <text x="120" y="274" fill="#fde68a">Skip Pass (3 ouvert)</text>
+  </g>
+</svg>

@@ -1,0 +1,103 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-inference
+  namespace: ai-serving
+  labels:
+    app: vllm-inference
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vllm-inference
+  template:
+    metadata:
+      labels:
+        app: vllm-inference
+    spec:
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:latest
+          args:
+            - "--model"
+            - "Qwen/Qwen2.5-7B-Instruct"
+            - "--gpu-memory-utilization"
+            - "0.85"
+            - "--enable-prefix-caching"
+            - "--max-model-len"
+            - "8192"
+          ports:
+            - name: http
+              containerPort: 8000
+          resources:
+            limits:
+              # Remplacer par nvidia.com/mig-1g.10gb ou nvidia.com/mig-3g.40gb en mode MIG
+              nvidia.com/gpu: "1"
+              memory: "24Gi"
+            requests:
+              cpu: "4"
+              memory: "16Gi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 60
+            periodSeconds: 10
+          volumeMounts:
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 4Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-inference
+  namespace: ai-serving
+  labels:
+    app: vllm-inference
+spec:
+  selector:
+    app: vllm-inference
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+---
+# Scraping Prometheus des métriques TTFT, ITL, KV Cache & file d'attente
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: vllm-metrics
+  namespace: ai-serving
+spec:
+  selector:
+    matchLabels:
+      app: vllm-inference
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+---
+# Autoscaling KEDA basé sur la file d'attente vLLM (et non le CPU !)
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: vllm-queue-scaler
+  namespace: ai-serving
+spec:
+  scaleTargetRef:
+    name: vllm-inference
+  minReplicaCount: 1
+  maxReplicaCount: 6
+  cooldownPeriod: 300
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-operated.monitoring.svc:9090
+        metricName: vllm_waiting_requests
+        query: sum(vllm:num_requests_waiting{namespace="ai-serving"})
+        threshold: "4"

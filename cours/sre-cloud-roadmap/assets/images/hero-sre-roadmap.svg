@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Bannière Encyclopédie SRE Senior et Staff : 9 piliers complets">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="55%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#172542"/>
+    </linearGradient>
+    <linearGradient id="accent1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-opacity="0.22" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <circle cx="1080" cy="120" r="240" fill="#38bdf8" opacity="0.08"/>
+  <circle cx="200" cy="620" r="260" fill="#818cf8" opacity="0.09"/>
+
+  <!-- Header badge -->
+  <rect x="64" y="48" width="380" height="34" rx="17" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <circle cx="86" cy="65" r="5" fill="#34d399"/>
+  <text x="102" y="70" fill="#cbd5e1" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1.2">CURSUS DE RÉFÉRENCE · SENIOR &amp; STAFF SRE</text>
+
+  <!-- Main Title -->
+  <text x="64" y="138" fill="#f8fafc" font-family="Newsreader, Georgia, serif" font-size="50" font-weight="700">Ingénierie SRE Senior &amp; Staff</text>
+  <text x="64" y="176" fill="#94a3b8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="20">Linux Kernel · AWS &amp; FinOps · Kubernetes · eBPF · Systèmes Distribués · Observabilité · DevSecOps · Infra IA · Fiabilité</text>
+
+  <!-- 9 Pillar Cards (3x3 grid) -->
+  <!-- Row 1 -->
+  <g transform="translate(64, 212)">
+    <rect width="368" height="114" rx="12" fill="#131f36" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#0ea5e9" fill-opacity="0.2"/>
+    <text x="34" y="32" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">01</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Linux, Kernel &amp; Perf</text>
+    <text x="16" y="62" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">cgroups v2 · EEVDF · PSI · Page Cache/OOM</text>
+    <text x="16" y="84" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="12">TCP/Conntrack · USE Method · perf &amp; Flamegraphs</text>
+  </g>
+  <g transform="translate(456, 212)">
+    <rect width="368" height="114" rx="12" fill="#131f36" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#3b82f6" fill-opacity="0.2"/>
+    <text x="34" y="32" text-anchor="middle" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">02</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">AWS &amp; FinOps d'Ingénierie</text>
+    <text x="16" y="62" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">VPC Multi-AZ · Transit Gateway · PrivateLink</text>
+    <text x="16" y="84" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="12">IAM/STS · OpenTofu · Egress &amp; Unit Economics</text>
+  </g>
+  <g transform="translate(848, 212)">
+    <rect width="368" height="114" rx="12" fill="#131f36" stroke="#818cf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#6366f1" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">03</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Kubernetes, GitOps &amp; Platform</text>
+    <text x="16" y="62" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">EKS Internals · Pod Identity · Karpenter v1</text>
+    <text x="16" y="84" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="12">Gateway API · ArgoCD · Canary &amp; Golden Paths</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g transform="translate(64, 344)">
+    <rect width="368" height="114" rx="12" fill="#131f36" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#10b981" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">04</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">eBPF : Cilium, Hubble, Tetragon</text>
+    <text x="16" y="62" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Vérificateur · JIT · Maps · CO-RE &amp; BTF</text>
+    <text x="16" y="84" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="12">XDP/TC · Kube-Proxy-Free · Cluster Mesh</text>
+  </g>
+  <g transform="translate(456, 344)">
+    <rect width="368" height="114" rx="12" fill="#131f36" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#14b8a6" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#2dd4bf" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">05</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Systèmes Distribués &amp; Data</text>
+    <text x="16" y="62" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Raft &amp; etcd · RDS/Aurora Multi-AZ · Pooling</text>
+    <text x="16" y="84" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="12">Kafka · Redis Stampede · Jitter &amp; Load Shedding</text>
+  </g>
+  <g transform="translate(848, 344)">
+    <rect width="368" height="114" rx="12" fill="#131f36" stroke="#c084fc" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#a855f7" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">06</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Observabilité, SLO &amp; Fiabilité</text>
+    <text x="16" y="62" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">OpenTelemetry · Tail Sampling · PromQL/TSDB</text>
+    <text x="16" y="84" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="12">Error Budgets · Burn Rate MWMBR · Exemplars</text>
+  </g>
+
+  <!-- Row 3 -->
+  <g transform="translate(64, 476)">
+    <rect width="368" height="114" rx="12" fill="#131f36" stroke="#f87171" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#ef4444" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#f87171" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">07</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Sécurité Cloud-Native &amp; Supply Chain</text>
+    <text x="16" y="62" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Vault/ESO · KMS · OPA Gatekeeper &amp; Kyverno</text>
+    <text x="16" y="84" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="12">SBOM · SLSA · Cosign/Sigstore · gVisor &amp; Kata</text>
+  </g>
+  <g transform="translate(456, 476)">
+    <rect width="368" height="114" rx="12" fill="#131f36" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#f59e0b" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">08</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Infra IA / ML : GPU &amp; vLLM</text>
+    <text x="16" y="62" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Prefill/Decode · PagedAttention · Disaggregated</text>
+    <text x="16" y="84" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="12">GPU Operator · MIG/DRA · DCGM · KEDA &amp; FinOps</text>
+  </g>
+  <g transform="translate(848, 476)">
+    <rect width="368" height="114" rx="12" fill="#131f36" stroke="#f472b6" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#ec4899" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">09</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Incidents, Chaos &amp; Staff SRE</text>
+    <text x="16" y="62" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">ICS · Post-Mortems Blameless · Toil Reduction</text>
+    <text x="16" y="84" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="12">Chaos Mesh/FIS · Multi-Région · System Design</text>
+  </g>
+
+  <!-- Footer bar -->
+  <rect x="64" y="622" width="1152" height="52" rx="12" fill="#0f172a" stroke="#334155"/>
+  <rect x="64" y="622" width="1152" height="3" rx="1.5" fill="url(#accent1)"/>
+  <text x="92" y="653" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="13.5">9 chapitres · 36 sous-chapitres · ~11h 40 · Configs annotées · Post-mortems · Flow Stages · Calculateurs interactifs · 180+ quiz</text>
+</svg>

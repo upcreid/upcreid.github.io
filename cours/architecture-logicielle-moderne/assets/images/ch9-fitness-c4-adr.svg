@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-label="Gouvernance Architecturale : Fitness Functions NetArchTest, Modèle C4 et ADR">
+  <rect width="960" height="520" rx="16" fill="#0f172a"/>
+  <text x="36" y="46" fill="#f8fafc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="700">Gouvernance Évolutive — Fitness Functions, Modèle C4 &amp; ADR</text>
+  <text x="36" y="70" fill="#94a3b8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13">Une règle d'architecture non vérifiée en CI finit toujours par s'éroder : automatiser, visualiser et tracer</text>
+
+  <!-- Pillar 1: Fitness Functions -->
+  <rect x="36" y="102" width="280" height="380" rx="12" fill="#131f36" stroke="#34d399" stroke-width="1.5"/>
+  <rect x="54" y="124" width="154" height="26" rx="13" fill="#10b981" fill-opacity="0.22"/>
+  <text x="131" y="142" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">GARDE-FOU CI</text>
+  <text x="54" y="182" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="700">Fitness Functions</text>
+  <text x="54" y="214" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• NetArchTest / ArchUnitNET</text>
+  <text x="54" y="242" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Domain ≠ Infrastructure</text>
+  <text x="54" y="270" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Module A ≠ Module B internals</text>
+  <text x="54" y="298" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Détection cycles &amp; latence p99</text>
+  <rect x="54" y="340" width="244" height="118" rx="8" fill="#0b1220" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="68" y="366" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11">Types.InAssembly(Domain)</text>
+  <text x="68" y="388" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">  .ShouldNot()</text>
+  <text x="68" y="410" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">  .HaveDependencyOn("EF")</text>
+  <text x="68" y="432" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11">  .GetResult().IsSuccessful</text>
+
+  <!-- Pillar 2: C4 Model -->
+  <rect x="340" y="102" width="280" height="380" rx="12" fill="#131f36" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="358" y="124" width="154" height="26" rx="13" fill="#0ea5e9" fill-opacity="0.22"/>
+  <text x="435" y="142" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">VISUALISATION</text>
+  <text x="358" y="182" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="700">Modèle C4 (4 Zooms)</text>
+  <rect x="358" y="206" width="244" height="50" rx="7" fill="#0f2942" stroke="#38bdf8"/>
+  <text x="374" y="228" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">L1 · Context</text>
+  <text x="374" y="246" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Utilisateurs &amp; systèmes externes</text>
+  <rect x="358" y="268" width="244" height="50" rx="7" fill="#0f2942" stroke="#60a5fa"/>
+  <text x="374" y="290" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">L2 · Container</text>
+  <text x="374" y="308" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">API, Workers, DB, Brokers</text>
+  <rect x="358" y="330" width="244" height="50" rx="7" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="374" y="352" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">L3 · Component</text>
+  <text x="374" y="370" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Modules, Handlers, Ports</text>
+  <rect x="358" y="392" width="244" height="50" rx="7" fill="#1e293b" stroke="#64748b"/>
+  <text x="374" y="414" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">L4 · Code (optionnel)</text>
+  <text x="374" y="432" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Classes / Agrégats générés IDE</text>
+
+  <!-- Pillar 3: ADR -->
+  <rect x="644" y="102" width="280" height="380" rx="12" fill="#131f36" stroke="#f472b6" stroke-width="1.5"/>
+  <rect x="662" y="124" width="154" height="26" rx="13" fill="#ec4899" fill-opacity="0.22"/>
+  <text x="739" y="142" text-anchor="middle" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">MÉMOIRE GIT</text>
+  <text x="662" y="182" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="700">ADR (docs/adr/)</text>
+  <text x="662" y="214" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Contexte &amp; contraintes</text>
+  <text x="662" y="242" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Décision prise</text>
+  <text x="662" y="270" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Alternatives écartées</text>
+  <text x="662" y="298" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">• Conséquences (+/-) &amp; statut</text>
+  <rect x="662" y="340" width="244" height="118" rx="8" fill="#0b1220" stroke="#f472b6" stroke-opacity="0.5"/>
+  <text x="676" y="366" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="11">ADR-014 : Monolithe Modulaire</text>
+  <text x="676" y="390" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Statut : Accepted (PR #412)</text>
+  <text x="676" y="414" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Immuable : remplacé par</text>
+  <text x="676" y="434" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Superseded by ADR-029 si revu</text>
+</svg>

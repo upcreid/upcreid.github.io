@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-label="Bounded Contexts et Context Mapping de NovaCommerce en DDD">
+  <rect width="960" height="520" rx="16" fill="#0f172a"/>
+  <text x="36" y="46" fill="#f8fafc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="700">DDD Stratégique — Bounded Contexts &amp; Context Map NovaCommerce</text>
+  <text x="36" y="70" fill="#94a3b8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13">Un même mot (« Produit », « Commande ») porte des attributs et invariants différents selon son contexte</text>
+
+  <!-- Core Domain: Ordering -->
+  <rect x="330" y="106" width="300" height="176" rx="14" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+  <rect x="348" y="122" width="110" height="22" rx="5" fill="#6366f1" fill-opacity="0.3"/>
+  <text x="403" y="137" text-anchor="middle" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">CORE DOMAIN</text>
+  <text x="348" y="170" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700">Contexte Commandes</text>
+  <text x="348" y="196" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11.5">Aggregate: Order + OrderLine</text>
+  <text x="348" y="218" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11.5">Value Objects: Money, Sku</text>
+  <text x="348" y="242" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="11">Events: OrderPlaced, OrderPaid</text>
+  <text x="348" y="264" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Invariant : total &gt; 0, transitions strictes</text>
+
+  <!-- Supporting: Catalog -->
+  <rect x="36" y="116" width="248" height="156" rx="12" fill="#131f36" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="54" y="144" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">SUPPORTING · CATALOGUE</text>
+  <text x="54" y="172" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700">Contexte Catalogue</text>
+  <text x="54" y="198" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Product: SEO, photos, prix</text>
+  <text x="54" y="220" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Lecture intensive (cache)</text>
+  <text x="54" y="248" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5">Published Language (U)</text>
+
+  <!-- Supporting: Shipping -->
+  <rect x="676" y="116" width="248" height="156" rx="12" fill="#131f36" stroke="#34d399" stroke-width="1.5"/>
+  <text x="694" y="144" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">SUPPORTING · LOGISTIQUE</text>
+  <text x="694" y="172" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700">Contexte Expédition</text>
+  <text x="694" y="198" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Parcel: poids, dimensions</text>
+  <text x="694" y="220" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">TrackingNumber, Carrier</text>
+  <text x="694" y="248" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10.5">Consomme OrderPaid (D)</text>
+
+  <!-- Generic: Payment + ACL -->
+  <rect x="190" y="336" width="580" height="148" rx="12" fill="#1c1917" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="210" y="366" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">GENERIC SUBDOMAIN · PAIEMENT &amp; ANTI-CORRUPTION LAYER (ACL)</text>
+  <rect x="210" y="384" width="240" height="80" rx="8" fill="#292524" stroke="#f59e0b"/>
+  <text x="330" y="414" text-anchor="middle" fill="#fef3c7" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Anti-Corruption Layer</text>
+  <text x="330" y="438" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="11">Traduit DTO Stripe/Adyen</text>
+  <text x="330" y="454" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="10.5">→ PaymentReceipt domaine</text>
+
+  <rect x="510" y="384" width="240" height="80" rx="8" fill="#0b1220" stroke="#64748b"/>
+  <text x="630" y="414" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">PSP Externe (Stripe / Adyen)</text>
+  <text x="630" y="438" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Modèle tiers hors contrôle</text>
+  <text x="630" y="454" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10.5">Webhooks + API REST</text>
+
+  <!-- Connectors -->
+  <path d="M 284 194 L 330 194" stroke="#38bdf8" stroke-width="2.5"/>
+  <path d="M 630 194 L 676 194" stroke="#34d399" stroke-width="2.5"/>
+  <path d="M 480 282 L 480 336" stroke="#fbbf24" stroke-width="2.5"/>
+  <path d="M 450 424 L 510 424" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/>
+</svg>
