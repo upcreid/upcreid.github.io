@@ -7,4 +7,4 @@ sort_by = "weight"
 aliases = ["/fr/who/"]
 +++
 
-**Senior Software & Reliability Engineer** with 20+ years of end-to-end systems experience — from embedded C/C++ and mission-critical banking infrastructure to large-scale distributed platforms. I focus on building production software (C#/.NET Core, Python, Go), internal developer & compliance platforms, GitOps automation, and keeping high-traffic systems boring in production.
+**Senior Software & Reliability Engineer** with 20+ years of end-to-end systems experience — from embedded C/C++ and mission-critical banking infrastructure to large-scale distributed platforms. I focus on building production software (C#/.NET Core, Python, Go), internal compliance & developer platforms, GitOps self-service automation, LLM/agentic workflows, and keeping high-traffic systems boring in production.
