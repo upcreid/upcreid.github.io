@@ -1,27 +1,27 @@
 +++
 aliases = ["/fr/who/caisse-des-depots/"]
 title = "Caisse des dépôts"
-description = "A data migration project: move decades of legacy data into a clean Oracle database without losing a row."
+description = "Migrating the entire financial information system into Oracle with a strict zero-data-loss requirement."
 date = 2013-09-11
 weight = 40
 
 [extra]
 icon = "bank"
 lead = "Data Migration & Application Reliability Engineer · 2013 – 2015"
+stack = ["Unix / KSH", "Oracle", "SQL", "Control-M", "CFT"]
 +++
 
-Mission-critical data migration project for a public financial institution: extract decades of legacy data into a target Oracle database with a zero-data-loss requirement.
+Mission-critical data migration for the **entire financial information system (SI financier)** of a major public financial institution: extracting decades of multi-source legacy data into Oracle with a strict zero-data-loss requirement.
 
 ## What I did
 
-- **Migration Automation & Pipelines**: Built Shell (KSH) and batch (WinSCP, Excel) pipelines to extract multi-source legacy data (MVS, DB2, Oracle, Sybase, XML), cleanse, enrich, and load it into Oracle (reference data, derivations, banking flows)
+- **Migration Automation & Pipelines**: Built automated Shell (KSH) pipelines to extract multi-source legacy data (MVS, DB2, Oracle, Sybase, XML), cleanse, enrich, and load it into Oracle (reference data, derivations, banking flows)
 - **Data Integrity & Query Performance**: Implemented automated source-to-target reconciliation and count verification controls; wrote and tuned high-performance SQL queries
-- **Orchestration, Secure Transfers & Engineering Practices**: Orchestrated jobs via Control-M, updated secure file transfers (CFT), built reusable Shell libraries across the CDC infrastructure; established a dedicated SVN repository (KSH, SQL, ENV) and trained the team on version control and continuous delivery habits
-- **Business Alignment & Migration Delivery**: Facilitated workshops with business teams to define migration rules, flow matrices, and sequencing; supported acceptance testing and produced technical documentation (EN/FR)
+- **Orchestration & Engineering Practices**: Orchestrated batch flows via Control-M, updated secure file transfers (CFT), built reusable Shell libraries, and introduced SVN version control and continuous delivery habits to the team
+- **Business Alignment & Cutover Delivery**: Facilitated workshops with business stakeholders to define migration rules, flow matrices, and sequencing; supported acceptance testing and produced EN/FR technical documentation
 
-## Tech stack
+## Core stack
 
-- CFT (Sopra)
-- Unix, KSH, Windows Server 2003, VBS, Citrix, Cisco
-- Oracle, Sybase, MVS, DB2
-- SVN, Quality Center, JIRA, Control-M
+- Unix, KSH / Shell
+- Oracle, SQL, Sybase, DB2
+- Control-M, CFT, SVN

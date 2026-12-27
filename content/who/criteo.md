@@ -1,34 +1,32 @@
 +++
 aliases = ["/fr/who/criteo/"]
 title = "Criteo — Escalation Engineer"
-description = "The last line before things go really wrong: stop the flood, protect the business, keep people talking."
+description = "Last line of defense across 6–8 datacenters and ~35,000 servers: contain impact, dig to root cause, and automate."
 date = 2018-02-11
 weight = 20
 
 [extra]
 icon = "target"
 lead = "Escalation Engineer (Incident Management) · 2018 – 2022"
+stack = ["Python", "Go", "Consul", "Grafana / ELK", "Opsgenie", "Mesos"]
 +++
 
-Last line of defense for major production incidents: contain impact, protect the business under pressure, coordinate cross-functional teams, and fix problems through code whenever possible.
+Last line of defense for **all Criteo production** across **6–8 datacenters and ~35,000 servers**, owning business, hardware, application, and platform (SQL, NoSQL, observability) incidents at a cadence of **2–3 critical incidents and ~20 non-critical incidents per month**.
 
 ## What I did
 
-- **End-to-End Critical Incident Response**: Own triage, rapid mitigation, and containment (*stop the flood*) of major production incidents to protect business continuity and minimize Mean Time To Recovery (MTTR)
-- **Crisis Coordination & Cross-Team Communication**: Lead incident bridges, connect and align engineering, infrastructure, support, and business stakeholders with clear, timely status and impact updates
-- **Root Cause Analysis (RCA) & Post-Mortems**: Investigate complex distributed systems across metrics, logs, and traces; contribute to blameless post-mortems and drive follow-up action items to prevent recurrence
-- **L3 Escalation Support for Engineering Teams**: Assist development teams with production diagnostics, unblocking critical issues, and improving service operability
-- **Automation & Code-Driven Remediation**: Develop scripts, diagnostic utilities, and fixes (Python, Go, C#) to accelerate incident investigation and reduce recurring operational load
+- **Global Critical Incident Command**: Owned triage, rapid containment (*stop the flood*), and cross-functional crisis coordination across engineering, infrastructure, support, and business stakeholders to protect revenue and minimize MTTR
+- **Pre-Black Friday Consul Outage (Deep RCA)**: Diagnosed a production-impacting service-discovery failure right before Black Friday by inspecting HashiCorp Consul's Git repository directly, uncovering a hardcoded limit that prevented adding new servers to a service and enabling rapid remediation
+- **Production Event Timeline v1 & SRE Monitoring Board (Python)**: Built the first version of the production event timeline in Python (scraping SQL, NoSQL, and internal APIs) and developed a Python monitoring board aggregating alerts, tickets, and active incidents — later generalized and adopted by other SRE teams
+- **Root Cause Analysis & L3 Engineering Support**: Investigated complex distributed failures across metrics, logs, and traces; drove blameless post-mortems, follow-up action items, and L3 diagnostic support for development teams
 
 ## Interview
 
 I talked about this role in a [Medium article](https://medium.com/@s.lebreton/f11608526983).
 
-## Tech stack
+## Core stack
 
-- git, gerrit, chef, mesos, jenkins
-- grafana, kibana, ELK, opsgenie
-- Python (Flask, Django), Go, C# (.NET Core), Java, Scala
-- Couchbase, Memcached, MSSQL, MariaDB
-- Hadoop, Hive, Kafka, protobuf, parquet
-- kerberos, ldap, slack, jira, confluence
+- Python, Go, C# (.NET Core)
+- Grafana, ELK / Kibana, Opsgenie, Consul
+- Git, Gerrit, Chef, Mesos, Jenkins
+- Kafka, Hadoop, Hive, Couchbase, Memcached, MSSQL, MariaDB
