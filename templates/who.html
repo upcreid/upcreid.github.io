@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock %}
+
+{% block description %}
+  <meta name="description" content="{% if section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
+{% endblock %}
+
+{% block status_meta %}~/who/ · {{ section.pages | length }} {{ trans(key='une_roles', lang=lang) }}{% endblock %}
+
+{% block content %}
+  <header class="dir-header who-header">
+    <div class="dir-header__meta">
+      <span class="dir-header__path">~/void/who/</span>
+      <span class="dir-header__count">{{ section.pages | length }} {{ trans(key="une_roles", lang=lang) }}</span>
+    </div>
+    <div class="who-header__row">
+      <div>
+        <h1>{{ section.title }}</h1>
+        {% if section.description %}
+          <p class="page-lead">{{ section.description }}</p>
+        {% endif %}
+      </div>
+      <div class="who-header__actions">
+        <button class="btn-deck" type="button" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  {% if section.content %}
+    <section class="console-panel who-bio">
+      <div class="panel-bar">
+        <span class="panel-bar__id">PROFILE // {{ config.author }}</span>
+        <span class="panel-bar__badge">2001 – PRESENT</span>
+      </div>
+      <div class="prose who-bio__body">
+        {{ section.content | safe }}
+      </div>
+    </section>
+  {% endif %}
+
+  {% set total_roles = section.pages | length %}
+  {% set recent_limit = 5 %}
+  {% if total_roles < recent_limit %}
+    {% set recent_count = total_roles %}
+    {% set early_count = 0 %}
+  {% else %}
+    {% set recent_count = recent_limit %}
+    {% set early_count = total_roles - recent_limit %}
+  {% endif %}
+
+  <section class="who-timeline-section" aria-label="Experience timeline">
+    <div class="who-section-bar">
+      <span class="who-section-bar__label">TIMELINE // EXPERIENCE</span>
+      <span class="who-section-bar__meta">{{ recent_count }} core roles</span>
+    </div>
+
+    <ol class="who-timeline">
+      {% for p in section.pages %}
+        {% if loop.index <= recent_limit %}
+          {% set is_current = loop.first %}
+          {% set lead_raw = p.extra.lead | default(value="") %}
+          {% set lead_parts = lead_raw | split(pat=" · ") %}
+          {% set period = p.extra.period | default(value=lead_parts | last) %}
+          {% set role_title = lead_raw | replace(from=" · " ~ period, to="") %}
+
+          <li class="tl-item{% if is_current %} tl-item--current{% endif %}">
+            <div class="tl-rail" aria-hidden="true">
+              <span class="tl-node"></span>
+              <span class="tl-line"></span>
+            </div>
+
+            <a class="tl-card" href="{{ p.permalink }}">
+              <div class="tl-card__meta">
+                <span class="tl-period">{{ period }}</span>
+                {% if is_current %}
+                  <span class="tl-badge tl-badge--current">CURRENT</span>
+                {% endif %}
+              </div>
+
+              <div class="tl-card__head">
+                {% if p.extra.icon %}
+                  <span class="tl-card__icon" style="--icon: url('{{ get_url(path='icons/' ~ p.extra.icon ~ '.svg') }}')" aria-hidden="true"></span>
+                {% endif %}
+                <div class="tl-card__titles">
+                  <h2 class="tl-card__company">{{ p.title }}</h2>
+                  {% if role_title and role_title != period %}
+                    <div class="tl-card__role">{{ role_title }}</div>
+                  {% endif %}
+                </div>
+                <span class="tl-card__arrow" aria-hidden="true">→</span>
+              </div>
+
+              {% if p.description %}
+                <p class="tl-card__desc">{{ p.description }}</p>
+              {% endif %}
+
+              {% if p.extra.stack %}
+                <div class="tl-tags">
+                  {% for tech in p.extra.stack %}
+                    <span class="tl-tag">{{ tech }}</span>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </section>
+
+  {% if early_count > 0 %}
+    <section class="who-timeline-section who-timeline-section--early" aria-label="Early career">
+      <div class="who-section-bar">
+        <span class="who-section-bar__label">EARLY CAREER // 2001 – 2011</span>
+        <span class="who-section-bar__meta">{{ early_count }} roles</span>
+      </div>
+
+      <ol class="who-timeline who-timeline--compact">
+        {% for p in section.pages %}
+          {% if loop.index > recent_limit %}
+            {% set lead_raw = p.extra.lead | default(value="") %}
+            {% set lead_parts = lead_raw | split(pat=" · ") %}
+            {% set period = p.extra.period | default(value=lead_parts | last) %}
+            {% set role_title = lead_raw | replace(from=" · " ~ period, to="") %}
+
+            <li class="tl-item tl-item--compact">
+              <div class="tl-rail" aria-hidden="true">
+                <span class="tl-node"></span>
+                <span class="tl-line"></span>
+              </div>
+
+              <a class="tl-card tl-card--compact" href="{{ p.permalink }}">
+                <div class="tl-card__compact-row">
+                  <span class="tl-period">{{ period }}</span>
+                  {% if p.extra.icon %}
+                    <span class="tl-card__icon tl-card__icon--sm" style="--icon: url('{{ get_url(path='icons/' ~ p.extra.icon ~ '.svg') }}')" aria-hidden="true"></span>
+                  {% endif %}
+                  <span class="tl-card__company">{{ p.title }}</span>
+                  {% if role_title and role_title != period %}
+                    <span class="tl-card__role">{{ role_title }}</span>
+                  {% endif %}
+                  <span class="tl-card__arrow" aria-hidden="true">→</span>
+                </div>
+                {% if p.description %}
+                  <p class="tl-card__desc">{{ p.description }}</p>
+                {% endif %}
+              </a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+{% endblock %}

@@ -2571,7 +2571,8 @@ html:not([data-theme="dark"]) .btn-deck--primary:hover {
   .toc,
   .toc-inline,
   .siblings,
-  .code-frame__actions {
+  .code-frame__actions,
+  .who-header__actions {
     display: none !important;
   }
 
@@ -2583,5 +2584,329 @@ html:not([data-theme="dark"]) .btn-deck--primary:hover {
   body {
     background: #fff !important;
     color: #000 !important;
+  }
+
+  .tl-card {
+    break-inside: avoid;
+    border-color: #d0d7de !important;
+    background: #fff !important;
+  }
+
+  .tl-card__arrow {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------------
+   Who? — Career Timeline
+   ---------------------------------------------------------------- */
+.who-header__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.who-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+.who-bio {
+  margin-bottom: 1.75rem;
+}
+
+.who-bio__body {
+  padding: 1rem 1.25rem;
+}
+
+.who-bio__body p:first-child {
+  margin-top: 0;
+}
+
+.who-bio__body p:last-child {
+  margin-bottom: 0;
+}
+
+.who-timeline-section {
+  margin-bottom: 2rem;
+}
+
+.who-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+.who-section-bar__label {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.who-section-bar__meta {
+  color: var(--text-faint);
+}
+
+.who-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0 0.85rem;
+  padding-bottom: 1rem;
+}
+
+.tl-item:last-child {
+  padding-bottom: 0;
+}
+
+.tl-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1.15rem;
+}
+
+.tl-node {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  flex-shrink: 0;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.tl-item--current .tl-node {
+  border-color: var(--led-online);
+  background: var(--led-online);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.tl-item:hover .tl-node {
+  border-color: var(--accent);
+}
+
+.tl-line {
+  width: 1px;
+  flex: 1;
+  margin-top: 0.35rem;
+  background: var(--border);
+}
+
+.tl-item:last-child .tl-line {
+  display: none;
+}
+
+.tl-card {
+  display: block;
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--ease), background-color var(--ease), transform var(--ease);
+}
+
+.tl-card:hover {
+  border-color: var(--accent);
+  background: var(--bg-subtle);
+  text-decoration: none;
+}
+
+.tl-item--current .tl-card {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.tl-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.tl-period {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.tl-item--current .tl-period {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tl-badge {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.tl-badge--current {
+  border-color: color-mix(in srgb, var(--led-online) 45%, transparent);
+  background: var(--accent-soft);
+  color: var(--led-online);
+}
+
+.tl-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tl-card__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  background-color: var(--text-muted);
+  -webkit-mask: var(--icon) no-repeat center / contain;
+  mask: var(--icon) no-repeat center / contain;
+  transition: background-color var(--ease);
+}
+
+.tl-item--current .tl-card__icon,
+.tl-card:hover .tl-card__icon {
+  background-color: var(--accent);
+}
+
+.tl-card__icon--sm {
+  width: 1rem;
+  height: 1rem;
+}
+
+.tl-card__titles {
+  min-width: 0;
+  flex: 1;
+}
+
+.tl-card__company {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--text-strong);
+  line-height: 1.25;
+}
+
+.tl-card__role {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+.tl-card__arrow {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-faint);
+  transition: transform var(--ease), color var(--ease);
+}
+
+.tl-card:hover .tl-card__arrow {
+  color: var(--accent);
+  transform: translateX(3px);
+}
+
+.tl-card__desc {
+  margin: 0.6rem 0 0;
+  font-size: 0.92rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.tl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+}
+
+.tl-tag {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  padding: 0.14rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+/* Compact Early Career timeline */
+.tl-item--compact {
+  padding-bottom: 0.6rem;
+}
+
+.tl-item--compact .tl-rail {
+  padding-top: 0.9rem;
+}
+
+.tl-item--compact .tl-node {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+.tl-card--compact {
+  padding: 0.65rem 0.95rem;
+}
+
+.tl-card__compact-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.tl-card--compact .tl-period {
+  min-width: 5.75rem;
+}
+
+.tl-card--compact .tl-card__company {
+  font-size: 0.94rem;
+}
+
+.tl-card--compact .tl-card__role {
+  font-size: 0.83rem;
+  margin-top: 0;
+  flex: 1;
+}
+
+.tl-card--compact .tl-card__desc {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .tl-item {
+    grid-template-columns: 1rem minmax(0, 1fr);
+    gap: 0 0.6rem;
+  }
+
+  .tl-card__compact-row {
+    flex-direction: column;
+    gap: 0.2rem;
   }
 }
