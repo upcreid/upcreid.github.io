@@ -26,6 +26,9 @@ const srcDir = process.argv[2]
     : "/home/creid/cours";
 
 const passcode = process.env.COURS_PASSCODE || "";
+const syncToken = (process.env.COURS_SYNC_TOKEN || "").trim();
+const syncRepo = (process.env.COURS_SYNC_REPO || "upcreid/cours-state").trim();
+const syncPath = (process.env.COURS_SYNC_PATH || "state.json").trim();
 const outDataPath = path.join(repoRoot, "data", "cours.json");
 const outStaticDir = path.join(repoRoot, "static", "cours");
 
@@ -201,6 +204,15 @@ function buildUnlockScript(orderedPostScripts) {
         try { sessionStorage.setItem(STORAGE_KEY, passcode); } catch (_) {}
         var gate = document.getElementById("void-course-gate");
         if (gate) gate.remove();
+        // Hydrate cross-device progress into localStorage before booting course scripts
+        try {
+          if (!window.VoidCoursSync) {
+            await loadScriptsSequential(["/js/cours-sync.js"]);
+          }
+          if (window.VoidCoursSync) {
+            await window.VoidCoursSync.init(passcode, { showBadge: true });
+          }
+        } catch (_) {}
         var s = document.createElement("script");
         s.textContent = code;
         document.body.appendChild(s);
@@ -394,6 +406,18 @@ const fullCatalog = {
 const encCatalog = encryptUtf8(JSON.stringify(fullCatalog), passcode);
 fs.writeFileSync(path.join(outStaticDir, "catalog.enc.json"), JSON.stringify(encCatalog), "utf8");
 
+// Écrire la configuration de synchronisation chiffrée (GitHub repo privé) dans static/cours/sync.enc.json
+if (syncToken) {
+  const encSync = encryptUtf8(
+    JSON.stringify({ repo: syncRepo, path: syncPath, token: syncToken }),
+    passcode
+  );
+  fs.writeFileSync(path.join(outStaticDir, "sync.enc.json"), JSON.stringify(encSync), "utf8");
+} else {
+  fs.writeFileSync(path.join(outStaticDir, "sync.enc.json"), JSON.stringify({ disabled: true }), "utf8");
+  console.warn("[sync-cours] COURS_SYNC_TOKEN absent — sync multi-appareils désactivée pour ce build.");
+}
+
 // Écrire uniquement le compteur anonyme dans data/cours.json (zéro fuite dans Zola)
 fs.writeFileSync(
   outDataPath,
@@ -401,4 +425,7 @@ fs.writeFileSync(
   "utf8"
 );
 
-console.log(`[sync-cours] ${courses.length} cours chiffrés (AES-256-GCM) → static/cours/ et data/cours.json`);
+console.log(
+  `[sync-cours] ${courses.length} cours chiffrés (AES-256-GCM) → static/cours/ et data/cours.json` +
+    (syncToken ? ` (sync → ${syncRepo}/${syncPath})` : " (sync désactivée)")
+);

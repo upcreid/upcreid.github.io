@@ -28,6 +28,7 @@ jobs:
       - name: Sync & encrypt courses into Zola data and static/cours
         env:
           COURS_PASSCODE: ${{ secrets.COURS_PASSCODE }}
+          COURS_SYNC_TOKEN: ${{ secrets.COURS_SYNC_TOKEN }}
         run: node scripts/sync-cours.js _cours_src
 
       - name: Install Zola

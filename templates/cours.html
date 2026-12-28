@@ -52,6 +52,10 @@
       <div class="cours-vault-actions">
         <input id="cours-vault-filter" class="dir-filter" type="search"
                placeholder="Filter courses…" aria-label="Filter courses" autocomplete="off">
+        <button id="cours-sync-btn" type="button" class="btn-deck cours-sync-btn" title="Synchroniser la progression avec GitHub" hidden>
+          <span class="cours-sync-dot" aria-hidden="true"></span>
+          <span id="cours-sync-label">Sync</span>
+        </button>
         <button id="cours-vault-lock" type="button" class="btn-deck" title="Verrouiller la session">🔒 Verrouiller</button>
       </div>
     </div>
@@ -59,6 +63,7 @@
     <div id="cours-vault-grid" class="cards cours-cards"></div>
   </section>
 
+  <script src="/js/cours-sync.js"></script>
   <script>
     (function () {
       "use strict";
@@ -72,6 +77,8 @@
       var gridEl = document.getElementById("cours-vault-grid");
       var catMenuEl = document.getElementById("cours-cat-menu");
       var filterEl = document.getElementById("cours-vault-filter");
+      var syncBtn = document.getElementById("cours-sync-btn");
+      var syncLabelEl = document.getElementById("cours-sync-label");
       var lockBtn = document.getElementById("cours-vault-lock");
       var activeCategory = "ALL";
 
@@ -186,6 +193,7 @@
               '</div>' +
               '<h2 class="card__title">' + esc(c.title) + '</h2>' +
               (c.subtitle ? '<p class="card__excerpt">' + esc(c.subtitle) + '</p>' : '') +
+              '<div class="cours-card__progress" data-course-id="' + esc(c.id) + '" data-total-subchapters="' + c.subchapters + '" hidden></div>' +
               '<div class="cours-card__meta">' +
                 '<span>' + c.chapters + ' ch.</span><span>·</span>' +
                 '<span>' + c.subchapters + ' leçons</span><span>·</span>' +
@@ -198,7 +206,58 @@
 
         gateEl.hidden = true;
         unlockedEl.hidden = false;
+        updateCardProgress();
       }
+
+      function updateCardProgress() {
+        if (!window.VoidCoursSync) return;
+        gridEl.querySelectorAll(".cours-card__progress").forEach(function (el) {
+          var cid = el.getAttribute("data-course-id");
+          var total = Number(el.getAttribute("data-total-subchapters")) || 0;
+          var prog = window.VoidCoursSync.getCourseProgress(cid, total);
+          if (!prog || (prog.passed === 0 && prog.visited === 0)) {
+            el.hidden = true;
+            el.innerHTML = "";
+            return;
+          }
+          var label = prog.passed > 0
+            ? (prog.passed + "/" + prog.total + " quiz · " + prog.percent + "%")
+            : ("En cours · " + prog.visited + "/" + prog.total + " vues");
+          var barPct = prog.passed > 0
+            ? prog.percent
+            : (prog.total > 0 ? Math.min(100, Math.round((prog.visited / prog.total) * 100)) : 0);
+          var barClass = prog.passed > 0 ? "cours-progress__fill" : "cours-progress__fill cours-progress__fill--visited";
+          el.hidden = false;
+          el.innerHTML =
+            '<div class="cours-progress__head">' +
+              '<span>' + esc(label) + '</span>' +
+              (prog.percent === 100 ? '<span class="cours-progress__done">✓ Terminé</span>' : '') +
+            '</div>' +
+            '<div class="cours-progress__track"><div class="' + barClass + '" style="width:' + barPct + '%"></div></div>';
+        });
+      }
+
+      function bindSyncStatus() {
+        if (!window.VoidCoursSync) return;
+        window.VoidCoursSync.onStatus(function (st) {
+          if (!syncBtn || !syncLabelEl) return;
+          if (st.status === "disabled" || st.status === "idle") {
+            syncBtn.hidden = true;
+            return;
+          }
+          syncBtn.hidden = false;
+          syncBtn.setAttribute("data-sync-state", st.status);
+          if (st.status === "syncing") {
+            syncLabelEl.textContent = "Sync…";
+          } else if (st.status === "synced") {
+            syncLabelEl.textContent = "Synced";
+          } else if (st.status === "error") {
+            syncLabelEl.textContent = "Sync offline ↻";
+          }
+        });
+      }
+
+      bindSyncStatus();
 
       var encryptedPayloadPromise = fetch("/cours/catalog.enc.json", { cache: "no-store" })
         .then(function (r) {
@@ -214,6 +273,11 @@
           try { sessionStorage.setItem(STORAGE_KEY, passcode); } catch (_) {}
           errEl.textContent = "";
           renderCatalog(catalog);
+          if (window.VoidCoursSync) {
+            window.VoidCoursSync.init(passcode, { showBadge: false }).then(function () {
+              updateCardProgress();
+            });
+          }
         } catch (e) {
           try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) {}
           if (!silent) {
@@ -229,6 +293,19 @@
       });
 
       filterEl.addEventListener("input", applyFilters);
+
+      if (syncBtn) {
+        syncBtn.addEventListener("click", function () {
+          if (!window.VoidCoursSync) return;
+          window.VoidCoursSync.syncNow().then(function () {
+            updateCardProgress();
+          });
+        });
+      }
+
+      window.addEventListener("pageshow", function () {
+        if (!unlockedEl.hidden) updateCardProgress();
+      });
 
       lockBtn.addEventListener("click", function () {
         try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) {}
