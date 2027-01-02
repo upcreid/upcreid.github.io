@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18120e"/>
+      <stop offset="55%" stop-color="#271a12"/>
+      <stop offset="100%" stop-color="#14110f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#c2410c" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#14110f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tri" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.10"/>
+    </linearGradient>
+    <pattern id="planks" width="64" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 16 H64 M0 32 H64 M32 0 V16 M64 16 V32" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#planks)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+
+  <!-- Half-court architectural lines -->
+  <g fill="none" stroke="#f5f3ef" stroke-opacity="0.22" stroke-width="2.5">
+    <rect x="120" y="64" width="1040" height="592" rx="12"/>
+    <rect x="496" y="64" width="288" height="292" fill="#fb923c" fill-opacity="0.06"/>
+    <circle cx="640" cy="356" r="92"/>
+    <path d="M 212,64 L 212,226 A 428,370 0 0,0 1068,226 L 1068,64"/>
+    <line x1="592" y1="92" x2="688" y2="92" stroke-width="4" stroke-opacity="0.5"/>
+    <circle cx="640" cy="112" r="14" stroke="#fb923c" stroke-opacity="0.95" stroke-width="4"/>
+  </g>
+
+  <!-- Glowing Sideline Triangle geometry -->
+  <polygon points="1030,135 970,355 785,220" fill="url(#tri)" stroke="#fb923c" stroke-width="2.5" stroke-dasharray="8 6"/>
+
+  <!-- Tactical flow arcs -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 640,520 Q 820,440 970,355" stroke="#fb923c" stroke-width="4" stroke-dasharray="10 8"/>
+    <path d="M 970,355 Q 890,280 785,220" stroke="#fdba74" stroke-width="3.5" stroke-dasharray="8 7"/>
+    <path d="M 640,520 C 780,500 940,390 1030,135" stroke="#38bdf8" stroke-width="3.5"/>
+    <path d="M 330,360 Q 460,260 560,220" stroke="#38bdf8" stroke-width="3.5"/>
+    <path d="M 520,250 Q 430,210 330,360" stroke="#f87171" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.75"/>
+  </g>
+
+  <!-- Defenders X1-X5 -->
+  <g font-family="system-ui, sans-serif" font-weight="700" font-size="16" text-anchor="middle">
+    <g transform="translate(640,442)"><circle r="20" fill="#2a1515" stroke="#f87171" stroke-width="2.5"/><text y="6" fill="#fca5a5">X1</text></g>
+    <g transform="translate(888,332)"><circle r="20" fill="#2a1515" stroke="#f87171" stroke-width="2.5"/><text y="6" fill="#fca5a5">X2</text></g>
+    <g transform="translate(388,334)"><circle r="20" fill="#2a1515" stroke="#f87171" stroke-width="2.5"/><text y="6" fill="#fca5a5">X3</text></g>
+    <g transform="translate(535,286)"><circle r="20" fill="#2a1515" stroke="#f87171" stroke-width="2.5"/><text y="6" fill="#fca5a5">X4</text></g>
+    <g transform="translate(722,202)"><circle r="20" fill="#2a1515" stroke="#f87171" stroke-width="2.5"/><text y="6" fill="#fca5a5">X5</text></g>
+  </g>
+
+  <!-- Offensive players 1-5 -->
+  <g font-family="system-ui, sans-serif" font-weight="800" font-size="19" text-anchor="middle">
+    <g transform="translate(640,520)"><circle r="25" fill="#c2410c" stroke="#fed7aa" stroke-width="3"/><text y="7" fill="#fff">1</text></g>
+    <g transform="translate(970,355)"><circle r="25" fill="#c2410c" stroke="#fed7aa" stroke-width="3"/><text y="7" fill="#fff">2</text></g>
+    <g transform="translate(330,360)"><circle r="25" fill="#0369a1" stroke="#bae6fd" stroke-width="3"/><text y="7" fill="#fff">3</text></g>
+    <g transform="translate(496,356)"><circle r="25" fill="#0369a1" stroke="#bae6fd" stroke-width="3"/><text y="7" fill="#fff">4</text></g>
+    <g transform="translate(785,220)"><circle r="25" fill="#c2410c" stroke="#fed7aa" stroke-width="3"/><text y="7" fill="#fff">5</text></g>
+  </g>
+</svg>

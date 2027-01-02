@@ -1,0 +1,57 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: "default-webhook"
+  group_by: ["alertname", "service"]
+  group_wait: 15s
+  group_interval: 1m
+  repeat_interval: 1h
+  routes:
+    # Dead Man's Switch : envoyé vers un canal dédié sans polluer l'astreinte
+    - matchers:
+        - alertname = "Watchdog"
+      receiver: "watchdog-sink"
+      repeat_interval: 5m
+
+    # Alertes critiques : PagerDuty + copie vers Slack grâce à continue: true
+    - matchers:
+        - severity = "critical"
+      receiver: "pagerduty-webhook"
+      repeat_interval: 30m
+      continue: true
+
+    # Équipe checkout : reçoit aussi les alertes critiques et warning dans son canal
+    - matchers:
+        - team = "checkout"
+      receiver: "slack-checkout-webhook"
+
+inhibit_rules:
+  # Si PulseShopTargetDown est active, inhiber les alertes warning sur le même service
+  - source_matchers:
+      - alertname = "PulseShopTargetDown"
+      - severity = "critical"
+    target_matchers:
+      - severity = "warning"
+    equal: ["service"]
+
+receivers:
+  - name: "default-webhook"
+    webhook_configs:
+      - url: "http://pulseshop-api:8080/alerts/default"
+        send_resolved: true
+
+  - name: "pagerduty-webhook"
+    webhook_configs:
+      - url: "http://pulseshop-api:8080/alerts/pagerduty"
+        send_resolved: true
+
+  - name: "slack-checkout-webhook"
+    webhook_configs:
+      - url: "http://pulseshop-api:8080/alerts/slack-checkout"
+        send_resolved: true
+
+  - name: "watchdog-sink"
+    webhook_configs:
+      - url: "http://pulseshop-api:8080/alerts/watchdog"
+        send_resolved: false

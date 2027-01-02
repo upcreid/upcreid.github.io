@@ -1,0 +1,46 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: kubeshop-api-monitor
+  namespace: kubeshop-prod
+  labels:
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app: kubeshop-api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: kubeshop-k8s-alerts
+  namespace: kubeshop-prod
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: kubeshop.kubernetes.rules
+      rules:
+        - alert: KubeShopHighCpuThrottling
+          expr: |
+            sum by (namespace, pod) (rate(container_cpu_cfs_throttled_periods_total{namespace="kubeshop-prod"}[5m]))
+            / sum by (namespace, pod) (rate(container_cpu_cfs_periods_total{namespace="kubeshop-prod"}[5m])) > 0.25
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "CPU Throttling > 25 % sur {{ $labels.pod }}"
+        - alert: KubeShopMemoryNearOOM
+          expr: |
+            container_memory_working_set_bytes{namespace="kubeshop-prod",container!=""}
+            / on(namespace, pod, container) group_left
+            kube_pod_container_resource_limits{namespace="kubeshop-prod",resource="memory"} > 0.85
+          for: 3m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Risque OOMKill (> 85 % limit) sur {{ $labels.pod }}"

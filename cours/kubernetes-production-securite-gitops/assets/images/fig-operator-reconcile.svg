@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Architecture interne d'un Operator Kubernetes : CRD, SharedInformer, Cache, Workqueue et boucle Reconcile">
+  <rect width="960" height="440" rx="16" fill="#0f172a"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">Anatomie d'un Operator Kubernetes : CRD, Informer/Cache, Workqueue &amp; Reconcile()</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Modèle Level-Triggered &amp; idempotent : l'Operator ne réagit pas à l'événement brut mais compare toujours spec (désiré) vs cluster (réel)</text>
+
+  <defs>
+    <marker id="oa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="ob" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <!-- API Server & CRD -->
+  <rect x="36" y="102" width="210" height="252" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="141" y="130" text-anchor="middle" fill="#7dd3fc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">kube-apiserver</text>
+  <rect x="52" y="148" width="178" height="72" rx="8" fill="#0f172a" stroke="#0284c7"/>
+  <text x="141" y="170" text-anchor="middle" fill="#e0f2fe" font-family="JetBrains Mono, monospace" font-size="11">CRD: KubeShopApp</text>
+  <text x="141" y="190" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10">spec: {replicas, image}</text>
+  <text x="141" y="208" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="10">status: {ready, phase}</text>
+
+  <rect x="52" y="236" width="178" height="98" rx="8" fill="#0f172a" stroke="#4ade80"/>
+  <text x="141" y="258" text-anchor="middle" fill="#86efac" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Ressources enfants</text>
+  <text x="141" y="280" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">• Deployment</text>
+  <text x="141" y="298" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">• Service + PDB</text>
+  <text x="141" y="318" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="10">ownerReferences → GC</text>
+
+  <!-- Operator Box -->
+  <rect x="292" y="96" width="632" height="264" rx="14" fill="#042f2e" fill-opacity="0.72" stroke="#2dd4bf" stroke-width="1.8"/>
+  <text x="314" y="122" fill="#5eead4" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">POD OPERATOR (Go Controller-Runtime / C# KubeOps .NET)</text>
+
+  <!-- Informer + Cache -->
+  <rect x="314" y="142" width="178" height="196" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="403" y="168" text-anchor="middle" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">1. SharedInformer</text>
+  <text x="403" y="192" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">List + Watch HTTP2</text>
+  <rect x="328" y="210" width="150" height="54" rx="6" fill="#0f172a" stroke="#d97706"/>
+  <text x="403" y="232" text-anchor="middle" fill="#fef3c7" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Cache Local RAM</text>
+  <text x="403" y="250" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Évite de surcharger l'API</text>
+  <text x="403" y="290" text-anchor="middle" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="10">Add / Update / Delete</text>
+  <text x="403" y="310" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Enqueue clé "ns/name"</text>
+
+  <!-- Workqueue -->
+  <rect x="524" y="142" width="156" height="196" rx="10" fill="#1e293b" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="602" y="168" text-anchor="middle" fill="#e9d5ff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">2. Workqueue</text>
+  <text x="602" y="196" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Déduplication par clé</text>
+  <text x="602" y="220" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Backoff exponentiel</text>
+  <rect x="538" y="242" width="128" height="72" rx="6" fill="#0f172a" stroke="#9333ea"/>
+  <text x="602" y="264" text-anchor="middle" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="10">["prod/orders",</text>
+  <text x="602" y="282" text-anchor="middle" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="10"> "prod/catalog"]</text>
+  <text x="602" y="302" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Rate-limited</text>
+
+  <!-- Reconciler -->
+  <rect x="712" y="142" width="192" height="196" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="1.6"/>
+  <text x="808" y="168" text-anchor="middle" fill="#86efac" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">3. Reconcile(key)</text>
+  <text x="808" y="196" text-anchor="middle" fill="#dcfce7" font-family="Plus Jakarta Sans, sans-serif" font-size="11">1. Lit CRD depuis Cache</text>
+  <text x="808" y="218" text-anchor="middle" fill="#dcfce7" font-family="Plus Jakarta Sans, sans-serif" font-size="11">2. Vérifie Finalizers</text>
+  <text x="808" y="240" text-anchor="middle" fill="#dcfce7" font-family="Plus Jakarta Sans, sans-serif" font-size="11">3. Crée/Patch enfants</text>
+  <text x="808" y="262" text-anchor="middle" fill="#dcfce7" font-family="Plus Jakarta Sans, sans-serif" font-size="11">4. Met à jour /status</text>
+  <rect x="726" y="280" width="164" height="44" rx="6" fill="#14532d" stroke="#4ade80"/>
+  <text x="808" y="298" text-anchor="middle" fill="#bbf7d0" font-family="JetBrains Mono, monospace" font-size="10">Erreur ? Requeue!</text>
+  <text x="808" y="314" text-anchor="middle" fill="#bbf7d0" font-family="JetBrains Mono, monospace" font-size="10">OK ? RequeueAfter</text>
+
+  <!-- Arrows -->
+  <path d="M248 184 H310" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#ob)"/>
+  <text x="279" y="174" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="10">Watch</text>
+  <path d="M494 240 H520" stroke="#2dd4bf" stroke-width="2.2" marker-end="url(#oa)"/>
+  <path d="M682 240 H708" stroke="#2dd4bf" stroke-width="2.2" marker-end="url(#oa)"/>
+  <path d="M808 338 V372 H141 V338" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-dasharray="6 3" marker-end="url(#oa)"/>
+  <rect x="372" y="360" width="330" height="24" rx="6" fill="#0f172a" stroke="#2dd4bf"/>
+  <text x="537" y="376" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="11">Apply enfants (SSA) &amp; Patch /status</text>
+
+  <!-- Footer -->
+  <text x="480" y="420" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Idempotence stricte : appeler Reconcile() 1 fois ou 100 fois sur le même état doit produire exactement le même résultat sans effet de bord</text>
+</svg>

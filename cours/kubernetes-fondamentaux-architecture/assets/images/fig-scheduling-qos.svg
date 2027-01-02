@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" role="img" aria-label="Classes QoS Kubernetes, CPU Throttling, OOMKill et haute disponibilité avec TopologySpreadConstraints et PDB">
+  <defs>
+    <linearGradient id="kbg6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient>
+  </defs>
+  <rect width="960" height="350" rx="16" fill="url(#kbg6)"/>
+  <text x="36" y="40" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Ressources, Classes QoS &amp; Haute Disponibilité Multi-Zones</text>
+  <text x="36" y="62" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Le CPU est compressible (throttling CFS), la RAM est incompressible (OOMKilled code 137).</text>
+
+  <!-- 3 QoS classes -->
+  <rect x="36" y="90" width="280" height="122" rx="10" fill="#0f291e" stroke="#34d399" stroke-width="2"/>
+  <text x="54" y="116" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="13" font-weight="700">1. Guaranteed (Priorité haute)</text>
+  <text x="54" y="140" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11.5">requests == limits (CPU &amp; RAM)</text>
+  <text x="54" y="164" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">Dernier évincé sous pression RAM.</text>
+  <text x="54" y="186" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Idéal : PostgreSQL, APIs critiques.</text>
+
+  <rect x="340" y="90" width="280" height="122" rx="10" fill="#172554" stroke="#60a5fa" stroke-width="2"/>
+  <text x="358" y="116" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="13" font-weight="700">2. Burstable (Standard API)</text>
+  <text x="358" y="140" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11.5">requests &lt; limits (ou pas de CPU limit)</text>
+  <text x="358" y="164" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">Peut absorber les pics CPU sans</text>
+  <text x="358" y="186" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">throttling CFS artificiel.</text>
+
+  <rect x="644" y="90" width="280" height="122" rx="10" fill="#2c1114" stroke="#f87171" stroke-width="2"/>
+  <text x="662" y="116" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="13" font-weight="700">3. BestEffort (Évincé en 1er)</text>
+  <text x="662" y="140" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11.5">Ni requests ni limits définis</text>
+  <text x="662" y="164" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">Première victime de l'OOM Killer</text>
+  <text x="662" y="186" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">À interdire en production !</text>
+
+  <!-- Bottom HA bar -->
+  <rect x="36" y="234" width="430" height="86" rx="10" fill="#1e293b" stroke="#fbbf24"/>
+  <text x="54" y="260" fill="#fde68a" font-family="ui-monospace, monospace" font-size="12" font-weight="700">TopologySpreadConstraints (maxSkew: 1)</text>
+  <text x="54" y="284" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Étaler les Pods KubeShop équitablement sur AZ-a, AZ-b, AZ-c</text>
+  <text x="54" y="304" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">pour survivre à la perte complète d'une zone de disponibilité.</text>
+
+  <rect x="494" y="234" width="430" height="86" rx="10" fill="#1e293b" stroke="#38bdf8"/>
+  <text x="512" y="260" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="12" font-weight="700">PodDisruptionBudget (minAvailable: 2)</text>
+  <text x="512" y="284" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Protège contre les perturbations volontaires (kubectl drain,</text>
+  <text x="512" y="304" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">upgrades nœuds, consolidation Karpenter).</text>
+</svg>

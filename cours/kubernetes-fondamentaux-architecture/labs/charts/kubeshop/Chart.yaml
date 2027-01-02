@@ -1,0 +1,6 @@
+apiVersion: v2
+name: kubeshop
+description: Helm Chart pédagogique KubeShop API (Deployment, Service, ConfigMap checksum, PDB, pre-upgrade hook)
+type: application
+version: 1.0.0
+appVersion: "1.5.0"

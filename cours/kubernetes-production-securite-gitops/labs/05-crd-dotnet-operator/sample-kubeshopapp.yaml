@@ -1,0 +1,9 @@
+apiVersion: platform.kubeshop.io/v1alpha1
+kind: KubeShopApp
+metadata:
+  name: orders-service
+  namespace: kubeshop-prod
+spec:
+  image: ghcr.io/kubeshop/orders:2.1.0
+  replicas: 3
+  tier: medium

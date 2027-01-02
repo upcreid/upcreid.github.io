@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-label="Architecture interne distribuée de Grafana Mimir : chemin d'écriture et chemin de lecture">
+  <defs>
+    <linearGradient id="pbg7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#271710"/>
+    </linearGradient>
+    <marker id="pmArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb923c"/>
+    </marker>
+    <marker id="pmArrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="390" rx="16" fill="url(#pbg7)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Architecture interne de Grafana Mimir — Write Path vs Read Path</text>
+  <text x="36" y="64" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Séparation complète de l'ingestion (Remote Write) et du requêtage PromQL avec stockage objet S3 partagé.</text>
+
+  <!-- WRITE PATH TOP -->
+  <text x="36" y="96" fill="#fdba74" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">CHEMIN D'ÉCRITURE (WRITE PATH — REMOTE WRITE)</text>
+  <rect x="36" y="108" width="176" height="72" rx="10" fill="#1e293b" stroke="#fb923c" stroke-width="1.8"/>
+  <text x="52" y="134" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Prometheus Agents</text>
+  <text x="52" y="156" fill="#fdba74" font-family="ui-monospace, monospace" font-size="11">remote_write (HA ×2)</text>
+
+  <rect x="266" y="108" width="204" height="72" rx="10" fill="#271710" stroke="#f97316" stroke-width="2"/>
+  <text x="282" y="134" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Distributor (Stateless)</text>
+  <text x="282" y="154" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Déduplication HA · Quotas</text>
+  <text x="282" y="169" fill="#fdba74" font-family="ui-monospace, monospace" font-size="10.5">Hash Ring (RF=3)</text>
+
+  <rect x="524" y="108" width="204" height="72" rx="10" fill="#271710" stroke="#f97316" stroke-width="2"/>
+  <text x="540" y="134" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Ingester (Stateful)</text>
+  <text x="540" y="154" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Head TSDB + WAL local</text>
+  <text x="540" y="169" fill="#fdba74" font-family="ui-monospace, monospace" font-size="10.5">Flush blocs 2h → S3</text>
+
+  <rect x="768" y="108" width="156" height="72" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="784" y="134" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Compactor</text>
+  <text x="784" y="156" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Compacte &amp; déduplique</text>
+  <text x="784" y="170" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="10.5">les blocs sur S3</text>
+
+  <!-- READ PATH MIDDLE -->
+  <text x="36" y="216" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">CHEMIN DE LECTURE (READ PATH — PROMQL PARALLÉLISÉ)</text>
+  <rect x="36" y="228" width="176" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="52" y="254" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Grafana / Ruler</text>
+  <text x="52" y="276" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11">query_range (30j)</text>
+
+  <rect x="266" y="228" width="204" height="72" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+  <text x="282" y="254" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Query Frontend</text>
+  <text x="282" y="274" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Split en tranches 24h</text>
+  <text x="282" y="289" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10.5">Cache Memcached/Redis</text>
+
+  <rect x="524" y="228" width="204" height="72" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+  <text x="540" y="254" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Querier (Parallèle)</text>
+  <text x="540" y="274" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Fusionne données chaudes</text>
+  <text x="540" y="289" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10.5">(Ingester) + froides (S3)</text>
+
+  <rect x="768" y="228" width="156" height="72" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="784" y="254" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Store-Gateway</text>
+  <text x="784" y="274" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Interroge les blocs</text>
+  <text x="784" y="289" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10.5">historiques S3</text>
+
+  <!-- Bottom Object Storage -->
+  <rect x="524" y="320" width="400" height="48" rx="10" fill="#0f291e" stroke="#34d399" stroke-width="2"/>
+  <text x="724" y="349" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Object Storage S3 / GCS / Azure Blob (Blocs TSDB 13 mois+)</text>
+
+  <!-- Arrows -->
+  <path d="M 212 144 L 262 144" stroke="#fb923c" stroke-width="2.2" fill="none" marker-end="url(#pmArr)"/>
+  <path d="M 470 144 L 520 144" stroke="#fb923c" stroke-width="2.2" fill="none" marker-end="url(#pmArr)"/>
+  <path d="M 212 264 L 262 264" stroke="#38bdf8" stroke-width="2.2" fill="none" marker-end="url(#pmArrB)"/>
+  <path d="M 470 264 L 520 264" stroke="#38bdf8" stroke-width="2.2" fill="none" marker-end="url(#pmArrB)"/>
+  <path d="M 728 264 L 764 264" stroke="#38bdf8" stroke-width="2.2" fill="none" marker-end="url(#pmArrB)"/>
+  <path d="M 626 228 L 626 184" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" fill="none" marker-end="url(#pmArrB)"/>
+  <path d="M 846 300 L 846 318" stroke="#34d399" stroke-width="2" fill="none"/>
+  <path d="M 846 180 L 846 218" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+</svg>

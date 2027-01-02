@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" role="img" aria-label="Arbre de diagnostic SRE face à un Pod Kubernetes en échec">
+  <defs>
+    <linearGradient id="kbg7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#181214"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+  </defs>
+  <rect width="960" height="350" rx="16" fill="url(#kbg7)"/>
+  <text x="36" y="40" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Troubleshooting Kubernetes : les 4 états de panne et le bon réflexe kubectl</text>
+  <text x="36" y="62" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Toujours lire dans l'ordre : get pods → describe pod (Events) → logs --previous → kubectl debug.</text>
+
+  <rect x="36" y="92" width="210" height="226" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="52" y="120" fill="#fde68a" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Pending</text>
+  <text x="52" y="144" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">Le Scheduler ne trouve</text>
+  <text x="52" y="160" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">aucun Node compatible.</text>
+  <text x="52" y="190" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• CPU/RAM insuffisants</text>
+  <text x="52" y="208" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Taint / NodeSelector</text>
+  <text x="52" y="226" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• PVC non Bound</text>
+  <rect x="50" y="252" width="182" height="46" rx="6" fill="#0f172a"/><text x="60" y="272" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10.5">kubectl describe pod</text><text x="60" y="288" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">→ FailedScheduling</text>
+
+  <rect x="262" y="92" width="210" height="226" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="278" y="120" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="13" font-weight="700">ImagePullBackOff</text>
+  <text x="278" y="144" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">Kubelet ne peut pas</text>
+  <text x="278" y="160" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">télécharger l'image OCI.</text>
+  <text x="278" y="190" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Tag inexistant / typo</text>
+  <text x="278" y="208" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• imagePullSecrets absent</text>
+  <text x="278" y="226" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Rate-limit / proxy</text>
+  <rect x="276" y="252" width="182" height="46" rx="6" fill="#0f172a"/><text x="286" y="272" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="10.5">kubectl describe pod</text><text x="286" y="288" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">→ ErrImagePull</text>
+
+  <rect x="488" y="92" width="210" height="226" rx="12" fill="#2c1114" stroke="#f87171" stroke-width="2"/>
+  <text x="504" y="120" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="13" font-weight="700">CrashLoopBackOff</text>
+  <text x="504" y="144" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">Le conteneur démarre</text>
+  <text x="504" y="160" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">puis quitte en erreur.</text>
+  <text x="504" y="190" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Exit 1 : exception / env</text>
+  <text x="504" y="208" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Exit 137 : OOMKilled !</text>
+  <text x="504" y="226" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• LivenessProbe trop tôt</text>
+  <rect x="502" y="252" width="182" height="46" rx="6" fill="#0f172a"/><text x="512" y="272" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10.5">kubectl logs -p pod</text><text x="512" y="288" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">→ Last State + ExitCode</text>
+
+  <rect x="714" y="92" width="210" height="226" rx="12" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+  <text x="730" y="120" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Running 0/1 (No Traffic)</text>
+  <text x="730" y="144" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">Pod vivant mais exclu</text>
+  <text x="730" y="160" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">du Service / EndpointSlice.</text>
+  <text x="730" y="190" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• ReadinessProbe KO</text>
+  <text x="730" y="208" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• Label selector mismatch</text>
+  <text x="730" y="226" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">• targetPort incorrect</text>
+  <rect x="728" y="252" width="182" height="46" rx="6" fill="#0f172a"/><text x="738" y="272" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10.5">kubectl get endpoints</text><text x="738" y="288" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">kubectl debug -it pod</text>
+</svg>

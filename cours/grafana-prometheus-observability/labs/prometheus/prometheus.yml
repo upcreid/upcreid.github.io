@@ -1,0 +1,37 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+  external_labels:
+    cluster: "pulseshop-local"
+    env: "lab"
+
+storage:
+  tsdb:
+    out_of_order_time_window: 30m
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+rule_files:
+  - "/etc/prometheus/rules/pulseshop_rules.yml"
+
+scrape_configs:
+  - job_name: "pulseshop-api"
+    scrape_interval: 10s
+    metrics_path: "/metrics"
+    sample_limit: 50000
+    static_configs:
+      - targets: ["pulseshop-api:8080"]
+        labels:
+          service: "pulseshop"
+          tier: "backend"
+
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: "node-exporter"
+    static_configs:
+      - targets: ["node-exporter:9100"]

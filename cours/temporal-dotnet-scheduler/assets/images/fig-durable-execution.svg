@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Architecture globale d'un cluster Temporal">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="url(#bg1)"/>
+  <text x="36" y="42" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">Architecture d'un cluster Temporal — Qui exécute quoi ?</text>
+  <text x="36" y="64" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Le Temporal Server orchestre et persiste l'état, mais n'exécute jamais votre code métier C#.</text>
+
+  <!-- Client box -->
+  <rect x="36" y="110" width="180" height="120" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="54" y="138" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">CLIENT .NET</text>
+  <text x="54" y="162" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="15" font-weight="700">API ASP.NET Core</text>
+  <text x="54" y="184" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">ITemporalClient</text>
+  <text x="54" y="206" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Start / Schedule / Query</text>
+
+  <!-- Temporal Cluster Zone -->
+  <rect x="275" y="92" width="370" height="310" rx="14" fill="#172038" stroke="#6366f1" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="295" y="118" fill="#a5b4fc" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1">TEMPORAL SERVICE (CLUSTER)</text>
+
+  <!-- Frontend -->
+  <rect x="295" y="134" width="155" height="66" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="310" y="158" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Frontend Service</text>
+  <text x="310" y="178" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">gRPC :7233 · Auth</text>
+
+  <!-- History -->
+  <rect x="470" y="134" width="155" height="66" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="485" y="158" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="700">History Service</text>
+  <text x="485" y="178" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Event History &amp; Timers</text>
+
+  <!-- Matching -->
+  <rect x="295" y="218" width="330" height="68" rx="10" fill="#25204d" stroke="#a5b4fc" stroke-width="1.8"/>
+  <text x="312" y="244" fill="#e0e7ff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Matching Service — Task Queues</text>
+  <text x="312" y="266" fill="#c7d2fe" font-family="ui-monospace, monospace" font-size="11">queue: "chronohook-jobs" (Workflow &amp; Activity Tasks)</text>
+
+  <!-- Persistence -->
+  <rect x="295" y="308" width="155" height="72" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <text x="310" y="334" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Persistence DB</text>
+  <text x="310" y="354" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">PostgreSQL / Cassandra</text>
+  <text x="310" y="369" fill="#64748b" font-family="system-ui, sans-serif" font-size="10">SQLite en start-dev</text>
+
+  <!-- Visibility & Web UI -->
+  <rect x="470" y="308" width="155" height="72" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <text x="485" y="334" fill="#34d399" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Visibility &amp; Web UI</text>
+  <text x="485" y="354" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Search Attributes</text>
+  <text x="485" y="369" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">http://localhost:8233</text>
+
+  <!-- Workers Zone -->
+  <rect x="704" y="106" width="220" height="206" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="722" y="132" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">VOS WORKERS .NET</text>
+  <text x="722" y="156" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="15" font-weight="700">ChronoHook.Worker</text>
+  <rect x="722" y="172" width="184" height="52" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="734" y="194" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11">[Workflow] HttpJobWorkflow</text>
+  <text x="734" y="212" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Déterministe · Rejouable</text>
+  <rect x="722" y="236" width="184" height="58" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="734" y="258" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11">[Activity] HttpCallActivity</text>
+  <text x="734" y="276" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">I/O réseau · HttpClient · DI</text>
+
+  <!-- External URL -->
+  <rect x="704" y="338" width="220" height="64" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="722" y="364" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">URL Cible (Webhook / API)</text>
+  <text x="722" y="384" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="11">POST https://api.service/sync</text>
+
+  <!-- Arrows -->
+  <path d="M 216 168 L 291 168" stroke="#38bdf8" stroke-width="2.2" fill="none" marker-end="url(#arrCyan)"/>
+  <text x="224" y="158" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10">gRPC</text>
+
+  <path d="M 704 252 L 629 252" stroke="#fbbf24" stroke-width="2.2" fill="none" marker-end="url(#arrAmber)"/>
+  <text x="634" y="242" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10">Long Poll</text>
+
+  <path d="M 814 312 L 814 334" stroke="#38bdf8" stroke-width="2.2" fill="none" marker-end="url(#arrCyan)"/>
+  <path d="M 450 168 L 466 168" stroke="#818cf8" stroke-width="1.8" fill="none" marker-end="url(#arr1)"/>
+  <path d="M 372 286 L 372 304" stroke="#818cf8" stroke-width="1.8" fill="none" marker-end="url(#arr1)"/>
+  <path d="M 548 286 L 548 304" stroke="#818cf8" stroke-width="1.8" fill="none" marker-end="url(#arr1)"/>
+
+  <!-- Bottom note -->
+  <rect x="36" y="264" width="180" height="138" rx="10" fill="#172038" stroke="#334155"/>
+  <text x="50" y="290" fill="#34d399" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Modèle Pull (Long Poll)</text>
+  <text x="50" y="312" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Les Workers tirent les</text>
+  <text x="50" y="328" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">tâches vers eux : aucun</text>
+  <text x="50" y="344" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">port entrant à ouvrir sur</text>
+  <text x="50" y="360" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">vos pods .NET, et scaling</text>
+  <text x="50" y="376" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">horizontal instantané.</text>
+</svg>

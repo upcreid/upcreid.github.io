@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-label="Observabilité Moderne : OpenTelemetry Collector, Tail Sampling, TSDB Prometheus et Burn Rate SLO">
+  <rect width="960" height="520" rx="16" fill="#0f172a"/>
+  <text x="36" y="46" fill="#f8fafc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="700">Observabilité Moderne, OpenTelemetry &amp; Alerting par Burn Rate</text>
+  <text x="36" y="70" fill="#94a3b8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13">Pipeline unifié Traces/Métriques/Logs, maîtrise de la cardinalité TSDB et pilotage par Error Budgets</text>
+
+  <!-- Left: Apps -->
+  <rect x="36" y="106" width="184" height="230" rx="12" fill="#131f36" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="54" y="134" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">WORKLOADS</text>
+  <rect x="52" y="152" width="152" height="48" rx="7" fill="#1e293b"/>
+  <text x="128" y="174" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">SDK OTel (OTLP)</text>
+  <text x="128" y="191" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">trace_id + span_id</text>
+  <rect x="52" y="212" width="152" height="48" rx="7" fill="#1e293b"/>
+  <text x="128" y="234" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Exemplars</text>
+  <text x="128" y="251" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Metric → Trace link</text>
+  <rect x="52" y="272" width="152" height="48" rx="7" fill="#1e293b"/>
+  <text x="128" y="294" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">eBPF Profiling</text>
+  <text x="128" y="311" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Continuous CPU/Alloc</text>
+
+  <!-- Middle: OTel Collector -->
+  <rect x="256" y="106" width="320" height="230" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="274" y="134" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">OPENTELEMETRY COLLECTOR PIPELINE</text>
+  <rect x="274" y="152" width="84" height="162" rx="8" fill="#312e81"/>
+  <text x="316" y="182" text-anchor="middle" fill="#e0e7ff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Receivers</text>
+  <text x="316" y="212" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10">OTLP gRPC</text>
+  <text x="316" y="234" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10">Prometheus</text>
+  <text x="316" y="256" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10">Filelog</text>
+
+  <rect x="372" y="152" width="100" height="162" rx="8" fill="#4338ca"/>
+  <text x="422" y="182" text-anchor="middle" fill="#fff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Processors</text>
+  <text x="422" y="212" text-anchor="middle" fill="#e0e7ff" font-family="JetBrains Mono, monospace" font-size="10">memory_limiter</text>
+  <text x="422" y="234" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="10">tail_sampling</text>
+  <text x="422" y="256" text-anchor="middle" fill="#e0e7ff" font-family="JetBrains Mono, monospace" font-size="10">batch / redact</text>
+  <text x="422" y="278" text-anchor="middle" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="10">k8sattributes</text>
+
+  <rect x="486" y="152" width="74" height="162" rx="8" fill="#312e81"/>
+  <text x="523" y="182" text-anchor="middle" fill="#e0e7ff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Exporters</text>
+  <text x="523" y="216" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10">Mimir</text>
+  <text x="523" y="242" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10">Tempo</text>
+  <text x="523" y="268" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10">Loki</text>
+
+  <!-- Right: Backends -->
+  <rect x="612" y="106" width="312" height="230" rx="12" fill="#131f36" stroke="#34d399" stroke-width="1.5"/>
+  <text x="630" y="134" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">STOCKAGE &amp; CORRÉLATION</text>
+  <rect x="630" y="152" width="276" height="50" rx="7" fill="#064e3b"/>
+  <text x="646" y="174" fill="#ecfdf5" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">TSDB (Prometheus / Mimir / VM)</text>
+  <text x="646" y="192" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="10">Garde-fous anti-cardinalité &amp; Recording Rules</text>
+  <rect x="630" y="210" width="276" height="50" rx="7" fill="#0f2942"/>
+  <text x="646" y="232" fill="#e0f2fe" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Traces (Tempo / Jaeger)</text>
+  <text x="646" y="250" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10">100 % erreurs + latence &gt; p99 · 5 % trafic normal</text>
+  <rect x="630" y="268" width="276" height="50" rx="7" fill="#2e1065"/>
+  <text x="646" y="290" fill="#f3e8ff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Logs structurés (Loki / ClickHouse)</text>
+  <text x="646" y="308" fill="#d8b4fe" font-family="JetBrains Mono, monospace" font-size="10">Indexation faible cardinalité + trace_id JSON</text>
+
+  <!-- Bottom: MWMBR Burn Rate -->
+  <rect x="36" y="358" width="888" height="130" rx="12" fill="#1c1917" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="54" y="386" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">ALERTING MULTI-WINDOW MULTI-BURN-RATE (MWMBR · GOOGLE SRE WORKBOOK)</text>
+  <rect x="54" y="402" width="272" height="68" rx="8" fill="#450a0a" stroke="#f87171"/>
+  <text x="70" y="426" fill="#fecaca" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Fast Burn — PAGE IMMÉDIATE</text>
+  <text x="70" y="446" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="11">Burn Rate ≥ 14.4× (1h &amp; 5m)</text>
+  <text x="70" y="462" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="10">2 % du budget 30j brûlé en 1h</text>
+  <rect x="344" y="402" width="272" height="68" rx="8" fill="#451a03" stroke="#fbbf24"/>
+  <text x="360" y="426" fill="#fef3c7" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Medium Burn — PAGE URGENTE</text>
+  <text x="360" y="446" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="11">Burn Rate ≥ 6× (6h &amp; 30m)</text>
+  <text x="360" y="462" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="10">5 % du budget 30j brûlé en 6h</text>
+  <rect x="634" y="402" width="272" height="68" rx="8" fill="#172554" stroke="#60a5fa"/>
+  <text x="650" y="426" fill="#dbeafe" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Slow Burn — TICKET (HEURES OUV.)</text>
+  <text x="650" y="446" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="11">Burn Rate ≥ 1×–3× (24h/3d)</text>
+  <text x="650" y="462" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="10">Dérive lente sans réveiller l'astreinte</text>
+
+  <!-- Arrows -->
+  <path d="M 220 220 L 256 220" stroke="#38bdf8" stroke-width="2.5"/>
+  <path d="M 576 220 L 612 220" stroke="#818cf8" stroke-width="2.5"/>
+</svg>

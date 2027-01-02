@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-label="Stack LGTM corrélée dans Grafana : Prometheus Exemplars, Loki Logs et Tempo Traces via OTel Collector">
+  <defs>
+    <linearGradient id="pbg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140c09"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <marker id="pa6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb923c"/>
+    </marker>
+    <marker id="pa6c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="390" rx="16" fill="url(#pbg6)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Observabilité Corrélée (Stack LGTM) : le trace_id comme fil conducteur</text>
+  <text x="36" y="64" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Passer d'un pic p99 dans Prometheus au span SQL lent dans Tempo puis aux logs exacts dans Loki en 2 clics dans Grafana.</text>
+
+  <!-- App + OTel Collector -->
+  <rect x="36" y="112" width="194" height="164" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="52" y="138" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">OTEL COLLECTOR</text>
+  <text x="52" y="162" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Pipelines OTLP</text>
+  <text x="52" y="186" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">1. memory_limiter</text>
+  <text x="52" y="206" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">2. tail_sampling</text>
+  <text x="52" y="226" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">3. batch</text>
+  <text x="52" y="254" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10.5">trace_id=4bf92f35...</text>
+
+  <!-- 3 Backends -->
+  <rect x="292" y="90" width="276" height="78" rx="10" fill="#271710" stroke="#fb923c" stroke-width="2"/>
+  <text x="310" y="116" fill="#fdba74" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">M — PROMETHEUS / MIMIR</text>
+  <text x="310" y="138" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12.5">Histogramme p99 + Exemplar</text>
+  <text x="310" y="156" fill="#fed7aa" font-family="ui-monospace, monospace" font-size="10.5"># {trace_id="4bf92f35"} 0.842</text>
+
+  <rect x="292" y="184" width="276" height="78" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+  <text x="310" y="210" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">T — GRAFANA TEMPO (TRACES)</text>
+  <text x="310" y="232" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12.5">Flamegraph des spans (TraceQL)</text>
+  <text x="310" y="250" fill="#bae6fd" font-family="ui-monospace, monospace" font-size="10.5">POST /checkout → SQL Lock (790ms)</text>
+
+  <rect x="292" y="278" width="276" height="78" rx="10" fill="#0f291e" stroke="#34d399" stroke-width="2"/>
+  <text x="310" y="304" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">L — GRAFANA LOKI (LOGS)</text>
+  <text x="310" y="326" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12.5">Logs structurés JSON (LogQL)</text>
+  <text x="310" y="344" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10.5">Derived Field: trace_id → Tempo</text>
+
+  <!-- Right: Grafana Unified Exploration -->
+  <rect x="634" y="112" width="290" height="224" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="654" y="140" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="12" font-weight="700">G — GRAFANA CORRÉLATION</text>
+  <text x="654" y="168" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Parcours d'investigation (30s)</text>
+  <text x="654" y="198" fill="#fdba74" font-family="system-ui, sans-serif" font-size="12">1. Voir le pic p99 (Prometheus)</text>
+  <text x="654" y="222" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="12">2. Cliquer l'étoile Exemplar → Trace</text>
+  <text x="654" y="246" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="12">3. Cliquer Logs for this span → Loki</text>
+  <rect x="654" y="268" width="250" height="48" rx="8" fill="#0f172a" stroke="#475569"/>
+  <text x="668" y="290" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11">Zéro copier-coller de timestamp</text>
+  <text x="668" y="306" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">MTTR divisé par 5 en incident !</text>
+
+  <path d="M 230 170 L 288 130" stroke="#fb923c" stroke-width="2" fill="none" marker-end="url(#pa6)"/>
+  <path d="M 230 198 L 288 222" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#pa6c)"/>
+  <path d="M 230 226 L 288 314" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#pa6c)"/>
+  <path d="M 568 130 L 630 178" stroke="#fb923c" stroke-width="2" fill="none" marker-end="url(#pa6)"/>
+  <path d="M 568 222 L 630 222" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#pa6c)"/>
+  <path d="M 568 314 L 630 266" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#pa6c)"/>
+</svg>

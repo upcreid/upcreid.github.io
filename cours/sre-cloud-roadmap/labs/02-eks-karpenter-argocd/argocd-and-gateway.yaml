@@ -1,0 +1,45 @@
+# Exemple de déploiement déclaratif ArgoCD + Gateway API (HTTPRoute Canary 90/10)
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-api
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/TON_USER/sre-cloud-roadmap.git
+    targetRevision: main
+    path: labs/02-eks-karpenter-argocd/manifests
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: demo-api-canary
+  namespace: demo
+spec:
+  parentRefs:
+    - name: main-gateway
+      namespace: infra-gateway
+  hostnames:
+    - "api.exemple.internal"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /v1
+      backendRefs:
+        - name: demo-api-stable
+          port: 8080
+          weight: 90
+        - name: demo-api-canary
+          port: 8080
+          weight: 10

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Gemini 4 Neon benchmark overview across Artificial Analysis, LiveBench, Vals AI, ARC Prize, and Agent Index">
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1d2736"/>
+    </pattern>
+    <linearGradient id="barGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2ea043"/>
+      <stop offset="100%" stop-color="#39d353"/>
+    </linearGradient>
+    <linearGradient id="barCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="barMuted" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="675" fill="#0b0f14"/>
+  <rect width="1200" height="675" fill="url(#dotgrid)"/>
+
+  <!-- Outer Frame -->
+  <rect x="28" y="24" width="1144" height="627" rx="8" fill="#0f141b" stroke="#232d3b" stroke-width="1.5"/>
+
+  <!-- Top Telemetry Header -->
+  <rect x="28" y="24" width="1144" height="48" rx="8" fill="#121821"/>
+  <line x1="28" y1="72" x2="1172" y2="72" stroke="#232d3b" stroke-width="1"/>
+  <circle cx="54" cy="48" r="5" fill="#39d353"/>
+  <text x="70" y="53" fill="#eef2f7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">GEMINI 4 NEON · INDEPENDENT BENCHMARK TELEMETRY</text>
+  <text x="1148" y="53" text-anchor="end" fill="#8593a4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">$3 / $15 per 1M tokens · 1M context</text>
+
+  <!-- Subtitle -->
+  <text x="56" y="108" fill="#eef2f7" font-family="Source Sans 3, system-ui, sans-serif" font-size="24" font-weight="700">Cross-site standings: mid-tier pricing, flagship numbers</text>
+  <text x="56" y="132" fill="#8593a4" font-family="Source Sans 3, system-ui, sans-serif" font-size="14">Independent leaderboards reported as of late 2026 (xhigh / default high reasoning profiles)</text>
+
+  <!-- Left Panel: Independent Suites (0-100 scale) -->
+  <rect x="56" y="156" width="668" height="440" rx="6" fill="#121821" stroke="#232d3b" stroke-width="1"/>
+  <text x="78" y="186" fill="#38bdf8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">MULTI-SITE LEADERBOARD SCORES (0–100 SCALE)</text>
+
+  <!-- Row 1: ARC-AGI-1 -->
+  <text x="78" y="224" fill="#eef2f7" font-family="Source Sans 3, system-ui, sans-serif" font-size="14" font-weight="600">ARC-AGI-1</text>
+  <text x="278" y="224" fill="#8593a4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">arcprize.org</text>
+  <rect x="390" y="210" width="250" height="18" rx="3" fill="#1b2432"/>
+  <rect x="390" y="210" width="246" height="18" rx="3" fill="url(#barGreen)"/>
+  <text x="702" y="224" text-anchor="end" fill="#39d353" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">98.5%</text>
+
+  <!-- Row 2: GPQA Diamond -->
+  <text x="78" y="274" fill="#eef2f7" font-family="Source Sans 3, system-ui, sans-serif" font-size="14" font-weight="600">GPQA Diamond</text>
+  <text x="278" y="274" fill="#8593a4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">llmbenchmarks.io</text>
+  <rect x="390" y="260" width="250" height="18" rx="3" fill="#1b2432"/>
+  <rect x="390" y="260" width="241" height="18" rx="3" fill="url(#barGreen)"/>
+  <text x="702" y="274" text-anchor="end" fill="#39d353" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">96.3%</text>
+
+  <!-- Row 3: Agent Index v1.4 -->
+  <text x="78" y="324" fill="#eef2f7" font-family="Source Sans 3, system-ui, sans-serif" font-size="14" font-weight="600">Agent Index v1.4 (#2)</text>
+  <text x="278" y="324" fill="#8593a4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">llmleaderboard.com</text>
+  <rect x="390" y="310" width="250" height="18" rx="3" fill="#1b2432"/>
+  <rect x="390" y="310" width="236" height="18" rx="3" fill="url(#barGreen)"/>
+  <text x="702" y="324" text-anchor="end" fill="#39d353" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">94.4</text>
+
+  <!-- Row 4: ARC-AGI-2 -->
+  <text x="78" y="374" fill="#eef2f7" font-family="Source Sans 3, system-ui, sans-serif" font-size="14" font-weight="600">ARC-AGI-2 (xhigh)</text>
+  <text x="278" y="374" fill="#8593a4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">arcprize.org</text>
+  <rect x="390" y="360" width="250" height="18" rx="3" fill="#1b2432"/>
+  <rect x="390" y="360" width="234" height="18" rx="3" fill="url(#barGreen)"/>
+  <text x="702" y="374" text-anchor="end" fill="#39d353" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">93.8%</text>
+
+  <!-- Row 5: LiveBench v2.0 -->
+  <text x="78" y="424" fill="#eef2f7" font-family="Source Sans 3, system-ui, sans-serif" font-size="14" font-weight="600">LiveBench v2.0</text>
+  <text x="278" y="424" fill="#8593a4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">livebench.ai</text>
+  <rect x="390" y="410" width="250" height="18" rx="3" fill="#1b2432"/>
+  <rect x="390" y="410" width="213" height="18" rx="3" fill="url(#barCyan)"/>
+  <text x="702" y="424" text-anchor="end" fill="#38bdf8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">85.3</text>
+
+  <!-- Row 6: AutomationBench-AA -->
+  <text x="78" y="474" fill="#eef2f7" font-family="Source Sans 3, system-ui, sans-serif" font-size="14" font-weight="600">AutomationBench-AA (#1)</text>
+  <text x="278" y="474" fill="#8593a4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Zapier / AA</text>
+  <rect x="390" y="460" width="250" height="18" rx="3" fill="#1b2432"/>
+  <rect x="390" y="460" width="198" height="18" rx="3" fill="url(#barCyan)"/>
+  <text x="702" y="474" text-anchor="end" fill="#38bdf8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">79.3%</text>
+
+  <!-- Row 7: Vals Index -->
+  <text x="78" y="524" fill="#eef2f7" font-family="Source Sans 3, system-ui, sans-serif" font-size="14" font-weight="600">Vals Index (#2–#3)</text>
+  <text x="278" y="524" fill="#8593a4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">vals.ai</text>
+  <rect x="390" y="510" width="250" height="18" rx="3" fill="#1b2432"/>
+  <rect x="390" y="510" width="177" height="18" rx="3" fill="url(#barCyan)"/>
+  <text x="702" y="524" text-anchor="end" fill="#38bdf8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">70.8%</text>
+
+  <!-- Row 8: AA Coding Agent Index -->
+  <text x="78" y="574" fill="#eef2f7" font-family="Source Sans 3, system-ui, sans-serif" font-size="14" font-weight="600">Coding Agent Index (#1)</text>
+  <text x="278" y="574" fill="#8593a4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">artificialanalysis.ai</text>
+  <rect x="390" y="560" width="250" height="18" rx="3" fill="#1b2432"/>
+  <rect x="390" y="560" width="147" height="18" rx="3" fill="url(#barCyan)"/>
+  <text x="702" y="574" text-anchor="end" fill="#38bdf8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">58.6</text>
+
+  <!-- Right Panel Top: Artificial Analysis Intelligence Index Head-to-Head -->
+  <rect x="744" y="156" width="400" height="252" rx="6" fill="#121821" stroke="#232d3b" stroke-width="1"/>
+  <text x="766" y="186" fill="#39d353" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">ARTIFICIAL ANALYSIS INTELLIGENCE INDEX</text>
+
+  <!-- Neon -->
+  <text x="766" y="226" fill="#eef2f7" font-family="Source Sans 3, system-ui, sans-serif" font-size="14" font-weight="700">Gemini 4 Neon (xhigh)</text>
+  <rect x="766" y="234" width="310" height="14" rx="3" fill="#1b2432"/>
+  <rect x="766" y="234" width="290" height="14" rx="3" fill="url(#barGreen)"/>
+  <text x="1122" y="246" text-anchor="end" fill="#39d353" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">61</text>
+
+  <!-- Carbon -->
+  <text x="766" y="276" fill="#c9d3df" font-family="Source Sans 3, system-ui, sans-serif" font-size="13">Gemini 4 Carbon</text>
+  <rect x="766" y="284" width="310" height="14" rx="3" fill="#1b2432"/>
+  <rect x="766" y="284" width="285" height="14" rx="3" fill="url(#barMuted)"/>
+  <text x="1122" y="296" text-anchor="end" fill="#c9d3df" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">60</text>
+
+  <!-- Opus 5.5 -->
+  <text x="766" y="326" fill="#c9d3df" font-family="Source Sans 3, system-ui, sans-serif" font-size="13">Claude Opus 5.5</text>
+  <rect x="766" y="334" width="310" height="14" rx="3" fill="#1b2432"/>
+  <rect x="766" y="334" width="280" height="14" rx="3" fill="url(#barMuted)"/>
+  <text x="1122" y="346" text-anchor="end" fill="#c9d3df" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">59</text>
+
+  <!-- GPT-6.2 Sol -->
+  <text x="766" y="376" fill="#c9d3df" font-family="Source Sans 3, system-ui, sans-serif" font-size="13">GPT-6.2 Sol</text>
+  <rect x="766" y="384" width="310" height="14" rx="3" fill="#1b2432"/>
+  <rect x="766" y="384" width="271" height="14" rx="3" fill="url(#barMuted)"/>
+  <text x="1122" y="396" text-anchor="end" fill="#c9d3df" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">57</text>
+
+  <!-- Right Panel Bottom: Key Specs -->
+  <rect x="744" y="424" width="400" height="172" rx="6" fill="#121821" stroke="#232d3b" stroke-width="1"/>
+  <text x="766" y="454" fill="#38bdf8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">WHY IT HITS DIFFERENT</text>
+
+  <text x="766" y="486" fill="#39d353" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">~32% cheaper/task</text>
+  <text x="935" y="486" fill="#c9d3df" font-family="Source Sans 3, system-ui, sans-serif" font-size="13">vs. Gemini 4 Carbon</text>
+
+  <text x="766" y="518" fill="#39d353" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1M token window</text>
+  <text x="935" y="518" fill="#c9d3df" font-family="Source Sans 3, system-ui, sans-serif" font-size="13">64K sync / 1M long decode</text>
+
+  <text x="766" y="550" fill="#39d353" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">4 thinking tiers</text>
+  <text x="935" y="550" fill="#c9d3df" font-family="Source Sans 3, system-ui, sans-serif" font-size="13">Low · Med · High · Extra High</text>
+
+  <text x="766" y="580" fill="#8593a4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Cached input: $0.15 / 1M (95% discount)</text>
+
+  <!-- Footer -->
+  <text x="56" y="630" fill="#8593a4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Sources: artificialanalysis.ai · livebench.ai · vals.ai · arcprize.org · llmleaderboard.com · blog.google</text>
+  <text x="1144" y="630" text-anchor="end" fill="#8593a4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">~/void/blog/gemini-4-neon</text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Kubernetes en Production — Sécurité, Autoscaling, GitOps &amp; Platform Engineering">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#042f2e"/>
+      <stop offset="52%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#134e4a"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b3b36" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#062825" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="pill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g opacity="0.12" stroke="#5eead4" stroke-width="1">
+    <path d="M0 120 H1200 M0 240 H1200 M0 360 H1200 M0 480 H1200 M0 600 H1200"/>
+    <path d="M150 0 V675 M300 0 V675 M450 0 V675 M600 0 V675 M750 0 V675 M900 0 V675 M1050 0 V675"/>
+  </g>
+  <circle cx="1030" cy="110" r="190" fill="#2dd4bf" opacity="0.09"/>
+  <circle cx="140" cy="590" r="220" fill="#38bdf8" opacity="0.08"/>
+
+  <!-- Badge -->
+  <rect x="64" y="54" width="322" height="36" rx="18" fill="#134e4a" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="225" y="77" text-anchor="middle" fill="#ccfbf1" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2">PARCOURS 2 / 2 · MASTERCLASS 7H00</text>
+
+  <!-- Title -->
+  <text x="64" y="148" fill="#f0fdfa" font-family="Newsreader, Georgia, serif" font-size="52" font-weight="700">Kubernetes en Production</text>
+  <text x="64" y="200" fill="#99f6e4" font-family="Plus Jakarta Sans, sans-serif" font-size="25" font-weight="600">Sécurité Zero-Trust · Autoscaling · GitOps · eBPF · Operators</text>
+  <text x="64" y="240" fill="#ccfbf1" opacity="0.9" font-family="Plus Jakarta Sans, sans-serif" font-size="17">Durcir, automatiser et opérer la plateforme KubeShop à grande échelle (CKA · CKAD · CKS)</text>
+
+  <!-- 5 pillar cards -->
+  <g transform="translate(64, 290)">
+    <rect x="0" y="0" width="200" height="190" rx="14" fill="url(#card)" stroke="#2dd4bf" stroke-width="1.5"/>
+    <rect x="18" y="18" width="44" height="44" rx="10" fill="#115e59"/>
+    <path d="M40 27 L52 32 V42 C52 49 46 54 40 56 C34 54 28 49 28 42 V32 Z" fill="none" stroke="#5eead4" stroke-width="2.2"/>
+    <text x="18" y="92" fill="#f0fdfa" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Sécurité &amp; RBAC</text>
+    <text x="18" y="118" fill="#99f6e4" font-family="JetBrains Mono, monospace" font-size="12">OIDC · PSS restricted</text>
+    <text x="18" y="140" fill="#99f6e4" font-family="JetBrains Mono, monospace" font-size="12">NetworkPolicy Deny</text>
+    <text x="18" y="162" fill="#99f6e4" font-family="JetBrains Mono, monospace" font-size="12">Kyverno Admission</text>
+  </g>
+
+  <g transform="translate(282, 290)">
+    <rect x="0" y="0" width="200" height="190" rx="14" fill="url(#card)" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="18" y="18" width="44" height="44" rx="10" fill="#0c4a6e"/>
+    <polyline points="26,50 35,41 42,46 54,31" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="18" y="92" fill="#f0fdfa" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Autoscaling</text>
+    <text x="18" y="118" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="12">HPA · VPA · PDB</text>
+    <text x="18" y="140" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="12">KEDA Event-Driven</text>
+    <text x="18" y="162" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="12">Karpenter Nodes</text>
+  </g>
+
+  <g transform="translate(500, 290)">
+    <rect x="0" y="0" width="200" height="190" rx="14" fill="url(#card)" stroke="#fbbf24" stroke-width="1.5"/>
+    <rect x="18" y="18" width="44" height="44" rx="10" fill="#78350f"/>
+    <circle cx="32" cy="34" r="4" fill="none" stroke="#fde68a" stroke-width="2"/>
+    <circle cx="48" cy="46" r="4" fill="none" stroke="#fde68a" stroke-width="2"/>
+    <path d="M36 34 H44 A4 4 0 0 1 48 38 V42" fill="none" stroke="#fde68a" stroke-width="2"/>
+    <text x="18" y="92" fill="#f0fdfa" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">GitOps &amp; Rollouts</text>
+    <text x="18" y="118" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="12">Argo CD Pull Model</text>
+    <text x="18" y="140" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="12">ApplicationSet</text>
+    <text x="18" y="162" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="12">Canary &amp; Self-Heal</text>
+  </g>
+
+  <g transform="translate(718, 290)">
+    <rect x="0" y="0" width="200" height="190" rx="14" fill="url(#card)" stroke="#c084fc" stroke-width="1.5"/>
+    <rect x="18" y="18" width="44" height="44" rx="10" fill="#4c1d95"/>
+    <circle cx="40" cy="40" r="11" fill="none" stroke="#e9d5ff" stroke-width="2"/>
+    <circle cx="40" cy="40" r="4" fill="#e9d5ff"/>
+    <text x="18" y="92" fill="#f0fdfa" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">eBPF &amp; Observabilité</text>
+    <text x="18" y="118" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="12">Cilium + Hubble</text>
+    <text x="18" y="140" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="12">mTLS &amp; L7 Policies</text>
+    <text x="18" y="162" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="12">KSM · ServiceMonitor</text>
+  </g>
+
+  <g transform="translate(936, 290)">
+    <rect x="0" y="0" width="200" height="190" rx="14" fill="url(#card)" stroke="#4ade80" stroke-width="1.5"/>
+    <rect x="18" y="18" width="44" height="44" rx="10" fill="#14532d"/>
+    <path d="M30 40 A10 10 0 1 1 50 40 A10 10 0 1 1 30 40" fill="none" stroke="#86efac" stroke-width="2.2" stroke-dasharray="22 8"/>
+    <text x="18" y="92" fill="#f0fdfa" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Operators &amp; DR</text>
+    <text x="18" y="118" fill="#bbf7d0" font-family="JetBrains Mono, monospace" font-size="12">CRDs + Informers</text>
+    <text x="18" y="140" fill="#bbf7d0" font-family="JetBrains Mono, monospace" font-size="12">Operator .NET / Go</text>
+    <text x="18" y="162" fill="#bbf7d0" font-family="JetBrains Mono, monospace" font-size="12">etcd Snapshot &amp; FinOps</text>
+  </g>
+
+  <!-- Footer ribbon -->
+  <rect x="64" y="530" width="1072" height="84" rx="14" fill="#042f2e" fill-opacity="0.88" stroke="#2dd4bf" stroke-opacity="0.45"/>
+  <rect x="64" y="530" width="8" height="84" rx="4" fill="url(#pill)"/>
+  <text x="96" y="564" fill="#f0fdfa" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700">10 Chapitres · 30 Sous-chapitres · 90 Sections · 150 Questions de validation · 6 Flow Stages</text>
+  <text x="96" y="592" fill="#99f6e4" font-family="Plus Jakarta Sans, sans-serif" font-size="15">Labs compagnon inclus : RBAC, NetworkPolicies Zero-Trust, Kyverno, KEDA, Argo CD ApplicationSet &amp; Operator C# .NET 8 testé par xUnit</text>
+</svg>

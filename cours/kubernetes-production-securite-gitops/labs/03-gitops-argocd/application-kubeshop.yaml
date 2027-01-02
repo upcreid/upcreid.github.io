@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kubeshop-prod
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: kubeshop
+  source:
+    repoURL: https://github.com/upcreid/cours.git
+    targetRevision: main
+    path: kubernetes-fondamentaux-architecture/labs/kustomize/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kubeshop-prod
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: kubeshop-api
+      jsonPointers:
+        - /spec/replicas
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+      - RespectIgnoreDifferences=true

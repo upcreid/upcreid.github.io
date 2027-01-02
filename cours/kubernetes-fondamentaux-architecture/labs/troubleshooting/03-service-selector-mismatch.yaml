@@ -1,0 +1,27 @@
+# Scénario 3 : Service sans aucun Endpoint (selector mismatch entre Service et Pod)
+# Diagnostic : kubectl -n k8s-debug get endpointslice -l kubernetes.io/service-name=lab-broken-svc
+apiVersion: v1
+kind: Pod
+metadata:
+  name: lab-web-pod
+  namespace: k8s-debug
+  labels:
+    app: kubeshop-web
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.27-alpine
+      ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lab-broken-svc
+  namespace: k8s-debug
+spec:
+  selector:
+    app: kubeshop-frontend # Bug volontaire : ne correspond pas à app: kubeshop-web
+  ports:
+    - port: 80
+      targetPort: 80

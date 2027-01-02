@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubeshop-pg-headless
+  labels:
+    app: kubeshop-pg
+spec:
+  clusterIP: None
+  selector:
+    app: kubeshop-pg
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: kubeshop-pg
+spec:
+  serviceName: kubeshop-pg-headless
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubeshop-pg
+  template:
+    metadata:
+      labels:
+        app: kubeshop-pg
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - name: postgres
+              containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: kubeshop
+            - name: POSTGRES_USER
+              value: kubeshop
+            - name: POSTGRES_PASSWORD
+              value: "changeme-use-external-secret-in-prod"
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "kubeshop"]
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          volumeMounts:
+            - name: pgdata
+              mountPath: /var/lib/postgresql/data
+  volumeClaimTemplates:
+    - metadata:
+        name: pgdata
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 5Gi

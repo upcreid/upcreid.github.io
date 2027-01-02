@@ -1,0 +1,18 @@
+# Mode développement ultra-léger : Temporal Server (SQLite + Web UI sur :8233) + MockTarget (:5090)
+# Idéal pour lancer ChronoHook.Api et ChronoHook.Worker directement en local avec `dotnet run` ou votre IDE.
+services:
+  temporal-dev:
+    image: temporalio/temporal:latest
+    container_name: chronohook-temporal-dev
+    command: ["server", "start-dev", "--ip", "0.0.0.0"]
+    ports:
+      - "7233:7233"
+      - "8233:8233"
+
+  mock-target:
+    build:
+      context: .
+      dockerfile: src/ChronoHook.MockTarget/Dockerfile
+    container_name: chronohook-mock-target
+    ports:
+      - "5090:8080"

@@ -1,0 +1,32 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/kubeshop/api
+  tag: "1.5.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+config:
+  environment: Staging
+  logLevel: Information
+  cacheTtlSeconds: "60"
+
+resources:
+  requests:
+    cpu: "250m"
+    memory: "256Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
+
+pdb:
+  enabled: true
+  minAvailable: 1
+
+migrations:
+  enabled: true
+  command: ["/bin/sh", "-c", "echo 'Running KubeShop DB schema migrations...' && sleep 2"]

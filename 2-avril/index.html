@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <base href="/2-avril/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0F0C09">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230F0C09'/><circle cx='8' cy='8' r='3.5' fill='%23E0B975'/></svg>">
+  <title>…</title>
+  <style>
+    @font-face {
+      font-family: "Instrument Serif";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/instrument-serif-400-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Instrument Serif";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/instrument-serif-400-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Varta";
+      font-style: normal;
+      font-weight: 300 700;
+      font-display: swap;
+      src: url("fonts/varta-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Varta";
+      font-style: normal;
+      font-weight: 300 700;
+      font-display: swap;
+      src: url("fonts/varta-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Encode Sans Semi Condensed";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/encode-sans-semi-condensed-400-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Encode Sans Semi Condensed";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/encode-sans-semi-condensed-400-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      --bg-stage: #0F0C09;
+      --bg-theatre: #090705;
+      --amber-beam: #E0B975;
+      --amber-warm: #D8AB73;
+      --ivory-bright: #F4EDDD;
+      --ivory-soft: #EDE5D5;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "Varta", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ui: "Encode Sans Semi Condensed", "Varta", sans-serif;
+
+      --r-stage-backdrop-x: 0.000%; --r-stage-backdrop-y: 0.000%; --r-stage-backdrop-w: 100.000%; --r-stage-backdrop-h: 100.000%;
+      --r-audio-toggle-x: 77.780%; --r-audio-toggle-y: 3.050%; --r-audio-toggle-w: 16.930%; --r-audio-toggle-h: 3.350%;
+      --r-headline-x: 42.990%; --r-headline-y: 16.000%; --r-headline-w: 49.600%; --r-headline-h: 10.710%;
+      --r-reveal-date-x: 19.180%; --r-reveal-date-y: 80.150%; --r-reveal-date-w: 61.640%; --r-reveal-date-h: 4.460%;
+      --r-replay-btn-x: 41.010%; --r-replay-btn-y: 93.300%; --r-replay-btn-w: 17.990%; --r-replay-btn-h: 3.570%;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: rgba(224, 185, 117, 0.28);
+      color: var(--ivory-bright);
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-theatre);
+      color: var(--ivory-bright);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    body.playing {
+      cursor: default;
+    }
+
+    .stage-viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse 68% 72% at 50% 48%, rgba(72, 49, 27, 0.26), transparent 72%),
+        var(--bg-theatre);
+    }
+
+    .stage-frame {
+      position: relative;
+      width: min(100vw, calc(100dvh * 756 / 1344));
+      height: min(100dvh, calc(100vw * 1344 / 756));
+      overflow: hidden;
+      container-type: size;
+      background: var(--bg-stage);
+    }
+
+    @media (min-aspect-ratio: 3/4) {
+      .stage-frame {
+        box-shadow: 0 0 110px rgba(0, 0, 0, 0.85);
+      }
+      .stage-frame::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 4;
+        background:
+          linear-gradient(90deg, #090705 0%, rgba(9, 7, 5, 0) 11%, rgba(9, 7, 5, 0) 89%, #090705 100%);
+      }
+    }
+
+    @media (max-aspect-ratio: 9/16) {
+      .stage-frame {
+        width: 100vw;
+        height: calc(100vw * 1344 / 756);
+      }
+      .stage-frame::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 4;
+        background:
+          linear-gradient(180deg, #090705 0%, rgba(9, 7, 5, 0) 4%, rgba(9, 7, 5, 0) 95%, #090705 100%);
+      }
+    }
+
+    .stage-backdrop {
+      position: absolute;
+      left: var(--r-stage-backdrop-x);
+      top: var(--r-stage-backdrop-y);
+      width: var(--r-stage-backdrop-w);
+      height: var(--r-stage-backdrop-h);
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+      transition: filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    canvas#stage3d {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .audio-btn {
+      position: absolute;
+      left: var(--r-audio-toggle-x);
+      top: max(var(--r-audio-toggle-y), env(safe-area-inset-top));
+      width: var(--r-audio-toggle-w);
+      height: var(--r-audio-toggle-h);
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      appearance: none;
+      background: rgba(40, 38, 30, 0.84);
+      border: 1.5px solid rgba(164, 158, 145, 0.42);
+      border-radius: 999px;
+      color: #F2F2E9;
+      font-family: var(--font-ui);
+      font-size: clamp(12px, 2.25cqw, 17px);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .audio-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .audio-btn:hover,
+    .audio-btn:active,
+    .audio-btn:focus-visible {
+      border-color: rgba(224, 185, 117, 0.65);
+      background: rgba(54, 48, 38, 0.92);
+      color: var(--ivory-bright);
+      outline: none;
+    }
+
+    .audio-btn:focus-visible,
+    .replay-btn:focus-visible {
+      box-shadow: 0 0 0 2px rgba(224, 185, 117, 0.58);
+    }
+
+    .headline {
+      position: absolute;
+      left: var(--r-headline-x);
+      top: var(--r-headline-y);
+      width: var(--r-headline-w);
+      height: var(--r-headline-h);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.5cqw;
+      z-index: 5;
+      text-align: right;
+      font-family: var(--font-serif);
+      font-size: 9.15cqw;
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.015em;
+      color: var(--ivory-bright);
+      text-shadow: 0 4px 24px rgba(10, 7, 5, 0.85);
+      pointer-events: none;
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(10px);
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .headline.visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    .headline.compact {
+      font-size: 7.4cqw;
+      line-height: 1.06;
+    }
+
+    .headline span {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .reveal-date {
+      position: absolute;
+      left: var(--r-reveal-date-x);
+      top: var(--r-reveal-date-y);
+      width: var(--r-reveal-date-w);
+      height: var(--r-reveal-date-h);
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 1.5cqw;
+      z-index: 5;
+      white-space: nowrap;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(10px);
+      transition:
+        opacity 1.85s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-date.visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    .reveal-lead {
+      font-family: var(--font-serif);
+      font-size: 7.05cqw;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      color: #F1EBDD;
+    }
+
+    .reveal-time {
+      font-family: var(--font-sans);
+      font-size: 6.35cqw;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--amber-beam);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tap-hint {
+      position: absolute;
+      left: 50%;
+      top: var(--r-replay-btn-y);
+      height: var(--r-replay-btn-h);
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      font-family: var(--font-ui);
+      font-size: clamp(12px, 2.45cqw, 19px);
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: #EDE5D5;
+      text-shadow: 0 2px 12px rgba(8, 6, 4, 0.95);
+      pointer-events: none;
+      opacity: 0.92;
+      transition: opacity 0.55s ease;
+      animation: hintBreath 2.6s ease-in-out infinite;
+    }
+
+    .tap-hint.hidden {
+      opacity: 0;
+      animation: none;
+    }
+
+    @keyframes hintBreath {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+
+    .replay-btn {
+      position: absolute;
+      left: var(--r-replay-btn-x);
+      top: var(--r-replay-btn-y);
+      width: var(--r-replay-btn-w);
+      height: var(--r-replay-btn-h);
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15cqw;
+      z-index: 6;
+      appearance: none;
+      background: rgba(75, 62, 49, 0.76);
+      border: 1.5px solid rgba(167, 160, 145, 0.44);
+      border-radius: 999px;
+      color: #EDE5D5;
+      font-family: var(--font-ui);
+      font-size: clamp(12px, 1.95cqw, 15px);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.1s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .replay-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .replay-btn:hover,
+    .replay-btn:active,
+    .replay-btn:focus-visible {
+      background: rgba(94, 77, 60, 0.88);
+      border-color: rgba(224, 185, 117, 0.65);
+      color: var(--ivory-bright);
+      outline: none;
+    }
+
+    .replay-icon {
+      width: clamp(14px, 2.35cqw, 19px);
+      height: clamp(14px, 2.35cqw, 19px);
+      flex: 0 0 auto;
+    }
+
+    @media (max-width: 520px) {
+      .audio-btn {
+        left: auto;
+        right: 4.5%;
+        width: auto;
+        min-width: 96px;
+        height: 40px;
+        padding: 0 16px;
+      }
+      .replay-btn {
+        left: 50%;
+        transform: translateX(-50%);
+        width: auto;
+        min-width: 118px;
+        height: 40px;
+        padding: 0 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .headline,
+      .reveal-date {
+        filter: none;
+        transform: none;
+        transition: opacity 0.45s ease;
+      }
+      .tap-hint {
+        animation: none;
+        opacity: 0.88;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage-viewport">
+    <div class="stage-frame" id="stageFrame">
+      <img class="stage-backdrop" id="stageBackdrop" src="assets/plates/stage-backdrop.png" alt="">
+      <canvas id="stage3d" aria-hidden="true"></canvas>
+
+      <button type="button" class="audio-btn" id="audioBtn" aria-label="Couper ou activer le son">SON · ON</button>
+
+      <div aria-live="polite">
+        <p class="headline" id="introText"></p>
+        <h1 class="reveal-date" id="revealText">
+          <span class="reveal-lead">Réserve ton</span>
+          <span class="reveal-time">2 avril, 20h00</span>
+        </h1>
+      </div>
+
+      <p class="tap-hint" id="tapHint">Tape sur l'écran</p>
+
+      <button type="button" class="replay-btn" id="replayBtn">
+        <svg class="replay-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5a7 7 0 1 1-6.2 3.8" />
+          <path d="M12 2L9 5l3 3" />
+        </svg>
+        <span>REVOIR</span>
+      </button>
+    </div>
+  </main>
+
+  <script type="module">
+    import * as THREE from './js/three.module.min.js';
+
+    const stageFrame = document.getElementById('stageFrame');
+    const stageBackdrop = document.getElementById('stageBackdrop');
+    const canvas = document.getElementById('stage3d');
+    const introText = document.getElementById('introText');
+    const revealText = document.getElementById('revealText');
+    const tapHint = document.getElementById('tapHint');
+    const replayBtn = document.getElementById('replayBtn');
+    const audioBtn = document.getElementById('audioBtn');
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Tap-to-advance intro lines before the dancer enters
+    const INTRO_LINES = [
+      { lines: ['Tomber\u00a0?'], compact: false },
+      { lines: ['T.O.M.B.E.R'], compact: false },
+      { lines: ['Chuter.'], compact: false },
+      { lines: ["S'écrouler."], compact: false },
+      { lines: ['Sais-tu vraiment', 'pourquoi on tombe\u00a0?'], compact: true },
+      { lines: ['Aude\u00a0?'], compact: false },
+      { lines: ['Alors\u00a0?'], compact: false },
+      { lines: ['Pour…'], compact: false },
+      { lines: ['Pour apprendre', 'à se relever.'], compact: false }
+    ];
+    const SCENE_TRIGGER_STEP = INTRO_LINES.length + 1;
+    // Progressive tempo (ms per beat) accelerating smoothly from 85 BPM to 125 BPM
+    const STEP_BEAT_MS = [706, 674, 645, 619, 594, 571, 550, 531, 513, 496, 480];
+    let tapStep = 0;
+
+    // Dancer timeline (seconds relative to sceneStart): ------__------
+    const T_WALK1_END = 2.05;
+    const T_FALL_END = 3.22;
+    const T_BOUNCE_BOT = 3.62;
+    const T_REBOUND_END = 5.28;
+    const T_TOTAL = 7.25;
+    const REVEAL_OFFSET = 6.35;
+    const REPLAY_OFFSET = 8.05;
+
+    // 3D coordinates calibrated to align with stage-backdrop.png (deep bottomless pit)
+    const DECK_Y = -0.74;
+    const PIT_Y = -2.65;
+    const PIT_HALF_W = 1.04;
+    const START_X = -2.42;
+    const END_X = 2.42;
+
+    const pageStart = performance.now();
+    let sceneStart = null;
+    let revealed = false;
+    let replayShown = false;
+    let spawnedForCycle = false;
+    let introSwapTimer = null;
+
+    // =========================================================================
+    // 1. PROCEDURAL WEB AUDIO ENGINE (8-bar dark cinematic E-Phrygian)
+    // =========================================================================
+    const music = {
+      ctx: null,
+      master: null,
+      bassFilter: null,
+      started: false,
+      muted: false,
+      timer: null,
+      stepIdx: 0,
+      beatMs: STEP_BEAT_MS[1],
+      bars: [
+        { bass: 41.20, chord: [164.81, 196.00, 246.94], mel: [329.63, null, 349.23, null] },
+        { bass: 43.65, chord: [164.81, 174.61, 246.94], mel: [349.23, null, 329.63, 293.66] },
+        { bass: 41.20, chord: [164.81, 196.00, 246.94], mel: [null, 293.66, 329.63, null] },
+        { bass: 65.41, chord: [130.81, 164.81, 246.94], mel: [392.00, null, 349.23, 329.63] },
+        { bass: 55.00, chord: [110.00, 164.81, 196.00], mel: [329.63, 293.66, null, 246.94] },
+        { bass: 43.65, chord: [130.81, 174.61, 220.00], mel: [261.63, null, 293.66, 329.63] },
+        { bass: 61.74, chord: [123.47, 155.56, 220.00], mel: [311.13, null, 293.66, 246.94] },
+        { bass: 41.20, chord: [164.81, 196.00, 246.94], mel: [246.94, null, 329.63, null] }
+      ]
+    };
+
+    function updateMusicEnergy(step) {
+      const idx = Math.min(step, STEP_BEAT_MS.length - 1);
+      music.beatMs = STEP_BEAT_MS[idx];
+      if (!music.ctx) return;
+      const now = music.ctx.currentTime;
+      const progress = Math.min(1, step / SCENE_TRIGGER_STEP);
+      if (music.bassFilter) {
+        music.bassFilter.frequency.setTargetAtTime(160 + progress * 320, now, 0.22);
+      }
+    }
+
+    function startMusic() {
+      if (music.started) {
+        if (music.ctx && music.ctx.state === 'suspended') music.ctx.resume();
+        return;
+      }
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ac = new AC();
+        if (ac.state === 'suspended') ac.resume();
+        music.ctx = ac;
+        music.started = true;
+
+        const comp = ac.createDynamicsCompressor();
+        comp.threshold.value = -14;
+        comp.knee.value = 18;
+        comp.ratio.value = 4;
+        comp.attack.value = 0.004;
+        comp.release.value = 0.16;
+
+        const master = ac.createGain();
+        master.gain.setValueAtTime(0.0001, ac.currentTime);
+        master.gain.exponentialRampToValueAtTime(0.42, ac.currentTime + 1.4);
+        comp.connect(master);
+        master.connect(ac.destination);
+        music.master = master;
+
+        const delay = ac.createDelay(1.0);
+        delay.delayTime.value = 0.375;
+        const fb = ac.createGain();
+        fb.gain.value = 0.38;
+        const delayFilter = ac.createBiquadFilter();
+        delayFilter.type = 'lowpass';
+        delayFilter.frequency.value = 980;
+        delay.connect(delayFilter);
+        delayFilter.connect(fb);
+        fb.connect(delay);
+        delayFilter.connect(comp);
+
+        const bassFilter = ac.createBiquadFilter();
+        bassFilter.type = 'lowpass';
+        bassFilter.frequency.value = 160;
+        bassFilter.Q.value = 2.2;
+        bassFilter.connect(comp);
+        music.bassFilter = bassFilter;
+
+        const noiseBuf = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.35), ac.sampleRate);
+        const nData = noiseBuf.getChannelData(0);
+        for (let i = 0; i < nData.length; i++) nData[i] = Math.random() * 2 - 1;
+
+        function playDarkBass(freq, time, dur, level) {
+          const sub = ac.createOscillator();
+          const grit1 = ac.createOscillator();
+          const grit2 = ac.createOscillator();
+          const g = ac.createGain();
+          const gritG = ac.createGain();
+          sub.type = 'sine';
+          grit1.type = 'sawtooth';
+          grit2.type = 'sawtooth';
+          sub.frequency.setValueAtTime(freq, time);
+          grit1.frequency.setValueAtTime(freq * 2, time);
+          grit2.frequency.setValueAtTime(freq * 2 * 1.008, time);
+          gritG.gain.value = 0.22;
+          g.gain.setValueAtTime(0.0001, time);
+          g.gain.linearRampToValueAtTime(level, time + 0.014);
+          g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+          sub.connect(g);
+          grit1.connect(gritG);
+          grit2.connect(gritG);
+          gritG.connect(g);
+          g.connect(bassFilter);
+          sub.start(time);
+          grit1.start(time);
+          grit2.start(time);
+          sub.stop(time + dur + 0.03);
+          grit1.stop(time + dur + 0.03);
+          grit2.stop(time + dur + 0.03);
+        }
+
+        function playEpicBrass(notes, time, dur, intensity) {
+          const bf = ac.createBiquadFilter();
+          bf.type = 'lowpass';
+          bf.Q.value = 1.6;
+          bf.frequency.setValueAtTime(220, time);
+          bf.frequency.exponentialRampToValueAtTime(520 + intensity * 680, time + dur * 0.55);
+          bf.frequency.exponentialRampToValueAtTime(240, time + dur);
+          const bg = ac.createGain();
+          bg.gain.setValueAtTime(0.0001, time);
+          bg.gain.linearRampToValueAtTime(0.045 + intensity * 0.045, time + dur * 0.35);
+          bg.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+          bf.connect(bg);
+          bg.connect(delay);
+          bg.connect(comp);
+          notes.forEach((f) => {
+            [0.996, 1.004].forEach((det) => {
+              const o = ac.createOscillator();
+              o.type = 'sawtooth';
+              o.frequency.setValueAtTime(f * det, time);
+              o.connect(bf);
+              o.start(time);
+              o.stop(time + dur + 0.06);
+            });
+          });
+        }
+
+        function playTaiko(time, level) {
+          const o = ac.createOscillator();
+          const g = ac.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(92, time);
+          o.frequency.exponentialRampToValueAtTime(32, time + 0.34);
+          g.gain.setValueAtTime(0.001, time);
+          g.gain.linearRampToValueAtTime(level, time + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.001, time + 0.55);
+          o.connect(g);
+          g.connect(delay);
+          g.connect(comp);
+          o.start(time);
+          o.stop(time + 0.58);
+
+          const src = ac.createBufferSource();
+          src.buffer = noiseBuf;
+          const lp = ac.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.value = 420;
+          const ng = ac.createGain();
+          ng.gain.setValueAtTime(0.0001, time);
+          ng.gain.linearRampToValueAtTime(level * 0.55, time + 0.006);
+          ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
+          src.connect(lp);
+          lp.connect(ng);
+          ng.connect(delay);
+          ng.connect(comp);
+          src.start(time);
+          src.stop(time + 0.16);
+        }
+
+        function playOstinato(freq, time, dur, level) {
+          const o = ac.createOscillator();
+          const f = ac.createBiquadFilter();
+          const g = ac.createGain();
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(freq, time);
+          f.type = 'lowpass';
+          f.frequency.setValueAtTime(860, time);
+          f.frequency.exponentialRampToValueAtTime(320, time + dur);
+          g.gain.setValueAtTime(0.0001, time);
+          g.gain.linearRampToValueAtTime(level, time + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+          o.connect(f);
+          f.connect(g);
+          g.connect(delay);
+          g.connect(comp);
+          o.start(time);
+          o.stop(time + dur + 0.02);
+        }
+
+        function playKick(time, punch) {
+          const o = ac.createOscillator();
+          const g = ac.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(125, time);
+          o.frequency.exponentialRampToValueAtTime(34, time + 0.14);
+          g.gain.setValueAtTime(0.001, time);
+          g.gain.linearRampToValueAtTime(punch, time + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.001, time + 0.30);
+          o.connect(g);
+          g.connect(comp);
+          o.start(time);
+          o.stop(time + 0.32);
+        }
+
+        function playSnare(time, level) {
+          const src = ac.createBufferSource();
+          src.buffer = noiseBuf;
+          const bp = ac.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 1350;
+          bp.Q.value = 0.9;
+          const ng = ac.createGain();
+          ng.gain.setValueAtTime(0.0001, time);
+          ng.gain.linearRampToValueAtTime(level, time + 0.004);
+          ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.24);
+          src.connect(bp);
+          bp.connect(ng);
+          ng.connect(delay);
+          ng.connect(comp);
+          src.start(time);
+          src.stop(time + 0.26);
+
+          const body = ac.createOscillator();
+          const bg = ac.createGain();
+          body.type = 'triangle';
+          body.frequency.setValueAtTime(210, time);
+          body.frequency.exponentialRampToValueAtTime(100, time + 0.08);
+          bg.gain.setValueAtTime(0.0001, time);
+          bg.gain.linearRampToValueAtTime(level * 0.85, time + 0.004);
+          bg.gain.exponentialRampToValueAtTime(0.0001, time + 0.11);
+          body.connect(bg);
+          bg.connect(comp);
+          body.start(time);
+          body.stop(time + 0.12);
+        }
+
+        function playHat(time, dur, level) {
+          const src = ac.createBufferSource();
+          src.buffer = noiseBuf;
+          const hp = ac.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.value = 7200;
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.0001, time);
+          g.gain.linearRampToValueAtTime(level, time + 0.002);
+          g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+          src.connect(hp);
+          hp.connect(g);
+          g.connect(comp);
+          src.start(time);
+          src.stop(time + dur + 0.02);
+        }
+
+        function playTom(freq, time, level) {
+          const o = ac.createOscillator();
+          const g = ac.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(freq * 1.5, time);
+          o.frequency.exponentialRampToValueAtTime(freq, time + 0.14);
+          g.gain.setValueAtTime(0.0001, time);
+          g.gain.linearRampToValueAtTime(level, time + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.0001, time + 0.28);
+          o.connect(g);
+          g.connect(delay);
+          g.connect(comp);
+          o.start(time);
+          o.stop(time + 0.30);
+        }
+
+        function playDarkNote(freq, time, dur) {
+          [1, 0.5].forEach((mult, idx) => {
+            const o = ac.createOscillator();
+            const f = ac.createBiquadFilter();
+            const g = ac.createGain();
+            o.type = idx === 0 ? 'triangle' : 'sawtooth';
+            o.frequency.setValueAtTime(freq * mult, time);
+            f.type = 'lowpass';
+            f.frequency.setValueAtTime(1100, time);
+            f.frequency.exponentialRampToValueAtTime(300, time + dur);
+            g.gain.setValueAtTime(0.0001, time);
+            g.gain.linearRampToValueAtTime(idx === 0 ? 0.08 : 0.035, time + 0.018);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+            o.connect(f);
+            f.connect(g);
+            g.connect(delay);
+            g.connect(comp);
+            o.start(time);
+            o.stop(time + dur + 0.05);
+          });
+        }
+
+        function scheduleNextBeat() {
+          if (!music.ctx) return;
+          if (music.ctx.state === 'running') {
+            const now = ac.currentTime;
+            const beatDur = music.beatMs / 1000;
+            const step = music.stepIdx++;
+            const barIdx = Math.floor(step / 4) % music.bars.length;
+            const beatInBar = step % 4;
+            const bar = music.bars[barIdx];
+            const intensity = Math.min(1, tapStep / SCENE_TRIGGER_STEP);
+
+            if (beatInBar === 0) {
+              playEpicBrass(bar.chord, now, beatDur * 3.9, intensity);
+              playTaiko(now, 0.28 + intensity * 0.16);
+            }
+            if (beatInBar === 0) {
+              playDarkBass(bar.bass, now, beatDur * 1.45, 0.42);
+            } else if (beatInBar === 2) {
+              playDarkBass(bar.bass, now, beatDur * 0.95, 0.32);
+            } else if (beatInBar === 3 && tapStep >= 3) {
+              playDarkBass(bar.bass * 1.5, now + beatDur * 0.5, beatDur * 0.45, 0.26);
+            }
+            if (tapStep >= 4) {
+              const ostNote = bar.chord[beatInBar % bar.chord.length];
+              const ostLevel = 0.022 + intensity * 0.028;
+              playOstinato(ostNote, now, beatDur * 0.42, ostLevel);
+              playOstinato(ostNote * 2, now + beatDur * 0.5, beatDur * 0.38, ostLevel * 0.72);
+            }
+            if (beatInBar === 0 || beatInBar === 2 || tapStep >= 6) {
+              playKick(now, beatInBar === 0 ? 0.38 : 0.30);
+            }
+            if (tapStep >= 4 && beatInBar === 1) {
+              playKick(now + beatDur * 0.5, 0.24);
+            }
+            if (tapStep >= 3 && (beatInBar === 1 || beatInBar === 3)) {
+              playSnare(now, 0.18 + intensity * 0.05);
+            }
+            if (tapStep >= 4) {
+              playHat(now, 0.045, 0.032);
+              playHat(now + beatDur * 0.5, beatInBar === 3 ? 0.13 : 0.05, beatInBar === 3 ? 0.045 : 0.025);
+            }
+            if (tapStep >= 7) {
+              playHat(now + beatDur * 0.25, 0.03, 0.022);
+              playHat(now + beatDur * 0.75, 0.03, 0.024);
+            }
+            if (tapStep >= 2 && beatInBar === 2) {
+              playTom(110, now + beatDur * 0.5, 0.16);
+            }
+            if (tapStep >= 5 && beatInBar === 3 && barIdx % 2 === 1) {
+              playTom(125, now, 0.15);
+              playTom(98, now + beatDur * 0.33, 0.17);
+              playTom(74, now + beatDur * 0.66, 0.20);
+            }
+            const melNote = bar.mel[beatInBar];
+            if (melNote) {
+              playDarkNote(melNote, now, beatDur * 1.55);
+            }
+          }
+          music.timer = setTimeout(scheduleNextBeat, music.beatMs);
+        }
+
+        music.playImpact = () => {
+          if (!music.ctx || music.muted) return;
+          playTaiko(ac.currentTime, 0.52);
+        };
+
+        scheduleNextBeat();
+        audioBtn.classList.add('visible');
+      } catch (_) {
+        // Audio gracefully skipped if blocked
+      }
+    }
+
+    function pulseMusicOnBounce() {
+      if (!music.ctx || !music.bassFilter || music.muted) return;
+      const now = music.ctx.currentTime;
+      if (music.playImpact) music.playImpact();
+      music.bassFilter.frequency.cancelScheduledValues(now);
+      music.bassFilter.frequency.setValueAtTime(music.bassFilter.frequency.value, now);
+      music.bassFilter.frequency.exponentialRampToValueAtTime(540, now + 0.22);
+      music.bassFilter.frequency.exponentialRampToValueAtTime(280, now + 1.5);
+    }
+
+    function toggleAudio(e) {
+      if (e) e.stopPropagation();
+      if (!music.ctx || !music.master) return;
+      music.muted = !music.muted;
+      const now = music.ctx.currentTime;
+      music.master.gain.cancelScheduledValues(now);
+      music.master.gain.setTargetAtTime(music.muted ? 0.0001 : 0.40, now, 0.12);
+      audioBtn.textContent = music.muted ? 'SON · OFF' : 'SON · ON';
+    }
+
+    audioBtn.addEventListener('click', toggleAudio);
+
+    // =========================================================================
+    // 2. THREE.JS TRANSPARENT STAGE OVERLAY (Composited onto stage-backdrop.png)
+    // =========================================================================
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setClearColor(0x000000, 0);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.24;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(34, 756 / 1344, 0.1, 60);
+    camera.position.set(0, 1.35, 11.2);
+    camera.lookAt(0, 0.55, 0);
+
+    function resizeRenderer() {
+      const rect = stageFrame.getBoundingClientRect();
+      const w = Math.max(1, Math.round(rect.width));
+      const h = Math.max(1, Math.round(rect.height));
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h, false);
+    }
+    window.addEventListener('resize', resizeRenderer);
+    resizeRenderer();
+
+    // Soft warm-amber smoke/haze texture
+    function createWarmMistTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(128, 128, 6, 128, 128, 128);
+      grad.addColorStop(0.0, 'rgba(246, 208, 142, 0.58)');
+      grad.addColorStop(0.36, 'rgba(212, 162, 96, 0.28)');
+      grad.addColorStop(0.70, 'rgba(136, 94, 48, 0.08)');
+      grad.addColorStop(1.0, 'rgba(40, 24, 12, 0.0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 256, 256);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const warmMistTex = createWarmMistTexture();
+
+    // =========================================================================
+    // 3. WARM AMBER TUNGSTEN THEATRICAL LIGHTING (Matching comp-2.png)
+    // =========================================================================
+    const hemiLight = new THREE.HemisphereLight(0xdca864, 0x160e08, 0.55);
+    scene.add(hemiLight);
+
+    // Scorching top-left diagonal tungsten spotlight (casts dancer shadow onto pit)
+    const keySpot = new THREE.SpotLight(0xffd28a, 92, 24, Math.PI * 0.24, 0.68, 1.35);
+    keySpot.position.set(-3.4, 5.2, -0.6);
+    keySpot.target.position.set(0.15, -0.9, 0);
+    keySpot.castShadow = true;
+    keySpot.shadow.mapSize.set(1024, 1024);
+    keySpot.shadow.camera.near = 1.5;
+    keySpot.shadow.camera.far = 16;
+    keySpot.shadow.bias = -0.0005;
+    keySpot.shadow.radius = 4;
+    scene.add(keySpot, keySpot.target);
+
+    // Crisp warm golden back-left rim light carving the wool coat, hair & limbs
+    const rimLight = new THREE.DirectionalLight(0xffe0a3, 3.2);
+    rimLight.position.set(-4.2, 4.8, -3.4);
+    scene.add(rimLight);
+
+    // Gentle warm front fill so wool fabric folds stay rich charcoal-espresso
+    const frontFill = new THREE.DirectionalLight(0xa87d52, 0.52);
+    frontFill.position.set(2.2, 1.8, 6.2);
+    scene.add(frontFill);
+
+    // Golden pit uplight rising subtly from the unseen depths of the abyss
+    const pitUplight = new THREE.PointLight(0xf6be6c, 2.2, 7.5, 1.45);
+    pitUplight.position.set(0, DECK_Y - 0.55, 0.35);
+    scene.add(pitUplight);
+
+    // =========================================================================
+    // 4. INVISIBLE DEPTH OCCLUDER, SIDE-DECK SHADOW CATCHERS & ABYSS GLOW
+    // =========================================================================
+    // Front stage apron occluder: aligns with the front timber pit lip so the
+    // dancer disappears completely down into the bottomless dark pit!
+    const occluderMat = new THREE.MeshBasicMaterial({
+      colorWrite: false,
+      depthWrite: true
+    });
+    const frontPitLip = new THREE.Mesh(new THREE.BoxGeometry(7.2, 5.2, 0.9), occluderMat);
+    frontPitLip.position.set(0, DECK_Y - 2.76, 0.65);
+    frontPitLip.renderOrder = -2;
+    scene.add(frontPitLip);
+
+    // Shadow catchers ONLY on left & right solid timber decks (no floating shadow over empty abyss!)
+    const shadowCatchMat = new THREE.ShadowMaterial({ opacity: 0.44, color: 0x090603 });
+    const leftShadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.2), shadowCatchMat);
+    leftShadowPlane.rotation.x = -Math.PI / 2;
+    leftShadowPlane.position.set(-PIT_HALF_W - 1.30, DECK_Y + 0.002, 0);
+    leftShadowPlane.receiveShadow = true;
+    scene.add(leftShadowPlane);
+
+    const rightShadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.2), shadowCatchMat);
+    rightShadowPlane.rotation.x = -Math.PI / 2;
+    rightShadowPlane.position.set(PIT_HALF_W + 1.30, DECK_Y + 0.002, 0);
+    rightShadowPlane.receiveShadow = true;
+    scene.add(rightShadowPlane);
+
+    // Soft radial golden mist glow rising subtly from the deep pit opening on bounce impact
+    const abyssGlowMat = new THREE.MeshBasicMaterial({
+      map: warmMistTex,
+      color: 0xd89c4c,
+      transparent: true,
+      opacity: 0.0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const abyssGlowMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), abyssGlowMat);
+    abyssGlowMesh.position.set(0, DECK_Y + 0.14, -0.15);
+    scene.add(abyssGlowMesh);
+
+    // =========================================================================
+    // 5. SCULPTED 3D ARTICULATED DANCER (Warm Charcoal Wool Coat & Rim Light)
+    // =========================================================================
+    function createDancerRig() {
+      const root = new THREE.Group();
+
+      // Custom warm amber Fresnel rim sheen injected into wool & hair materials
+      function withWarmRim(mat, rimStrength = 0.75) {
+        mat.onBeforeCompile = (shader) => {
+          shader.uniforms.uRimColor = { value: new THREE.Color(0xffd48a) };
+          shader.uniforms.uRimStrength = { value: rimStrength };
+          shader.fragmentShader = shader.fragmentShader
+            .replace(
+              '#include <common>',
+              `#include <common>
+               uniform vec3 uRimColor;
+               uniform float uRimStrength;`
+            )
+            .replace(
+              '#include <dithering_fragment>',
+              `vec3 viewDirRim = normalize(vViewPosition);
+               float fresnel = pow(1.0 - max(dot(normalize(normal), viewDirRim), 0.0), 2.6);
+               // Bias rim strongly toward the top-left diagonal spotlight direction
+               float topLeftBias = smoothstep(-0.35, 0.85, dot(normalize(normal), normalize(vec3(-0.65, 0.72, -0.25))));
+               gl_FragColor.rgb += uRimColor * fresnel * (0.28 + 0.92 * topLeftBias) * uRimStrength;
+               #include <dithering_fragment>`
+            );
+        };
+        return mat;
+      }
+
+      const coatMat = withWarmRim(new THREE.MeshStandardMaterial({
+        color: 0x18130f,
+        roughness: 0.80,
+        metalness: 0.04
+      }), 0.62);
+
+      const coatTailMat = withWarmRim(new THREE.MeshStandardMaterial({
+        color: 0x16110d,
+        roughness: 0.82,
+        metalness: 0.04,
+        side: THREE.DoubleSide
+      }), 0.68);
+
+      const coatDarkMat = withWarmRim(new THREE.MeshStandardMaterial({
+        color: 0x120e0b,
+        roughness: 0.84,
+        metalness: 0.04
+      }), 0.44);
+
+      const trouserMat = withWarmRim(new THREE.MeshStandardMaterial({
+        color: 0x14100d,
+        roughness: 0.82,
+        metalness: 0.04
+      }), 0.48);
+
+      const shoeMat = withWarmRim(new THREE.MeshStandardMaterial({
+        color: 0x0e0a07,
+        roughness: 0.42,
+        metalness: 0.18
+      }), 0.42);
+
+      const shirtMat = new THREE.MeshStandardMaterial({
+        color: 0xd9cbb4,
+        roughness: 0.68,
+        metalness: 0.02,
+        emissive: 0x261c12,
+        emissiveIntensity: 0.18
+      });
+
+      const skinMat = withWarmRim(new THREE.MeshStandardMaterial({
+        color: 0x8e6b4f,
+        roughness: 0.62,
+        metalness: 0.03
+      }), 0.52);
+
+      const hairMat = withWarmRim(new THREE.MeshStandardMaterial({
+        color: 0x1c130b,
+        roughness: 0.58,
+        metalness: 0.12
+      }), 0.88);
+
+      function castOn(mesh) {
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        return mesh;
+      }
+
+      // Pelvis / Center of Mass
+      const pelvis = castOn(new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.104, 0.08, 10, 18),
+        trouserMat
+      ));
+      pelvis.scale.set(0.90, 1.0, 1.20);
+      root.add(pelvis);
+
+      // Torso pivot
+      const torsoGroup = new THREE.Group();
+      torsoGroup.position.set(0, 0.055, 0);
+      root.add(torsoGroup);
+
+      // Sculpted organic tailored-jacket torso via LatheGeometry (slim waist -> broad chest -> sloping shoulders)
+      const torsoProfile = [
+        new THREE.Vector2(0.098, 0.00),
+        new THREE.Vector2(0.095, 0.12),
+        new THREE.Vector2(0.118, 0.28),
+        new THREE.Vector2(0.138, 0.42),
+        new THREE.Vector2(0.115, 0.49),
+        new THREE.Vector2(0.056, 0.525)
+      ];
+      const torsoMesh = castOn(new THREE.Mesh(
+        new THREE.LatheGeometry(torsoProfile, 24),
+        coatMat
+      ));
+      torsoMesh.scale.set(0.84, 1.0, 1.38);
+      torsoGroup.add(torsoMesh);
+
+      // Smooth blended shoulder line
+      const shouldersMesh = castOn(new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.084, 0.25, 10, 18),
+        coatMat
+      ));
+      shouldersMesh.rotation.x = Math.PI / 2;
+      shouldersMesh.position.set(0, 0.455, 0);
+      shouldersMesh.scale.set(0.95, 1.0, 0.86);
+      torsoGroup.add(shouldersMesh);
+
+      // Subtle warm ivory shirt V-neck & sculpted coat collar
+      const shirtFront = new THREE.Mesh(
+        new THREE.ConeGeometry(0.062, 0.17, 12),
+        shirtMat
+      );
+      shirtFront.rotation.z = Math.PI;
+      shirtFront.position.set(0.082, 0.415, 0);
+      shirtFront.scale.set(0.42, 1.0, 0.78);
+      torsoGroup.add(shirtFront);
+
+      const collarRing = castOn(new THREE.Mesh(
+        new THREE.TorusGeometry(0.068, 0.020, 10, 20),
+        coatMat
+      ));
+      collarRing.rotation.x = Math.PI / 2;
+      collarRing.position.set(0.002, 0.515, 0);
+      torsoGroup.add(collarRing);
+
+      // Smooth flowing curved wool coat skirt (deformed segmented cylinder, zero flat planks!)
+      const coatTailCenter = new THREE.Group();
+      coatTailCenter.position.set(-0.04, 0.06, 0);
+      torsoGroup.add(coatTailCenter);
+
+      const skirtGeo = new THREE.CylinderGeometry(0.106, 0.215, 0.50, 24, 8, true, Math.PI * 0.42, Math.PI * 1.16);
+      const sPos = skirtGeo.attributes.position;
+      for (let i = 0; i < sPos.count; i++) {
+        const vx = sPos.getX(i);
+        const vy = sPos.getY(i);
+        const vz = sPos.getZ(i);
+        // Normalized drop from waist (0) to hem (1)
+        const hNorm = Math.max(0, Math.min(1, (0.25 - vy) / 0.50));
+        const ang = Math.atan2(vz, vx);
+        // Organic cloth drapery wave + slight trailing sweep backward (-X)
+        const pleat = Math.sin(ang * 5.0) * 0.018 * hNorm;
+        const sweepBack = -hNorm * hNorm * 0.11;
+        sPos.setXYZ(i, vx * (1 + pleat) + sweepBack, vy, vz * (1 + pleat));
+      }
+      skirtGeo.computeVertexNormals();
+      const backPanel = castOn(new THREE.Mesh(skirtGeo, coatTailMat));
+      backPanel.position.set(0.04, -0.25, 0);
+      backPanel.scale.set(0.92, 1.0, 1.24);
+      coatTailCenter.add(backPanel);
+
+      // Dummy groups kept for clean billow kinematics API
+      const coatTailLeft = new THREE.Group();
+      const coatTailRight = new THREE.Group();
+      torsoGroup.add(coatTailLeft, coatTailRight);
+
+      // Refined proportional neck & sculpted adult dancer head (1:7.5 proportion)
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0.012, 0.525, 0);
+      torsoGroup.add(headGroup);
+
+      const neck = castOn(new THREE.Mesh(
+        new THREE.CylinderGeometry(0.038, 0.046, 0.10, 14),
+        skinMat
+      ));
+      neck.position.set(0, 0.042, 0);
+      headGroup.add(neck);
+
+      const cranium = castOn(new THREE.Mesh(
+        new THREE.SphereGeometry(0.092, 22, 18),
+        skinMat
+      ));
+      cranium.position.set(0.010, 0.155, 0);
+      cranium.scale.set(1.04, 1.16, 0.88);
+      headGroup.add(cranium);
+
+      const nose = castOn(new THREE.Mesh(
+        new THREE.ConeGeometry(0.016, 0.038, 8),
+        skinMat
+      ));
+      nose.rotation.z = -Math.PI / 2 + 0.16;
+      nose.position.set(0.102, 0.146, 0);
+      headGroup.add(nose);
+
+      // Sculpted tousled hair crown catching golden backlight
+      const hairCap = castOn(new THREE.Mesh(
+        new THREE.SphereGeometry(0.102, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.66),
+        hairMat
+      ));
+      hairCap.position.set(-0.012, 0.176, 0);
+      hairCap.rotation.z = 0.30;
+      hairCap.scale.set(1.12, 1.08, 0.96);
+      headGroup.add(hairCap);
+
+      const hairTuft = castOn(new THREE.Mesh(
+        new THREE.SphereGeometry(0.058, 14, 12),
+        hairMat
+      ));
+      hairTuft.position.set(0.030, 0.242, 0.008);
+      hairTuft.scale.set(1.28, 0.72, 1.02);
+      hairTuft.rotation.z = -0.24;
+      headGroup.add(hairTuft);
+
+      // Articulated leg builder with smooth tapered trousers & blended knee joints
+      function buildLeg(zOffset, isFront) {
+        const hip = new THREE.Group();
+        hip.position.set(0, -0.02, zOffset);
+        root.add(hip);
+
+        const mat = isFront ? trouserMat : coatDarkMat;
+        const thigh = castOn(new THREE.Mesh(
+          new THREE.CylinderGeometry(0.072, 0.054, 0.45, 16),
+          mat
+        ));
+        thigh.position.set(0, -0.22, 0);
+        hip.add(thigh);
+
+        const knee = new THREE.Group();
+        knee.position.set(0, -0.44, 0);
+        hip.add(knee);
+
+        const kneeCap = castOn(new THREE.Mesh(
+          new THREE.SphereGeometry(0.053, 14, 12),
+          mat
+        ));
+        knee.add(kneeCap);
+
+        const shin = castOn(new THREE.Mesh(
+          new THREE.CylinderGeometry(0.052, 0.038, 0.45, 16),
+          mat
+        ));
+        shin.position.set(0, -0.22, 0);
+        knee.add(shin);
+
+        const ankle = new THREE.Group();
+        ankle.position.set(0, -0.44, 0);
+        knee.add(ankle);
+
+        const shoe = castOn(new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.034, 0.12, 8, 12),
+          shoeMat
+        ));
+        shoe.rotation.z = Math.PI / 2;
+        shoe.position.set(0.052, -0.024, 0);
+        ankle.add(shoe);
+
+        return { hip, knee, ankle };
+      }
+
+      // Articulated arm builder with smooth tapered coat sleeves & blended elbows
+      function buildArm(zOffset, isFront) {
+        const shoulder = new THREE.Group();
+        shoulder.position.set(0, 0.455, zOffset);
+        torsoGroup.add(shoulder);
+
+        const mat = isFront ? coatMat : coatDarkMat;
+        const shoulderCap = castOn(new THREE.Mesh(
+          new THREE.SphereGeometry(0.054, 14, 12),
+          mat
+        ));
+        shoulder.add(shoulderCap);
+
+        const upperArm = castOn(new THREE.Mesh(
+          new THREE.CylinderGeometry(0.052, 0.042, 0.32, 16),
+          mat
+        ));
+        upperArm.position.set(0, -0.155, 0);
+        shoulder.add(upperArm);
+
+        const elbow = new THREE.Group();
+        elbow.position.set(0, -0.31, 0);
+        shoulder.add(elbow);
+
+        const elbowCap = castOn(new THREE.Mesh(
+          new THREE.SphereGeometry(0.041, 12, 10),
+          mat
+        ));
+        elbow.add(elbowCap);
+
+        const foreArm = castOn(new THREE.Mesh(
+          new THREE.CylinderGeometry(0.041, 0.031, 0.29, 16),
+          mat
+        ));
+        foreArm.position.set(0, -0.145, 0);
+        elbow.add(foreArm);
+
+        const cuff = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.027, 0.027, 0.024, 12),
+          shirtMat
+        );
+        cuff.position.set(0, -0.285, 0);
+        elbow.add(cuff);
+
+        const hand = castOn(new THREE.Mesh(
+          new THREE.SphereGeometry(0.031, 12, 10),
+          skinMat
+        ));
+        hand.scale.set(1.12, 1.35, 0.62);
+        hand.position.set(0.006, -0.322, 0);
+        elbow.add(hand);
+
+        return { shoulder, elbow };
+      }
+
+      const legL = buildLeg(0.086, true);
+      const legR = buildLeg(-0.086, false);
+      const armL = buildArm(0.195, true);
+      const armR = buildArm(-0.195, false);
+
+      // Scale dancer to match the dramatic cinematic framing of stage-backdrop.png
+      root.scale.setScalar(1.08);
+
+      return {
+        root,
+        torsoGroup,
+        coatTailCenter,
+        coatTailLeft,
+        coatTailRight,
+        headGroup,
+        legL,
+        legR,
+        armL,
+        armR
+      };
+    }
+
+    const dancer = createDancerRig();
+    dancer.root.visible = false;
+    scene.add(dancer.root);
+
+    // =========================================================================
+    // 6. 3D WARM GOLDEN MIST PLANES, BOUNCE BURST & FLOATING AMBER MOTES
+    // =========================================================================
+    const mistPlanes = [];
+    const mistGeo = new THREE.PlaneGeometry(1, 1);
+
+    function createMistLayer(count, zMin, zMax, yMin, yMax, sMin, sMax, baseOp, dir) {
+      for (let i = 0; i < count; i++) {
+        const mat = new THREE.MeshBasicMaterial({
+          map: warmMistTex,
+          transparent: true,
+          opacity: baseOp * (0.7 + Math.random() * 0.6),
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        });
+        const mesh = new THREE.Mesh(mistGeo, mat);
+        const s = sMin + Math.random() * (sMax - sMin);
+        mesh.scale.set(s * 1.45, s, 1);
+        mesh.position.set(
+          (Math.random() - 0.5) * 4.4,
+          yMin + Math.random() * (yMax - yMin),
+          zMin + Math.random() * (zMax - zMin)
+        );
+        scene.add(mesh);
+        mistPlanes.push({
+          mesh,
+          mat,
+          baseOp: mat.opacity,
+          baseY: mesh.position.y,
+          vx: (0.07 + Math.random() * 0.14) * (i % 2 === 0 ? dir : -dir * 0.7),
+          phase: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.05
+        });
+      }
+    }
+
+    // Mist both behind and lightly in front of the dancer for real 3D immersion
+    createMistLayer(7, -1.8, -0.7, -0.5, 1.4, 2.2, 3.6, 0.12, 1);
+    createMistLayer(5, 0.6, 1.6, -0.7, 0.9, 1.8, 3.0, 0.08, -1);
+
+    // Golden mist burst plumes erupting upward from the deep unseen pit
+    const bouncePuffs = [];
+    function spawnBounceMist3D() {
+      for (let i = 0; i < 16; i++) {
+        const angle = (i / 16) * Math.PI * 2 + Math.random() * 0.3;
+        const speed = 0.55 + Math.random() * 1.15;
+        const mat = new THREE.MeshBasicMaterial({
+          map: warmMistTex,
+          transparent: true,
+          opacity: 0.0,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        });
+        const mesh = new THREE.Mesh(mistGeo, mat);
+        const size = 0.72 + Math.random() * 0.85;
+        mesh.scale.set(size * 1.25, size * 0.95, 1);
+        mesh.position.set(
+          (Math.random() - 0.5) * 0.85,
+          DECK_Y - 0.28,
+          (Math.random() - 0.5) * 0.45
+        );
+        scene.add(mesh);
+        bouncePuffs.push({
+          mesh,
+          mat,
+          vx: Math.cos(angle) * speed * 1.1,
+          vy: 0.65 + Math.random() * 1.35,
+          vz: Math.sin(angle) * speed * 0.45,
+          life: 0,
+          maxLife: 1.45 + Math.random() * 0.75,
+          baseSize: size
+        });
+      }
+    }
+
+    // 3D Floating warm amber dust motes shimmering inside the diagonal beam
+    const MOTE_COUNT = 78;
+    const motePositions = new Float32Array(MOTE_COUNT * 3);
+    const moteSeeds = [];
+    for (let i = 0; i < MOTE_COUNT; i++) {
+      motePositions[i * 3] = (Math.random() - 0.5) * 4.2;
+      motePositions[i * 3 + 1] = -0.9 + Math.random() * 4.4;
+      motePositions[i * 3 + 2] = -1.6 + Math.random() * 3.2;
+      moteSeeds.push({
+        vy: 0.045 + Math.random() * 0.095,
+        vx: (Math.random() - 0.42) * 0.045,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+    const moteGeo = new THREE.BufferGeometry();
+    moteGeo.setAttribute('position', new THREE.BufferAttribute(motePositions, 3));
+    const moteMat = new THREE.PointsMaterial({
+      color: 0xfbe0a8,
+      size: 0.062,
+      map: warmMistTex,
+      transparent: true,
+      opacity: 0.62,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const motePoints = new THREE.Points(moteGeo, moteMat);
+    scene.add(motePoints);
+
+    // =========================================================================
+    // 7. 3D DANCER KINEMATICS (Yoann Bourgeois Fall & Dramatic Suspended Rebound)
+    // =========================================================================
+    function smoothstep(a, b, x) {
+      const u = Math.max(0, Math.min(1, (x - a) / (b - a)));
+      return u * u * (3 - 2 * u);
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function updateDancerKinematics(t) {
+      const standingComY = DECK_Y + 0.99;
+      const bellyContactY = PIT_Y + 0.14;
+      const strideFreq = 5.6;
+
+      let x = START_X;
+      let comY = standingComY;
+      let bodyPitch = 0;
+      let bodyYaw = 0;
+      let torsoLean = -0.06;
+      let headTilt = 0.02;
+      let hipL = 0, kneeL = 0, ankleL = 0;
+      let hipR = 0, kneeR = 0, ankleR = 0;
+      let shL = 0, elbL = 0, shR = 0, elbR = 0;
+      let armSpread = 0.07;
+      let coatBillow = 0.10;
+      let trampFlex = 0;
+
+      if (t < T_WALK1_END) {
+        // PHASE 1: Calm poised walk along the left timber deck (------)
+        const u = t / T_WALK1_END;
+        x = lerp(START_X, -PIT_HALF_W, u);
+        const ph = t * strideFreq;
+        const s = Math.sin(ph);
+        const c = Math.cos(ph);
+
+        comY = standingComY + Math.abs(s) * 0.036;
+        torsoLean = -0.06 - 0.02 * Math.sin(ph * 2);
+        bodyYaw = s * 0.08;
+        headTilt = 0.02;
+
+        hipL = s * 0.44;
+        kneeL = -(Math.max(0, -c) * 0.60 + 0.05);
+        ankleL = Math.max(0, c) * 0.18;
+        hipR = -s * 0.44;
+        kneeR = -(Math.max(0, c) * 0.60 + 0.05);
+        ankleR = Math.max(0, -c) * 0.18;
+
+        shL = -s * 0.36;
+        elbL = 0.22 + Math.max(0, s) * 0.18;
+        shR = s * 0.36;
+        elbR = 0.22 + Math.max(0, -s) * 0.18;
+        coatBillow = 0.10 + Math.abs(s) * 0.12;
+      } else if (t < T_FALL_END) {
+        // PHASE 2: Steps off the timber ledge & plunges deep out of sight into the dark pit
+        const u = (t - T_WALK1_END) / (T_FALL_END - T_WALK1_END);
+        const easeDrop = u * u;
+        const rotEase = smoothstep(0.05, 0.88, u);
+
+        x = lerp(-PIT_HALF_W, -0.04, Math.pow(u, 0.85));
+        comY = lerp(standingComY, bellyContactY, easeDrop);
+
+        bodyPitch = lerp(0, -Math.PI * 0.47, rotEase);
+        torsoLean = lerp(-0.06, 0.09, rotEase);
+        headTilt = lerp(0.02, 0.24, rotEase);
+        bodyYaw = Math.sin(u * Math.PI) * 0.14;
+
+        shL = lerp(0.24, -0.84, rotEase);
+        elbL = lerp(0.22, 0.38, rotEase);
+        shR = lerp(-0.24, -0.50, rotEase);
+        elbR = lerp(0.22, 0.44, rotEase);
+        armSpread = lerp(0.07, 0.44, rotEase);
+
+        hipL = lerp(0.30, -0.14, rotEase);
+        kneeL = lerp(-0.18, -0.30, rotEase);
+        hipR = lerp(-0.22, -0.28, rotEase);
+        kneeR = lerp(-0.18, -0.36, rotEase);
+
+        coatBillow = 0.20 + u * 1.25;
+      } else if (t < T_BOUNCE_BOT) {
+        // PHASE 3: Soft elastic trampoline absorption + golden mist burst
+        const u = (t - T_FALL_END) / (T_BOUNCE_BOT - T_FALL_END);
+        const dip = Math.sin(u * Math.PI);
+
+        if (!spawnedForCycle) {
+          spawnedForCycle = true;
+          spawnBounceMist3D();
+          pulseMusicOnBounce();
+        }
+
+        x = lerp(-0.02, 0.06, u);
+        trampFlex = dip * 0.42;
+        comY = bellyContactY - trampFlex;
+
+        bodyPitch = lerp(-Math.PI * 0.47, -Math.PI * 0.40, u);
+        torsoLean = 0.10 + dip * 0.09;
+        headTilt = 0.26;
+        bodyYaw = 0.10;
+
+        shL = -0.78 + dip * 0.26;
+        elbL = 0.36;
+        shR = -0.46 + dip * 0.22;
+        elbR = 0.42;
+        armSpread = 0.44 + dip * 0.14;
+
+        hipL = -0.16 - dip * 0.12;
+        kneeL = -0.30 - dip * 0.26;
+        hipR = -0.24 - dip * 0.08;
+        kneeR = -0.36 - dip * 0.22;
+
+        coatBillow = 1.05 * (1 - u * 0.28);
+      } else if (t < T_REBOUND_END) {
+        // PHASE 4: Heroic elastic launch into suspended point-of-suspension pose
+        // (mirrors comp-2.png: arched back, outstretched arms, tucked knees, billowing coat!)
+        const u = (t - T_BOUNCE_BOT) / (T_REBOUND_END - T_BOUNCE_BOT);
+        const rise = 1 - Math.pow(1 - u, 1.95);
+        const soar = Math.sin(u * Math.PI);
+        const apexLift = Math.pow(soar, 0.78) * 1.08;
+
+        const dtAfter = t - T_BOUNCE_BOT;
+        trampFlex = Math.sin(dtAfter * 18.0) * Math.exp(-dtAfter * 4.0) * 0.16;
+
+        x = lerp(0.06, PIT_HALF_W, smoothstep(0.0, 1.0, u));
+        comY = lerp(bellyContactY, standingComY, rise) + apexLift;
+
+        const upright = smoothstep(0.06, 0.88, u);
+        const settle = smoothstep(0.66, 1.0, u);
+
+        // Expressive 3/4 turn toward camera & gentle downward gaze at the peak of suspension
+        bodyPitch = lerp(-Math.PI * 0.40, 0, upright) - soar * 0.18;
+        torsoLean = lerp(-0.22 * soar, -0.06, settle);
+        headTilt = lerp(-0.24 * soar, 0.02, settle);
+        bodyYaw = -soar * 0.42;
+
+        // Tucked contemporary-dance rebound knees
+        hipL = lerp(0.58 * soar, 0.36, settle);
+        kneeL = lerp(-1.12 * soar, -0.14, settle);
+        ankleL = -0.38 * soar;
+        hipR = lerp(0.32 * soar, -0.36, settle);
+        kneeR = lerp(-0.92 * soar, -0.26, settle);
+        ankleR = -0.34 * soar;
+
+        // Arms opening wide in weightless counterbalance
+        shL = lerp(-1.18 * soar, -0.28, settle);
+        elbL = lerp(0.24 * soar, 0.22, settle);
+        shR = lerp(0.95 * soar, 0.28, settle);
+        elbR = lerp(0.22 * soar, 0.22, settle);
+        armSpread = lerp(0.54 * soar, 0.07, settle);
+
+        coatBillow = lerp(1.38 * soar, 0.12, settle);
+      } else {
+        // PHASE 5: Lands effortlessly and walks off the right timber platform (------)
+        const wt = t - T_REBOUND_END;
+        const u = Math.min(1.18, wt / (T_TOTAL - T_REBOUND_END));
+        x = lerp(PIT_HALF_W, END_X, u);
+
+        const dtAfter = t - T_BOUNCE_BOT;
+        trampFlex = Math.sin(dtAfter * 18.0) * Math.exp(-dtAfter * 4.0) * 0.16;
+
+        const ph = wt * strideFreq + 1.05;
+        const s = Math.sin(ph);
+        const c = Math.cos(ph);
+
+        comY = standingComY + Math.abs(s) * 0.036;
+        torsoLean = -0.06 - 0.02 * Math.sin(ph * 2);
+        bodyYaw = s * 0.08;
+        headTilt = 0.02;
+
+        hipL = s * 0.44;
+        kneeL = -(Math.max(0, -c) * 0.60 + 0.05);
+        ankleL = Math.max(0, c) * 0.18;
+        hipR = -s * 0.44;
+        kneeR = -(Math.max(0, c) * 0.60 + 0.05);
+        ankleR = Math.max(0, -c) * 0.18;
+
+        shL = -s * 0.36;
+        elbL = 0.22 + Math.max(0, s) * 0.18;
+        shR = s * 0.36;
+        elbR = 0.22 + Math.max(0, -s) * 0.18;
+        coatBillow = 0.10 + Math.abs(s) * 0.12;
+      }
+
+      // Apply pose to 3D rig
+      dancer.root.position.set(x, comY, 0);
+      dancer.root.rotation.set(0, bodyYaw, bodyPitch);
+      dancer.torsoGroup.rotation.z = torsoLean;
+      dancer.headGroup.rotation.z = headTilt;
+
+      // Multi-panel coat billow dynamics
+      dancer.coatTailCenter.rotation.z = -coatBillow * 0.62;
+      dancer.coatTailLeft.rotation.z = -coatBillow * 0.48;
+      dancer.coatTailLeft.rotation.x = coatBillow * 0.26;
+      dancer.coatTailRight.rotation.z = -coatBillow * 0.56;
+      dancer.coatTailRight.rotation.x = -coatBillow * 0.22;
+
+      dancer.legL.hip.rotation.z = hipL;
+      dancer.legL.knee.rotation.z = kneeL;
+      dancer.legL.ankle.rotation.z = ankleL;
+      dancer.legR.hip.rotation.z = hipR;
+      dancer.legR.knee.rotation.z = kneeR;
+      dancer.legR.ankle.rotation.z = ankleR;
+
+      dancer.armL.shoulder.rotation.set(-armSpread, 0, shL);
+      dancer.armL.elbow.rotation.z = elbL;
+      dancer.armR.shoulder.rotation.set(armSpread, 0, shR);
+      dancer.armR.elbow.rotation.z = elbR;
+
+      return { x, comY, trampFlex };
+    }
+
+    // =========================================================================
+    // 8. INTERACTION & TAP-TO-ADVANCE FLOW
+    // =========================================================================
+    function renderHeadline(entry) {
+      introText.innerHTML = '';
+      introText.classList.toggle('compact', Boolean(entry.compact));
+      for (const line of entry.lines) {
+        const span = document.createElement('span');
+        span.textContent = line;
+        introText.appendChild(span);
+      }
+    }
+
+    function advanceIntro() {
+      if (tapStep >= SCENE_TRIGGER_STEP) return;
+      startMusic();
+      tapStep += 1;
+      updateMusicEnergy(tapStep);
+
+      if (navigator.vibrate) navigator.vibrate(10);
+
+      if (tapStep <= INTRO_LINES.length) {
+        const entry = INTRO_LINES[tapStep - 1];
+        if (introSwapTimer) clearTimeout(introSwapTimer);
+        introText.classList.remove('visible');
+        introSwapTimer = setTimeout(() => {
+          if (tapStep <= INTRO_LINES.length) {
+            renderHeadline(entry);
+            introText.classList.add('visible');
+          }
+        }, tapStep === 1 ? 30 : 210);
+        tapHint.textContent = tapStep < INTRO_LINES.length ? 'Tape pour continuer' : 'Tape pour voir';
+      } else {
+        renderHeadline(INTRO_LINES[INTRO_LINES.length - 1]);
+        introText.classList.add('visible');
+        tapHint.classList.add('hidden');
+        document.body.classList.add('playing');
+        sceneStart = performance.now();
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#replayBtn') || e.target.closest('#audioBtn')) return;
+      if (tapStep < SCENE_TRIGGER_STEP) advanceIntro();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'KeyM') {
+        toggleAudio(e);
+        return;
+      }
+      if ((e.code === 'Space' || e.code === 'Enter') && tapStep < SCENE_TRIGGER_STEP) {
+        e.preventDefault();
+        advanceIntro();
+      } else if (e.code === 'KeyR' && replayShown) {
+        e.preventDefault();
+        replay(e);
+      }
+    });
+
+    function replay(e) {
+      if (e) e.stopPropagation();
+      if (introSwapTimer) clearTimeout(introSwapTimer);
+      tapStep = 0;
+      updateMusicEnergy(0);
+      sceneStart = null;
+      revealed = false;
+      replayShown = false;
+      spawnedForCycle = false;
+      dancer.root.visible = false;
+      abyssGlowMat.opacity = 0;
+
+      for (const p of bouncePuffs) {
+        scene.remove(p.mesh);
+        p.mat.dispose();
+      }
+      bouncePuffs.length = 0;
+
+      document.body.classList.remove('playing');
+      introText.classList.remove('visible');
+      introText.innerHTML = '';
+      revealText.classList.remove('visible');
+      replayBtn.classList.remove('visible');
+      tapHint.textContent = "Tape sur l'écran";
+      tapHint.classList.remove('hidden');
+    }
+
+    replayBtn.addEventListener('click', replay);
+
+    // =========================================================================
+    // 9. ANIMATION LOOP
+    // =========================================================================
+    let lastTime = performance.now();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      const elapsed = (now - pageStart) / 1000;
+      const sceneTime = sceneStart !== null ? (now - sceneStart) / 1000 : -1;
+      const energy = Math.min(1, tapStep / SCENE_TRIGGER_STEP);
+
+      // Dancer & deep abyss rebound glow update
+      let bouncePulse = 0;
+      if (sceneTime >= 0 && sceneTime <= T_TOTAL + 0.35) {
+        dancer.root.visible = true;
+        const st = updateDancerKinematics(Math.min(sceneTime, T_TOTAL + 0.35));
+        bouncePulse = Math.max(0, st.trampFlex);
+        abyssGlowMat.opacity = bouncePulse * 0.28;
+      } else {
+        dancer.root.visible = false;
+        abyssGlowMat.opacity = 0;
+      }
+
+      // Dynamic warm-amber lighting intensity responding to buildup & impact
+      const heroBoost =
+        sceneTime >= 0
+          ? smoothstep(T_WALK1_END - 0.2, T_WALK1_END + 0.5, sceneTime) *
+            (1 - smoothstep(T_REBOUND_END, T_REBOUND_END + 0.9, sceneTime))
+          : 0;
+      keySpot.intensity = 72 + energy * 24 + heroBoost * 34 + bouncePulse * 32;
+      pitUplight.intensity = 2.2 + energy * 1.8 + heroBoost * 2.8 + bouncePulse * 6.5;
+
+      const beamPulse = reducedMotion ? 0 : Math.sin(elapsed * 0.85) * 0.025;
+      stageBackdrop.style.filter = `brightness(${(0.94 + energy * 0.10 + bouncePulse * 0.14 + beamPulse).toFixed(3)}) contrast(${(1.0 + energy * 0.04).toFixed(3)})`;
+
+      // Atmospheric 3D golden mist layers
+      if (!reducedMotion) {
+        for (const m of mistPlanes) {
+          m.mesh.position.x += m.vx * dt;
+          if (m.mesh.position.x > 2.8) m.mesh.position.x = -2.8;
+          if (m.mesh.position.x < -2.8) m.mesh.position.x = 2.8;
+          m.mesh.position.y = m.baseY + Math.sin(elapsed * 0.38 + m.phase) * 0.14;
+          m.mesh.rotation.z += m.rotSpeed * dt;
+          m.mat.opacity = m.baseOp * (0.65 + energy * 0.45 + bouncePulse * 0.7);
+        }
+      }
+
+      // Bounce golden mist plumes
+      for (let i = bouncePuffs.length - 1; i >= 0; i--) {
+        const p = bouncePuffs[i];
+        p.life += dt;
+        if (p.life >= p.maxLife) {
+          scene.remove(p.mesh);
+          p.mat.dispose();
+          bouncePuffs.splice(i, 1);
+          continue;
+        }
+        p.mesh.position.x += p.vx * dt;
+        p.mesh.position.y += p.vy * dt;
+        p.mesh.position.z += p.vz * dt;
+        p.vx *= 0.96;
+        p.vy *= 0.97;
+        p.vz *= 0.96;
+        const u = p.life / p.maxLife;
+        const sc = p.baseSize * (1 + u * 1.45);
+        p.mesh.scale.set(sc * 1.25, sc * 0.95, 1);
+        p.mat.opacity = Math.sin(u * Math.PI) * 0.18;
+      }
+
+      // Floating warm amber dust motes
+      if (!reducedMotion) {
+        const mPos = moteGeo.attributes.position;
+        for (let i = 0; i < MOTE_COUNT; i++) {
+          const seed = moteSeeds[i];
+          let mx = mPos.getX(i) + seed.vx * dt + Math.sin(elapsed * 0.7 + seed.phase) * 0.0014;
+          let my = mPos.getY(i) + seed.vy * dt;
+          if (my > 3.5) {
+            my = -0.9;
+            mx = (Math.random() - 0.5) * 4.2;
+          }
+          if (mx > 2.4) mx = -2.4;
+          if (mx < -2.4) mx = 2.4;
+          mPos.setX(i, mx);
+          mPos.setY(i, my);
+        }
+        mPos.needsUpdate = true;
+      }
+
+      // Reveal final date & replay button
+      if (sceneTime >= 0 && !revealed && sceneTime >= REVEAL_OFFSET) {
+        revealed = true;
+        revealText.classList.add('visible');
+      }
+      if (sceneTime >= 0 && !replayShown && sceneTime >= REPLAY_OFFSET) {
+        replayShown = true;
+        replayBtn.classList.add('visible');
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

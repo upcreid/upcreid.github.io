@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="Comparaison kube-proxy iptables O(N) vs Cilium eBPF O(1) avec Hubble et mTLS">
+  <rect width="960" height="430" rx="16" fill="#0f172a"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">Datapath Réseau : kube-proxy (iptables) vs Cilium eBPF dans le noyau Linux</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Cilium exécute des programmes eBPF vérifiés par le kernel (maps hash en O(1)), remplace kube-proxy et expose l'observabilité Hubble</text>
+
+  <!-- Left: Legacy iptables -->
+  <rect x="36" y="96" width="424" height="254" rx="12" fill="#1e293b" stroke="#f87171" stroke-width="1.6"/>
+  <text x="58" y="126" fill="#fca5a5" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700">Classique : kube-proxy + iptables</text>
+  <text x="58" y="148" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Parcours séquentiel linéaire O(N) des chaînes Netfilter</text>
+
+  <rect x="58" y="168" width="380" height="44" rx="8" fill="#0f172a" stroke="#64748b"/>
+  <text x="248" y="195" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="12">Pod Socket → Stack TCP/IP → PREROUTING</text>
+  <rect x="58" y="226" width="380" height="52" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="248" y="249" text-anchor="middle" fill="#fecaca" font-family="JetBrains Mono, monospace" font-size="12">KUBE-SERVICES → Règle 1 → Règle 2 → … → N</text>
+  <text x="248" y="268" text-anchor="middle" fill="#fca5a5" font-family="Plus Jakarta Sans, sans-serif" font-size="11">5 000 Services = latence accrue + réécriture atomique lourde</text>
+  <rect x="58" y="292" width="380" height="40" rx="8" fill="#0f172a" stroke="#64748b"/>
+  <text x="248" y="317" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Filtrage uniquement L3/L4 par IP (identités fragiles)</text>
+
+  <!-- Right: Cilium eBPF -->
+  <rect x="496" y="96" width="428" height="254" rx="12" fill="#042f2e" stroke="#2dd4bf" stroke-width="1.8"/>
+  <text x="518" y="126" fill="#5eead4" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700">Moderne : Cilium eBPF (Kube-Proxy Replacement)</text>
+  <text x="518" y="148" fill="#99f6e4" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Court-circuit au niveau socket (connect()) + lookup hash O(1)</text>
+
+  <rect x="518" y="168" width="384" height="46" rx="8" fill="#0f172a" stroke="#14b8a6"/>
+  <text x="710" y="196" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="12">Pod connect() → eBPF Socket LB (Map Hash O(1))</text>
+  <rect x="518" y="228" width="384" height="48" rx="8" fill="#134e4a" stroke="#2dd4bf"/>
+  <text x="710" y="249" text-anchor="middle" fill="#f0fdfa" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Sécurité par Identité Cryptographique (Labels)</text>
+  <text x="710" y="267" text-anchor="middle" fill="#99f6e4" font-family="JetBrains Mono, monospace" font-size="11">CiliumNetworkPolicy L3/L4/L7 + WireGuard / SPIFFE mTLS</text>
+  <rect x="518" y="290" width="384" height="44" rx="8" fill="#1e293b" stroke="#c084fc"/>
+  <text x="710" y="317" text-anchor="middle" fill="#e9d5ff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Hubble : flux DNS, HTTP, Drops &amp; métriques Prometheus temps réel</text>
+
+  <!-- Bottom ribbon -->
+  <rect x="36" y="368" width="888" height="42" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="480" y="394" text-anchor="middle" fill="#bae6fd" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Avantage clé : zéro sidecar Envoy obligatoire par Pod pour la télémétrie L3/L4 et le chiffrement transparent entre nœuds</text>
+</svg>

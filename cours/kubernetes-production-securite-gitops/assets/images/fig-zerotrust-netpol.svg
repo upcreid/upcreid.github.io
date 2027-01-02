@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-label="Défense en profondeur Kubernetes : Pod Security Standards, Kyverno et NetworkPolicies Zero-Trust">
+  <rect width="960" height="450" rx="16" fill="#0f172a"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">Défense en profondeur KubeShop : PSS Restricted + Kyverno + NetworkPolicies Zero-Trust</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Cloisonnement strict : par défaut, aucun flux réseau entrant ni sortant n'est autorisé dans le namespace kubeshop-prod</text>
+
+  <!-- Outer Namespace Boundary -->
+  <rect x="36" y="92" width="888" height="270" rx="14" fill="#111827" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="8 5"/>
+  <rect x="54" y="80" width="380" height="26" rx="6" fill="#0f766e"/>
+  <text x="244" y="97" text-anchor="middle" fill="#f0fdfa" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">Namespace kubeshop-prod · PSS enforce: restricted</text>
+
+  <!-- Gateway -->
+  <rect x="64" y="132" width="160" height="110" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="144" y="158" text-anchor="middle" fill="#7dd3fc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Gateway / Ingress</text>
+  <text x="144" y="180" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">ns: gateway-system</text>
+  <text x="144" y="202" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="11">TLS 1.3 + WAF</text>
+  <text x="144" y="222" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11">TCP → 8080</text>
+
+  <!-- API Pod -->
+  <rect x="306" y="132" width="228" height="145" rx="10" fill="#042f2e" stroke="#2dd4bf" stroke-width="1.8"/>
+  <text x="420" y="158" text-anchor="middle" fill="#5eead4" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Pod kubeshop-api</text>
+  <text x="420" y="180" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="11">runAsNonRoot: true (UID 10001)</text>
+  <text x="420" y="198" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="11">readOnlyRootFilesystem: true</text>
+  <text x="420" y="216" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="11">capabilities.drop: ["ALL"]</text>
+  <text x="420" y="234" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="11">seccomp: RuntimeDefault</text>
+  <text x="420" y="258" text-anchor="middle" fill="#99f6e4" font-family="JetBrains Mono, monospace" font-size="10">automountServiceAccountToken: false</text>
+
+  <!-- Postgres Pod -->
+  <rect x="636" y="132" width="256" height="110" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="1.8"/>
+  <text x="764" y="158" text-anchor="middle" fill="#86efac" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">StatefulSet kubeshop-pg</text>
+  <text x="764" y="182" text-anchor="middle" fill="#dcfce7" font-family="JetBrains Mono, monospace" font-size="11">Ingress ALLOW uniquement :</text>
+  <text x="764" y="202" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="11">from app=kubeshop-api :5432</text>
+  <text x="764" y="224" text-anchor="middle" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="10">Tout autre Pod → DROP</text>
+
+  <!-- CoreDNS -->
+  <rect x="636" y="266" width="256" height="72" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="764" y="294" text-anchor="middle" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">CoreDNS (kube-system)</text>
+  <text x="764" y="316" text-anchor="middle" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="11">Egress ALLOW UDP/TCP 53</text>
+
+  <!-- Rogue Pod blocked -->
+  <rect x="64" y="266" width="194" height="72" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="1.6"/>
+  <text x="161" y="292" text-anchor="middle" fill="#fca5a5" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Pod compromis / Autre NS</text>
+  <text x="161" y="316" text-anchor="middle" fill="#fecaca" font-family="JetBrains Mono, monospace" font-size="11">DROP (Default-Deny NetPol)</text>
+
+  <!-- Arrows -->
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+    <marker id="ko" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <path d="M224 185 H300" stroke="#4ade80" stroke-width="2.5" marker-end="url(#ok)"/>
+  <text x="262" y="176" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="11">ALLOW</text>
+
+  <path d="M534 185 H630" stroke="#4ade80" stroke-width="2.5" marker-end="url(#ok)"/>
+  <text x="582" y="176" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="11">TCP 5432</text>
+
+  <path d="M534 252 L630 300" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ok)"/>
+  <text x="588" y="294" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="10">DNS 53</text>
+
+  <path d="M258 302 L302 252" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="4 4" marker-end="url(#ko)"/>
+  <text x="278" y="294" text-anchor="middle" fill="#f87171" font-family="JetBrains Mono, monospace" font-size="11">✗</text>
+
+  <!-- Kyverno bar -->
+  <rect x="36" y="380" width="888" height="48" rx="10" fill="#1e293b" stroke="#c084fc" stroke-width="1.4"/>
+  <text x="480" y="409" text-anchor="middle" fill="#e9d5ff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Policy-as-Code (Kyverno) : rejette les tags :latest, impose requests/limits, vérifie les signatures d'images Cosign avant création du Pod</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-label="Stockage TSDB Prometheus et impact de la haute cardinalité sur la mémoire">
+  <defs>
+    <linearGradient id="pbg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1f1714"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="380" rx="16" fill="url(#pbg2)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Anatomie d'une série temporelle, TSDB et piège de la cardinalité</text>
+  <text x="36" y="64" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Chaque combinaison unique de labels crée une série active distincte dans l'index inversé RAM (Head Block) de Prometheus.</text>
+
+  <!-- Series Anatomy banner -->
+  <rect x="36" y="88" width="888" height="72" rx="10" fill="#1e293b" stroke="#475569"/>
+  <text x="56" y="114" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">EXEMPLE D'ÉCHANTILLON (SAMPLE)</text>
+  <text x="56" y="142" fill="#fb923c" font-family="ui-monospace, monospace" font-size="15" font-weight="700">pulseshop_http_requests_total</text>
+  <text x="336" y="142" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="15">{method="POST", route="/orders", status="201"}</text>
+  <text x="772" y="142" fill="#4ade80" font-family="ui-monospace, monospace" font-size="15" font-weight="700">4821  @1735548000</text>
+
+  <!-- Left box: Good cardinality -->
+  <rect x="36" y="182" width="430" height="168" rx="12" fill="#0f291e" stroke="#34d399" stroke-width="2"/>
+  <text x="56" y="210" fill="#34d399" font-family="system-ui, sans-serif" font-size="13" font-weight="700">✓ BONNE CARDINALITÉ (MAÎTRISÉE)</text>
+  <text x="56" y="238" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12">route   (10 routes normalisées)</text>
+  <text x="56" y="260" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12">× method (4 verbes HTTP)</text>
+  <text x="56" y="282" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12">× status (5 classes : 2xx, 4xx, 5xx...)</text>
+  <line x1="56" y1="298" x2="444" y2="298" stroke="#166534"/>
+  <text x="56" y="326" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="15" font-weight="700">= 200 séries actives (~1 Mo de RAM)</text>
+
+  <!-- Right box: Cardinality explosion -->
+  <rect x="494" y="182" width="430" height="168" rx="12" fill="#2c1114" stroke="#f87171" stroke-width="2"/>
+  <text x="514" y="210" fill="#f87171" font-family="system-ui, sans-serif" font-size="13" font-weight="700">✗ EXPLOSION DE CARDINALITÉ (OOMKILL)</text>
+  <text x="514" y="238" fill="#fecaca" font-family="ui-monospace, monospace" font-size="12">route × method × status (200)</text>
+  <text x="514" y="260" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="12">× user_id="usr_948271" (100 000 users!)</text>
+  <text x="514" y="282" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="12">× trace_id ou email (non borné!)</text>
+  <line x1="514" y1="298" x2="902" y2="298" stroke="#7f1d1d"/>
+  <text x="514" y="326" fill="#f87171" font-family="ui-monospace, monospace" font-size="15" font-weight="700">= 20 000 000 séries → Crash OOM TSDB !</text>
+</svg>

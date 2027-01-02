@@ -1,0 +1,608 @@
+/* ==========================================================================
+   Interactive Kit — Explorable Explanations & Confort de lecture
+   100 % compatible file:// · Modes clair et sombre via tokens du design system
+   ========================================================================== */
+
+/* 1. Barre de lecture vivante (collée sous .topbar) */
+.ik-read-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ik-read-bar__fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.08s linear;
+}
+.ik-topbar-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 6px;
+}
+.ik-eta-pill {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ik-eta-pill.is-visible { display: inline-flex; }
+
+.ik-tool-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+.ik-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.ik-tool-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+.ik-tool-btn.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ik-tool-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border-light);
+}
+
+/* Mode Lecture Zen (sidebar repliée sur desktop) */
+body.is-zen .sidebar {
+  transform: translateX(-100%);
+}
+body.is-zen .workspace,
+body.is-zen .main-column {
+  margin-left: 0;
+}
+body.is-zen .content-grid,
+body.is-zen .reading-area {
+  max-width: 1260px;
+}
+
+/* 2. Nombres manipulables dans le texte (Scrubbable Numbers) */
+.scrub-group {
+  display: block;
+  margin: 18px 0;
+  padding: 15px 18px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--accent);
+  line-height: 1.85;
+}
+.scrub-group__hint {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.scrub-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-bottom: 2px dotted var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.92em;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+  transition: background 0.15s ease;
+}
+.scrub-val::after {
+  content: "↔";
+  font-size: 0.78em;
+  opacity: 0.65;
+}
+.scrub-val:hover,
+.scrub-val.is-dragging {
+  background: var(--accent);
+  color: #ffffff;
+}
+[data-theme="dark"] .scrub-val:hover,
+[data-theme="dark"] .scrub-val.is-dragging {
+  color: #141312;
+}
+.scrub-out {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-primary);
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. Cartes "Prédis avant de révéler" (Curiosity Reveal) */
+.curiosity-card {
+  margin: 22px 0;
+  padding: 18px 20px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+}
+.curiosity-kicker {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.curiosity-q {
+  font-weight: 600;
+  font-size: 15.5px;
+  color: var(--text-primary);
+  margin: 0 0 12px;
+}
+.curiosity-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.curiosity-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+[data-theme="dark"] .curiosity-btn:hover {
+  color: #141312;
+}
+.curiosity-a {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  animation: ikFadeIn 0.25s ease;
+}
+.curiosity-a p:last-child { margin-bottom: 0; }
+
+/* 4. Comparateurs Avant / Après & Surbrillance croisée */
+.compare-card {
+  margin: 22px 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md, 10px);
+  overflow: hidden;
+}
+.compare-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-light);
+}
+.compare-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.compare-tabs {
+  display: inline-flex;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm, 6px);
+  padding: 3px;
+  gap: 3px;
+}
+.compare-tab {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.compare-tab.is-active {
+  background: var(--accent);
+  color: #ffffff;
+}
+[data-theme="dark"] .compare-tab.is-active {
+  color: #141312;
+}
+.compare-pane {
+  padding: 16px 20px;
+  animation: ikFadeIn 0.2s ease;
+}
+.compare-pane p:last-child { margin-bottom: 0; }
+
+/* Surbrillance croisée */
+.xlink-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.xlink-col {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md, 10px);
+  padding: 14px 16px;
+}
+.xlink-col-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+}
+[data-xlink] {
+  display: block;
+  padding: 7px 10px;
+  margin-bottom: 6px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border-light);
+  background: var(--bg-page);
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+[data-xlink]:last-child { margin-bottom: 0; }
+[data-xlink].is-xhi {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateX(3px);
+}
+
+/* 5. Lexique contextuel au survol (Hover Glossaire) */
+.lesson-body code.gloss-term,
+.lesson-section code.gloss-term,
+.gloss-term {
+  color: #0f766e;
+  background: rgba(15, 118, 110, 0.1);
+  border: 1px solid rgba(15, 118, 110, 0.28);
+  border-bottom: 2px dotted #0f766e;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: help;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.lesson-body code.gloss-term::after,
+.lesson-section code.gloss-term::after,
+.gloss-term::after {
+  content: " ⓘ";
+  font-family: var(--font-sans);
+  font-size: 0.78em;
+  opacity: 0.72;
+}
+.lesson-body code.gloss-term:hover,
+.lesson-body code.gloss-term:focus-visible,
+.lesson-section code.gloss-term:hover,
+.lesson-section code.gloss-term:focus-visible,
+.gloss-term:hover,
+.gloss-term:focus-visible {
+  background: rgba(15, 118, 110, 0.2);
+  border-color: #0f766e;
+  outline: none;
+}
+[data-theme="dark"] .lesson-body code.gloss-term,
+[data-theme="dark"] .lesson-section code.gloss-term,
+[data-theme="dark"] .gloss-term {
+  color: #5eead4;
+  background: rgba(45, 212, 191, 0.13);
+  border-color: rgba(45, 212, 191, 0.32);
+  border-bottom-color: #5eead4;
+}
+[data-theme="dark"] .lesson-body code.gloss-term:hover,
+[data-theme="dark"] .lesson-body code.gloss-term:focus-visible,
+[data-theme="dark"] .lesson-section code.gloss-term:hover,
+[data-theme="dark"] .lesson-section code.gloss-term:focus-visible,
+[data-theme="dark"] .gloss-term:hover,
+[data-theme="dark"] .gloss-term:focus-visible {
+  background: rgba(45, 212, 191, 0.24);
+  border-color: #5eead4;
+}
+.ik-popover {
+  position: fixed;
+  z-index: 90;
+  width: min(330px, 90vw);
+  padding: 13px 15px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md, 0 10px 30px rgba(0, 0, 0, 0.25));
+  font-size: 13.5px;
+  line-height: 1.5;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+.ik-popover.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.ik-popover__term {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.ik-popover__def {
+  color: var(--text-primary);
+  margin: 0 0 8px;
+}
+.ik-popover__formula {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+.ik-popover__link {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* 6. Carte interactive du cursus sur l'accueil (Concept Map) */
+.concept-map-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md, 10px);
+  padding: 20px 22px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-sm);
+}
+.concept-map-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.concept-map-header h2 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  margin: 0;
+}
+.concept-map-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.concept-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cm-edge {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.8;
+  transition: stroke 0.18s ease, stroke-width 0.18s ease, opacity 0.18s ease;
+}
+.cm-edge.is-hi {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+}
+.cm-node { cursor: pointer; }
+.cm-node rect {
+  fill: var(--bg-page);
+  stroke: var(--border-strong);
+  stroke-width: 1.4;
+  transition: stroke 0.18s ease, fill 0.18s ease;
+}
+.cm-node:hover rect {
+  stroke: var(--accent);
+  fill: var(--bg-subtle);
+}
+.cm-node.is-visited rect {
+  stroke: var(--accent);
+  fill: var(--bg-page);
+}
+.cm-node.is-passed rect {
+  stroke: var(--success);
+  fill: var(--bg-subtle);
+}
+.cm-node-num {
+  fill: var(--accent);
+  font: 700 10.5px var(--font-mono);
+}
+.cm-node.is-passed .cm-node-num { fill: var(--success); }
+.cm-node-title {
+  fill: var(--text-primary);
+  font: 700 12px var(--font-sans);
+}
+.cm-node-sub {
+  fill: var(--text-muted);
+  font: 500 10.5px var(--font-sans);
+}
+
+/* 7. Carnet vivant : Favoris "À relire" & Notes personnelles */
+.lesson-section-title,
+.lesson-section__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ik-sec-title-text { flex: 1; min-width: 0; }
+.ik-sec-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.ik-sec-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.ik-sec-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-light);
+}
+.ik-sec-btn.is-saved {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.ik-note-box {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  animation: ikFadeIn 0.18s ease;
+}
+.ik-note-box label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.ik-note-box textarea {
+  width: 100%;
+  min-height: 70px;
+  resize: vertical;
+  padding: 8px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ik-note-box textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Panneau Carnet dans la sidebar */
+.ik-notebook-panel {
+  margin: 4px 0 12px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+}
+.ik-notebook-panel summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+}
+.ik-notebook-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ik-notebook-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ik-notebook-list a {
+  display: block;
+  padding: 5px 7px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+.ik-notebook-list a:hover {
+  background: var(--bg-subtle);
+  color: var(--accent);
+  text-decoration: none;
+}
+.ik-notebook-empty {
+  margin: 8px 0 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+@keyframes ikFadeIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 959px) {
+  .ik-zen-btn { display: none; }
+  .ik-eta-pill { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curiosity-a, .compare-pane, .ik-note-box { animation: none; }
+}

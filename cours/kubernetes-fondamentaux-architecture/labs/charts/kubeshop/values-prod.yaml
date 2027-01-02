@@ -1,0 +1,18 @@
+replicaCount: 4
+
+config:
+  environment: Production
+  logLevel: Warning
+  cacheTtlSeconds: "300"
+
+resources:
+  requests:
+    cpu: "500m"
+    memory: "512Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
+
+pdb:
+  enabled: true
+  minAvailable: 3

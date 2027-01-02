@@ -1,0 +1,51 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: kubeshop-slo-check
+  namespace: kubeshop-prod
+spec:
+  metrics:
+    - name: error-rate-5xx
+      interval: 30s
+      count: 3
+      successCondition: result[0] <= 0.01
+      failureLimit: 1
+      provider:
+        prometheus:
+          address: http://prometheus-operated.monitoring.svc.cluster.local:9090
+          query: |
+            sum(rate(http_requests_total{app="kubeshop-api",status=~"5.."}[2m]))
+            / sum(rate(http_requests_total{app="kubeshop-api"}[2m]))
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: kubeshop-api
+  namespace: kubeshop-prod
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: kubeshop-api
+  template:
+    metadata:
+      labels:
+        app: kubeshop-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/kubeshop/api:1.6.0
+          ports:
+            - name: http
+              containerPort: 8080
+  strategy:
+    canary:
+      steps:
+        - setWeight: 10
+        - pause: { duration: 2m }
+        - analysis:
+            templates:
+              - templateName: kubeshop-slo-check
+        - setWeight: 50
+        - pause: { duration: 5m }
+        - setWeight: 100

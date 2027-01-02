@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Bannière Architecture Logicielle Moderne : 9 piliers en C# et .NET autour du fil rouge NovaCommerce">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1021"/>
+      <stop offset="55%" stop-color="#151936"/>
+      <stop offset="100%" stop-color="#1b1f44"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-opacity="0.24" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <circle cx="1090" cy="110" r="240" fill="#818cf8" opacity="0.1"/>
+  <circle cx="190" cy="610" r="260" fill="#34d399" opacity="0.08"/>
+
+  <!-- Header badge -->
+  <rect x="64" y="48" width="446" height="34" rx="17" fill="#1e2246" stroke="#818cf8" stroke-opacity="0.5"/>
+  <circle cx="86" cy="65" r="5" fill="#34d399"/>
+  <text x="102" y="70" fill="#e0e7ff" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1.2">SENIOR &amp; ARCHITECTE · C# / .NET · NOVACOMMERCE</text>
+
+  <!-- Main Title -->
+  <text x="64" y="138" fill="#f8fafc" font-family="Newsreader, Georgia, serif" font-size="50" font-weight="700">Architecture Logicielle Moderne</text>
+  <text x="64" y="176" fill="#a5b4fc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="20">Du N-tiers couplé au Monolithe Modulaire, DDD, Hexagonal, Vertical Slice, CQRS/Outbox, Sagas &amp; Fitness Functions</text>
+
+  <!-- 9 Pillar Cards (3x3) -->
+  <!-- Row 1 -->
+  <g transform="translate(64, 212)">
+    <rect width="368" height="114" rx="12" fill="#171b3a" stroke="#818cf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#6366f1" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">01</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Fondations &amp; Échec du N-Tiers</text>
+    <text x="16" y="62" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Compromis · Conway · Couplage &amp; Connascence</text>
+    <text x="16" y="84" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">Inversion de dépendance (DIP) &amp; SOLID</text>
+  </g>
+  <g transform="translate(456, 212)">
+    <rect width="368" height="114" rx="12" fill="#171b3a" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#0ea5e9" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">02</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Domain-Driven Design (DDD)</text>
+    <text x="16" y="62" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Bounded Contexts · Context Mapping &amp; ACL</text>
+    <text x="16" y="84" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">Value Objects · Aggregates · Domain Events</text>
+  </g>
+  <g transform="translate(848, 212)">
+    <rect width="368" height="114" rx="12" fill="#171b3a" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#10b981" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">03</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Hexagonale, Clean &amp; Onion</text>
+    <text x="16" y="62" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Ports &amp; Adapters · Règle de dépendance</text>
+    <text x="16" y="84" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">Fakes en mémoire · Anti-over-engineering</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g transform="translate(64, 344)">
+    <rect width="368" height="114" rx="12" fill="#171b3a" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#f59e0b" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">04</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Vertical Slice Architecture</text>
+    <text x="16" y="62" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Tranches par cas d'usage · Minimal APIs</text>
+    <text x="16" y="84" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">Complexité adaptée · Hybridation Hexagonale</text>
+  </g>
+  <g transform="translate(456, 344)">
+    <rect width="368" height="114" rx="12" fill="#171b3a" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#14b8a6" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#2dd4bf" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">05</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Le Monolithe Modulaire</text>
+    <text x="16" y="62" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Monolith First · Modules .NET internal</text>
+    <text x="16" y="84" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">Schémas SQL isolés · Macro + Micro hybride</text>
+  </g>
+  <g transform="translate(848, 344)">
+    <rect width="368" height="114" rx="12" fill="#171b3a" stroke="#c084fc" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#a855f7" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">06</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">CQRS, Event Sourcing &amp; Outbox</text>
+    <text x="16" y="62" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">EF Core Write / Dapper Read · 4 visages EDA</text>
+    <text x="16" y="84" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">Event Store · Dual Write · Outbox/Inbox CDC</text>
+  </g>
+
+  <!-- Row 3 -->
+  <g transform="translate(64, 476)">
+    <rect width="368" height="114" rx="12" fill="#171b3a" stroke="#f87171" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#ef4444" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#f87171" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">07</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Microservices, API &amp; Sagas</text>
+    <text x="16" y="62" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Critères d'extraction · Sagas MassTransit</text>
+    <text x="16" y="84" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">REST/gRPC/AsyncAPI · Pact · BFF &amp; Polly</text>
+  </g>
+  <g transform="translate(456, 476)">
+    <rect width="368" height="114" rx="12" fill="#171b3a" stroke="#fb923c" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#f97316" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">08</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Migration Legacy &amp; Refactoring</text>
+    <text x="16" y="62" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Strangler Fig + YARP · Branch by Abstraction</text>
+    <text x="16" y="84" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">Parallel Run · Expand &amp; Contract DB</text>
+  </g>
+  <g transform="translate(848, 476)">
+    <rect width="368" height="114" rx="12" fill="#171b3a" stroke="#f472b6" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="16" y="16" width="36" height="22" rx="5" fill="#ec4899" fill-opacity="0.22"/>
+    <text x="34" y="32" text-anchor="middle" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">09</text>
+    <text x="64" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">Fitness Functions, C4 &amp; ADR</text>
+    <text x="16" y="62" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">NetArchTest / ArchUnitNET en CI</text>
+    <text x="16" y="84" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">Modèle C4 · ADR · Matrice de décision</text>
+  </g>
+
+  <!-- Footer bar -->
+  <rect x="64" y="622" width="1152" height="52" rx="12" fill="#0f1225" stroke="#334155"/>
+  <rect x="64" y="622" width="1152" height="3" rx="1.5" fill="url(#bar)"/>
+  <text x="92" y="653" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="13.5">9 chapitres · 36 sous-chapitres · ~9h 30 · Code C#/.NET annoté · Fil rouge NovaCommerce · Flow Stages · 180 quiz</text>
+</svg>

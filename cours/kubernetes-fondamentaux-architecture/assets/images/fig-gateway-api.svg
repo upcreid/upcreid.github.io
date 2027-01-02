@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-label="Architecture Gateway API orientée rôles : GatewayClass, Gateway et HTTPRoute">
+  <defs>
+    <linearGradient id="kbg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#172554"/></linearGradient>
+    <marker id="ka4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+  </defs>
+  <rect width="960" height="360" rx="16" fill="url(#kbg4)"/>
+  <text x="36" y="40" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Gateway API : Séparation des responsabilités (successeur d'Ingress)</text>
+  <text x="36" y="62" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Fini les 25 annotations propriétaires Nginx : Gateway API sépare l'infrastructure, les listeners TLS et les routes applicatives.</text>
+
+  <rect x="36" y="96" width="268" height="224" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="54" y="124" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">1. INFRA PROVIDER</text>
+  <text x="54" y="152" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="16" font-weight="700">GatewayClass</text>
+  <text x="54" y="180" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Déclare quel contrôleur gère</text>
+  <text x="54" y="198" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">le proxy (Cilium, Envoy Gateway,</text>
+  <text x="54" y="216" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Traefik, AWS ALB…).</text>
+  <rect x="54" y="240" width="232" height="58" rx="8" fill="#0f172a"/>
+  <text x="66" y="264" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="11">name: envoy-gateway</text>
+  <text x="66" y="284" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">cluster-scoped (1 seule fois)</text>
+
+  <rect x="346" y="96" width="268" height="224" rx="12" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+  <text x="364" y="124" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">2. PLATEFORME / OPS</text>
+  <text x="364" y="152" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="16" font-weight="700">Gateway</text>
+  <text x="364" y="180" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Provisionne le LoadBalancer,</text>
+  <text x="364" y="198" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">les ports 80/443, les certificats</text>
+  <text x="364" y="216" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">TLS (cert-manager) &amp; namespaces.</text>
+  <rect x="364" y="240" width="232" height="58" rx="8" fill="#0f172a"/>
+  <text x="376" y="264" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11">hostname: *.kubeshop.io</text>
+  <text x="376" y="284" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">TLS Secret: kubeshop-tls</text>
+
+  <rect x="656" y="96" width="268" height="224" rx="12" fill="#0f291e" stroke="#34d399" stroke-width="2"/>
+  <text x="674" y="124" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">3. ÉQUIPE APP / DEV</text>
+  <text x="674" y="152" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="16" font-weight="700">HTTPRoute / GRPCRoute</text>
+  <text x="674" y="180" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Règles de routage par path,</text>
+  <text x="674" y="198" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">headers, canary weight (90/10),</text>
+  <text x="674" y="216" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">redirections et mirroring natifs !</text>
+  <rect x="674" y="240" width="232" height="58" rx="8" fill="#0f172a"/>
+  <text x="686" y="264" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11">/api → api-v1 (90%) / v2 (10%)</text>
+  <text x="686" y="284" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Zero annotation propriétaire</text>
+
+  <path d="M 304 208 L 342 208" stroke="#34d399" stroke-width="2.4" fill="none" marker-end="url(#ka4)"/>
+  <path d="M 614 208 L 652 208" stroke="#34d399" stroke-width="2.4" fill="none" marker-end="url(#ka4)"/>
+</svg>

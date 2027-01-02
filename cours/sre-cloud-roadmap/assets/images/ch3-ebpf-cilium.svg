@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-label="Architecture eBPF dans le noyau Linux avec Cilium, Hubble et Tetragon">
+  <rect width="960" height="500" rx="16" fill="#0f172a"/>
+  <text x="36" y="46" fill="#f8fafc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="700">eBPF dans le noyau Linux : Cilium, Hubble &amp; Tetragon</text>
+  <text x="36" y="70" fill="#94a3b8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13">Remplacer iptables en O(n) par des tables de hachage eBPF en O(1) et observer le noyau sans overhead</text>
+
+  <!-- User Space Band -->
+  <rect x="36" y="96" width="888" height="164" rx="12" fill="#131f36" stroke="#334155"/>
+  <text x="56" y="122" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">USER SPACE (ESPACE UTILISATEUR)</text>
+
+  <rect x="56" y="140" width="260" height="100" rx="10" fill="#1e293b" stroke="#38bdf8"/>
+  <text x="186" y="168" text-anchor="middle" fill="#38bdf8" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700">Cilium Agent</text>
+  <text x="186" y="192" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Compile &amp; charge les programmes</text>
+  <text x="186" y="212" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">CiliumNetworkPolicy (L3/L4/L7)</text>
+
+  <rect x="350" y="140" width="260" height="100" rx="10" fill="#1e293b" stroke="#34d399"/>
+  <text x="480" y="168" text-anchor="middle" fill="#34d399" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700">Hubble Relay &amp; UI</text>
+  <text x="480" y="192" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Service Map + flux DNS/HTTP/gRPC</text>
+  <text x="480" y="212" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Ring buffer → Prometheus/OTel</text>
+
+  <rect x="644" y="140" width="260" height="100" rx="10" fill="#1e293b" stroke="#f59e0b"/>
+  <text x="774" y="168" text-anchor="middle" fill="#fbbf24" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700">Tetragon Agent</text>
+  <text x="774" y="192" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Sécurité runtime &amp; TracingPolicy</text>
+  <text x="774" y="212" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">SIGKILL synchrone in-kernel</text>
+
+  <!-- Boundary line -->
+  <line x1="36" y1="278" x2="924" y2="278" stroke="#f472b6" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect x="358" y="264" width="244" height="26" rx="13" fill="#0f172a" stroke="#f472b6"/>
+  <text x="480" y="281" text-anchor="middle" fill="#f9a8d4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">VÉRIFICATEUR eBPF + JIT COMPILER</text>
+
+  <!-- Kernel Space Band -->
+  <rect x="36" y="296" width="888" height="176" rx="12" fill="#0b1220" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="56" y="322" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">LINUX KERNEL SPACE (EXÉCUTION NATIVE SANS CHANGEMENT DE CONTEXTE)</text>
+
+  <rect x="56" y="340" width="200" height="110" rx="8" fill="#172554" stroke="#38bdf8" stroke-opacity="0.6"/>
+  <text x="156" y="368" text-anchor="middle" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">XDP &amp; TC Hooks</text>
+  <text x="156" y="392" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Filtrage &amp; Load Balancing</text>
+  <text x="156" y="412" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">dès la carte réseau (NIC)</text>
+  <text x="156" y="434" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11">Lookup O(1)</text>
+
+  <rect x="276" y="340" width="200" height="110" rx="8" fill="#064e3b" stroke="#34d399" stroke-opacity="0.6"/>
+  <text x="376" y="368" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Socket / Cgroup</text>
+  <text x="376" y="392" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Remplace kube-proxy</text>
+  <text x="376" y="412" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Connect() direct vers Pod</text>
+  <text x="376" y="434" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11">Zéro iptables</text>
+
+  <rect x="496" y="340" width="196" height="110" rx="8" fill="#312e81" stroke="#818cf8" stroke-opacity="0.6"/>
+  <text x="594" y="368" text-anchor="middle" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">eBPF Maps</text>
+  <text x="594" y="392" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Tables clé-valeur partagées</text>
+  <text x="594" y="412" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Conntrack, Services, IDs</text>
+  <text x="594" y="434" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="11">Kernel ↔ User</text>
+
+  <rect x="712" y="340" width="192" height="110" rx="8" fill="#7c2d12" stroke="#f59e0b" stroke-opacity="0.6"/>
+  <text x="808" y="368" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Kprobes / LSM</text>
+  <text x="808" y="392" text-anchor="middle" fill="#fed7aa" font-family="Plus Jakarta Sans, sans-serif" font-size="12">execve, openat, sockets</text>
+  <text x="808" y="412" text-anchor="middle" fill="#fed7aa" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Audit &amp; blocage synchrone</text>
+  <text x="808" y="434" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="11">Tetragon</text>
+</svg>

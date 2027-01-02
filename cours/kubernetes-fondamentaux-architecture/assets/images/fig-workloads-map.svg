@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-label="Comparatif visuel des 5 Workloads Kubernetes : Deployment, StatefulSet, DaemonSet, Job et CronJob">
+  <defs>
+    <linearGradient id="kbg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
+  </defs>
+  <rect width="960" height="360" rx="16" fill="url(#kbg2)"/>
+  <text x="36" y="40" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Choisir le bon Workload Controller Kubernetes</text>
+  <text x="36" y="62" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Ne créez jamais de Pod isolé en prod : déléguez toujours le cycle de vie à un Controller adapté.</text>
+
+  <g transform="translate(36, 88)">
+    <rect x="0" y="0" width="166" height="240" rx="12" fill="#172554" stroke="#60a5fa" stroke-width="2"/>
+    <text x="16" y="30" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Deployment</text>
+    <text x="16" y="56" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11.5">Pods interchangeables</text>
+    <text x="16" y="74" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Stateless (APIs, Web)</text>
+    <rect x="16" y="96" width="134" height="34" rx="6" fill="#0f172a"/><text x="83" y="117" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">api-7f8a9 · api-2b4c</text>
+    <text x="16" y="158" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• RollingUpdate</text>
+    <text x="16" y="178" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Rollback instant</text>
+    <text x="16" y="198" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Scaling HPA</text>
+    <text x="16" y="222" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10.5">KubeShop API/Web</text>
+  </g>
+
+  <g transform="translate(216, 88)">
+    <rect x="0" y="0" width="166" height="240" rx="12" fill="#0f291e" stroke="#34d399" stroke-width="2"/>
+    <text x="16" y="30" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="13" font-weight="700">StatefulSet</text>
+    <text x="16" y="56" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11.5">Identité &amp; disque fixes</text>
+    <text x="16" y="74" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Stateful (DB, Kafka)</text>
+    <rect x="16" y="96" width="134" height="34" rx="6" fill="#0f172a"/><text x="83" y="117" fill="#34d399" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">pg-0 · pg-1 · pg-2</text>
+    <text x="16" y="158" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• DNS stable</text>
+    <text x="16" y="178" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• 1 PVC par réplica</text>
+    <text x="16" y="198" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Démarrage ordonné</text>
+    <text x="16" y="222" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10.5">KubeShop Postgres</text>
+  </g>
+
+  <g transform="translate(396, 88)">
+    <rect x="0" y="0" width="166" height="240" rx="12" fill="#25204d" stroke="#a78bfa" stroke-width="2"/>
+    <text x="16" y="30" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="13" font-weight="700">DaemonSet</text>
+    <text x="16" y="56" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11.5">1 Pod par Worker Node</text>
+    <text x="16" y="74" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Agents système</text>
+    <rect x="16" y="96" width="134" height="34" rx="6" fill="#0f172a"/><text x="83" y="117" fill="#a78bfa" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">N1 · N2 · N3 (+N4)</text>
+    <text x="16" y="158" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Auto sur nvx nœuds</text>
+    <text x="16" y="178" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Node Exporter</text>
+    <text x="16" y="198" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• CNI / Logs agent</text>
+    <text x="16" y="222" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="10.5">Cilium / OTel Agent</text>
+  </g>
+
+  <g transform="translate(576, 88)">
+    <rect x="0" y="0" width="166" height="240" rx="12" fill="#271710" stroke="#fb923c" stroke-width="2"/>
+    <text x="16" y="30" fill="#fdba74" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Job</text>
+    <text x="16" y="56" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11.5">Exécution finie (0)</text>
+    <text x="16" y="74" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Batch / Migration DB</text>
+    <rect x="16" y="96" width="134" height="34" rx="6" fill="#0f172a"/><text x="83" y="117" fill="#fb923c" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">Run → Completed</text>
+    <text x="16" y="158" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• backoffLimit</text>
+    <text x="16" y="178" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• completions / //</text>
+    <text x="16" y="198" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• ttlSecondsAfter</text>
+    <text x="16" y="222" fill="#fdba74" font-family="ui-monospace, monospace" font-size="10.5">EF Core Migration</text>
+  </g>
+
+  <g transform="translate(756, 88)">
+    <rect x="0" y="0" width="168" height="240" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <text x="16" y="30" fill="#fde68a" font-family="ui-monospace, monospace" font-size="13" font-weight="700">CronJob</text>
+    <text x="16" y="56" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11.5">Crée un Job sur cron</text>
+    <text x="16" y="74" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Tâches périodiques</text>
+    <rect x="16" y="96" width="136" height="34" rx="6" fill="#0f172a"/><text x="84" y="117" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">0 3 * * * (Paris)</text>
+    <text x="16" y="158" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• timeZone IANA</text>
+    <text x="16" y="178" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• concurrencyPolicy</text>
+    <text x="16" y="198" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• historyLimits</text>
+    <text x="16" y="222" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10.5">Backup / Purge</text>
+  </g>
+</svg>

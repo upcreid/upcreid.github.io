@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-label="Chiffrement bout-en-bout des payloads Temporal avec IPayloadCodec">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="a4r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <rect width="960" height="360" rx="16" fill="url(#bg4)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Chiffrement client-side Temporal : IPayloadCodec (AES-GCM)</text>
+  <text x="36" y="64" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Les secrets (Bearer tokens, clés API dans les headers HTTP) quittent votre process chiffrés ; le Temporal Server ne possède jamais la clé.</text>
+
+  <!-- Client -->
+  <rect x="36" y="106" width="236" height="196" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="54" y="132" fill="#34d399" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">ZONE DE CONFIANCE (API .NET)</text>
+  <text x="54" y="156" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="15" font-weight="700">ChronoHook.Api</text>
+  <rect x="54" y="172" width="200" height="46" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="64" y="191" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10.5">Authorization:</text>
+  <text x="64" y="207" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10.5">Bearer sk_live_94f8...</text>
+  <rect x="54" y="230" width="200" height="54" rx="6" fill="#14532d" stroke="#34d399"/>
+  <text x="64" y="252" fill="#ecfdf5" font-family="ui-monospace, monospace" font-size="11" font-weight="700">IPayloadCodec.EncodeAsync</text>
+  <text x="64" y="270" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="10.5">AES-256-GCM + KeyId (KMS/Vault)</text>
+
+  <!-- Temporal Server -->
+  <rect x="348" y="106" width="264" height="196" rx="12" fill="#172038" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="366" y="132" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">ZERO-TRUST (TEMPORAL SERVER)</text>
+  <text x="366" y="156" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Temporal Cloud / Cluster</text>
+  <rect x="366" y="174" width="228" height="68" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="378" y="194" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10.5">encoding: "binary/encrypted"</text>
+  <text x="378" y="212" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">encryption-key-id: "v2-2026"</text>
+  <text x="378" y="230" fill="#64748b" font-family="ui-monospace, monospace" font-size="10.5">data: 0x9A4F81E3... (opaque)</text>
+  <text x="366" y="266" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Stocke Event History chiffré.</text>
+  <text x="366" y="284" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Web UI utilise un Codec Server dédié.</text>
+
+  <!-- Worker -->
+  <rect x="688" y="106" width="236" height="196" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="706" y="132" fill="#34d399" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">ZONE DE CONFIANCE (WORKER)</text>
+  <text x="706" y="156" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="15" font-weight="700">ChronoHook.Worker</text>
+  <rect x="706" y="172" width="200" height="54" rx="6" fill="#14532d" stroke="#34d399"/>
+  <text x="716" y="194" fill="#ecfdf5" font-family="ui-monospace, monospace" font-size="11" font-weight="700">IPayloadCodec.DecodeAsync</text>
+  <text x="716" y="212" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="10.5">Déchiffre en mémoire uniquement</text>
+  <rect x="706" y="238" width="200" height="46" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="716" y="257" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10.5">HttpCallActivity:</text>
+  <text x="716" y="273" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10.5">Envoie Bearer vers URL cible</text>
+
+  <!-- Arrows -->
+  <path d="M 272 204 L 344 204" stroke="#f59e0b" stroke-width="2.4" fill="none" marker-end="url(#a4r)"/>
+  <text x="308" y="194" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">Chiffré</text>
+  <path d="M 612 204 L 684 204" stroke="#f59e0b" stroke-width="2.4" fill="none" marker-end="url(#a4r)"/>
+  <text x="648" y="194" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">Chiffré</text>
+
+  <text x="480" y="336" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Pipeline DataConverter : Objet C# → JSON (IPayloadConverter) → Chiffrement AES-GCM (IPayloadCodec) → gRPC Protobuf</text>
+</svg>

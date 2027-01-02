@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c1612"/>
+      <stop offset="100%" stop-color="#12100e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="640" fill="url(#bg1)"/>
+  <!-- Half court -->
+  <g fill="none" stroke="#e7e2da" stroke-opacity="0.28" stroke-width="2.2">
+    <rect x="80" y="44" width="1040" height="552" rx="10"/>
+    <rect x="456" y="44" width="288" height="278" fill="#fb923c" fill-opacity="0.06"/>
+    <circle cx="600" cy="322" r="88"/>
+    <path d="M 168,44 L 168,200 A 432,350 0 0,0 1032,200 L 1032,44"/>
+    <line x1="556" y1="70" x2="644" y2="70" stroke-width="4" stroke-opacity="0.5"/>
+    <circle cx="600" cy="88" r="12" stroke="#fb923c" stroke-width="3.5"/>
+  </g>
+
+  <!-- Key tactical zones -->
+  <g font-family="system-ui, sans-serif" font-weight="700" text-anchor="middle">
+    <!-- Corners -->
+    <rect x="94" y="64" width="126" height="44" rx="8" fill="#c2410c" fill-opacity="0.22" stroke="#fb923c" stroke-width="1.8"/>
+    <text x="157" y="91" fill="#fed7aa" font-size="16">CORNER</text>
+    <rect x="980" y="64" width="126" height="44" rx="8" fill="#c2410c" fill-opacity="0.22" stroke="#fb923c" stroke-width="1.8"/>
+    <text x="1043" y="91" fill="#fed7aa" font-size="16">CORNER</text>
+
+    <!-- Wings -->
+    <rect x="130" y="290" width="124" height="44" rx="8" fill="#0369a1" fill-opacity="0.24" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="192" y="317" fill="#bae6fd" font-size="16">WING</text>
+    <rect x="946" y="290" width="124" height="44" rx="8" fill="#0369a1" fill-opacity="0.24" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="1008" y="317" fill="#bae6fd" font-size="16">WING</text>
+
+    <!-- Slots -->
+    <rect x="315" y="458" width="128" height="44" rx="8" fill="#0f766e" fill-opacity="0.24" stroke="#2dd4bf" stroke-width="1.8"/>
+    <text x="379" y="485" fill="#99f6e4" font-size="16">LEFT SLOT</text>
+    <rect x="757" y="458" width="136" height="44" rx="8" fill="#0f766e" fill-opacity="0.24" stroke="#2dd4bf" stroke-width="1.8"/>
+    <text x="825" y="485" fill="#99f6e4" font-size="16">RIGHT SLOT</text>
+
+    <!-- Elbows & Nail -->
+    <circle cx="456" cy="322" r="10" fill="#fbbf24"/>
+    <text x="394" y="328" fill="#fde68a" font-size="15">ELBOW</text>
+    <circle cx="744" cy="322" r="10" fill="#fbbf24"/>
+    <text x="806" y="328" fill="#fde68a" font-size="15">ELBOW</text>
+    <circle cx="600" cy="322" r="12" fill="#f97316" stroke="#fff" stroke-width="2"/>
+    <text x="600" y="362" fill="#fed7aa" font-size="16">NAIL (HIGH POST)</text>
+
+    <!-- Dunker Spot & Low Post -->
+    <rect x="322" y="106" width="124" height="40" rx="8" fill="#7e22ce" fill-opacity="0.28" stroke="#c084fc" stroke-width="1.8"/>
+    <text x="384" y="131" fill="#e9d5ff" font-size="14">DUNKER SPOT</text>
+    <rect x="754" y="176" width="126" height="40" rx="8" fill="#c2410c" fill-opacity="0.28" stroke="#fb923c" stroke-width="1.8"/>
+    <text x="817" y="201" fill="#fed7aa" font-size="14">LOW POST</text>
+  </g>
+</svg>

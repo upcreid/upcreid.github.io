@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-label="Migration Legacy Strangler Fig avec YARP, Parallel Run et Expand Contract">
+  <rect width="960" height="520" rx="16" fill="#0f172a"/>
+  <text x="36" y="46" fill="#f8fafc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="700">Migration Legacy sans Big Bang — Strangler Fig &amp; Expand-Contract</text>
+  <text x="36" y="70" fill="#94a3b8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13">Intercepter le trafic via un proxy (YARP), migrer fonctionnalité par fonctionnalité et découper la DB sans coupure</text>
+
+  <!-- Client -->
+  <rect x="36" y="210" width="144" height="84" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="108" y="246" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Clients API</text>
+  <text x="108" y="268" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="11">Web / Mobile</text>
+
+  <!-- YARP Proxy -->
+  <rect x="220" y="150" width="192" height="204" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+  <text x="316" y="182" text-anchor="middle" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">STRANGLER PROXY</text>
+  <text x="316" y="214" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700">YARP (.NET)</text>
+  <text x="316" y="244" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="11">/orders/* → Moderne</text>
+  <text x="316" y="268" text-anchor="middle" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="11">/invoices/* → Legacy</text>
+  <rect x="238" y="294" width="156" height="42" rx="6" fill="#312e81"/>
+  <text x="316" y="320" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="10.5">Canary 5 % → 100 %</text>
+
+  <!-- Modern System (Top Right) -->
+  <rect x="468" y="102" width="456" height="148" rx="12" fill="#142923" stroke="#34d399" stroke-width="1.8"/>
+  <text x="488" y="130" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">NOUVEAU SYSTÈME (CIBLE MODULAIRE .NET 9)</text>
+  <rect x="488" y="148" width="196" height="78" rx="8" fill="#064e3b"/>
+  <text x="586" y="180" text-anchor="middle" fill="#ecfdf5" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Module Commandes</text>
+  <text x="586" y="202" text-anchor="middle" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="11">Hexagonal + Outbox</text>
+  <rect x="704" y="148" width="200" height="78" rx="8" fill="#0f2942" stroke="#34d399"/>
+  <text x="804" y="180" text-anchor="middle" fill="#ecfdf5" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Schéma ordering.*</text>
+  <text x="804" y="202" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11">Propre &amp; découplé</text>
+
+  <!-- Legacy System (Bottom Right) -->
+  <rect x="468" y="280" width="456" height="148" rx="12" fill="#291518" stroke="#f87171" stroke-width="1.5"/>
+  <text x="488" y="308" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">SYSTÈME LEGACY (ÉTRANGLÉ PROGRESSIVEMENT)</text>
+  <rect x="488" y="326" width="196" height="78" rx="8" fill="#450a0a"/>
+  <text x="586" y="358" text-anchor="middle" fill="#fef2f2" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Monolithe N-Tiers</text>
+  <text x="586" y="380" text-anchor="middle" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="11">Reste en prod sans arrêt</text>
+  <rect x="704" y="326" width="200" height="78" rx="8" fill="#1c1917" stroke="#fbbf24"/>
+  <text x="804" y="358" text-anchor="middle" fill="#fef3c7" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Base Legacy Monolithe</text>
+  <text x="804" y="380" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="11">CDC Sync / Expand-Contract</text>
+
+  <!-- Connectors -->
+  <path d="M 180 252 L 220 252" stroke="#38bdf8" stroke-width="2.5"/>
+  <path d="M 412 214 L 468 176" stroke="#34d399" stroke-width="2.5"/>
+  <path d="M 412 290 L 468 354" stroke="#f87171" stroke-width="2.5"/>
+  <path d="M 804 326 L 804 226" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 4"/>
+
+  <rect x="36" y="448" width="888" height="44" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="480" y="475" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12">Valeur livrée dès la semaine 2 · Rollback instantané au proxy · Shadow Traffic (Scientist .NET) valide la parité</text>
+</svg>

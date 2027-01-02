@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: kubeshop-environments
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - env: dev
+            path: kubernetes-fondamentaux-architecture/labs/kustomize/overlays/dev
+            namespace: kubeshop-dev
+          - env: prod
+            path: kubernetes-fondamentaux-architecture/labs/kustomize/overlays/prod
+            namespace: kubeshop-prod
+  template:
+    metadata:
+      name: "kubeshop-{{env}}"
+    spec:
+      project: kubeshop
+      source:
+        repoURL: https://github.com/upcreid/cours.git
+        targetRevision: main
+        path: "{{path}}"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{namespace}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true

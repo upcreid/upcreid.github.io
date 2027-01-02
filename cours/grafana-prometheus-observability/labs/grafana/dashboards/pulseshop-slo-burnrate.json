@@ -1,0 +1,153 @@
+{
+  "uid": "pulseshop-slo-burnrate",
+  "title": "PulseShop — SLO 99.9% & Error Budget Burn Rate",
+  "tags": ["pulseshop", "slo", "burn-rate", "sre"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "SLI Disponibilité (1h)",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus-main" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "1 - (service:pulseshop_errors:ratio_rate1h{service=\"pulseshop\"} or vector(0))"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 3,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "orange", "value": 0.995 },
+              { "color": "green", "value": 0.999 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Burn Rate 5m (SLO 99.9%)",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus-main" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(service:pulseshop_errors:ratio_rate5m{service=\"pulseshop\"} or vector(0)) / 0.001"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 6 },
+              { "color": "red", "value": 14.4 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Burn Rate 1h (SLO 99.9%)",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus-main" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(service:pulseshop_errors:ratio_rate1h{service=\"pulseshop\"} or vector(0)) / 0.001"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 6 },
+              { "color": "red", "value": 14.4 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "SLI Latence ≤ 250ms (5m)",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus-main" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(pulseshop_http_request_duration_seconds_bucket{le=\"0.25\"}[5m])) / sum(rate(pulseshop_http_request_duration_seconds_count[5m]))"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "orange", "value": 0.90 },
+              { "color": "green", "value": 0.95 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Error Budget Burn Rate — Fenêtres 5m vs 1h (Seuil Fast-Burn 14.4×)",
+      "gridPos": { "x": 0, "y": 4, "w": 24, "h": 9 },
+      "datasource": { "type": "prometheus", "uid": "prometheus-main" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "service:pulseshop_errors:ratio_rate5m{service=\"pulseshop\"} / 0.001",
+          "legendFormat": "Burn Rate 5m"
+        },
+        {
+          "refId": "B",
+          "expr": "service:pulseshop_errors:ratio_rate1h{service=\"pulseshop\"} / 0.001",
+          "legendFormat": "Burn Rate 1h"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "custom": { "thresholdsStyle": { "mode": "dashed" } },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 6 },
+              { "color": "red", "value": 14.4 }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Syntax Highlighting for csharp-algo-40 (Light & Dark Themes)
+   Applies to <pre><code> blocks and draggable .code-block-chip blocks.
+   ========================================================================== */
+
+pre.code-highlighted {
+  position: relative;
+  padding-top: 38px !important;
+}
+
+.code-toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background: rgba(28, 25, 23, 0.05);
+  border-bottom: 1px solid var(--border-light);
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+
+[data-theme="dark"] .code-toolbar {
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.code-lang-badge {
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.code-copy-btn {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.code-copy-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Light theme tokens (high-contrast GitHub / Rider Light on warm paper #f4f1eb & #ffffff) */
+.hl-kw { color: #0550ae; font-weight: 600; }
+.hl-type { color: #0b6e6e; font-weight: 500; }
+.hl-iface { color: #0b6e6e; font-style: italic; }
+.hl-fn { color: #6f42c1; }
+.hl-string { color: #a31515; }
+.hl-number { color: #098658; font-weight: 500; }
+.hl-comment { color: #6e7781; font-style: italic; }
+.hl-doc { color: #1a7f37; font-style: italic; }
+.hl-op { color: #b42318; }
+
+/* Dark theme tokens (Rider / VS Dark+ on #211e1b & #1c1a18) */
+[data-theme="dark"] .hl-kw { color: #6cb6ff; font-weight: 600; }
+[data-theme="dark"] .hl-type { color: #56d4dd; font-weight: 500; }
+[data-theme="dark"] .hl-iface { color: #a5f3fc; font-style: italic; }
+[data-theme="dark"] .hl-fn { color: #dcdcaa; }
+[data-theme="dark"] .hl-string { color: #ce9178; }
+[data-theme="dark"] .hl-number { color: #b5cea8; font-weight: 500; }
+[data-theme="dark"] .hl-comment { color: #8b949e; font-style: italic; }
+[data-theme="dark"] .hl-doc { color: #7ee787; font-style: italic; }
+[data-theme="dark"] .hl-op { color: #f472b6; }

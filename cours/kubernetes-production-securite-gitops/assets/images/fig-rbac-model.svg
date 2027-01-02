@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Pipeline Sécurité Kubernetes : Authentification OIDC/ServiceAccount, Autorisation RBAC et Admission">
+  <rect width="960" height="440" rx="16" fill="#0f172a"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">Chaîne de contrôle d'accès kube-apiserver : AuthN → AuthZ (RBAC) → Admission</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Chaque appel HTTP (kubectl, Pod, Operator) franchit quatre barrières séquentielles avant toute écriture dans etcd</text>
+
+  <!-- Step 1: Identity -->
+  <rect x="36" y="102" width="190" height="250" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="131" y="130" text-anchor="middle" fill="#7dd3fc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">1. Identité (Caller)</text>
+  <rect x="52" y="148" width="158" height="58" rx="8" fill="#0f172a" stroke="#0284c7"/>
+  <text x="131" y="172" text-anchor="middle" fill="#e0f2fe" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Humain / CI</text>
+  <text x="131" y="192" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="11">OIDC JWT / X.509</text>
+  <rect x="52" y="220" width="158" height="66" rx="8" fill="#0f172a" stroke="#0284c7"/>
+  <text x="131" y="244" text-anchor="middle" fill="#e0f2fe" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Pod / Workload</text>
+  <text x="131" y="264" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="11">ServiceAccount</text>
+  <text x="131" y="278" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Projected Token (TTL 1h)</text>
+  <text x="131" y="330" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="11">TLS + Bearer Token</text>
+
+  <!-- Arrow 1 -->
+  <path d="M228 226 H256" stroke="#5eead4" stroke-width="2.5" marker-end="url(#arr)"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5eead4"/>
+    </marker>
+  </defs>
+
+  <!-- Step 2: AuthN -->
+  <rect x="260" y="102" width="172" height="250" rx="12" fill="#1e293b" stroke="#2dd4bf" stroke-width="1.6"/>
+  <text x="346" y="130" text-anchor="middle" fill="#5eead4" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">2. AuthN</text>
+  <text x="346" y="156" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Qui es-tu ?</text>
+  <rect x="274" y="176" width="144" height="86" rx="8" fill="#042f2e" stroke="#14b8a6"/>
+  <text x="346" y="198" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="11">user: alice@corp</text>
+  <text x="346" y="218" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="11">groups: [sre-prod]</text>
+  <text x="346" y="238" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="10">ou system:serviceaccount:</text>
+  <text x="346" y="252" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="10">kubeshop:api-sa</text>
+  <rect x="274" y="282" width="144" height="46" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="346" y="302" text-anchor="middle" fill="#fca5a5" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Échec → HTTP 401</text>
+  <text x="346" y="318" text-anchor="middle" fill="#fecaca" font-family="JetBrains Mono, monospace" font-size="10">Unauthorized</text>
+
+  <!-- Arrow 2 -->
+  <path d="M434 226 H462" stroke="#5eead4" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- Step 3: AuthZ RBAC -->
+  <rect x="466" y="102" width="246" height="250" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="589" y="130" text-anchor="middle" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">3. AuthZ — RBAC (Additif)</text>
+  <rect x="482" y="148" width="214" height="72" rx="8" fill="#0f172a" stroke="#d97706"/>
+  <text x="589" y="168" text-anchor="middle" fill="#fef3c7" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Role / ClusterRole</text>
+  <text x="589" y="187" text-anchor="middle" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="11">apiGroups · resources</text>
+  <text x="589" y="205" text-anchor="middle" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="11">verbs: [get, list, watch]</text>
+  <rect x="482" y="232" width="214" height="44" rx="8" fill="#0f172a" stroke="#d97706"/>
+  <text x="589" y="251" text-anchor="middle" fill="#fef3c7" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">RoleBinding / ClusterRoleBinding</text>
+  <text x="589" y="268" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Lie Subject(s) ↔ Role dans un scope</text>
+  <rect x="482" y="288" width="214" height="44" rx="8" fill="#450a0a" stroke="#ef4444"/>
+  <text x="589" y="307" text-anchor="middle" fill="#fca5a5" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Aucune règle → HTTP 403</text>
+  <text x="589" y="323" text-anchor="middle" fill="#fecaca" font-family="JetBrains Mono, monospace" font-size="10">Forbidden (Deny par défaut)</text>
+
+  <!-- Arrow 3 -->
+  <path d="M714 226 H742" stroke="#5eead4" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- Step 4: Admission & etcd -->
+  <rect x="746" y="102" width="178" height="250" rx="12" fill="#1e293b" stroke="#4ade80" stroke-width="1.6"/>
+  <text x="835" y="130" text-anchor="middle" fill="#86efac" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">4. Admission &amp; etcd</text>
+  <rect x="762" y="148" width="146" height="54" rx="8" fill="#0f172a" stroke="#22c55e"/>
+  <text x="835" y="170" text-anchor="middle" fill="#dcfce7" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Mutating Webhooks</text>
+  <text x="835" y="189" text-anchor="middle" fill="#86efac" font-family="JetBrains Mono, monospace" font-size="10">Kyverno · LimitRange</text>
+  <rect x="762" y="214" width="146" height="54" rx="8" fill="#0f172a" stroke="#22c55e"/>
+  <text x="835" y="236" text-anchor="middle" fill="#dcfce7" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Validating Webhooks</text>
+  <text x="835" y="255" text-anchor="middle" fill="#86efac" font-family="JetBrains Mono, monospace" font-size="10">PSS · CEL · Kyverno</text>
+  <rect x="762" y="280" width="146" height="54" rx="8" fill="#14532d" stroke="#4ade80"/>
+  <text x="835" y="303" text-anchor="middle" fill="#f0fdf4" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Persistance etcd</text>
+  <text x="835" y="321" text-anchor="middle" fill="#bbf7d0" font-family="JetBrains Mono, monospace" font-size="10">HTTP 200 / 201</text>
+
+  <!-- Bottom note -->
+  <rect x="36" y="374" width="888" height="44" rx="10" fill="#134e4a" fill-opacity="0.55" stroke="#2dd4bf" stroke-opacity="0.4"/>
+  <text x="480" y="401" text-anchor="middle" fill="#ccfbf1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Règle d'or : RBAC est purement additif (aucune règle Deny) · Vérifier avant de déployer avec kubectl auth can-i --as=...</text>
+</svg>

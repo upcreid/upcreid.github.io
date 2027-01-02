@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-label="Vertical Slice Architecture : découpage par fonctionnalité avec complexité adaptée">
+  <rect width="960" height="520" rx="16" fill="#0f172a"/>
+  <text x="36" y="46" fill="#f8fafc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="700">Vertical Slice Architecture — Découpage par Cas d'Usage</text>
+  <text x="36" y="70" fill="#94a3b8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13">Chaque tranche regroupe Endpoint, Validation, Logique et Accès Données — avec la complexité juste nécessaire</text>
+
+  <!-- Slice 1: Simple Query -->
+  <rect x="36" y="106" width="280" height="370" rx="12" fill="#131f36" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="54" y="136" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">SLICE 1 · LECTURE SIMPLE</text>
+  <text x="54" y="162" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700">Features/Catalog/GetProduct/</text>
+  <rect x="54" y="182" width="244" height="54" rx="8" fill="#1e293b"/>
+  <text x="176" y="214" text-anchor="middle" fill="#e0f2fe" font-family="JetBrains Mono, monospace" font-size="12">GET /products/{id} (Minimal API)</text>
+  <rect x="54" y="250" width="244" height="54" rx="8" fill="#1e293b"/>
+  <text x="176" y="282" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12">Handler → Dapper SQL direct</text>
+  <rect x="54" y="318" width="244" height="54" rx="8" fill="#0f2942"/>
+  <text x="176" y="350" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="12">ProductDetailsDto (AsNoTracking)</text>
+  <text x="54" y="452" fill="#7dd3fc" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Zéro cérémonie : 1 fichier, 40 lignes</text>
+
+  <!-- Slice 2: Complex Command -->
+  <rect x="340" y="106" width="280" height="370" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+  <text x="358" y="136" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">SLICE 2 · CORE MÉTIER RICHE</text>
+  <text x="358" y="162" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700">Features/Orders/PlaceOrder/</text>
+  <rect x="358" y="182" width="244" height="46" rx="8" fill="#312e81"/>
+  <text x="480" y="210" text-anchor="middle" fill="#e0e7ff" font-family="JetBrains Mono, monospace" font-size="11.5">POST /orders + FluentValidation</text>
+  <rect x="358" y="240" width="244" height="46" rx="8" fill="#4338ca"/>
+  <text x="480" y="268" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="11.5">PlaceOrderHandler (Pipeline DI)</text>
+  <rect x="358" y="298" width="244" height="54" rx="8" fill="#064e3b" stroke="#34d399"/>
+  <text x="480" y="322" text-anchor="middle" fill="#ecfdf5" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Agrégat Order (DDD riche)</text>
+  <text x="480" y="340" text-anchor="middle" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="10.5">Invariants + OrderPlacedEvent</text>
+  <rect x="358" y="364" width="244" height="46" rx="8" fill="#1e293b"/>
+  <text x="480" y="392" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11.5">EF Core SaveChanges + Outbox</text>
+  <text x="358" y="452" fill="#c7d2fe" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Domaine riche uniquement là où utile</text>
+
+  <!-- Slice 3: Integration / Admin -->
+  <rect x="644" y="106" width="280" height="370" rx="12" fill="#131f36" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="662" y="136" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">SLICE 3 · INTÉGRATION</text>
+  <text x="662" y="162" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700">Features/Shipping/TrackParcel/</text>
+  <rect x="662" y="182" width="244" height="54" rx="8" fill="#1e293b"/>
+  <text x="784" y="214" text-anchor="middle" fill="#fef3c7" font-family="JetBrains Mono, monospace" font-size="12">GET /orders/{id}/tracking</text>
+  <rect x="662" y="250" width="244" height="54" rx="8" fill="#1e293b"/>
+  <text x="784" y="282" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12">CarrierClient (HttpClient+Polly)</text>
+  <rect x="662" y="318" width="244" height="54" rx="8" fill="#292524"/>
+  <text x="784" y="350" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="12">Cache Redis (TTL 60 s)</text>
+  <text x="662" y="452" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Modifier une tranche = 0 effet de bord</text>
+</svg>

@@ -1,0 +1,94 @@
+rule_files:
+  - pulseshop_rules.yml
+
+evaluation_interval: 1m
+
+tests:
+  - interval: 1m
+    input_series:
+      # 100 requêtes/min 200 OK sur /orders pendant 10 min
+      - series: 'pulseshop_http_requests_total{job="pulseshop-api",service="pulseshop",route="/orders",status_code="200"}'
+        values: '0+100x10'
+      # 0 erreur pendant 3 min, puis 20 erreurs/min (~16.7% > 5%) pendant 7 min
+      - series: 'pulseshop_http_requests_total{job="pulseshop-api",service="pulseshop",route="/orders",status_code="500"}'
+        values: '0 0 0 0+20x7'
+
+    alert_rule_test:
+      # À t=3m : aucune erreur -> aucune alerte
+      - eval_time: 3m
+        alertname: PulseShopHighErrorRate
+        exp_alerts: []
+
+      # À t=8m : erreur > 5% soutenue depuis plus de 1m -> l'alerte DOIT passer Firing !
+      - eval_time: 8m
+        alertname: PulseShopHighErrorRate
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              team: checkout
+              service: pulseshop
+              job: pulseshop-api
+              route: /orders
+            exp_annotations:
+              summary: "Taux d'erreur 5xx élevé sur /orders"
+              description: "La route /orders subit 16.67% d'erreurs 5xx depuis plus de 1m."
+              runbook_url: "https://wiki.internal/runbooks/pulseshop-high-5xx"
+
+  - interval: 1m
+    input_series:
+      # Simulation d'une cible down pendant 3 min
+      - series: 'up{job="pulseshop-api",instance="pulseshop-api:8080"}'
+        values: '1 0 0 0'
+
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: PulseShopTargetDown
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              team: checkout
+              service: pulseshop
+              job: pulseshop-api
+              instance: pulseshop-api:8080
+            exp_annotations:
+              summary: "Cible PulseShop indisponible (pulseshop-api:8080)"
+              description: "Prometheus ne parvient plus à scraper pulseshop-api:8080 depuis plus de 30s."
+              runbook_url: "https://wiki.internal/runbooks/pulseshop-target-down"
+
+  - interval: 1m
+    # Aucune série pulseshop-api -> absent_over_time doit déclencher PulseShopMetricsMissing !
+    input_series: []
+
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: PulseShopMetricsMissing
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              team: checkout
+              service: pulseshop
+              job: pulseshop-api
+            exp_annotations:
+              summary: "Métriques pulseshop-api totalement absentes depuis 5m"
+              description: "Aucune série up{job=\"pulseshop-api\"} reçue depuis 5 minutes (ServiceMonitor ou cible supprimée ?)."
+
+  - interval: 5m
+    input_series:
+      # Partition 100 Go, disponible passant de 20 Go à ~12 Go en 7h (-100 Mo / 5m = -1.2 Go/h -> plein en ~10h < 24h !)
+      - series: 'node_filesystem_size_bytes{instance="node-1",mountpoint="/"}'
+        values: '100000000000x90'
+      - series: 'node_filesystem_avail_bytes{instance="node-1",mountpoint="/"}'
+        values: '20000000000-100000000x90'
+
+    alert_rule_test:
+      - eval_time: 7h
+        alertname: NodeDiskWillFillIn24Hours
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              team: platform
+              instance: node-1
+              mountpoint: /
+            exp_annotations:
+              summary: "Disque node-1 prévu plein sous 24h"
+              description: "Au rythme des 6 dernières heures, la partition / sur node-1 sera saturée dans moins de 24h."

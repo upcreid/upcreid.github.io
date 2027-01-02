@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="Exploitation Control Plane : Quorum etcd Raft, Snapshot/Restore et Upgrade Zero-Downtime">
+  <rect width="960" height="430" rx="16" fill="#0f172a"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">Exploitation Control Plane &amp; DR : Quorum etcd, Backup Snapshot &amp; Upgrade Zero-Downtime</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Garantir la continuité de service : quorum impair (3 ou 5 nœuds), sauvegardes etcd chiffrées et drainage sécurisé par PDB</text>
+
+  <!-- Left: etcd Raft & Snapshot -->
+  <rect x="36" y="96" width="434" height="252" rx="12" fill="#1e293b" stroke="#2dd4bf" stroke-width="1.6"/>
+  <text x="58" y="126" fill="#5eead4" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700">1. Cluster etcd (Consensus Raft)</text>
+
+  <rect x="58" y="146" width="118" height="72" rx="8" fill="#042f2e" stroke="#4ade80"/>
+  <text x="117" y="170" text-anchor="middle" fill="#86efac" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">etcd-1</text>
+  <text x="117" y="190" text-anchor="middle" fill="#dcfce7" font-family="JetBrains Mono, monospace" font-size="11">LEADER</text>
+  <text x="117" y="206" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">AZ-a</text>
+
+  <rect x="194" y="146" width="118" height="72" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="253" y="170" text-anchor="middle" fill="#7dd3fc" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">etcd-2</text>
+  <text x="253" y="190" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">FOLLOWER</text>
+  <text x="253" y="206" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">AZ-b</text>
+
+  <rect x="330" y="146" width="118" height="72" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="389" y="170" text-anchor="middle" fill="#7dd3fc" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">etcd-3</text>
+  <text x="389" y="190" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">FOLLOWER</text>
+  <text x="389" y="206" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">AZ-c</text>
+
+  <rect x="58" y="236" width="390" height="94" rx="8" fill="#0f172a" stroke="#fbbf24"/>
+  <text x="74" y="258" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Plan de Reprise (DR) — Quorum = floor(N/2)+1</text>
+  <text x="74" y="280" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">3 nœuds → tolère 1 panne · 5 nœuds → tolère 2 pannes</text>
+  <text x="74" y="300" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="11">etcdctl snapshot save /backup/etcd.db (mTLS)</text>
+  <text x="74" y="318" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="11">+ Chiffrement at-rest (EncryptionConfiguration KMS v2)</text>
+
+  <!-- Right: Zero-Downtime Node Upgrade -->
+  <rect x="492" y="96" width="432" height="252" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="514" y="126" fill="#7dd3fc" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700">2. Upgrade Nœud Zero-Downtime (Rolling)</text>
+
+  <rect x="514" y="146" width="388" height="42" rx="8" fill="#0f172a" stroke="#fbbf24"/>
+  <text x="530" y="172" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="12">Étape A : kubectl cordon node-1  (Unschedulable)</text>
+
+  <rect x="514" y="198" width="388" height="48" rx="8" fill="#0f172a" stroke="#2dd4bf"/>
+  <text x="530" y="219" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="12">Étape B : kubectl drain node-1 --ignore-daemonsets</text>
+  <text x="530" y="237" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Utilise Eviction API → respecte PodDisruptionBudget + preStop</text>
+
+  <rect x="514" y="256" width="388" height="36" rx="8" fill="#0f172a" stroke="#c084fc"/>
+  <text x="530" y="279" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="12">Étape C : Upgrade kubeadm / kubelet / OS kernel</text>
+
+  <rect x="514" y="302" width="388" height="34" rx="8" fill="#14532d" stroke="#4ade80"/>
+  <text x="530" y="324" fill="#bbf7d0" font-family="JetBrains Mono, monospace" font-size="12">Étape D : kubectl uncordon node-1  (Ready)</text>
+
+  <!-- Footer -->
+  <rect x="36" y="366" width="888" height="44" rx="10" fill="#134e4a" fill-opacity="0.55" stroke="#2dd4bf" stroke-opacity="0.4"/>
+  <text x="480" y="393" text-anchor="middle" fill="#ccfbf1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Version Skew Policy : Control Plane toujours mis à jour AVANT les Workers (jamais plus d'une version mineure à la fois : 1.30 → 1.31 → 1.32)</text>
+</svg>

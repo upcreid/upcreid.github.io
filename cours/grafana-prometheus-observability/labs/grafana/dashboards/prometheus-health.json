@@ -1,0 +1,77 @@
+{
+  "uid": "prometheus-health",
+  "title": "Prometheus — Santé TSDB, Scrapes & Alertes",
+  "tags": ["prometheus", "tsdb", "alerts"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": { "from": "now-30m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Séries actives (Head Block)",
+      "gridPos": { "x": 0, "y": 0, "w": 8, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus-main" },
+      "targets": [{ "refId": "A", "expr": "prometheus_tsdb_head_series" }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Échantillons ingérés / sec",
+      "gridPos": { "x": 8, "y": 0, "w": 8, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus-main" },
+      "targets": [{ "refId": "A", "expr": "rate(prometheus_tsdb_head_samples_appended_total[$__rate_interval])" }],
+      "fieldConfig": { "defaults": { "unit": "ops" } }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Alertes Firing (hors Watchdog)",
+      "gridPos": { "x": 16, "y": 0, "w": 8, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus-main" },
+      "targets": [{ "refId": "A", "expr": "count(ALERTS{alertstate=\"firing\",alertname!=\"Watchdog\"}) or vector(0)" }],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 1 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Durée des scrapes par job",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus-main" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "scrape_duration_seconds",
+          "legendFormat": "{{job}} ({{instance}})"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "s" } }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Alertes actives dans Prometheus (ALERTS)",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus-main" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ALERTS{alertname!=\"Watchdog\"}",
+          "legendFormat": "{{alertname}} [{{alertstate}}] ({{route}})"
+        }
+      ]
+    }
+  ]
+}

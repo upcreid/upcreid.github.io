@@ -1,0 +1,19 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: kubeshop-api-route
+spec:
+  parentRefs:
+    - name: kubeshop-gateway
+      namespace: gateway-system
+  hostnames:
+    - "api.kubeshop.local"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1
+      backendRefs:
+        - name: kubeshop-api
+          port: 80
+          weight: 100

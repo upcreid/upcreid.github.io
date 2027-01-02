@@ -1,0 +1,86 @@
+# 1. Default-Deny complet (Ingress + Egress) sur tout le namespace kubeshop-prod
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: kubeshop-prod
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+---
+# 2. Autoriser uniquement la résolution DNS vers CoreDNS (kube-system)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns-egress
+  namespace: kubeshop-prod
+spec:
+  podSelector: {}
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+---
+# 3. Autoriser Gateway -> kubeshop-api (:8080) et kubeshop-api -> kubeshop-pg (:5432)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-api-flows
+  namespace: kubeshop-prod
+spec:
+  podSelector:
+    matchLabels:
+      app: kubeshop-api
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: gateway-system
+      ports:
+        - protocol: TCP
+          port: 8080
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: kubeshop-pg
+      ports:
+        - protocol: TCP
+          port: 5432
+---
+# 4. Autoriser uniquement kubeshop-api en Ingress sur PostgreSQL (:5432)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-pg-from-api-only
+  namespace: kubeshop-prod
+spec:
+  podSelector:
+    matchLabels:
+      app: kubeshop-pg
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: kubeshop-api
+      ports:
+        - protocol: TCP
+          port: 5432

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Bannière éditoriale Kubernetes — Fondamentaux, Architecture et Déploiement Applicatif">
+  <defs>
+    <linearGradient id="k1Bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071022"/>
+      <stop offset="52%" stop-color="#0e224d"/>
+      <stop offset="100%" stop-color="#0a162b"/>
+    </linearGradient>
+    <radialGradient id="k1Glow" cx="76%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#071022" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#k1Bg)"/>
+  <rect width="1280" height="720" fill="url(#k1Glow)"/>
+
+  <g stroke="#334155" stroke-opacity="0.22" stroke-width="1">
+    <line x1="0" y1="120" x2="1280" y2="120"/><line x1="0" y1="240" x2="1280" y2="240"/>
+    <line x1="0" y1="360" x2="1280" y2="360"/><line x1="0" y1="480" x2="1280" y2="480"/>
+    <line x1="0" y1="600" x2="1280" y2="600"/><line x1="160" y1="0" x2="160" y2="720"/>
+    <line x1="320" y1="0" x2="320" y2="720"/><line x1="480" y1="0" x2="480" y2="720"/>
+    <line x1="640" y1="0" x2="640" y2="720"/><line x1="800" y1="0" x2="800" y2="720"/>
+    <line x1="960" y1="0" x2="960" y2="720"/><line x1="1120" y1="0" x2="1120" y2="720"/>
+  </g>
+
+  <!-- Right side: Heptagon K8s cluster topology visual -->
+  <g transform="translate(895, 355)">
+    <polygon points="0,-220 172,-137 214,49 95,198 -95,198 -214,49 -172,-137" fill="#0f172a" stroke="#3b82f6" stroke-width="2.5" fill-opacity="0.72"/>
+    <circle r="118" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 6"/>
+    <circle r="54" fill="#172554" stroke="#60a5fa" stroke-width="2.5"/>
+    <text x="0" y="-4" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle">API SERVER</text>
+    <text x="0" y="16" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">+ etcd</text>
+
+    <g transform="translate(0, -172)">
+      <rect x="-78" y="-22" width="156" height="44" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+      <text x="0" y="5" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Gateway API</text>
+    </g>
+    <g transform="translate(178, -56)">
+      <rect x="-72" y="-22" width="144" height="44" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+      <text x="0" y="5" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Deployment</text>
+    </g>
+    <g transform="translate(142, 146)">
+      <rect x="-74" y="-22" width="148" height="44" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+      <text x="0" y="5" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" text-anchor="middle">StatefulSet</text>
+    </g>
+    <g transform="translate(-142, 146)">
+      <rect x="-74" y="-22" width="148" height="44" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+      <text x="0" y="5" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" text-anchor="middle">Helm / Kust.</text>
+    </g>
+    <g transform="translate(-178, -56)">
+      <rect x="-72" y="-22" width="144" height="44" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+      <text x="0" y="5" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" text-anchor="middle">CNI &amp; DNS</text>
+    </g>
+  </g>
+
+  <!-- Left editorial typographic block -->
+  <g transform="translate(76, 138)">
+    <rect x="0" y="0" width="320" height="34" rx="17" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+    <circle cx="20" cy="17" r="5" fill="#38bdf8"/>
+    <text x="36" y="22" fill="#dbeafe" font-family="ui-monospace, monospace" font-size="12.5" font-weight="600">KUBERNETES · PARCOURS 1 / 2</text>
+
+    <text x="0" y="106" fill="#f8fafc" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700">Kubernetes</text>
+    <text x="0" y="166" fill="#93c5fd" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="600">Fondamentaux &amp; Architecture</text>
+
+    <text x="0" y="222" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="20">Du premier Pod jusqu'au déploiement multi-nœuds</text>
+    <text x="0" y="252" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="20">résilient avec KubeShop, Gateway API, Helm &amp; Debug.</text>
+
+    <g transform="translate(0, 310)">
+      <rect x="0" y="0" width="490" height="122" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+      <text x="20" y="30" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="12" font-weight="700">FIL ROUGE : KUBESHOP (KIND + KUSTOMIZE + HELM)</text>
+      <text x="20" y="56" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12.5">• Control Plane, Pods, Probes &amp; Sidecars natifs</text>
+      <text x="20" y="80" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12.5">• Services, CoreDNS, Gateway API &amp; StatefulSets</text>
+      <text x="20" y="104" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12.5">• QoS, Scheduling, Helm/Kustomize &amp; Troubleshooting</text>
+    </g>
+  </g>
+</svg>

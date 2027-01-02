@@ -1,0 +1,17 @@
+# Scénario 2 : CrashLoopBackOff avec OOMKilled (Exit Code 137)
+# Diagnostic : kubectl -n k8s-debug describe pod lab-oom-crash
+apiVersion: v1
+kind: Pod
+metadata:
+  name: lab-oom-crash
+  namespace: k8s-debug
+spec:
+  containers:
+    - name: memory-hog
+      image: python:3.12-alpine
+      command: ["python", "-c", "data = bytearray(128 * 1024 * 1024)"]
+      resources:
+        requests:
+          memory: "16Mi"
+        limits:
+          memory: "32Mi"

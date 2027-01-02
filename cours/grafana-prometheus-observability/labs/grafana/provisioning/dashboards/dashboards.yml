@@ -1,0 +1,12 @@
+apiVersion: 1
+
+providers:
+  - name: "PulseShop Observability"
+    orgId: 1
+    folder: "PulseShop"
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 20
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards

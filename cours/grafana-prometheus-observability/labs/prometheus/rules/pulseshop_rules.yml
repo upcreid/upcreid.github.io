@@ -1,0 +1,136 @@
+groups:
+  - name: pulseshop_recording_rules
+    interval: 15s
+    rules:
+      # Débit HTTP par job et route sur 5 minutes
+      - record: job_route:pulseshop_http_requests:rate5m
+        expr: sum by (job, route) (rate(pulseshop_http_requests_total[5m]))
+
+      # Ratio d'erreurs 5xx par job et route (avec repli 0 si aucune erreur active)
+      - record: job_route:pulseshop_http_errors:ratio_rate5m
+        expr: |
+          (
+            sum by (job, route) (rate(pulseshop_http_requests_total{status_code=~"5.."}[5m]))
+            or
+            0 * job_route:pulseshop_http_requests:rate5m
+          )
+          /
+          job_route:pulseshop_http_requests:rate5m
+
+      # Latence p95 (secondes) par job et route sur 5 minutes
+      - record: job_route:pulseshop_http_duration_seconds:p95_rate5m
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (job, route, le) (rate(pulseshop_http_request_duration_seconds_bucket[5m]))
+          )
+
+      # Ratios d'erreurs globaux par service pour les alertes SLO Burn Rate (5m & 1h)
+      - record: service:pulseshop_errors:ratio_rate5m
+        expr: |
+          (
+            sum by (service) (rate(pulseshop_http_requests_total{status_code=~"5.."}[5m]))
+            or
+            0 * sum by (service) (rate(pulseshop_http_requests_total[5m]))
+          )
+          /
+          sum by (service) (rate(pulseshop_http_requests_total[5m]))
+
+      - record: service:pulseshop_errors:ratio_rate1h
+        expr: |
+          (
+            sum by (service) (rate(pulseshop_http_requests_total{status_code=~"5.."}[1h]))
+            or
+            0 * sum by (service) (rate(pulseshop_http_requests_total[1h]))
+          )
+          /
+          sum by (service) (rate(pulseshop_http_requests_total[1h]))
+
+  - name: pulseshop_alerts
+    interval: 15s
+    rules:
+      - alert: PulseShopTargetDown
+        expr: up{job="pulseshop-api"} == 0
+        for: 30s
+        labels:
+          severity: critical
+          team: checkout
+          service: pulseshop
+        annotations:
+          summary: "Cible PulseShop indisponible ({{ $labels.instance }})"
+          description: "Prometheus ne parvient plus à scraper {{ $labels.instance }} depuis plus de 30s."
+          runbook_url: "https://wiki.internal/runbooks/pulseshop-target-down"
+
+      - alert: PulseShopHighErrorRate
+        expr: |
+          job_route:pulseshop_http_errors:ratio_rate5m > 0.05
+          and
+          job_route:pulseshop_http_requests:rate5m > 0.2
+        for: 1m
+        keep_firing_for: 30s
+        labels:
+          severity: critical
+          team: checkout
+          service: pulseshop
+        annotations:
+          summary: "Taux d'erreur 5xx élevé sur {{ $labels.route }}"
+          description: "La route {{ $labels.route }} subit {{ $value | humanizePercentage }} d'erreurs 5xx depuis plus de 1m."
+          runbook_url: "https://wiki.internal/runbooks/pulseshop-high-5xx"
+
+      - alert: PulseShopHighLatencyP95
+        expr: job_route:pulseshop_http_duration_seconds:p95_rate5m > 0.5
+        for: 1m
+        labels:
+          severity: warning
+          team: checkout
+          service: pulseshop
+        annotations:
+          summary: "Latence p95 élevée sur {{ $labels.route }}"
+          description: "La latence p95 dépasse 500 ms sur {{ $labels.route }} (actuel : {{ $value | humanizeDuration }})."
+
+      # Alerte SLO Fast-Burn (SLO 99.9% => budget 0.001, Burn Rate 14.4x = 1.44% d'erreurs)
+      - alert: PulseShopErrorBudgetFastBurn
+        expr: |
+          service:pulseshop_errors:ratio_rate1h > (14.4 * 0.001)
+          and
+          service:pulseshop_errors:ratio_rate5m > (14.4 * 0.001)
+        labels:
+          severity: critical
+          team: checkout
+        annotations:
+          summary: "Consommation rapide de l'Error Budget sur {{ $labels.service }}"
+          description: "Burn Rate >= 14.4x confirmé sur 1h et 5m (SLO 99.9%)."
+
+      # Dead Man's Switch (méta-monitoring de la chaîne d'alerting)
+      - alert: Watchdog
+        expr: vector(1)
+        labels:
+          severity: none
+        annotations:
+          summary: "Dead Man's Switch actif"
+          description: "Cette alerte reste toujours active pour prouver que Prometheus -> Alertmanager fonctionne."
+
+      # Détection de disparition silencieuse des métriques (chapitre 8.2)
+      - alert: PulseShopMetricsMissing
+        expr: absent_over_time(up{job="pulseshop-api"}[5m])
+        labels:
+          severity: critical
+          team: checkout
+          service: pulseshop
+        annotations:
+          summary: "Métriques pulseshop-api totalement absentes depuis 5m"
+          description: "Aucune série up{job=\"pulseshop-api\"} reçue depuis 5 minutes (ServiceMonitor ou cible supprimée ?)."
+
+      # Prédiction linéaire de saturation disque à 24h (chapitre 8.2)
+      - alert: NodeDiskWillFillIn24Hours
+        expr: |
+          predict_linear(node_filesystem_avail_bytes{mountpoint="/"}[6h], 24 * 3600) < 0
+          and
+          node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.25
+        for: 15m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Disque {{ $labels.instance }} prévu plein sous 24h"
+          description: "Au rythme des 6 dernières heures, la partition / sur {{ $labels.instance }} sera saturée dans moins de 24h."

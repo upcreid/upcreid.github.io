@@ -1,0 +1,19 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: kubeshop-invoice-worker
+  namespace: kubeshop-prod
+spec:
+  scaleTargetRef:
+    name: kubeshop-invoice-worker
+  pollingInterval: 15
+  cooldownPeriod: 300
+  minReplicaCount: 0
+  maxReplicaCount: 25
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-operated.monitoring.svc.cluster.local:9090
+        query: sum(kubeshop_pending_invoices_total)
+        threshold: "20"
+        activationThreshold: "1"

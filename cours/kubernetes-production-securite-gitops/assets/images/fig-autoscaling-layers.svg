@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Autoscaling multi-couches Kubernetes : HPA, KEDA, VPA et Karpenter">
+  <rect width="960" height="440" rx="16" fill="#0f172a"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">Autoscaling multi-couches : Dimensionner Pods (HPA / KEDA / VPA) &amp; Nœuds (Karpenter)</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Deux boucles complémentaires : la couche Workload ajuste le nombre/taille des Pods ; la couche Infrastructure provisionne les Nœuds</text>
+
+  <!-- Workload Layer -->
+  <rect x="36" y="92" width="888" height="154" rx="12" fill="#111827" stroke="#2dd4bf" stroke-width="1.6"/>
+  <text x="56" y="118" fill="#5eead4" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">COUCHE 1 — AUTOSCALING DES PODS (WORKLOADS)</text>
+
+  <rect x="56" y="134" width="264" height="94" rx="10" fill="#1e293b" stroke="#38bdf8"/>
+  <text x="72" y="158" fill="#7dd3fc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">HPA (Horizontal)</text>
+  <text x="72" y="180" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">replicas = ceil[cur × (val/target)]</text>
+  <text x="72" y="200" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="11">CPU, RAM (metrics-server),</text>
+  <text x="72" y="216" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Custom Metrics (1 → N réplicas)</text>
+
+  <rect x="346" y="134" width="270" height="94" rx="10" fill="#1e293b" stroke="#fbbf24"/>
+  <text x="362" y="158" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">KEDA (Event-Driven + 0 → N)</text>
+  <text x="362" y="180" fill="#fef3c7" font-family="JetBrains Mono, monospace" font-size="11">ScaledObject / ScaledJob</text>
+  <text x="362" y="200" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Lag Kafka, SQS, RabbitMQ, PromQL</text>
+  <text x="362" y="216" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Scale-to-zero (0 → N) + pilote HPA</text>
+
+  <rect x="642" y="134" width="262" height="94" rx="10" fill="#1e293b" stroke="#c084fc"/>
+  <text x="658" y="158" fill="#e9d5ff" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">VPA (Vertical Right-Sizing)</text>
+  <text x="658" y="180" fill="#f3e8ff" font-family="JetBrains Mono, monospace" font-size="11">Ajuste requests CPU / RAM</text>
+  <text x="658" y="200" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Mode Off (recommandation) ou Auto</text>
+  <text x="658" y="216" fill="#fca5a5" font-family="Plus Jakarta Sans, sans-serif" font-size="11">⚠ Jamais HPA+VPA sur CPU/RAM</text>
+
+  <!-- Connector -->
+  <defs>
+    <marker id="down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+  </defs>
+  <path d="M480 248 V276" stroke="#4ade80" stroke-width="2.5" marker-end="url(#down)"/>
+  <rect x="330" y="251" width="300" height="22" rx="6" fill="#042f2e" stroke="#4ade80"/>
+  <text x="480" y="266" text-anchor="middle" fill="#bbf7d0" font-family="JetBrains Mono, monospace" font-size="11">Pods Unschedulable (Pending)</text>
+
+  <!-- Node Layer -->
+  <rect x="36" y="282" width="888" height="132" rx="12" fill="#111827" stroke="#4ade80" stroke-width="1.6"/>
+  <text x="56" y="308" fill="#86efac" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">COUCHE 2 — AUTOSCALING DES NŒUDS (INFRASTRUCTURE)</text>
+
+  <rect x="56" y="324" width="404" height="72" rx="10" fill="#1e293b" stroke="#64748b"/>
+  <text x="72" y="348" fill="#e2e8f0" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Cluster Autoscaler (Classique)</text>
+  <text x="72" y="368" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Scale des Node Groups / ASG pré-définis (types fixes)</text>
+  <text x="72" y="385" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Temps provisionning : ~2-4 min · Bin-packing rigide</text>
+
+  <rect x="486" y="324" width="418" height="72" rx="10" fill="#042f2e" stroke="#4ade80" stroke-width="1.6"/>
+  <text x="502" y="348" fill="#86efac" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Karpenter (Just-in-Time Provisioning)</text>
+  <text x="502" y="368" fill="#dcfce7" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Choisit dynamiquement l'instance optimale (Spot / On-Demand)</text>
+  <text x="502" y="385" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="11">NodePool · ~45s · Consolidation FinOps automatique</text>
+</svg>

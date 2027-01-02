@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="Architecture GitOps Pull avec Argo CD, ApplicationSet, Sync Waves et Self-Heal">
+  <rect width="960" height="430" rx="16" fill="#0f172a"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">Modèle GitOps Pull avec Argo CD : Source de vérité Git, Réconciliation &amp; Self-Heal</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="13">La CI ne possède aucun droit kubeconfig sur la prod : elle commit le nouveau digest dans Git, et Argo CD réconcilie depuis l'intérieur</text>
+
+  <defs>
+    <marker id="ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="gy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <!-- CI Pipeline -->
+  <rect x="36" y="108" width="184" height="196" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="128" y="138" text-anchor="middle" fill="#7dd3fc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">1. Pipeline CI</text>
+  <text x="128" y="166" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">Build + Tests</text>
+  <text x="128" y="188" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">Push Image Digest</text>
+  <text x="128" y="210" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">Sign Cosign + SBOM</text>
+  <rect x="52" y="232" width="152" height="52" rx="8" fill="#0f172a" stroke="#0284c7"/>
+  <text x="128" y="254" text-anchor="middle" fill="#bae6fd" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">PR / Commit tag</text>
+  <text x="128" y="272" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">0 secret cluster !</text>
+
+  <path d="M222 206 H262" stroke="#2dd4bf" stroke-width="2.4" marker-end="url(#ga)"/>
+
+  <!-- Git Repo -->
+  <rect x="268" y="108" width="194" height="196" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="1.8"/>
+  <text x="365" y="138" text-anchor="middle" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">2. Dépôt GitOps</text>
+  <text x="365" y="162" text-anchor="middle" fill="#fef3c7" font-family="Plus Jakarta Sans, sans-serif" font-size="12">(État désiré déclaratif)</text>
+  <rect x="284" y="178" width="162" height="106" rx="8" fill="#0f172a" stroke="#d97706"/>
+  <text x="296" y="200" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="11">envs/</text>
+  <text x="296" y="220" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">├─ dev/kustomization</text>
+  <text x="296" y="240" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">├─ staging/values</text>
+  <text x="296" y="260" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="11">└─ prod/kustomization</text>
+
+  <!-- Argo CD pull arrow -->
+  <path d="M518 186 H468" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#gy)"/>
+  <text x="493" y="174" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="10">PULL</text>
+
+  <!-- Cluster Boundary -->
+  <rect x="520" y="92" width="404" height="236" rx="14" fill="#042f2e" fill-opacity="0.7" stroke="#2dd4bf" stroke-width="1.8"/>
+  <text x="540" y="116" fill="#5eead4" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">CLUSTER PRODUCTION (Zone sécurisée)</text>
+
+  <!-- Argo CD Controller -->
+  <rect x="540" y="132" width="174" height="174" rx="10" fill="#1e293b" stroke="#2dd4bf" stroke-width="1.6"/>
+  <text x="627" y="158" text-anchor="middle" fill="#5eead4" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">3. Argo CD</text>
+  <text x="627" y="182" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="11">ApplicationSet</text>
+  <text x="627" y="204" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Diff Git ↔ Live</text>
+  <text x="627" y="226" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="11">Sync Waves (-1,0,1)</text>
+  <text x="627" y="248" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="11">selfHeal: true</text>
+  <text x="627" y="270" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="11">prune: true</text>
+  <text x="627" y="292" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Status: Synced &amp; Healthy</text>
+
+  <path d="M716 218 H746" stroke="#2dd4bf" stroke-width="2.4" marker-end="url(#ga)"/>
+
+  <!-- Live Workloads -->
+  <rect x="752" y="132" width="154" height="174" rx="10" fill="#0f172a" stroke="#4ade80" stroke-width="1.6"/>
+  <text x="829" y="158" text-anchor="middle" fill="#86efac" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">4. État Live</text>
+  <text x="829" y="184" text-anchor="middle" fill="#dcfce7" font-family="JetBrains Mono, monospace" font-size="11">Wave -1: Job DB</text>
+  <text x="829" y="208" text-anchor="middle" fill="#dcfce7" font-family="JetBrains Mono, monospace" font-size="11">Wave 0: Rollout</text>
+  <text x="829" y="232" text-anchor="middle" fill="#dcfce7" font-family="JetBrains Mono, monospace" font-size="11">Wave 1: Canary</text>
+  <rect x="764" y="250" width="130" height="44" rx="6" fill="#450a0a" stroke="#ef4444"/>
+  <text x="829" y="269" text-anchor="middle" fill="#fca5a5" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">Drift kubectl edit ?</text>
+  <text x="829" y="284" text-anchor="middle" fill="#fecaca" font-family="JetBrains Mono, monospace" font-size="10">→ Auto-corrigé !</text>
+
+  <!-- Footer -->
+  <rect x="36" y="352" width="888" height="50" rx="10" fill="#1e293b" stroke="#2dd4bf" stroke-opacity="0.4"/>
+  <text x="480" y="382" text-anchor="middle" fill="#ccfbf1" font-family="Plus Jakarta Sans, sans-serif" font-size="13">Auditabilité totale : chaque changement en prod est un commit Git revu par PR, traçable et annulable par git revert</text>
+</svg>

@@ -1,0 +1,37 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: kubeshop-production-guardrails
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: disallow-latest-tag
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["kubeshop-prod"]
+      validate:
+        message: "Le tag :latest est interdit en production ; utilisez un tag immuable ou un digest @sha256."
+        pattern:
+          spec:
+            containers:
+              - image: "!*:latest"
+    - name: require-requests-and-memory-limit
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["kubeshop-prod"]
+      validate:
+        message: "Chaque conteneur doit déclarer requests.cpu, requests.memory et limits.memory."
+        pattern:
+          spec:
+            containers:
+              - resources:
+                  requests:
+                    cpu: "?*"
+                    memory: "?*"
+                  limits:
+                    memory: "?*"
